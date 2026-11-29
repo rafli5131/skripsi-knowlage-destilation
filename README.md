@@ -6,6 +6,8 @@ Objek target pada lingkup skripsi ditempatkan statis; pengujian runtime dilakuka
 
 ## Status terkini
 
+**Pembaruan dokumentasi 29 November 2026.** Tidak ada eksperimen baru. Tujuh grafik untuk deck progres dibuat ulang dari tabel yang sudah ada: kurva VAL per epoch satu metrik per gambar, sapuan confidence empat model, dan confusion matrix Set Kamera 1 (T38) dalam satu baris. Lihat [grafik deck progres](dokumentasi/2026-11-29/grafik-slide-progres/README_ID.md) dan [log 29 November](dokumentasi/2026-11-29/LOG_PROGRES_SKRIPSI.md).
+
 **Pembaruan dokumentasi 26 November 2026.** Video tambahan tersedia untuk KD Murni [diam](dokumentasi/2026-11-26/video-kd-murni-servo-nyala-diam-DEtVov/README.md) dan [berjalan](dokumentasi/2026-11-26/video-kd-murni-berjalan-ulang-UsAdhG/README.md), serta Teacher [diam](dokumentasi/2026-11-26/video-teacher-servo-nyala-diam-mVFgzU/README.md) dan [berjalan](dokumentasi/2026-11-26/video-teacher-berjalan-rI3JhV/README.md). Video Teacher berjalan memakai deteksi asli tanpa estimasi gawang; cuplikan awal tidak menampilkan kotak gawang. Rincian dan keterbatasan: [log 26 November](dokumentasi/2026-11-26/LOG_PROGRES_SKRIPSI.md). Ini dokumentasi tambahan, bukan benchmark.
 
 **Status 25 November 2026.** Eksperimen utama skripsi sudah selesai. Naskah skripsi tujuh bab sudah sampai versi **v36** (27 November 2026, 117 halaman) dengan empat rumusan masalah yang membandingkan KD hibrida, *supervised*, dan *teacher*, semua gambar terisi, dan Daftar Referensi berformat seragam Panduan Skripsi FILKOM v3.0. Pekerjaan naskah yang tersisa berupa isian penulis dan konfirmasi pembimbing; lihat tabel di bawah dan [log 25 November](dokumentasi/2026-11-25/LOG_PROGRES_SKRIPSI.md). Video dokumentasi tambahan tersedia untuk KD Hybrid pada kondisi [diam](dokumentasi/2026-11-25/percobaan-rekam-langsung-hybrid-diam-7XI3a1/README.md) dan [gait](dokumentasi/2026-11-25/video-hybrid-berjalan-siap-CzQtsf/README.md), serta Supervised pada kondisi [diam](dokumentasi/2026-11-25/video-supervised-diam-5EaLDf/README.md) dan [gait](dokumentasi/2026-11-25/video-supervised-berjalan-J3VBar/README.md). Video-video ini bukan benchmark tambahan.
@@ -14,7 +16,7 @@ Objek target pada lingkup skripsi ditempatkan statis; pengujian runtime dilakuka
 |---|---|---|---|
 | 1 | Penulis | Isi tanggal ujian, dua tanggal tanda tangan, dan tujuh isian `[DIISI PENULIS]` di prakata | [Halaman awal](laporan/draf-7-bab/HALAMAN_AWAL.md) |
 | 2 | Penulis | Pastikan foto rangkaian elektronika Gambar 5.13 sampai 5.15 (Brilliant, 2024) berasal dari unit yang sama dengan unit penelitian, lalu hapus penanda `[PERLU DICEK]` | [Bab 5](laporan/draf-7-bab/BAB_5_PERANCANGAN_IMPLEMENTASI.md) |
-| 3 | Penulis dan pembimbing | Jalur angka utama kamera OP3 dan penyajian CPU di Bab 6 (empat rumusan masalah dan KF-03 sudah disetujui lisan pada 25 November, D25) | [D25](docs/DECISIONS.md) · [Bab 6](laporan/draf-7-bab/BAB_6_PENGUJIAN_DAN_PEMBAHASAN.md) |
+| 3 | Penulis dan pembimbing | Penyajian CPU di Bab 6. Jalur angka utama kamera OP3 sudah disetujui pada 27 November (D28: *predict path*); empat rumusan masalah dan KF-03 sudah disetujui lisan pada 25 November (D25) | [D25 dan D28](docs/DECISIONS.md) · [Bab 6](laporan/draf-7-bab/BAB_6_PENGUJIAN_DAN_PEMBAHASAN.md) |
 | 4 | Selesai | Cek KBBI VI Daring sudah diterapkan pada v25 | `E:\Kuliah\Thesis\Laporan\Skripsi\CEK_KBBI.md` |
 | 5 | Penulis | Simpan salinan kedua bobot teacher utama dan enam bobot T42 di drive pribadi (salinan laptop sudah ada sejak 16 November, hash cocok) | [`model_registry.yaml`](configs/model_registry.yaml) |
 
@@ -79,8 +81,9 @@ Tabel langkah berikutnya per 23 November 2026:
 | Confusion matrix empat model dalam satu gambar | [Jumlah kotak](dokumentasi/model/gabungan/confusion_matrix_empat_model_jumlah_id.png) · [Persentase](dokumentasi/model/gabungan/confusion_matrix_empat_model_persen_id.png) · [Cara membaca](dokumentasi/model/gabungan/README.md) |
 | Grafik akurasi, runtime dan training | [Indeks 30 grafik HD: Indonesia dan Inggris](dokumentasi/2026-11-09/visualisasi-tambahan-empat-model/README.md) |
 | Contoh gambar dan video deteksi | [Empat screenshot dan video Supervised 10 detik](dokumentasi/2026-11-09/visualisasi-tambahan-empat-model/README.md#contoh-hasil-deteksi) · [Ringkasan di halaman ini](#contoh-hasil-kamera-dan-rekaman) |
+| Grafik deck progres: kurva VAL per epoch per metrik, sapuan confidence, confusion matrix satu baris | [Grafik dan manifest](dokumentasi/2026-11-29/grafik-slide-progres/README_ID.md) · [Skrip](scripts/build_grafik_slide_progres_20261129.py) |
 | Grafik garis akurasi per epoch dan sapuan confidence | [Per model dan gabungan](dokumentasi/model/README.md) · [Kurva mAP50–95 VAL tiga metode](dokumentasi/model/gabungan/kurva_map50_95_val_per_epoch_id.png) · [Versi dengan hash terverifikasi](dokumentasi/2026-11-12/grafik-akurasi-terverifikasi/README.md) |
-| Keputusan dan progres terbaru | [Log 25 November 2026](dokumentasi/2026-11-25/LOG_PROGRES_SKRIPSI.md) · [Log 23 November 2026](dokumentasi/2026-11-23/LOG_PROGRES_SKRIPSI.md) · [Log 21 November 2026](dokumentasi/2026-11-21/LOG_PROGRES_SKRIPSI.md) · [Log 16 November 2026](dokumentasi/2026-11-16/LOG_PROGRES_SKRIPSI.md) · [Log 13 November 2026](dokumentasi/2026-11-13/LOG_PROGRES_SKRIPSI.md) · [Catatan keputusan D1–D27](docs/DECISIONS.md) |
+| Keputusan dan progres terbaru | [Log 29 November 2026](dokumentasi/2026-11-29/LOG_PROGRES_SKRIPSI.md) · [Log 26 November 2026](dokumentasi/2026-11-26/LOG_PROGRES_SKRIPSI.md) · [Log 25 November 2026](dokumentasi/2026-11-25/LOG_PROGRES_SKRIPSI.md) · [Log 23 November 2026](dokumentasi/2026-11-23/LOG_PROGRES_SKRIPSI.md) · [Log 21 November 2026](dokumentasi/2026-11-21/LOG_PROGRES_SKRIPSI.md) · [Log 16 November 2026](dokumentasi/2026-11-16/LOG_PROGRES_SKRIPSI.md) · [Log 13 November 2026](dokumentasi/2026-11-13/LOG_PROGRES_SKRIPSI.md) · [Catatan keputusan D1–D28](docs/DECISIONS.md) |
 | Verifikasi jalur `model.val` vs `model.predict` pada TEST | [Ringkasan student](analisis_performa/lab_server/verifikasi_jalur_test_20261113/RINGKASAN.md) · [Ringkasan teacher](analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/RINGKASAN.md) · [Skrip](scripts/verify_test_inference_path.py) · D23–D24 |
 | Bukti uji kebutuhan KF-01 sampai KF-05 dan KNF-01 | [Ringkasan kasus uji](bukti_kebutuhan/README.md) · [Skrip](scripts/build_bukti_kebutuhan.py) |
 | Audit hash manifest | [Ringkasan](analisis_performa/AUDIT_HASH_MANIFEST_20261121.md) · [Skrip](scripts/audit_manifest_hashes.py) |
@@ -210,7 +213,7 @@ skripsi-knowlage-destilation/
 │   └── lab_server/            Analisis dan verifikasi di server lab
 ├── dokumentasi/
 │   ├── model/                 Hasil dan grafik per model serta gabungan
-│   ├── 2026-10-19 ... 11-25/  Dokumentasi percobaan dan log menurut tanggal
+│   ├── 2026-10-19 ... 11-29/  Dokumentasi percobaan dan log menurut tanggal
 │   └── INDEKS.md              Daftar percobaan dan laporan
 ├── docs/                      Keputusan (DECISIONS.md), protokol, audit dataset, runtime OP3, tutorial
 │   └── arsip/                 Catatan teknis yang sudah tidak dipakai

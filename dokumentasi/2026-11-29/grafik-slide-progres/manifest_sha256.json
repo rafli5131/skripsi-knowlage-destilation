@@ -1,0 +1,21 @@
+{
+  "generator": "scripts/build_grafik_slide_progres_20261129.py",
+  "generator_sha256": "b53c8b382dc5f30e80eff9a2aee36873f4985bd14886ca1993c22d36b6f8f40c",
+  "dibuat_utc": "2026-11-29T04:33:55+00:00",
+  "font": "Inter",
+  "matplotlib": "3.11.2",
+  "sources_sha256": {
+    "dokumentasi/model/gabungan/data_garis_akurasi_val_per_epoch_tiga_metode.csv": "67e1388bf4666531ffb89bbb36f0ba4b05f2b2e9142b5c17dd3cdbe1ec7634cd",
+    "analisis_performa/tabel/T11_sapuan_confidence.csv": "f05866d8a52137659e399f70a5c828dc754693ab058067becf1d4f0d08503363",
+    "dokumentasi/model/gabungan/confusion_matrix_empat_model_persen.csv": "78072c831f980f2d44340a1ca3b815a2b334066da07e332f7cfdbb343010bfa3"
+  },
+  "files_sha256": {
+    "dokumentasi/2026-11-29/grafik-slide-progres/kurva_val_per_epoch_map50_id.png": "eaf09278cfc265bacee4199867cb68263713ba44744e2b9f9940f4eae2199128",
+    "dokumentasi/2026-11-29/grafik-slide-progres/kurva_val_per_epoch_map50_95_id.png": "db2e73b2142f65fbb0eaa38dbf6bf272436dad625283db763dee358f75e193d5",
+    "dokumentasi/2026-11-29/grafik-slide-progres/kurva_val_per_epoch_precision_id.png": "c4210d143a4148930d2f9e99889b44249856a32ced8841cb76343fce76e05c1b",
+    "dokumentasi/2026-11-29/grafik-slide-progres/kurva_val_per_epoch_recall_id.png": "4b446cfb94f51650e0e57e44067c87b8ee76f91ff8e2c55c98449bc38bca6ce5",
+    "dokumentasi/2026-11-29/grafik-slide-progres/kurva_val_per_epoch_f1_id.png": "ef8458df6d01a37581eb1a44165502daf6bcb8827210f5da266184f1bf43ae1c",
+    "dokumentasi/2026-11-29/grafik-slide-progres/sapuan_confidence_val_empat_model_id.png": "63929d1dc7818b45af7e4af69306bc0ad613e152fdf2e5f275b3a1c16d29a164",
+    "dokumentasi/2026-11-29/grafik-slide-progres/confusion_matrix_set_kamera_1_empat_model_persen_id.png": "43f083f6023a9a616ddf123dc4599c21d7e7927a1e94b2d443398a5ebdbef240"
+  }
+}

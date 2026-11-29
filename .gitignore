@@ -52,3 +52,6 @@ __pycache__/
 /runs/op3_single_path_eval/**/dataset/labels/
 /runs/op3_single_path_eval/**/predictions*.jsonl
 /runs/op3_single_path_eval/**/frame_log.csv
+
+# Folder keluaran lokal asisten (salinan lama yang berbeda dari versi repositori).
+/Claude outputs/
