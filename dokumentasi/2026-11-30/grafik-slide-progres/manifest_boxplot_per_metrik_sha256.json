@@ -1,0 +1,18 @@
+{
+  "dibuat_utc": "2026-11-30T10:33:25+00:00",
+  "generator": "scripts/build_boxplot_per_metrik_20261130.py",
+  "matplotlib": "3.11.2",
+  "font": "Inter",
+  "masukan": {
+    "analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_model.csv": "ce313d2d86428a24b527647117605de0e8da96acb1f951e511b413fe4fde199f",
+    "analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv": "122547166257e07923e54f8253d514aa8673a7e0d5576d5fcdd6c805606659ec",
+    "analisis_performa/tabel/T05_akurasi_test_keseluruhan.csv": "37821efaf5706eca4660e2372652a7db87704c656d467128c8008d1ae1170157"
+  },
+  "keluaran": {
+    "boxplot_test_map50_empat_model_id.png": "18407b856620b35f92e077dbe6cac6433afd512cae04a643a0b50e5dd9eb0c63",
+    "boxplot_test_map50_95_empat_model_id.png": "2e7947bb561f0a9864e731416b540bc7c4dc3ea688cd3f58d02265d95454587f",
+    "boxplot_test_precision_empat_model_id.png": "493302be316bc60826eee11ad464cd1894fb5634a46018641cd5fb539543dfbd",
+    "boxplot_test_recall_empat_model_id.png": "7071eb45d270f803f53099920ae24f5d6ed71020ae3e21bb32b0ca393ce902c1",
+    "boxplot_test_f1_empat_model_id.png": "c7b04ab48f28e6284eacd4c631aa92b3d3c4c4932fddb9cb3a565d1b8154e2b3"
+  }
+}

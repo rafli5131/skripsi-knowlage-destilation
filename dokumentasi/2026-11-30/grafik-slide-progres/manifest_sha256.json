@@ -1,0 +1,24 @@
+{
+  "dibuat_utc": "2026-11-30T10:05:13+00:00",
+  "generator": "scripts/build_grafik_slide_progres_20261130.py",
+  "font": "Inter",
+  "matplotlib": "3.11.2",
+  "masukan": {
+    "analisis_performa/tabel/T05_akurasi_test_keseluruhan.csv": "37821efaf5706eca4660e2372652a7db87704c656d467128c8008d1ae1170157",
+    "analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv": "122547166257e07923e54f8253d514aa8673a7e0d5576d5fcdd6c805606659ec",
+    "dokumentasi/model/gabungan/data_garis_runtime_op3_empat_model.csv": "c4d8d99f45555aacf4ad2460950b0e1236885a522aef089db117a2df7f76b1a6",
+    "analisis_performa/tabel/T37_runtime_live_setara_ringkasan.csv": "a0748da6042409c06645157892077d50dd85b1cd0388da91af62acf6ed92aebf"
+  },
+  "keluaran": {
+    "dotplot_map_test_empat_model_id.png": "56b066cda17e50761b94203338b22f9c36d03e7cde83dd5ff116b56be90072ca",
+    "dotplot_precision_recall_f1_test_empat_model_id.png": "19e917325bbde6b52aac1e51d0504467cda09682e31155db1bb1e215c95aff55",
+    "garis_latensi_diam_kd_hybrid_teacher_id.png": "3dae6279ed234cdab8d0e69243c4c78934c3049cb2d98b20315f46c75c85422b",
+    "garis_latensi_berjalan_kd_hybrid_teacher_id.png": "4dac597f5073582a023c9d1e5a87e775a2e90e2e2683761d531ca03e11aa6a4f",
+    "garis_fps_diam_kd_hybrid_teacher_id.png": "37835812e80154b7f0e4bfaa534cfb999a57381c4f54798e3626a2a98d8ada50",
+    "garis_fps_berjalan_kd_hybrid_teacher_id.png": "14cda7a05566d879e5375cfb5c316645bb8f344ee061cc8dc8731ebe41130765",
+    "garis_cpu_diam_kd_hybrid_teacher_id.png": "dd53eab9f8b0dbdf7aec7087b95205a53c3a4853c0eb37d36ef0ff25e5c2e7b1",
+    "garis_cpu_berjalan_kd_hybrid_teacher_id.png": "dcdc78e8dc5eee6cc4fec62970f1eb5affe57ea2c61b07851ba896afcd5493f6",
+    "garis_ram_diam_kd_hybrid_teacher_id.png": "918701710e5916c33853195767f6814213c56cddbf73838d5c05ae562c7f89db",
+    "garis_ram_berjalan_kd_hybrid_teacher_id.png": "588c7f4eefa38135a4cc28b2876c5304cc0ef623cb60c18022d2f13dac6c71ad"
+  }
+}

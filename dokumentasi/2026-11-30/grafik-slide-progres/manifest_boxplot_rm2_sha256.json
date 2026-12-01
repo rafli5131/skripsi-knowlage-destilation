@@ -1,0 +1,14 @@
+{
+  "dibuat_utc": "2026-11-30T10:27:52+00:00",
+  "generator": "scripts/build_boxplot_rm2_20261130.py",
+  "matplotlib": "3.11.2",
+  "font": "Inter",
+  "masukan": {
+    "analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_model.csv": "ce313d2d86428a24b527647117605de0e8da96acb1f951e511b413fe4fde199f",
+    "analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv": "122547166257e07923e54f8253d514aa8673a7e0d5576d5fcdd6c805606659ec",
+    "analisis_performa/tabel/T05_akurasi_test_keseluruhan.csv": "37821efaf5706eca4660e2372652a7db87704c656d467128c8008d1ae1170157"
+  },
+  "keluaran": {
+    "boxplot_precision_recall_f1_test_empat_model_id.png": "8086e8adc24988e7e9e48a4537a24cabb28cca1ffacd326229bb765645316d36"
+  }
+}
