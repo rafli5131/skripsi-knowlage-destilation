@@ -1,16 +1,16 @@
 # Log progres - 25 November 2026
 
-Naskah skripsi tujuh bab sudah sampai versi **v37** (1 Desember 2026, 127 halaman). Semua gambar sudah terisi. Yang tersisa adalah isian identitas dan tanggal dari penulis, satu penanda cek foto, dan persetujuan pembimbing. Pada 25 November, dokumentasi repositori disesuaikan dengan naskah tersebut: README, draf laporan, log, memory, dan catatan keputusan. Tidak ada eksperimen baru, dan tidak ada berkas yang dihapus.
+Naskah skripsi tujuh bab sudah sampai versi **v38** (2 Desember 2026, 134 halaman). Semua gambar sudah terisi. Yang tersisa adalah isian identitas dan tanggal dari penulis, satu penanda cek foto, dan persetujuan pembimbing. Pada 25 November, dokumentasi repositori disesuaikan dengan naskah tersebut: README, draf laporan, log, memory, dan catatan keputusan. Tidak ada eksperimen baru, dan tidak ada berkas yang dihapus.
 
 ## Lokasi naskah
 
 | Berkas | Lokasi |
 |---|---|
-| Naskah DOCX dan PDF v1 sampai v37 | `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_vNN.docx` dan `.pdf` |
-| Catatan sunting setiap versi | `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` (v1 sampai v6, v9 sampai v16, v21 sampai v37) |
+| Naskah DOCX dan PDF v1 sampai v38 | `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_vNN.docx` dan `.pdf` |
+| Catatan sunting setiap versi | `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` (v1 sampai v6, v9 sampai v16, v21 sampai v38) |
 | Pemeriksaan istilah KBBI | `E:\Kuliah\Thesis\Laporan\Skripsi\CEK_KBBI.md` |
-| Sumber pembangun naskah v37 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v37.zip` (skrip python-docx, proposal, templat, gambar, grafik) |
-| Salinan Markdown naskah terbaru (v37) | [`laporan/draf-7-bab/`](../../laporan/draf-7-bab/README.md) |
+| Sumber pembangun naskah v38 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v38.zip` dan `sumber_naskah_v38_grafik.zip` (skrip python-docx, proposal, templat, gambar, grafik) |
+| Salinan Markdown naskah terbaru (v38) | [`laporan/draf-7-bab/`](../../laporan/draf-7-bab/README.md) |
 
 ## Riwayat naskah 13 sampai 25 November
 
@@ -44,6 +44,7 @@ Naskah skripsi tujuh bab sudah sampai versi **v37** (1 Desember 2026, 127 halama
 | v34 | 27 Nov | Kata janggal diganti: resep pelatihan menjadi pengaturan pelatihan, tarik-menarik menjadi *trade-off*, sidik jari menjadi *hash*, bobot titik menjadi bobot *anchor point*, objektif menjadi fungsi objektif, target/sinyal lunak menjadi *soft target*, medan pandang menjadi *field of view*, lewat menjadi melalui, dibanding menjadi dibandingkan dengan, dibawa ke OP3 menjadi digunakan pada OP3. Sekitar sepertiga "memakai"/"dipakai" menjadi "menggunakan"/"digunakan". Jumlah halaman tetap 116. |
 | v35 | 27 Nov | "Titik mengambang" diganti *floating point* di enam tempat (Bab 1, Bab 2, Lampiran E); "operasi titik mengambang (*floating point operations*, FLOPs)" diringkas menjadi "*floating point operations* (FLOPs)". Jumlah halaman tetap 116. |
 | v36 | 27 Nov | Daftar Istilah dan Singkatan dikembalikan ke halaman awal sesudah Daftar Lampiran (Panduan FILKOM Subbab 3.1 butir 1k), Lampiran E dihapus, dan lima istilah baru ditambahkan. Abstrak dirapikan (kalimat F1 diperbaiki, angka diringkas; Indonesia 280 kata, Inggris 298 kata). Penanda `[PERLU DICEK]` Subbab 5.2.1.2 dihapus. Gambar 2.1 diganti foto OP3 tampak depan; baris "Sumber: dokumentasi penulis" ditambahkan pada lima foto. Naskah 117 halaman. |
+| v38 | 2 Des | Seluruh grafik Bab 6 dibuat ulang pada 600 dpi dengan sumbu diperbesar; grafik batang perbandingan model diganti *box plot* atau *dot plot*, satu grafik per gambar (v37 6.7 menjadi 6.7 sampai 6.9, 6.8 menjadi 6.10 dan 6.11, 6.16 menjadi 6.19 dan 6.20; 29 gambar Bab 6); paragraf cara membaca *box plot* dan *dot plot*; Lampiran E masuk Daftar Isi dan Daftar Lampiran; Tabel E.1 dan Kode Program 5.1 sampai 5.3 diberi judul "(lanjutan)"; baris sumber diikat ke gambar atau tabelnya; sumber Tabel C.1 pindah ke paragraf pengantar; Tabel E.2 dirujuk dari Bab 6; "log" tegak dan *manifest* miring; Daftar Istilah ditambah *box plot*, CPU logis, dan *dot plot*; prakata ditutup "Penulis"; huruf judul Kode Program Calibri; angka FPS dihapus dari abstrak (273 kata dan 292 *words*); 134 halaman |
 | v37 | 1 Des | Atas masukan dosen: Gambar 6.4 dan 6.10 v36 (grafik batang TEST) diganti lima *box plot* satu metrik per gambar (Gambar 6.4, 6.5, 6.11, 6.12, 6.13) dengan desain deck 30 November dan paragraf cara membaca (Tukey, 1977); nomor gambar Bab 6 sesudahnya bergeser (v36 6.5 menjadi 6.6, v36 6.11 menjadi 6.14, v36 6.22 menjadi 6.25). CPU dinyatakan sebagai persen kapasitas 16 CPU logis (0 sampai 100%), nilai per satu CPU logis (sekitar 1.300%) tetap ditampilkan dan dijelaskan (psutil, Rodola, n.d.) pada Subbab 3.3.5, 6.5, 7.1, Tabel 6.20, 6.21, C.1, Gambar 6.23, 6.24. Baris sumber pada 48 tabel dan gambar hasil; Lampiran E (jejak data, Tabel E.1 dan E.2) dan paragraf jejak data di Subbab 3.2.4 dan pembuka Bab 6. Dua rujukan baru (69 entri). Pemeriksaan ulang: 634 sel pada 23 tabel dan 31 angka turunan cocok (`scripts/cek_angka_naskah.py`). 127 halaman. |
 
 ## Isi pokok naskah v36

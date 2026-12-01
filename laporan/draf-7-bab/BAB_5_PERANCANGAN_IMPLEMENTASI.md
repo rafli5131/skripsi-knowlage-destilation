@@ -1,12 +1,12 @@
 # BAB 5 PERANCANGAN DAN IMPLEMENTASI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v37 (1 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v38 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjelaskan rancangan perangkat keras dan perangkat lunak yang memenuhi kebutuhan pada Bab 4, lalu implementasinya pada server laboratorium dan pada robot. Bagian perancangan disusun dari gambaran umum sistem, perangkat keras, lalu perangkat lunak. Bagian implementasi mengikuti urutan yang sama dan disertai potongan kode program yang paling menentukan perilaku sistem.
 
 ## 5.1 Perancangan Sistem
 
-Sistem tersusun atas masukan, proses, dan keluaran seperti pada Gambar 5.1. Masukan berupa citra kamera Logitech C920. Proses berlangsung pada komputer *onboard* Intel NUC, yaitu *node* deteksi yang menjalankan model YOLO11 pada CPU dan op3_manager yang menjalankan *gait*. Keluaran berupa hasil deteksi, *preview* beranotasi, dan *log* setiap *frame*. Model yang dijalankan *node* deteksi dihasilkan lebih dahulu oleh subsistem pelatihan di server laboratorium.
+Sistem tersusun atas masukan, proses, dan keluaran seperti pada Gambar 5.1. Masukan berupa citra kamera Logitech C920. Proses berlangsung pada komputer *onboard* Intel NUC, yaitu *node* deteksi yang menjalankan model YOLO11 pada CPU dan op3_manager yang menjalankan *gait*. Keluaran berupa hasil deteksi, *preview* beranotasi, dan log setiap *frame*. Model yang dijalankan *node* deteksi dihasilkan lebih dahulu oleh subsistem pelatihan di server laboratorium.
 
 **Gambar 5.1** Diagram blok sistem deteksi objek pada OP3
 
@@ -76,7 +76,7 @@ Urutan pelatihan dan pemilihan model di server laboratorium disajikan pada Gamba
 
 #### 5.1.2.3 Perancangan *Node* Deteksi
 
-*Node* deteksi dirancang sebagai satu proses Python yang menerima citra, menjalankan model, melakukan *publish* hasil, dan mencatat *log*, dengan alur pada Gambar 5.10. Saat mulai, *node* memeriksa SHA-256 *checkpoint* terhadap daftar model tepercaya (*model registry*) dan memastikan urutan kelas tetap 0 untuk bola, 1 untuk gawang, dan 2 untuk robot. Setiap *callback* memproses satu *frame*: citra diubah ke format OpenCV, diproses Ultralytics dengan *letterbox* 640, NMS, dan asosiasi BoT-SORT, lalu hasilnya di-*publish* dan dicatat. *Frame* awal sebanyak jumlah *warm-up* ditandai dan tidak dihitung dalam FPS efektif.
+*Node* deteksi dirancang sebagai satu proses Python yang menerima citra, menjalankan model, melakukan *publish* hasil, dan mencatat log, dengan alur pada Gambar 5.10. Saat mulai, *node* memeriksa SHA-256 *checkpoint* terhadap daftar model tepercaya (*model registry*) dan memastikan urutan kelas tetap 0 untuk bola, 1 untuk gawang, dan 2 untuk robot. Setiap *callback* memproses satu *frame*: citra diubah ke format OpenCV, diproses Ultralytics dengan *letterbox* 640, NMS, dan asosiasi BoT-SORT, lalu hasilnya di-*publish* dan dicatat. *Frame* awal sebanyak jumlah *warm-up* ditandai dan tidak dihitung dalam FPS efektif.
 
 **Gambar 5.10** Diagram alir *node* deteksi
 
@@ -258,6 +258,23 @@ Sumber: dokumentasi penulis
 <td><pre><code>23</code></pre></td>
 <td><pre><code>  - [-1, 1, nn.Upsample, [null, 2, nearest]]</code></pre></td>
 </tr>
+</tbody>
+</table>
+
+**Kode Program 5.1** (lanjutan)
+
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 92%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><pre><code>No</code></pre></th>
+<th><pre><code>Kode Program</code></pre></th>
+</tr>
+</thead>
+<tbody>
 <tr class="odd">
 <td><pre><code>24</code></pre></td>
 <td><pre><code>  - [[-1, 4], 1, Concat, [1]]</code></pre></td>
@@ -373,6 +390,23 @@ Fungsi objektif KD diimplementasikan dalam skrip train_kd.py sebagai pengganti m
 <td><pre><code>11</code></pre></td>
 <td><pre><code>  batch: 16</code></pre></td>
 </tr>
+</tbody>
+</table>
+
+**Kode Program 5.2** (lanjutan)
+
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 92%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><pre><code>No</code></pre></th>
+<th><pre><code>Kode Program</code></pre></th>
+</tr>
+</thead>
+<tbody>
 <tr class="odd">
 <td><pre><code>12</code></pre></td>
 <td><pre><code>  workers: 2</code></pre></td>
@@ -546,151 +580,168 @@ Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *stud
 <td><pre><code>24</code></pre></td>
 <td><pre><code>    teacher_scores = tuple(part.sigmoid().max(dim=1, keepdim=True).values for part in score_parts)</code></pre></td>
 </tr>
-<tr class="even">
+</tbody>
+</table>
+
+**Kode Program 5.3** (lanjutan)
+
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 92%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><pre><code>No</code></pre></th>
+<th><pre><code>Kode Program</code></pre></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
 <td><pre><code>25</code></pre></td>
 <td><pre><code></code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>26</code></pre></td>
 <td><pre><code>    feature_loss = torch.zeros((), device=batch[&quot;img&quot;].device)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>27</code></pre></td>
 <td><pre><code>    for level, feature_index in enumerate(self.feats_idx[:-1]):</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>28</code></pre></td>
 <td><pre><code>        teacher_feature = self.decouple_outputs(self._teacher_feats[feature_index])</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>29</code></pre></td>
 <td><pre><code>        student_feature = self.projector[level](self.decouple_outputs(self._student_feats[feature_index]))</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>30</code></pre></td>
 <td><pre><code>        feature_loss = feature_loss + self.loss_sl2(</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>31</code></pre></td>
 <td><pre><code>            student_feature, teacher_feature, feat_idx=level, teacher_scores=teacher_scores</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>32</code></pre></td>
 <td><pre><code>        )</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>33</code></pre></td>
 <td><pre><code></code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>34</code></pre></td>
 <td><pre><code>    teacher_branches = head_branches(self.decouple_outputs(teacher_head))</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>35</code></pre></td>
 <td><pre><code>    student_branches = head_branches(self.decouple_outputs(student_head))</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>36</code></pre></td>
 <td><pre><code>    if not teacher_branches or len(teacher_branches) != len(student_branches):</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>37</code></pre></td>
 <td><pre><code>        raise KDRunError(&quot;Teacher and student Detect head output branches do not match.&quot;)</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>38</code></pre></td>
 <td><pre><code>    box_losses: list[torch.Tensor] = []</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>39</code></pre></td>
 <td><pre><code>    class_losses: list[torch.Tensor] = []</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>40</code></pre></td>
 <td><pre><code>    for teacher_branch, student_branch in zip(teacher_branches, student_branches):</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>41</code></pre></td>
 <td><pre><code>        teacher_boxes = teacher_branch[&quot;boxes&quot;].detach().float()</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>42</code></pre></td>
 <td><pre><code>        student_boxes = student_branch[&quot;boxes&quot;].float()</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>43</code></pre></td>
 <td><pre><code>        teacher_logits = teacher_branch[&quot;scores&quot;].detach().float()</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>44</code></pre></td>
 <td><pre><code>        student_logits = student_branch[&quot;scores&quot;].float()</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>45</code></pre></td>
 <td><pre><code>        if teacher_boxes.shape != student_boxes.shape or teacher_logits.shape != student_logits.shape:</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>46</code></pre></td>
 <td><pre><code>            raise KDRunError(&quot;Teacher/student Detect output shapes differ&quot;)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>47</code></pre></td>
 <td><pre><code>        box_losses.append(F.smooth_l1_loss(student_boxes, teacher_boxes))</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>48</code></pre></td>
 <td><pre><code>        soft_targets = torch.sigmoid(teacher_logits / temperature)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>49</code></pre></td>
 <td><pre><code>        class_losses.append(</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>50</code></pre></td>
 <td><pre><code>            F.binary_cross_entropy_with_logits(student_logits / temperature, soft_targets)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>51</code></pre></td>
 <td><pre><code>            * (temperature**2)</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>52</code></pre></td>
 <td><pre><code>        )</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>53</code></pre></td>
 <td><pre><code>    box_loss = torch.stack(box_losses).mean()</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>54</code></pre></td>
 <td><pre><code>    class_loss = torch.stack(class_losses).mean()</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>55</code></pre></td>
 <td><pre><code>    kd_loss = feature_weight * feature_loss + box_weight * box_loss + class_weight * class_loss</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>56</code></pre></td>
 <td><pre><code>    # Validator Ultralytics menambahkan tensor ini in-place; bentuknya harus</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>57</code></pre></td>
 <td><pre><code>    # sama dengan dis_loss bawaan, yaitu satu elemen, pada train dan VAL.</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>58</code></pre></td>
 <td><pre><code>    loss_items[&quot;dis_loss&quot;] = kd_loss.detach().reshape(1)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>59</code></pre></td>
 <td><pre><code>    return torch.cat([regular_loss, (kd_loss * batch[&quot;img&quot;].shape[0]).reshape(1)]), loss_items</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>60</code></pre></td>
 <td><pre><code></code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>61</code></pre></td>
 <td><pre><code>DistillationModel.loss = hybrid_full_loss</code></pre></td>
 </tr>

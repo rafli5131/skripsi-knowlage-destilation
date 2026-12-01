@@ -1,6 +1,6 @@
 # BAB 4 REKAYASA KEBUTUHAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v37 (1 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v38 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjabarkan kebutuhan sistem deteksi objek pada ROBOTIS OP3 yang menjadi acuan perancangan pada Bab 5 dan pengujian pada Bab 6. Kebutuhan disusun dari rumusan masalah, keterbatasan komputer *onboard* OP3, dan antarmuka ROS 2 yang dipakai robot.
 
@@ -35,7 +35,7 @@ Kebutuhan fungsional adalah kebutuhan yang berkaitan dengan perilaku sistem, yai
 
 | **Kode** | **Kebutuhan**                                                                              | **Indikator verifikasi**                                                                             |
 |----------|--------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
-| KF-01    | Sistem menerima citra kamera OP3 melalui *topic* ROS 2 dan memproses *frame* yang diterima | *Frame* masuk diproses dan *error frame* tercatat pada *log*                                         |
+| KF-01    | Sistem menerima citra kamera OP3 melalui *topic* ROS 2 dan memproses *frame* yang diterima | *Frame* masuk diproses dan *error frame* tercatat pada log                                           |
 | KF-02    | Sistem mendeteksi bola, gawang, dan robot                                                  | Keluaran memuat kelas dan kotak pembatas; ketepatannya terhadap label dinilai pada pengujian akurasi |
 | KF-03    | Sistem menyediakan ID pelacakan pada mode pelacakan                                        | ID tersedia pada keluaran dan kestabilannya diperiksa pada objek bergerak                            |
 | KF-04    | Sistem mencatat data *runtime* setiap *frame*                                              | *Timestamp*, durasi tahap, CPU, RSS, dan *error* tersedia pada berkas CSV                            |

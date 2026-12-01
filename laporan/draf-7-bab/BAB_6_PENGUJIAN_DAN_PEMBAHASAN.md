@@ -1,10 +1,10 @@
 # BAB 6 PENGUJIAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v37 (1 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v38 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menyajikan pengujian dengan urutan mengikuti rumusan masalah. Subbab 6.1 memuat pengujian fungsional yang memastikan sistem berjalan sesuai kebutuhan sebelum hasil lainnya dianalisis. Subbab 6.2 sampai Subbab 6.5 menjawab rumusan masalah nomor 1 sampai 4 secara berurutan, yaitu akurasi berdasarkan mAP, *precision*, *recall*, dan *F1-score*, latensi dan FPS, serta penggunaan CPU dan RAM. Subbab 6.6 memuat pengujian tambahan, dan Subbab 6.7 mengevaluasi hasil terhadap setiap rumusan masalah. Setiap pengujian diuraikan dalam empat bagian, yaitu tujuan, prosedur, hasil, dan analisis hasil pengujian.
 
-Angka pada bab ini berasal dari berkas hasil pengujian yang disimpan di repositori penelitian, yaitu log per *frame* 24 *run*, tabel hasil evaluasi, dan berkas verifikasi jalur evaluasi. Setiap tabel dan gambar hasil pengujian diberi keterangan sumber. Nama berkas lengkap, kolom yang digunakan, dan cara menghitung setiap angka, termasuk angka turunan pada teks seperti rasio, persentase, dan selisih, disajikan pada Lampiran E.
+Angka pada bab ini berasal dari berkas hasil pengujian yang disimpan di repositori penelitian, yaitu log per *frame* 24 *run*, tabel hasil evaluasi, dan berkas verifikasi jalur evaluasi. Setiap tabel dan gambar hasil pengujian diberi keterangan sumber. Nama berkas lengkap, kolom yang digunakan, dan cara menghitung setiap angka, termasuk angka turunan pada teks seperti rasio, persentase, dan selisih, disajikan pada Lampiran E, yaitu Tabel E.1 untuk tabel dan gambar serta Tabel E.2 untuk angka turunan pada teks.
 
 ## 6.1 Pengujian Fungsional
 
@@ -14,13 +14,13 @@ Pengujian ini bertujuan memeriksa apakah sistem memenuhi kebutuhan fungsional KF
 
 ### 6.1.2 Prosedur Pengujian
 
-Pengujian memakai metode kotak hitam atau *black-box testing*, yaitu sistem dinilai dari masukan dan keluarannya tanpa memeriksa struktur kode di dalamnya (Khan dan Khan, 2012; Nidhra dan Dondeti, 2012). Penilaian dilakukan secara retrospektif dari *log* 24 *run* pengujian *runtime* pada Subbab 6.4 dan satu sesi pelacakan bola bergerak. Prosedurnya sebagai berikut.
+Pengujian memakai metode kotak hitam atau *black-box testing*, yaitu sistem dinilai dari masukan dan keluarannya tanpa memeriksa struktur kode di dalamnya (Khan dan Khan, 2012; Nidhra dan Dondeti, 2012). Penilaian dilakukan secara retrospektif dari log 24 *run* pengujian *runtime* pada Subbab 6.4 dan satu sesi pelacakan bola bergerak. Prosedurnya sebagai berikut.
 
 1.  Menyusun kasus uji untuk setiap kebutuhan, berisi masukan, hasil yang diharapkan, dan kriteria lulus sesuai indikator pada Tabel 4.2 dan Tabel 4.3.
 
-2.  Mengumpulkan *metadata* JSON, CSV per *frame*, CSV per deteksi, dan tangkapan *preview* dari 24 *run*, serta *log* deteksi sesi pelacakan bola bergerak dengan KD hibrida *seed* 1337.
+2.  Mengumpulkan *metadata* JSON, CSV per *frame*, CSV per deteksi, dan tangkapan *preview* dari 24 *run*, serta log deteksi sesi pelacakan bola bergerak dengan KD hibrida *seed* 1337.
 
-3.  Mencocokkan hasil aktual dengan hasil yang diharapkan, termasuk mencocokkan *log* mentah 24 *run* di OP3 dengan rekapitulasi hasil *runtime*.
+3.  Mencocokkan hasil aktual dengan hasil yang diharapkan, termasuk mencocokkan log mentah 24 *run* di OP3 dengan rekapitulasi hasil *runtime*.
 
 4.  Menyatakan kasus uji lulus bila hasil aktual sesuai, dan mencatat batas bukti bila bukti yang tersedia tidak mencakup seluruh kondisi.
 
@@ -35,7 +35,7 @@ Hasil kasus uji disajikan pada Tabel 6.1. Contoh *preview* keempat model disajik
 | UJ-KF-01   | KF-01 Menerima citra kamera OP3           | Setiap *run* memproses *frame* dan tidak ada *error frame*                        | 24 dari 24 *run* memenuhi; 17.090 *frame* diproses tanpa *error*                                                                                                  | Lulus                |
 | UJ-KF-02   | KF-02 Mendeteksi bola, gawang, dan robot  | Ketiga kelas muncul sebagai kotak berlabel kelas pada setiap *run*                | 24 dari 24 *run* memuat ketiga kelas; cakupan *frame* terendah 100% untuk bola, 92,5% untuk gawang, dan 100% untuk robot                                          | Lulus                |
 | UJ-KF-03   | KF-03 Menyediakan ID pelacakan            | Bola memiliki ID dan ID yang sama muncul pada setiap *frame* selama bola bergerak | ID 2 muncul pada 382 dari 382 *frame* dengan pergeseran pusat 257,2 piksel (X) dan 130,8 piksel (Y); kotak bola tambahan dengan ID lain muncul pada 13 *frame*    | Lulus dengan catatan |
-| UJ-KF-04   | KF-04 Mencatat data *runtime* per *frame* | Setiap baris memuat *timestamp*, durasi tahap, CPU, RSS, dan kolom *error*        | 24 dari 24 *log* lengkap, dan 24 dari 24 *log* mentah di OP3 cocok dengan rekapitulasi hasil *runtime*                                                            | Lulus                |
+| UJ-KF-04   | KF-04 Mencatat data *runtime* per *frame* | Setiap baris memuat *timestamp*, durasi tahap, CPU, RSS, dan kolom *error*        | 24 dari 24 log lengkap, dan 24 dari 24 log mentah di OP3 cocok dengan rekapitulasi hasil *runtime*                                                                | Lulus                |
 | UJ-KF-05   | KF-05 Menampilkan *preview*               | Kotak, nama kelas, *confidence*, dan ID tampak pada *preview*                     | Enam tangkapan dari keempat model menampilkan kotak, kelas, *confidence*, dan ID (Gambar 6.1); dinilai dari tangkapan yang tersedia, bukan sepanjang setiap *run* | Lulus dengan catatan |
 | UJ-KNF-01  | KNF-01 Laju pemrosesan                    | FPS efektif rata-rata setiap *run* minimal 8 FPS                                  | 24 dari 24 *run* memenuhi; terendah 9,69 FPS (*teacher*, diam, *repetition* ketiga)                                                                               | Lulus                |
 
@@ -109,7 +109,7 @@ Sumber: hasil pengujian, diolah dari results.csv sembilan *run* pelatihan (rinci
 
 mAP pada 592 citra TEST disajikan pada Tabel 6.3 serta Gambar 6.4 dan Gambar 6.5. Nilai *student* adalah rata-rata dan simpangan baku tiga *seed*, sedangkan *teacher* diwakili satu *checkpoint*. TEST pernah dipakai untuk mengevaluasi *teacher* dan KD murni sebelum KD hibrida dirancang, sehingga hasil ini tidak diklaim sebagai hasil pada data yang belum pernah dibuka. Nilai setiap *seed* disajikan pada Tabel D.1 di Lampiran D.
 
-Gambar 6.4 dan Gambar 6.5, serta Gambar 6.11 sampai Gambar 6.13 untuk *precision*, *recall*, dan F1, menggunakan *box plot* (Tukey, 1977) dengan satu metrik pada setiap gambar agar sebaran tiga *seed* dan selisih kecil antarmodel terlihat. Setiap kotak berisi tiga nilai *seed* (42, 1337, dan 2025) dari satu metode *student*. Karena nilainya hanya tiga, kumis menunjukkan nilai terendah sampai tertinggi, garis tebal di dalam kotak adalah median atau nilai *seed* tengah, dan tepi kotak adalah kuartil pertama dan ketiga hasil interpolasi linear, bukan nilai pengamatan. Titik kecil di bawah kotak adalah nilai setiap *seed*, belah ketupat adalah *teacher* yang hanya diwakili satu *checkpoint*, dan angka di sebelah kanan adalah rata-rata tiga *seed* yang sama dengan nilai pada tabel. Sumbu mendatar tidak dimulai dari nol agar selisih 0,01 sampai 0,03 tampak jelas. Lebar rentang sumbunya dibuat sama untuk metrik dalam satu rumusan masalah, yaitu 0,16 untuk mAP50 dan mAP50-95 serta 0,20 untuk *precision*, *recall*, dan F1, sehingga jarak antarkotak dapat dibandingkan antargambar. Kotak yang tipis menandakan ketiga *seed* memberi nilai hampir sama, sedangkan kotak yang lebar menandakan hasil yang lebih bergantung pada *seed*.
+Gambar 6.4 sampai Gambar 6.9 dan Gambar 6.14 sampai Gambar 6.17 menggunakan *box plot* (Tukey, 1977), satu grafik pada setiap gambar, agar sebaran tiga *seed* dan selisih kecil antarmodel terlihat. Setiap kotak berisi tiga nilai *seed* (42, 1337, dan 2025) dari satu metode *student*. Karena nilainya hanya tiga, kumis menunjukkan nilai terendah sampai tertinggi, garis tebal di dalam kotak adalah median atau nilai *seed* tengah, dan tepi kotak adalah kuartil pertama dan ketiga hasil interpolasi linear, bukan nilai pengamatan. Titik kecil di bawah kotak adalah nilai setiap *seed*, belah ketupat adalah *teacher* yang hanya diwakili satu *checkpoint*, dan angka di sebelah kanan adalah rata-rata tiga *seed* yang sama dengan nilai pada tabel. Pada Gambar 6.6 dan Gambar 6.17, setiap kotak berisi tiga selisih berpasangan, dan garis tegak pada nol memisahkan pasangan *seed* yang dimenangkan KD hibrida (kanan) dan *supervised* (kiri). Sumbu mendatar setiap gambar diperbesar mengikuti sebaran nilainya dan tidak dimulai dari nol, sehingga selisih sekecil 0,001 sampai 0,01 tetap tampak. Akibatnya, rentang sumbu berbeda antargambar, dan besar selisih dibaca dari angka yang tertera, bukan dari panjang kotak atau jarak antartitik. Kotak yang tipis menandakan ketiga *seed* memberi nilai hampir sama, sedangkan kotak yang lebar menandakan hasil yang lebih bergantung pada *seed*.
 
 **Tabel 6.3** mAP50 dan mAP50-95 model pada TEST
 
@@ -147,7 +147,7 @@ Sumber: hasil pengujian, diolah dari T30 (rincian pada Tabel E.1)
 
 Sumber: hasil pengujian, diolah dari T30 (rincian pada Tabel E.1)
 
-mAP50-95 per kelas pada Tabel 6.5 dan Gambar 6.7 memperlihatkan asal keunggulan tersebut. Kenaikan terbesar KD hibrida terhadap *supervised* terjadi pada bola (+0,0513), sedangkan pada gawang hanya +0,0083 dan pada robot +0,0136. Gawang adalah kelas dengan mAP50-95 terendah pada ketiga model.
+mAP50-95 per kelas pada Tabel 6.5 serta Gambar 6.7 sampai Gambar 6.9 memperlihatkan asal keunggulan tersebut. Kenaikan terbesar KD hibrida terhadap *supervised* terjadi pada bola (+0,0513), sedangkan pada gawang hanya +0,0083 dan pada robot +0,0136. Gawang adalah kelas dengan mAP50-95 terendah pada ketiga model.
 
 **Tabel 6.5** mAP50-95 per kelas pada TEST
 
@@ -159,7 +159,15 @@ mAP50-95 per kelas pada Tabel 6.5 dan Gambar 6.7 memperlihatkan asal keunggulan 
 
 Sumber: hasil pengujian, diolah dari T31 dan T06 (rincian pada Tabel E.1)
 
-**Gambar 6.7** mAP50-95 per kelas pada TEST
+**Gambar 6.7** mAP50-95 kelas bola pada TEST; kotak menunjukkan sebaran tiga *seed*
+
+Sumber: hasil pengujian, diolah dari T31 dan T06 (rincian pada Tabel E.1)
+
+**Gambar 6.8** mAP50-95 kelas gawang pada TEST; kotak menunjukkan sebaran tiga *seed*
+
+Sumber: hasil pengujian, diolah dari T31 dan T06 (rincian pada Tabel E.1)
+
+**Gambar 6.9** mAP50-95 kelas robot pada TEST; kotak menunjukkan sebaran tiga *seed*
 
 Sumber: hasil pengujian, diolah dari T31 dan T06 (rincian pada Tabel E.1)
 
@@ -178,7 +186,9 @@ Sumber: hasil pengujian, diolah dari ringkasan verifikasi jalur TEST (ringkasan_
 
 #### 6.2.3.3 Hasil mAP pada Citra Kamera OP3
 
-mAP keempat model pada kedua set kamera OP3 disajikan pada Tabel 6.7 dan Gambar 6.8. Pada Set Kamera 1, *teacher* memberi mAP50-95 tertinggi (0,5004), diikuti KD hibrida (0,4885), *supervised* (0,4414), dan KD murni (0,4218), sedangkan mAP50 tertinggi dicapai KD hibrida (0,7526). Pada Set Kamera 2, mAP50 *teacher*, KD hibrida, dan *supervised* hampir sama, yaitu sekitar 0,995, sedangkan mAP50-95 tertinggi dicapai KD hibrida (0,8275). Seluruh nilai mAP pada Set Kamera 1 jauh lebih rendah daripada nilai pada TEST.
+mAP keempat model pada kedua set kamera OP3 disajikan pada Tabel 6.7 serta Gambar 6.10 dan Gambar 6.11. Pada Set Kamera 1, *teacher* memberi mAP50-95 tertinggi (0,5004), diikuti KD hibrida (0,4885), *supervised* (0,4414), dan KD murni (0,4218), sedangkan mAP50 tertinggi dicapai KD hibrida (0,7526). Pada Set Kamera 2, mAP50 *teacher*, KD hibrida, dan *supervised* hampir sama, yaitu sekitar 0,995, sedangkan mAP50-95 tertinggi dicapai KD hibrida (0,8275). Seluruh nilai mAP pada Set Kamera 1 jauh lebih rendah daripada nilai pada TEST.
+
+Gambar 6.10 sampai Gambar 6.13, Gambar 6.19, Gambar 6.20, dan Gambar 6.23 menggunakan *dot plot*, karena setiap model hanya memiliki satu nilai pada set kamera atau set label yang diuji. Setiap baris adalah satu kategori, misalnya satu set kamera, satu metrik, atau satu set label. Keempat titik dalam satu baris adalah keempat model, yang digeser sedikit secara tegak agar angkanya tidak bertumpuk, dan garis abu-abu menghubungkan nilai terendah dan tertinggi pada baris tersebut. Seperti pada *box plot*, sumbu mendatar diperbesar mengikuti sebaran nilai dan tidak dimulai dari nol, sehingga besar selisih dibaca dari angka di samping titik.
 
 **Tabel 6.7** mAP keempat model pada citra kamera OP3
 
@@ -191,11 +201,15 @@ mAP keempat model pada kedua set kamera OP3 disajikan pada Tabel 6.7 dan Gambar 
 
 Sumber: hasil pengujian, diolah dari T44 (rincian pada Tabel E.1)
 
-**Gambar 6.8** mAP50 dan mAP50-95 keempat model pada kedua set kamera OP3
+**Gambar 6.10** mAP50 keempat model pada kedua set kamera OP3
 
 Sumber: hasil pengujian, diolah dari T44 (rincian pada Tabel E.1)
 
-Kepekaan mAP50-95 terhadap pelabelan pada 52 *frame* sampel Set Kamera 2 disajikan pada Tabel 6.8 dan Gambar 6.9. Peninjau kedua menghasilkan 40 dari 40 pasangan kotak pada IoU ≥ 0,5 untuk setiap kelas, dengan IoU rata-rata 0,6811 untuk bola, 0,6389 untuk gawang, dan 0,8882 untuk robot. Meskipun semua kotak berpasangan, mAP50-95 seluruh model turun sekitar 0,27 sampai 0,38 pada label peninjau kedua, dan urutan model berubah: *supervised* menjadi tertinggi, sedangkan KD hibrida turun ke urutan ketiga. Pada konvensi alternatif, yaitu seluruh rangka gawang dan seluruh tubuh robot, mAP50-95 seluruh model berada pada 0,26 sampai 0,31.
+**Gambar 6.11** mAP50-95 keempat model pada kedua set kamera OP3
+
+Sumber: hasil pengujian, diolah dari T44 (rincian pada Tabel E.1)
+
+Kepekaan mAP50-95 terhadap pelabelan pada 52 *frame* sampel Set Kamera 2 disajikan pada Tabel 6.8 dan Gambar 6.12. Peninjau kedua menghasilkan 40 dari 40 pasangan kotak pada IoU ≥ 0,5 untuk setiap kelas, dengan IoU rata-rata 0,6811 untuk bola, 0,6389 untuk gawang, dan 0,8882 untuk robot. Meskipun semua kotak berpasangan, mAP50-95 seluruh model turun sekitar 0,27 sampai 0,38 pada label peninjau kedua, dan urutan model berubah: *supervised* menjadi tertinggi, sedangkan KD hibrida turun ke urutan ketiga. Pada konvensi alternatif, yaitu seluruh rangka gawang dan seluruh tubuh robot, mAP50-95 seluruh model berada pada 0,26 sampai 0,31.
 
 **Tabel 6.8** Kepekaan mAP50-95 terhadap label pada 52 *frame* sampel Set Kamera 2
 
@@ -208,11 +222,11 @@ Kepekaan mAP50-95 terhadap pelabelan pada 52 *frame* sampel Set Kamera 2 disajik
 
 Sumber: hasil pengujian, diolah dari T43_sensitivitas_label_52.csv (rincian pada Tabel E.1)
 
-**Gambar 6.9** mAP50-95 pada tiga set label Set Kamera 2
+**Gambar 6.12** mAP50-95 pada tiga set label Set Kamera 2
 
 Sumber: hasil pengujian, diolah dari T43_sensitivitas_label_52.csv (rincian pada Tabel E.1)
 
-mAP pada Tabel 6.7 dihitung melalui *validator path*. Untuk memperoleh angka dari jalur yang sama dengan robot, keempat model dievaluasi ulang secara *offline* pada komputer *onboard* melalui *predict path* dengan *frame* dan label yang sama. Uji identitas 48 pemeriksaan lulus, yaitu AP *validator path* dan hitungan per kelas *predict path* mereproduksi hasil sebelumnya. Hasilnya disajikan pada Tabel 6.9 dan Gambar 6.10.
+mAP pada Tabel 6.7 dihitung melalui *validator path*. Untuk memperoleh angka dari jalur yang sama dengan robot, keempat model dievaluasi ulang secara *offline* pada komputer *onboard* melalui *predict path* dengan *frame* dan label yang sama. Uji identitas 48 pemeriksaan lulus, yaitu AP *validator path* dan hitungan per kelas *predict path* mereproduksi hasil sebelumnya. Hasilnya disajikan pada Tabel 6.9 dan Gambar 6.13.
 
 **Tabel 6.9** mAP50-95 kamera OP3 menurut jalur evaluasi
 
@@ -225,7 +239,7 @@ mAP pada Tabel 6.7 dihitung melalui *validator path*. Untuk memperoleh angka dar
 
 Sumber: hasil pengujian, diolah dari T44 (rincian pada Tabel E.1)
 
-**Gambar 6.10** mAP50-95 keempat model pada kedua set kamera OP3 menurut jalur evaluasi
+**Gambar 6.13** mAP50-95 keempat model pada kedua set kamera OP3 menurut jalur evaluasi
 
 Sumber: hasil pengujian, diolah dari T44 (rincian pada Tabel E.1)
 
@@ -267,7 +281,7 @@ Langkah pengujian adalah sebagai berikut.
 
 #### 6.3.3.1 Hasil *Precision*, *Recall*, dan F1 pada TEST
 
-*Precision*, *recall*, dan F1 pada TEST disajikan pada Tabel 6.10 serta Gambar 6.11 sampai Gambar 6.13, sedangkan nilai setiap *seed* disajikan pada Tabel D.1. *Recall* keempat model hampir sama, yaitu 0,963 sampai 0,970, sehingga perbedaan F1 terutama berasal dari *precision*. *Teacher* memberi *precision* dan F1 tertinggi, diikuti *supervised*, KD hibrida penuh, dan KD murni.
+*Precision*, *recall*, dan F1 pada TEST disajikan pada Tabel 6.10 serta Gambar 6.14 sampai Gambar 6.16, sedangkan nilai setiap *seed* disajikan pada Tabel D.1. *Recall* keempat model hampir sama, yaitu 0,963 sampai 0,970, sehingga perbedaan F1 terutama berasal dari *precision*. *Teacher* memberi *precision* dan F1 tertinggi, diikuti *supervised*, KD hibrida penuh, dan KD murni.
 
 **Tabel 6.10** *Precision*, *recall*, dan F1 model pada TEST
 
@@ -280,19 +294,19 @@ Langkah pengujian adalah sebagai berikut.
 
 Sumber: hasil pengujian, diolah dari ringkasan verifikasi jalur TEST (ringkasan_per_kelompok.csv, ringkasan_per_model.csv) (rincian pada Tabel E.1)
 
-**Gambar 6.11** *Precision* keempat model pada TEST; kotak menunjukkan sebaran tiga *seed*
+**Gambar 6.14** *Precision* keempat model pada TEST; kotak menunjukkan sebaran tiga *seed*
 
 Sumber: hasil pengujian, diolah dari ringkasan verifikasi jalur TEST (ringkasan_per_kelompok.csv, ringkasan_per_model.csv) (rincian pada Tabel E.1)
 
-**Gambar 6.12** *Recall* keempat model pada TEST; kotak menunjukkan sebaran tiga *seed*
+**Gambar 6.15** *Recall* keempat model pada TEST; kotak menunjukkan sebaran tiga *seed*
 
 Sumber: hasil pengujian, diolah dari ringkasan verifikasi jalur TEST (ringkasan_per_kelompok.csv, ringkasan_per_model.csv) (rincian pada Tabel E.1)
 
-**Gambar 6.13** F1 keempat model pada TEST; kotak menunjukkan sebaran tiga *seed*
+**Gambar 6.16** F1 keempat model pada TEST; kotak menunjukkan sebaran tiga *seed*
 
 Sumber: hasil pengujian, diolah dari ringkasan verifikasi jalur TEST (ringkasan_per_kelompok.csv, ringkasan_per_model.csv) (rincian pada Tabel E.1)
 
-Selisih berpasangan KD hibrida penuh terhadap *supervised* disajikan pada Tabel 6.11 dan Gambar 6.14. *Precision* KD hibrida lebih rendah pada ketiga pasangan *seed*, dengan rata-rata -0,0090 ± 0,0025, dan F1 lebih rendah -0,0051 ± 0,0011. Selisih *recall* berganti tanda dengan rata-rata mendekati nol.
+Selisih berpasangan KD hibrida penuh terhadap *supervised* disajikan pada Tabel 6.11 dan Gambar 6.17. *Precision* KD hibrida lebih rendah pada ketiga pasangan *seed*, dengan rata-rata -0,0090 ± 0,0025, dan F1 lebih rendah -0,0051 ± 0,0011. Selisih *recall* berganti tanda dengan rata-rata mendekati nol.
 
 **Tabel 6.11** Selisih berpasangan *precision*, *recall*, dan F1 KD hibrida penuh dikurangi *supervised* pada TEST
 
@@ -305,7 +319,7 @@ Selisih berpasangan KD hibrida penuh terhadap *supervised* disajikan pada Tabel 
 
 Sumber: hasil pengujian, diolah dari T30 (rincian pada Tabel E.1)
 
-**Gambar 6.14** Selisih berpasangan *precision*, *recall*, dan F1 KD hibrida penuh dikurangi *supervised* pada TEST untuk setiap *seed*
+**Gambar 6.17** Selisih berpasangan *precision*, *recall*, dan F1 KD hibrida penuh dikurangi *supervised* pada TEST untuk setiap *seed*
 
 Sumber: hasil pengujian, diolah dari T30 (rincian pada Tabel E.1)
 
@@ -345,15 +359,15 @@ Sumber: hasil pengujian, diolah dari ringkasan verifikasi jalur TEST (ringkasan_
 
 Pada *teacher*, F1 *predict path* turun 0,0170 dari *validator path*. Penurunan ini paling besar di antara sepuluh *checkpoint* dan berasal dari *precision*, yang turun dari 0,8915 menjadi 0,8600, sedangkan *recall* tetap sekitar 0,97. Pada rata-rata kelompok, *teacher* tetap tertinggi pada ketiga jalur. Per *checkpoint*, F1 ambang *runtime* *supervised* dan KD hibrida *seed* 1337 (0,9373) sedikit melampaui *teacher* dengan selisih kurang dari 0,004.
 
-Kenaikan F1 pada ambang yang lebih tinggi sejalan dengan *confidence threshold sweep* pada VAL yang disajikan pada Gambar 6.15. Data *sweep* tersedia untuk KD hibrida penuh *seed* 42 dan *supervised* *seed* 1337, sehingga KD hibrida pada gambar ini bukan *checkpoint* yang dipakai di robot. Pada keempat model, *precision* naik dan *recall* turun seiring naiknya ambang, dan F1 mencapai puncak pada ambang 0,40 sampai 0,50, yaitu 0,9476 untuk *teacher*, 0,9392 untuk KD hibrida, 0,9262 untuk *supervised*, dan 0,8962 untuk KD murni. Pada ambang 0,25, F1 berada 0,008 sampai 0,029 di bawah puncak tersebut karena *precision* yang lebih rendah. Titik ambang 0,90 tidak ditampilkan karena pada ambang itu *precision* KD hibrida dan *supervised* turun ke sekitar 0,66, nilai yang sesuai dengan satu kelas tanpa prediksi dalam rata-rata kelas, bukan dengan bertambahnya prediksi yang salah.
+Kenaikan F1 pada ambang yang lebih tinggi sejalan dengan *confidence threshold sweep* pada VAL yang disajikan pada Gambar 6.18. Data *sweep* tersedia untuk KD hibrida penuh *seed* 42 dan *supervised* *seed* 1337, sehingga KD hibrida pada gambar ini bukan *checkpoint* yang dipakai di robot. Pada keempat model, *precision* naik dan *recall* turun seiring naiknya ambang, dan F1 mencapai puncak pada ambang 0,40 sampai 0,50, yaitu 0,9476 untuk *teacher*, 0,9392 untuk KD hibrida, 0,9262 untuk *supervised*, dan 0,8962 untuk KD murni. Pada ambang 0,25, F1 berada 0,008 sampai 0,029 di bawah puncak tersebut karena *precision* yang lebih rendah. Titik ambang 0,90 tidak ditampilkan karena pada ambang itu *precision* KD hibrida dan *supervised* turun ke sekitar 0,66, nilai yang sesuai dengan satu kelas tanpa prediksi dalam rata-rata kelas, bukan dengan bertambahnya prediksi yang salah.
 
-**Gambar 6.15** *Precision*, *recall*, dan F1 VAL terhadap ambang *confidence*; garis putus-putus menandai ambang 0,25
+**Gambar 6.18** *Precision*, *recall*, dan F1 VAL terhadap ambang *confidence*; garis putus-putus menandai ambang 0,25
 
 Sumber: hasil pengujian, diolah dari T11 (rincian pada Tabel E.1)
 
 #### 6.3.3.2 Hasil *Precision*, *Recall*, dan F1 pada Citra Kamera OP3
 
-Hasil pada Set Kamera 1 disajikan pada Tabel 6.14. *Teacher* memberi *precision*, *recall*, dan F1 tertinggi. KD hibrida memiliki *precision* terendah (0,6836) karena menghasilkan *false detection* pada 21 dari 60 *frame* tanpa objek, sehingga F1-nya (0,6146) berada di bawah *supervised* (0,6626). KD murni memiliki *recall* terendah (0,4729). Hasil Set Kamera 2 disajikan pada Tabel 6.15. Pada konvensi kotak bagian bawah gawang, KD hibrida memberi F1 0,9950 dan mendeteksi 196 dari 200 gawang parsial, sedangkan *teacher* dan KD murni tidak mendeteksi satu pun gawang di atas *confidence* 0,25. *Supervised* mendeteksi 99 dari 100 gawang pada kondisi berjalan, tetapi 0 dari 100 pada kondisi diam. Tidak ada model yang menghasilkan FP pada 60 *frame* tanpa objek Set Kamera 2. Kolom F1 ambang *runtime* pada kedua tabel dihitung melalui *predict path* dengan NMS IoU 0,45, dan urutan modelnya sama dengan kolom F1. Ringkasan kedua set disajikan pada Gambar 6.16.
+Hasil pada Set Kamera 1 disajikan pada Tabel 6.14. *Teacher* memberi *precision*, *recall*, dan F1 tertinggi. KD hibrida memiliki *precision* terendah (0,6836) karena menghasilkan *false detection* pada 21 dari 60 *frame* tanpa objek, sehingga F1-nya (0,6146) berada di bawah *supervised* (0,6626). KD murni memiliki *recall* terendah (0,4729). Hasil Set Kamera 2 disajikan pada Tabel 6.15. Pada konvensi kotak bagian bawah gawang, KD hibrida memberi F1 0,9950 dan mendeteksi 196 dari 200 gawang parsial, sedangkan *teacher* dan KD murni tidak mendeteksi satu pun gawang di atas *confidence* 0,25. *Supervised* mendeteksi 99 dari 100 gawang pada kondisi berjalan, tetapi 0 dari 100 pada kondisi diam. Tidak ada model yang menghasilkan FP pada 60 *frame* tanpa objek Set Kamera 2. Kolom F1 ambang *runtime* pada kedua tabel dihitung melalui *predict path* dengan NMS IoU 0,45, dan urutan modelnya sama dengan kolom F1. Ringkasan kedua set disajikan pada Gambar 6.19 dan Gambar 6.20.
 
 **Tabel 6.14** *Precision*, *recall*, dan F1 pada Set Kamera 1
 
@@ -377,23 +391,27 @@ Sumber: hasil pengujian, diolah dari T44 dan T38 (rincian pada Tabel E.1)
 
 Sumber: hasil pengujian, diolah dari T44 (rincian pada Tabel E.1)
 
-**Gambar 6.16** *Precision*, *recall*, dan F1 keempat model pada kedua set kamera OP3
+**Gambar 6.19** *Precision*, *recall*, dan F1 keempat model pada Set Kamera 1
 
 Sumber: hasil pengujian, diolah dari T44 (rincian pada Tabel E.1)
 
-*Confusion matrix* Set Kamera 1 disajikan pada Gambar 6.17. Baris menunjukkan label acuan dan kolom menunjukkan prediksi pada *confidence* \> 0,25 dan IoU ≥ 0,5. Baris latar berisi prediksi yang tidak memiliki pasangan label (FP), dan kolom terlewat berisi label yang tidak terdeteksi (FN). Kesalahan KD hibrida didominasi 152 prediksi robot tanpa pasangan label, sedangkan kesalahan *teacher* didominasi 73 gawang yang tidak terdeteksi. *Supervised* dan KD murni juga menghasilkan banyak FP robot, yaitu 130 dan 116, dan melewatkan lebih banyak robot daripada KD hibrida. Seluruh model lemah pada gawang utuh: TP gawang hanya 6, 2, 21, dan 12 dari 80 untuk *teacher*, KD hibrida, *supervised*, dan KD murni.
+**Gambar 6.20** *Precision*, *recall*, dan F1 keempat model pada Set Kamera 2
 
-**Gambar 6.17** *Confusion matrix* keempat model pada Set Kamera 1
+Sumber: hasil pengujian, diolah dari T44 (rincian pada Tabel E.1)
+
+*Confusion matrix* Set Kamera 1 disajikan pada Gambar 6.21. Baris menunjukkan label acuan dan kolom menunjukkan prediksi pada *confidence* \> 0,25 dan IoU ≥ 0,5. Baris latar berisi prediksi yang tidak memiliki pasangan label (FP), dan kolom terlewat berisi label yang tidak terdeteksi (FN). Kesalahan KD hibrida didominasi 152 prediksi robot tanpa pasangan label, sedangkan kesalahan *teacher* didominasi 73 gawang yang tidak terdeteksi. *Supervised* dan KD murni juga menghasilkan banyak FP robot, yaitu 130 dan 116, dan melewatkan lebih banyak robot daripada KD hibrida. Seluruh model lemah pada gawang utuh: TP gawang hanya 6, 2, 21, dan 12 dari 80 untuk *teacher*, KD hibrida, *supervised*, dan KD murni.
+
+**Gambar 6.21** *Confusion matrix* keempat model pada Set Kamera 1
 
 Sumber: hasil pengujian, diolah dari confusion_matrix_empat_model_jumlah.csv dan T38 (rincian pada Tabel E.1)
 
-*Confusion matrix* Set Kamera 2 pada Gambar 6.18 memperlihatkan bahwa bola terdeteksi seluruhnya oleh keempat model, sehingga perbedaan F1 pada set ini hampir seluruhnya berasal dari gawang parsial.
+*Confusion matrix* Set Kamera 2 pada Gambar 6.22 memperlihatkan bahwa bola terdeteksi seluruhnya oleh keempat model, sehingga perbedaan F1 pada set ini hampir seluruhnya berasal dari gawang parsial.
 
-**Gambar 6.18** *Confusion matrix* keempat model pada Set Kamera 2
+**Gambar 6.22** *Confusion matrix* keempat model pada Set Kamera 2
 
 Sumber: hasil pengujian, diolah dari T43 (rincian pada Tabel E.1)
 
-Kepekaan F1 terhadap pelabelan disajikan pada Tabel 6.16 dan Gambar 6.19. Berbeda dengan mAP50-95 pada Tabel 6.8, F1 setiap model identik pada label penulis dan label peninjau kedua. Pada konvensi alternatif, *supervised* memberi F1 tertinggi (0,8675), sedangkan F1 KD hibrida turun dari 0,9876 menjadi 0,6711 dengan hanya 1 dari 40 gawang lolos ambang.
+Kepekaan F1 terhadap pelabelan disajikan pada Tabel 6.16 dan Gambar 6.23. Berbeda dengan mAP50-95 pada Tabel 6.8, F1 setiap model identik pada label penulis dan label peninjau kedua. Pada konvensi alternatif, *supervised* memberi F1 tertinggi (0,8675), sedangkan F1 KD hibrida turun dari 0,9876 menjadi 0,6711 dengan hanya 1 dari 40 gawang lolos ambang.
 
 **Tabel 6.16** Kepekaan F1 terhadap label pada 52 *frame* sampel Set Kamera 2
 
@@ -406,7 +424,7 @@ Kepekaan F1 terhadap pelabelan disajikan pada Tabel 6.16 dan Gambar 6.19. Berbed
 
 Sumber: hasil pengujian, diolah dari T43_sensitivitas_label_52.csv (rincian pada Tabel E.1)
 
-**Gambar 6.19** F1 pada tiga set label Set Kamera 2
+**Gambar 6.23** F1 pada tiga set label Set Kamera 2
 
 Sumber: hasil pengujian, diolah dari T43_sensitivitas_label_52.csv (rincian pada Tabel E.1)
 
@@ -432,7 +450,7 @@ Langkah pengujian adalah sebagai berikut.
 
 3.  Pada kondisi berjalan, menjalankan skrip pengujian yang memulai *gait* setelah *warm-up* 30 *frame* dan menghentikannya setelah *measurement window*.
 
-4.  Merekam *log* per *frame* selama *measurement window* 60 detik setelah *warm-up*, tiga *repetition* untuk setiap model dan kondisi, sehingga diperoleh 24 *run* aktif.
+4.  Merekam log per *frame* selama *measurement window* 60 detik setelah *warm-up*, tiga *repetition* untuk setiap model dan kondisi, sehingga diperoleh 24 *run* aktif.
 
 5.  Mengaudit setiap *run* terhadap *hash* *checkpoint*, parameter, *measurement window*, *error frame*, dan data status *servo*.
 
@@ -442,7 +460,7 @@ Urutan pelaksanaan berbeda dari rencana pada Subbab 3.3.5: *run* dikelompokkan p
 
 ### 6.4.3 Hasil Pengujian
 
-Latensi dan FPS efektif disajikan pada Tabel 6.17 dan Gambar 6.20. Pada kedua kondisi, latensi KD hibrida lebih rendah dan FPS-nya lebih tinggi daripada *teacher*. Seluruh 24 *run* memenuhi KNF-01, dengan FPS efektif terendah 9,69 FPS pada *teacher*.
+Latensi dan FPS efektif disajikan pada Tabel 6.17 dan Gambar 6.24. Pada kedua kondisi, latensi KD hibrida lebih rendah dan FPS-nya lebih tinggi daripada *teacher*. Seluruh 24 *run* memenuhi KNF-01, dengan FPS efektif terendah 9,69 FPS pada *teacher*.
 
 **Tabel 6.17** Latensi dan FPS efektif pada OP3
 
@@ -459,7 +477,7 @@ Latensi dan FPS efektif disajikan pada Tabel 6.17 dan Gambar 6.20. Pada kedua ko
 
 Sumber: hasil pengujian, diolah dari T36 dan log per *frame* 24 *run* (rincian pada Tabel E.1)
 
-**Gambar 6.20** Latensi dan FPS efektif per model dan kondisi dari tiga *repetition*
+**Gambar 6.24** Latensi dan FPS efektif per model dan kondisi dari tiga *repetition*
 
 Sumber: hasil pengujian, diolah dari T36 dan log per *frame* 24 *run* (rincian pada Tabel E.1)
 
@@ -480,13 +498,13 @@ Median dan P95 latensi disajikan pada Tabel 6.18, sedangkan nilai setiap *run* d
 
 Sumber: hasil pengujian, diolah dari T36 (rincian pada Tabel E.1)
 
-Perilaku latensi dan FPS selama *measurement window* disajikan pada Gambar 6.21. Setiap garis adalah rata-rata tiga *repetition* untuk setiap selang 2 detik, dan pita menunjukkan rentang nilai terendah sampai tertinggi tiga *repetition*. Latensi *teacher* berada di atas ketiga *student* hampir sepanjang *measurement window* pada kedua kondisi, dan FPS seluruh model tetap di atas 8 FPS. Tidak tampak kenaikan latensi yang terus-menerus dari awal sampai akhir *measurement window*. Fluktuasi antarselang yang dapat mencapai 10 sampai 20 ms lebih besar daripada selisih rata-rata antar-*student*.
+Perilaku latensi dan FPS selama *measurement window* disajikan pada Gambar 6.25. Setiap garis adalah rata-rata tiga *repetition* untuk setiap selang 2 detik, dan pita menunjukkan rentang nilai terendah sampai tertinggi tiga *repetition*. Latensi *teacher* berada di atas ketiga *student* hampir sepanjang *measurement window* pada kedua kondisi, dan FPS seluruh model tetap di atas 8 FPS. Tidak tampak kenaikan latensi yang terus-menerus dari awal sampai akhir *measurement window*. Fluktuasi antarselang yang dapat mencapai 10 sampai 20 ms lebih besar daripada selisih rata-rata antar-*student*.
 
-**Gambar 6.21** Latensi dan FPS efektif per selang 2 detik selama *measurement window* 60 detik
+**Gambar 6.25** Latensi dan FPS efektif per selang 2 detik selama *measurement window* 60 detik
 
 Sumber: hasil pengujian, diolah dari log per *frame* 24 *run* (rincian pada Tabel E.1)
 
-Rincian latensi per tahap disajikan pada Tabel 6.19 dan Gambar 6.22, dihitung dari seluruh *frame* gabungan tiga *run* sehingga dapat berbeda sedikit dari rata-rata tiga rata-rata *run* pada Tabel 6.17. Kolom sisa dihitung per *frame* sebagai latensi *callback* keseluruhan dikurangi ketiga tahap yang dilaporkan Ultralytics. Sisa ini mencakup waktu untuk mengonversi pesan kamera, memanggil pelacak, membentuk dan melakukan *publish* hasil deteksi, menggambar dan melakukan *publish* *preview*, serta menulis CSV deteksi, sehingga bukan waktu pelacak saja.
+Rincian latensi per tahap disajikan pada Tabel 6.19 dan Gambar 6.26, dihitung dari seluruh *frame* gabungan tiga *run* sehingga dapat berbeda sedikit dari rata-rata tiga rata-rata *run* pada Tabel 6.17. Kolom sisa dihitung per *frame* sebagai latensi *callback* keseluruhan dikurangi ketiga tahap yang dilaporkan Ultralytics. Sisa ini mencakup waktu untuk mengonversi pesan kamera, memanggil pelacak, membentuk dan melakukan *publish* hasil deteksi, menggambar dan melakukan *publish* *preview*, serta menulis CSV deteksi, sehingga bukan waktu pelacak saja.
 
 **Tabel 6.19** Rincian rata-rata latensi per tahap (ms)
 
@@ -503,7 +521,7 @@ Rincian latensi per tahap disajikan pada Tabel 6.19 dan Gambar 6.22, dihitung da
 
 Sumber: hasil pengujian, diolah dari T45 (rincian pada Tabel E.1)
 
-**Gambar 6.22** Komposisi latensi rata-rata per tahap untuk setiap model dan kondisi
+**Gambar 6.26** Komposisi latensi rata-rata per tahap untuk setiap model dan kondisi
 
 Sumber: hasil pengujian, diolah dari T45 (rincian pada Tabel E.1)
 
@@ -533,7 +551,7 @@ Langkah pengujian adalah sebagai berikut.
 
 ### 6.5.3 Hasil Pengujian
 
-Penggunaan CPU dan RSS disajikan pada Tabel 6.20 dan Gambar 6.23, dan nilai setiap *run* disajikan pada Tabel C.1. CPU proses semua model berada di sekitar 81 sampai 84% kapasitas 16 CPU logis komputer *onboard*. Bila dihitung per satu CPU logis, nilai yang sama sekitar 1.300%. Setiap CPU logis bernilai 100% ketika bekerja penuh, sehingga batas atas untuk 16 CPU logis adalah 16 × 100% = 1.600%, dan 1.300% berarti beban proses setara dengan 13 CPU logis yang bekerja penuh. Konversi ke skala kapasitas adalah nilai per satu CPU logis dibagi 16, misalnya 1.300% ÷ 16 = 81,25% dan CPU *teacher* saat diam 1.338,90% ÷ 16 = 83,68%. Dibandingkan dengan KD hibrida, CPU proses *teacher* lebih tinggi sekitar 1,9 sampai 2,1 poin persentase kapasitas, atau 30 sampai 33 poin persentase satu CPU logis, dan RSS-nya lebih besar sekitar 12 sampai 16 MiB.
+Penggunaan CPU dan RSS disajikan pada Tabel 6.20 dan Gambar 6.27, dan nilai setiap *run* disajikan pada Tabel C.1. CPU proses semua model berada di sekitar 81 sampai 84% kapasitas 16 CPU logis komputer *onboard*. Bila dihitung per satu CPU logis, nilai yang sama sekitar 1.300%. Setiap CPU logis bernilai 100% ketika bekerja penuh, sehingga batas atas untuk 16 CPU logis adalah 16 × 100% = 1.600%, dan 1.300% berarti beban proses setara dengan 13 CPU logis yang bekerja penuh. Konversi ke skala kapasitas adalah nilai per satu CPU logis dibagi 16, misalnya 1.300% ÷ 16 = 81,25% dan CPU *teacher* saat diam 1.338,90% ÷ 16 = 83,68%. Dibandingkan dengan KD hibrida, CPU proses *teacher* lebih tinggi sekitar 1,9 sampai 2,1 poin persentase kapasitas, atau 30 sampai 33 poin persentase satu CPU logis, dan RSS-nya lebih besar sekitar 12 sampai 16 MiB.
 
 **Tabel 6.20** Penggunaan CPU proses dan RSS pada OP3
 
@@ -618,11 +636,11 @@ Penggunaan CPU dan RSS disajikan pada Tabel 6.20 dan Gambar 6.23, dan nilai seti
 
 Sumber: hasil pengujian, diolah dari T36 dan log per *frame* 24 *run*; konversi pada cpu_ringkasan_16_cpu_logis.csv (rincian pada Tabel E.1)
 
-**Gambar 6.23** Penggunaan CPU proses dalam persen kapasitas 16 CPU logis dan RSS per model dan kondisi dari tiga *repetition*
+**Gambar 6.27** Penggunaan CPU proses dalam persen kapasitas 16 CPU logis dan RSS per model dan kondisi dari tiga *repetition*
 
 Sumber: hasil pengujian, diolah dari T36 dan log per *frame* 24 *run* (rincian pada Tabel E.1)
 
-*Node* mencatat 4 *thread* operasi dan 2 *thread* antaroperasi PyTorch, tetapi penggunaan CPU proses setara dengan sekitar 13 CPU logis. Hasil *replay* untuk menelusuri selisih ini disajikan pada Tabel 6.21 dan Gambar 6.24.
+*Node* mencatat 4 *thread* operasi dan 2 *thread* antaroperasi PyTorch, tetapi penggunaan CPU proses setara dengan sekitar 13 CPU logis. Hasil *replay* untuk menelusuri selisih ini disajikan pada Tabel 6.21 dan Gambar 6.28.
 
 **Tabel 6.21** Penggunaan CPU proses pada *replay offline* per varian
 
@@ -638,7 +656,7 @@ Keterangan: CPU dalam persen kapasitas 16 CPU logis; angka dalam kurung adalah n
 
 Sumber: hasil pengujian, diolah dari T45 (rincian pada Tabel E.1)
 
-**Gambar 6.24** Penggunaan CPU proses dalam persen kapasitas 16 CPU logis dan laju *replay offline* per varian
+**Gambar 6.28** Penggunaan CPU proses dalam persen kapasitas 16 CPU logis dan laju *replay offline* per varian
 
 Sumber: hasil pengujian, diolah dari T45 (rincian pada Tabel E.1)
 
@@ -666,7 +684,7 @@ Langkah pengujian adalah sebagai berikut.
 
 ### 6.6.3 Hasil Pengujian
 
-Hasil ablasi ukuran *teacher* disajikan pada Tabel 6.22, dan nilai setiap *seed* disajikan pada Gambar 6.25. *Teacher* YOLO11s lebih akurat daripada YOLO11n, tetapi *student* yang dilatih dari YOLO11s tidak lebih baik. Pada ketiga *seed*, *student* dari YOLO11s lebih rendah 0,0002 sampai 0,0014 daripada *student* dari YOLO11n dengan *seed* yang sama.
+Hasil ablasi ukuran *teacher* disajikan pada Tabel 6.22, dan nilai setiap *seed* disajikan pada Gambar 6.29. *Teacher* YOLO11s lebih akurat daripada YOLO11n, tetapi *student* yang dilatih dari YOLO11s tidak lebih baik. Pada ketiga *seed*, *student* dari YOLO11s lebih rendah 0,0002 sampai 0,0014 daripada *student* dari YOLO11n dengan *seed* yang sama.
 
 **Tabel 6.22** Ablasi ukuran *teacher* pada VAL
 
@@ -677,7 +695,7 @@ Hasil ablasi ukuran *teacher* disajikan pada Tabel 6.22, dan nilai setiap *seed*
 
 Sumber: hasil pengujian, diolah dari T42 (rincian pada Tabel E.1)
 
-**Gambar 6.25** mAP50-95 VAL *student* KD hibrida penuh per *seed* menurut ukuran *teacher*; garis titik-titik menunjukkan rata-rata
+**Gambar 6.29** mAP50-95 VAL *student* KD hibrida penuh per *seed* menurut ukuran *teacher*; garis titik-titik menunjukkan rata-rata
 
 Sumber: hasil pengujian, diolah dari T42 (rincian pada Tabel E.1)
 
@@ -689,7 +707,7 @@ Selisih *student* dari kedua *teacher* jauh lebih kecil daripada selisih KD hibr
 
 ## 6.7 Evaluasi Keseluruhan
 
-Sistem deteksi berbasis ROS 2 berhasil berjalan pada komputer *onboard* OP3, dan seluruh kasus uji kebutuhan lulus, dengan catatan pada pelacakan dan *preview*. Hasil Subbab 6.2 sampai Subbab 6.5 karena itu berasal dari sistem yang telah diverifikasi berjalan sesuai kebutuhan, meskipun penilaian kasus uji dilakukan secara retrospektif dari *log* yang ada.
+Sistem deteksi berbasis ROS 2 berhasil berjalan pada komputer *onboard* OP3, dan seluruh kasus uji kebutuhan lulus, dengan catatan pada pelacakan dan *preview*. Hasil Subbab 6.2 sampai Subbab 6.5 karena itu berasal dari sistem yang telah diverifikasi berjalan sesuai kebutuhan, meskipun penilaian kasus uji dilakukan secara retrospektif dari log yang ada.
 
 Untuk rumusan masalah nomor 1, KD hibrida penuh lebih baik daripada *supervised* pada mAP50-95 TEST dan konsisten pada ketiga pasangan *seed*, tetapi keunggulan itu tidak berpindah begitu saja ke kamera OP3. Untuk rumusan masalah nomor 2, KD hibrida tidak unggul pada *precision*, *recall*, dan F1; pada ambang *runtime*, F1-nya setara dengan *supervised*. Model yang dipilih dari VAL dan TEST karena itu belum tentu menjadi model terbaik pada adegan robot, dan pemilihan model untuk pemakaian di robot memerlukan evaluasi pada citra kamera robot itu sendiri.
 
