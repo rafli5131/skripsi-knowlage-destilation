@@ -29,7 +29,7 @@ def bersih(baris):
             continue
         l = l.replace("<sub>\u00ad</sub>", "").replace("\u00ad", "")
         l = re.sub(r'<span id="[^"]*" class="anchor"></span>', "", l)
-        m = re.match(r"^(Gambar|Tabel|Kode Program) ([0-9A-D]+\.[0-9]+) (.*)$", l)
+        m = re.match(r"^(Gambar|Tabel|Kode Program) ([0-9A-E]+\.[0-9]+) (.*)$", l)
         if m and not l.rstrip().endswith(".") and len(l) < 220:
             l = f"**{m.group(1)} {m.group(2)}** {m.group(3)}"
         hasil.append(l)

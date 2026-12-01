@@ -1,6 +1,6 @@
 # Handoff naskah skripsi KD OP3
 
-Diperbarui 1 Desember 2026. Dokumen ini untuk melanjutkan pekerjaan naskah tanpa membaca ulang seluruh riwayat. Repositori ini publik: jangan menulis data pribadi (nama lengkap, NIM, NIK, email) di sini.
+Diperbarui 1 Desember 2026 (naskah v37). Dokumen ini untuk melanjutkan pekerjaan naskah tanpa membaca ulang seluruh riwayat. Repositori ini publik: jangan menulis data pribadi (nama lengkap, NIM, NIK, email) di sini.
 
 ## 1. Goal
 
@@ -19,7 +19,8 @@ Menyelesaikan naskah skripsi FILKOM UB "Implementasi *Knowledge Distillation* un
 
 ## 2. Current state
 
-- **Naskah terbaru: `Skripsi_KD_OP3_v36`** (27 November 2026), 117 halaman, DOCX lolos validasi, tidak ada judul subbab tertinggal di dasar halaman.
+- **Naskah terbaru: `Skripsi_KD_OP3_v37`** (1 Desember 2026), 127 halaman, DOCX lolos validasi. v37 mengikuti masukan dosen: *box plot* satu metrik per gambar untuk TEST, CPU berskala 0 sampai 100% kapasitas 16 CPU logis (nilai sekitar 1.300% per satu CPU logis tetap dijelaskan), baris sumber pada setiap tabel dan gambar hasil, dan Lampiran E jejak data (D29).
+- Angka tabel naskah diperiksa ulang terhadap data repo dengan `scripts/cek_angka_naskah.py`: 634 sel pada 23 tabel dan 31 angka turunan cocok ([ringkasan](../dokumentasi/2026-12-01/jejak-angka-naskah/RINGKASAN.md)). Jalankan ulang skrip ini setiap kali tabel naskah berubah.
 - Isi, teori, struktur, sitasi (67 entri, semuanya dikutip), penomoran 88 gambar/tabel/kode, dan kebahasaan sudah diperiksa menyeluruh pada v35 sampai v36.
 - Keputusan yang sudah final:
   - D25: empat rumusan masalah dan KF-03 (disetujui lisan 25 November).
@@ -27,8 +28,9 @@ Menyelesaikan naskah skripsi FILKOM UB "Implementasi *Knowledge Distillation* un
 - Yang masih terbuka:
   - Isian penulis: tanggal ujian, dua "Malang, [tanggal]", dan delapan `[DIISI PENULIS: ...]` di prakata. Penulis meminta ini dibiarkan dulu sampai ia memberi isiannya.
   - Usulan yang belum dijawab penulis: menyamakan huruf baris judul lima tabel Kode Program (sekarang Times New Roman) dengan huruf tabel lain.
-  - Penyajian CPU (RM4) sudah memakai dua bentuk (persen satu CPU logis dan persen 16 CPU logis); diubah hanya bila pembimbing meminta.
-- Repositori: `main` sinkron dengan `origin/main` pada commit `0b0c291` (30 November). Commit `9f38d51` (29 November) menambah grafik deck progres tanpa mengubah naskah.
+  - Gambar 6.6, 6.7, dan 6.14 v37 (selisih berpasangan dan per kelas) serta grafik citra kamera OP3 masih grafik batang karena deck belum punya versi *box plot*-nya; ubah bila penulis meminta.
+  - Rujukan baru v37: Tukey (1977) untuk *box plot* dan dokumentasi API psutil (Rodola, n.d.) untuk satuan CPU. Penulis belum diberi tahu tautan unduhnya bila ingin menyimpan salinan di folder Paper.
+- Repositori: `main` sinkron dengan `origin/main` setelah commit v37 (1 Desember). Commit `2389609` menambah handoff ini dan grafik deck 30 November.
 - Deck Canva progres versi singkat: 36 slide (per log 29 November). Tautannya privat dan tidak dicantumkan di sini.
 - Video dokumentasi keempat model (diam dan berjalan) ada di `dokumentasi/2026-11-25/` dan `dokumentasi/2026-11-26/`. Ini dokumentasi, bukan benchmark.
 
@@ -38,11 +40,11 @@ Naskah dan pembangunnya (laptop):
 
 | Lokasi | Isi |
 |---|---|
-| `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_v36.docx` dan `.pdf` | Naskah terbaru |
-| `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` | Catatan perubahan setiap versi (v1 sampai v36) |
+| `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_v37.docx` dan `.pdf` | Naskah terbaru |
+| `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` | Catatan perubahan setiap versi (v1 sampai v37) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\AUDIT_KATA_v34.md` | Daftar kalimat untuk audit kata (bagian "titik mengambang" tidak berlaku sejak v35) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\CEK_KBBI.md` | Hasil pengecekan KBBI VI Daring |
-| `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v36.zip` | **Sumber pembangun naskah**: `bangun.py`, `lib_docx.py`, `konten_bab4_5.py`, `konten_bab6_7.py`, `abstrak_v2.py`, `refs_v15.py`, `lampiran_data.py`, `fig/`, `grafik/`, `proposal.docx`, `template.docx`, beserta cadangan versi lama |
+| `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v37.zip` | **Sumber pembangun naskah** (zip ini lengkap, termasuk `proposal.docx`, `template.docx`, dan semua gambar `fig/`): `bangun.py`, `v37_tambal.py`, `bangun_util37.py`, `cek37.json`, `lib_docx.py`, `konten_bab4_5.py`, `konten_bab6_7.py`, `abstrak_v2.py`, `refs_v15.py`, `lampiran_data.py`, `fig/`, `grafik/`, `proposal.docx`, `template.docx`, beserta cadangan versi lama |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\Skripsi_KD_OP3_vNN_mentah.docx` | Keluaran mentah sebelum field diperbarui |
 | `E:\Kuliah\Thesis\Laporan\Proposal\kerja_proposal_kd\skrip\perbarui_field.ps1` dan `ekspor_pdf.ps1` | Memperbarui field Word (daftar isi, nomor) dan mengekspor PDF |
 | `E:\Kuliah\Thesis\Paper\` | PDF rujukan, termasuk Hoefler dan Belli (2015), Reddi et al. (2020), Saltık et al. (ICCVW 2025), Sabaghian et al. (arXiv v3) |
@@ -53,7 +55,9 @@ Repositori (`E:\Kuliah\Thesis\Kode program\skripsi-knowlage-destilation\`):
 
 | Lokasi | Isi |
 |---|---|
-| `laporan/draf-7-bab/` | Salinan Markdown naskah v36 (data pribadi disamarkan) |
+| `laporan/draf-7-bab/` | Salinan Markdown naskah v37 (data pribadi disamarkan) |
+| `scripts/cek_angka_naskah.py`, `dokumentasi/2026-12-01/jejak-angka-naskah/` | Pemeriksa angka tabel naskah terhadap data repo dan hasilnya |
+| `scripts/build_grafik_naskah_v37.py`, `dokumentasi/2026-12-01/grafik-naskah-v37/` | *Box plot* naskah dan grafik CPU skala 0 sampai 100%, beserta CSV konversi CPU |
 | `laporan/alat/konversi_naskah_ke_markdown.py` | Pengubah naskah ke Markdown |
 | `docs/DECISIONS.md` | Catatan keputusan D1 sampai D28 |
 | `dokumentasi/2026-11-25/LOG_PROGRES_SKRIPSI.md` | Riwayat naskah v1 sampai v36 dan pekerjaan tersisa |
@@ -65,10 +69,11 @@ Repositori (`E:\Kuliah\Thesis\Kode program\skripsi-knowlage-destilation\`):
 
 Alur membangun versi baru:
 
-1. Ekstrak `sumber_naskah_vNN.zip`, ubah sumber, naikkan nama keluaran di akhir `bangun.py` (`Skripsi_KD_OP3_vNN.docx`), lalu jalankan `python3 bangun.py`.
+1. Ekstrak `sumber_naskah_vNN.zip` ke `/home/claude/skripsi` (zip v37 lengkap; zip v22 sampai v36 hanya berisi perubahan, sehingga v21 sampai v36 harus diekstrak berurutan), salin berkas repo yang dibaca `bangun.py` (kode program, T36, T45) dan keluaran `grafik-naskah-v37` ke jalur yang dipakai `v37_tambal.py`, ubah sumber, naikkan nama keluaran di akhir `bangun.py` (`Skripsi_KD_OP3_vNN.docx`), lalu jalankan `python3 bangun.py`.
 2. Validasi DOCX, salin ke `Laporan\Skripsi\kerja\Skripsi_KD_OP3_vNN_mentah.docx`.
 3. Di laptop: salin ke `Laporan\Skripsi\Skripsi_KD_OP3_vNN.docx`, jalankan `perbarui_field.ps1 -Berkas ...`, lalu `ekspor_pdf.ps1 -Masukan ... -Keluaran ...pdf`, lalu hapus berkas `*.pid`.
 4. Periksa PDF (jumlah halaman, judul subbab tertinggal, tampilan halaman yang diubah), tulis `CATATAN_SUNTING_vNN.md`, buat `sumber_naskah_vNN.zip`.
+4a. Sesudah Markdown diregenerasi (langkah 5), jalankan `python scripts/cek_angka_naskah.py`; kode keluar 1 berarti ada sel yang tidak cocok. Simpan jumlah sel ke `cek37.json` agar kalimat di Lampiran E ikut benar.
 5. Sinkronkan repositori: regenerasi Markdown dengan `konversi_naskah_ke_markdown.py`, naikkan versi di README, agent.md, INDEKS, log 25 November, README draf, memory; periksa tidak ada data pribadi; commit dan push langsung ke `main` dengan baris atribusi.
 
 ## 4. Changes made
@@ -86,6 +91,7 @@ Ringkasan v23 sampai v36 (rincian di `CATATAN_SUNTING_vNN.md` dan log 25 Novembe
 | v33 | Sisa kata "penerbitan" disamakan menjadi "melakukan *publish*" |
 | v34 | Kata janggal diganti (pengaturan pelatihan, *trade-off*, *hash* SHA-256, bobot *anchor point*, fungsi objektif, *soft target*, *field of view*, melalui, dibandingkan dengan, digunakan pada OP3); sepertiga "memakai/dipakai" menjadi "menggunakan/digunakan" |
 | v35 | "Titik mengambang" menjadi *floating point* |
+| v37 | Atas masukan dosen: lima *box plot* satu metrik per gambar (Gambar 6.4, 6.5, 6.11 sampai 6.13) menggantikan dua grafik batang TEST, sehingga nomor gambar Bab 6 sesudahnya bergeser; CPU skala 0 sampai 100% kapasitas 16 CPU logis pada Subbab 3.3.5, 6.5, 7.1, Tabel 6.20, 6.21, C.1, Gambar 6.23, 6.24; baris sumber pada 48 tabel dan gambar; Lampiran E jejak data; rujukan Tukey (1977) dan psutil (69 entri) |
 | v36 | Daftar Istilah kembali ke halaman awal (Lampiran E dihapus, lima istilah baru); abstrak dirapikan (Indonesia 280 kata, Inggris 298 kata); penanda `[PERLU DICEK]` 5.2.1.2 dihapus; Gambar 2.1 foto OP3 tampak depan; "Sumber: dokumentasi penulis" pada lima foto |
 
 Di luar naskah:
@@ -111,13 +117,15 @@ Di luar naskah:
 
 ## 6. Next step
 
-1. Saat penulis mengirim isian (tanggal ujian, dua tanggal tanda tangan, delapan isian prakata), masukkan sebagai v37, pastikan tidak ada penanda `[...]` tersisa, ekspor PDF, dan perbarui repositori **tanpa** menyalin nama ke Markdown publik.
+1. Saat penulis mengirim isian (tanggal ujian, dua tanggal tanda tangan, delapan isian prakata), masukkan sebagai v38, pastikan tidak ada penanda `[...]` tersisa, ekspor PDF, dan perbarui repositori **tanpa** menyalin nama ke Markdown publik.
 2. Tunggu jawaban penulis soal huruf baris judul lima tabel Kode Program. Bila disetujui, samakan hurufnya dengan tabel lain; isi kode tetap *monospace*.
 3. Sarankan penulis menyalin log *runtime* mentah lengkap (`runs/op3_pytorch/20261102_eq_*.csv` dan sejenisnya) serta prediksi, citra, dan label Set Kamera 1 dan 2 dari komputer robot ke laptop atau *flashdisk* sebelum sidang. Data ini tidak ada di laptop maupun di git; *hash*-nya tercatat di T36 dan manifest T43.
 4. Simpan salinan kedua bobot *teacher* di drive pribadi.
-5. Bila pembimbing meminta bentuk lain untuk penyajian CPU (RM4), sesuaikan Subbab 6.5 dan Tabel 6.20.
+5. Penyajian CPU sudah diubah pada v37 (D29). Bila ada permintaan baru, sumbernya `cpu_ringkasan_16_cpu_logis.csv` dan `v37_tambal.py`.
 6. Persiapan sidang, jawaban yang perlu disiapkan:
    - Alasan *predict path* sebagai jalur utama kamera OP3 dan bahwa arah dua perbandingan utama sama di kedua jalur.
    - Alasan tidak ada selang kepercayaan (tiga *seed* dan tiga *repetition*).
+   - Arti CPU 1.300%: jumlah pemakaian semua *thread* per satu CPU logis, setara 13 dari 16 CPU logis atau sekitar 81% kapasitas.
+   - Asal setiap angka: Lampiran E dan `scripts/cek_angka_naskah.py`.
    - Delapan rujukan pracetak (dua di antaranya sumber asli metode: Hinton et al. 2015 dan Aharon et al. 2022).
    - Kelemahan video *teacher* berjalan bila video dipakai untuk demo.

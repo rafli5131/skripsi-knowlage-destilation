@@ -1,0 +1,9 @@
+model,kondisi,n_run,cpu_satu_cpu_logis_rata,cpu_satu_cpu_logis_sd,cpu_16_cpu_logis_rata,cpu_16_cpu_logis_sd,setara_cpu_logis_penuh,rss_mib_rata,rss_mib_sd
+Teacher,diam,3,1338.8964,9.6546,83.6810,0.6034,13.39,370.5843,1.2919
+Teacher,berjalan,3,1333.5358,4.0832,83.3460,0.2552,13.34,372.4177,5.1119
+KD hibrida,diam,3,1305.9670,4.9103,81.6229,0.3069,13.06,358.8656,1.2386
+KD hibrida,berjalan,3,1303.7686,3.8761,81.4855,0.2423,13.04,356.3088,2.0892
+Supervised,diam,3,1299.1777,3.3220,81.1986,0.2076,12.99,355.9284,3.3243
+Supervised,berjalan,3,1301.1268,6.0349,81.3204,0.3772,13.01,359.1609,4.7577
+KD murni,diam,3,1300.2083,2.4388,81.2630,0.1524,13.00,356.9676,5.9234
+KD murni,berjalan,3,1295.6488,1.3503,80.9780,0.0844,12.96,360.1831,4.6921

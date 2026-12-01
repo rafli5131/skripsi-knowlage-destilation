@@ -1,6 +1,6 @@
 # BAB 7 PENUTUP
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v36 (27 November 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v37 (1 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 7.1 Kesimpulan
 
@@ -12,7 +12,7 @@ Sistem deteksi objek berbasis ROS 2 Jazzy yang menjalankan *student* YOLO11 skal
 
 3.  Kedua *student* lebih cepat daripada *teacher* pada kedua kondisi, tetapi KD hibrida tidak konsisten lebih cepat daripada *supervised*. Latensi rata-rata KD hibrida 64,70 ms dengan 13,60 FPS saat diam dan 71,47 ms dengan 12,54 FPS saat berjalan, sedangkan *teacher* 96,24 ms dengan 9,88 FPS saat diam dan 95,85 ms dengan 9,87 FPS saat berjalan. Median latensi KD hibrida 50,46 dan 59,18 ms dibandingkan dengan 77,76 dan 77,03 ms pada *teacher*, sedangkan P95 KD hibrida sekitar 20 ms di bawah *teacher*. *Supervised* mencapai 73,12 ms dengan 12,14 FPS saat diam dan 70,80 ms dengan 12,64 FPS saat berjalan, sehingga kecepatan kedua *student* berdekatan dan urutannya berganti antarkondisi. Keunggulan kecepatan terhadap *teacher* karena itu berasal dari ukuran *student*, bukan dari KD. Semua model melampaui 8 FPS.
 
-4.  Penggunaan CPU dan RAM ketiga model berdekatan, sehingga tidak membedakan efisiensi model secara jelas. Penggunaan CPU proses ketiga model sekitar 1.300% satu CPU logis (81 sampai 84% dari 16 CPU logis) pada kedua kondisi. RSS KD hibrida dan *supervised* sama-sama 356 sampai 359 MiB, dibandingkan dengan 371 sampai 372 MiB pada *teacher*. *Replay offline* menunjukkan bahwa kombinasi pelacakan dan OpenBLAS menjadi faktor besar penggunaan CPU, tetapi jumlah *thread* pada *run* asli tidak terekam.
+4.  Penggunaan CPU dan RAM ketiga model berdekatan, sehingga tidak membedakan efisiensi model secara jelas. Penggunaan CPU proses ketiga model sekitar 81 sampai 84% kapasitas 16 CPU logis pada kedua kondisi, setara dengan sekitar 13 CPU logis yang bekerja penuh atau sekitar 1.300% bila dihitung per satu CPU logis. RSS KD hibrida dan *supervised* sama-sama 356 sampai 359 MiB, dibandingkan dengan 371 sampai 372 MiB pada *teacher*. *Replay offline* menunjukkan bahwa kombinasi pelacakan dan OpenBLAS menjadi faktor besar penggunaan CPU, tetapi jumlah *thread* pada *run* asli tidak terekam.
 
 ## 7.2 Saran
 

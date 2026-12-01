@@ -8,15 +8,17 @@ Objek target pada lingkup skripsi ditempatkan statis; pengujian runtime dilakuka
 
 **Pembaruan dokumentasi 29 November 2026.** Tidak ada eksperimen baru. Tujuh grafik untuk deck progres dibuat ulang dari tabel yang sudah ada: kurva VAL per epoch satu metrik per gambar, sapuan confidence empat model, dan confusion matrix Set Kamera 1 (T38) dalam satu baris. Lihat [grafik deck progres](dokumentasi/2026-11-29/grafik-slide-progres/README_ID.md) dan [log 29 November](dokumentasi/2026-11-29/LOG_PROGRES_SKRIPSI.md).
 
+**Pembaruan naskah 1 Desember 2026 (v37, 127 halaman).** Atas masukan dosen: grafik batang TEST diganti *box plot* satu metrik per gambar (Gambar 6.4, 6.5, 6.11 sampai 6.13, desain sama dengan deck 30 November); CPU disajikan dalam persen kapasitas 16 CPU logis (skala 0 sampai 100%) dengan penjelasan nilai sekitar 1.300% per satu CPU logis (Tabel 6.20, 6.21, C.1, Gambar 6.23, 6.24); setiap tabel dan gambar hasil diberi baris sumber dan Lampiran E memetakan setiap angka ke berkas repo. [Pemeriksaan ulang angka](dokumentasi/2026-12-01/jejak-angka-naskah/RINGKASAN.md): 634 sel pada 23 tabel dan 31 angka turunan cocok dengan data. Grafik: [`dokumentasi/2026-12-01/grafik-naskah-v37/`](dokumentasi/2026-12-01/grafik-naskah-v37/README_ID.md).
+
 **Pembaruan dokumentasi 26 November 2026.** Video tambahan tersedia untuk KD Murni [diam](dokumentasi/2026-11-26/video-kd-murni-servo-nyala-diam-DEtVov/README.md) dan [berjalan](dokumentasi/2026-11-26/video-kd-murni-berjalan-ulang-UsAdhG/README.md), serta Teacher [diam](dokumentasi/2026-11-26/video-teacher-servo-nyala-diam-mVFgzU/README.md) dan [berjalan](dokumentasi/2026-11-26/video-teacher-berjalan-rI3JhV/README.md). Video Teacher berjalan memakai deteksi asli tanpa estimasi gawang; cuplikan awal tidak menampilkan kotak gawang. Rincian dan keterbatasan: [log 26 November](dokumentasi/2026-11-26/LOG_PROGRES_SKRIPSI.md). Ini dokumentasi tambahan, bukan benchmark.
 
-**Status 25 November 2026.** Eksperimen utama skripsi sudah selesai. Naskah skripsi tujuh bab sudah sampai versi **v36** (27 November 2026, 117 halaman) dengan empat rumusan masalah yang membandingkan KD hibrida, *supervised*, dan *teacher*, semua gambar terisi, dan Daftar Referensi berformat seragam Panduan Skripsi FILKOM v3.0. Pekerjaan naskah yang tersisa berupa isian penulis dan konfirmasi pembimbing; lihat tabel di bawah dan [log 25 November](dokumentasi/2026-11-25/LOG_PROGRES_SKRIPSI.md). Video dokumentasi tambahan tersedia untuk KD Hybrid pada kondisi [diam](dokumentasi/2026-11-25/percobaan-rekam-langsung-hybrid-diam-7XI3a1/README.md) dan [gait](dokumentasi/2026-11-25/video-hybrid-berjalan-siap-CzQtsf/README.md), serta Supervised pada kondisi [diam](dokumentasi/2026-11-25/video-supervised-diam-5EaLDf/README.md) dan [gait](dokumentasi/2026-11-25/video-supervised-berjalan-J3VBar/README.md). Video-video ini bukan benchmark tambahan.
+**Status 25 November 2026.** Eksperimen utama skripsi sudah selesai. Naskah skripsi tujuh bab sudah sampai versi **v37** (1 Desember 2026, 127 halaman) dengan empat rumusan masalah yang membandingkan KD hibrida, *supervised*, dan *teacher*, semua gambar terisi, dan Daftar Referensi berformat seragam Panduan Skripsi FILKOM v3.0. Pekerjaan naskah yang tersisa berupa isian penulis dan konfirmasi pembimbing; lihat tabel di bawah dan [log 25 November](dokumentasi/2026-11-25/LOG_PROGRES_SKRIPSI.md). Video dokumentasi tambahan tersedia untuk KD Hybrid pada kondisi [diam](dokumentasi/2026-11-25/percobaan-rekam-langsung-hybrid-diam-7XI3a1/README.md) dan [gait](dokumentasi/2026-11-25/video-hybrid-berjalan-siap-CzQtsf/README.md), serta Supervised pada kondisi [diam](dokumentasi/2026-11-25/video-supervised-diam-5EaLDf/README.md) dan [gait](dokumentasi/2026-11-25/video-supervised-berjalan-J3VBar/README.md). Video-video ini bukan benchmark tambahan.
 
 | No | Pelaku | Pekerjaan yang tersisa | Rujukan |
 |---|---|---|---|
 | 1 | Penulis | Isi tanggal ujian, dua tanggal tanda tangan, dan tujuh isian `[DIISI PENULIS]` di prakata | [Halaman awal](laporan/draf-7-bab/HALAMAN_AWAL.md) |
 | 2 | Penulis | Pastikan foto rangkaian elektronika Gambar 5.13 sampai 5.15 (Brilliant, 2024) berasal dari unit yang sama dengan unit penelitian, lalu hapus penanda `[PERLU DICEK]` | [Bab 5](laporan/draf-7-bab/BAB_5_PERANCANGAN_IMPLEMENTASI.md) |
-| 3 | Penulis dan pembimbing | Penyajian CPU di Bab 6 sudah memakai dua bentuk di naskah v36 (persen satu CPU logis dan persen 16 CPU logis); diubah hanya bila pembimbing meminta bentuk lain. Jalur angka utama kamera OP3 sudah disetujui pada 27 November (D28: *predict path*); empat rumusan masalah dan KF-03 sudah disetujui lisan pada 25 November (D25) | [D25 dan D28](docs/DECISIONS.md) · [Bab 6](laporan/draf-7-bab/BAB_6_PENGUJIAN_DAN_PEMBAHASAN.md) |
+| 3 | Penulis dan pembimbing | Penyajian CPU di Bab 6 diubah pada v37 menjadi persen kapasitas 16 CPU logis (skala 0 sampai 100%) atas masukan dosen (D29); nilai per satu CPU logis tetap ditampilkan dan dijelaskan. Jalur angka utama kamera OP3 sudah disetujui pada 27 November (D28: *predict path*); empat rumusan masalah dan KF-03 sudah disetujui lisan pada 25 November (D25) | [D25 dan D28](docs/DECISIONS.md) · [Bab 6](laporan/draf-7-bab/BAB_6_PENGUJIAN_DAN_PEMBAHASAN.md) |
 | 4 | Selesai | Cek KBBI VI Daring sudah diterapkan pada v25 | `E:\Kuliah\Thesis\Laporan\Skripsi\CEK_KBBI.md` |
 | 5 | Penulis | Simpan salinan kedua bobot teacher utama dan enam bobot T42 di drive pribadi (salinan laptop sudah ada sejak 16 November, hash cocok) | [`model_registry.yaml`](configs/model_registry.yaml) |
 
@@ -28,11 +30,11 @@ Naskah berjudul **Implementasi *Knowledge Distillation* untuk Deteksi Objek pada
 
 | Yang dicari | Lokasi |
 |---|---|
-| Naskah DOCX dan PDF v1 sampai v36 | `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_vNN.docx` dan `.pdf` |
-| Catatan perubahan setiap versi | `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` · [ringkasan v1 sampai v36](dokumentasi/2026-11-25/LOG_PROGRES_SKRIPSI.md#riwayat-naskah-13-sampai-25-november) |
+| Naskah DOCX dan PDF v1 sampai v37 | `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_vNN.docx` dan `.pdf` |
+| Catatan perubahan setiap versi | `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` · [ringkasan v1 sampai v37](dokumentasi/2026-11-25/LOG_PROGRES_SKRIPSI.md#riwayat-naskah-13-sampai-25-november) |
 | Salinan Markdown Bab 1-7, halaman awal, daftar referensi, dan lampiran | [`laporan/draf-7-bab/`](laporan/draf-7-bab/README.md) |
 | Padanan istilah naskah dan kode repositori (Set Kamera 1 = T38, Set Kamera 2 = T43, dan seterusnya) | [README draf](laporan/draf-7-bab/README.md#padanan-istilah-naskah-dan-kode-repositori) |
-| Sumber pembangun naskah (skrip, gambar, grafik) | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v36.zip` |
+| Sumber pembangun naskah (skrip, gambar, grafik) | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v37.zip` |
 
 | No | Rumusan masalah | Pengujian | Hasil singkat |
 |---|---|---|---|
@@ -90,7 +92,7 @@ Tabel langkah berikutnya per 23 November 2026:
 | Jejak waktu training, evaluasi, dan run live | [Kronologi dan garis waktu](jejak_waktu/README.md) · [Skrip](scripts/build_jejak_waktu.py) |
 | Log pelengkap dari OP3: log jendela 15 run, metadata capture T38/T43, catatan training teacher | [Ringkasan dan tabel](log_op3_pelengkap/README.md) · [Laporan sesi](log_op3_pelengkap/LAPORAN_SESI.md) · [Package](ros2_packages/op3_log_pelengkap/README.md) |
 | Spesifikasi server lab dan environment | [Provenance environment dan perangkat](environment/README.md) · [Keluaran perintah 16 November](environment/spesifikasi_server_20261116.txt) |
-| Naskah skripsi v36 (salinan Markdown) | [Indeks Bab 1–7, halaman awal, referensi, dan lampiran](laporan/draf-7-bab/README.md) · [Draf ringkas 23 November (arsip)](laporan/arsip/draf-7-bab-2026-11-23/README.md) |
+| Naskah skripsi v37 (salinan Markdown) | [Indeks Bab 1–7, halaman awal, referensi, dan lampiran](laporan/draf-7-bab/README.md) · [Draf ringkas 23 November (arsip)](laporan/arsip/draf-7-bab-2026-11-23/README.md) |
 | Evaluasi tambahan kamera T43 | [Tabel dan batas interpretasi](analisis_performa/tabel/T43_akurasi_op3_empat_model_260.md) · [Grafik dan confusion matrix](dokumentasi/2026-11-12/percobaan-39-evaluasi-t43/README_ID.md) |
 | Grafik akurasi hasil reproduksi | [Grafik ID/EN dan manifest baru](dokumentasi/2026-11-12/grafik-akurasi-terverifikasi/README.md) · [Audit gambar historis](dokumentasi/2026-11-12/AUDIT_GRAFIK_AKURASI.md) |
 | Grafik runtime per waktu | [Per model dan gabungan](dokumentasi/model/README.md) |
@@ -198,7 +200,7 @@ Video tersebut sudah ditautkan dari [halaman model Supervised](dokumentasi/model
 skripsi-knowlage-destilation/
 ├── README.md, agent.md        Gambaran repositori dan aturan kerja
 ├── laporan/
-│   ├── draf-7-bab/            Salinan Markdown naskah terbaru (v36): Bab 1-7, halaman awal, referensi, lampiran
+│   ├── draf-7-bab/            Salinan Markdown naskah terbaru (v37): Bab 1-7, halaman awal, referensi, lampiran
 │   ├── alat/                  Skrip konversi naskah DOCX ke Markdown
 │   ├── DRAF_PROPOSAL_BAB_I-III.md  Draf proposal
 │   ├── draf-bab-iv-v/         Draf hasil terdahulu

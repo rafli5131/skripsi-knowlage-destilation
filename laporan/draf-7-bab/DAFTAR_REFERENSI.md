@@ -1,6 +1,6 @@
 # DAFTAR REFERENSI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v36 (27 November 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v37 (1 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Addufairi, M.A.N. dan Setyawan, G.E., 2026. Deteksi objek manusia pada robot humanoid menggunakan YOLOv11. *Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer*, \[online\] 10(1). Tersedia di: \<https://j-ptiik.ub.ac.id/index.php/j-ptiik/article/view/15887\> \[Diakses 1 September 2026\].
 
@@ -104,6 +104,8 @@ ROBOTIS, n.d.c. *OpenCR 1.0 e-Manual*. \[online\] Tersedia di: \<https://emanual
 
 ROBOTIS, n.d.d. *U2D2 e-Manual*. \[online\] Tersedia di: \<https://emanual.robotis.com/docs/en/parts/interface/u2d2/\> \[Diakses 14 November 2026\].
 
+Rodola, G., n.d. *API reference: psutil*. \[online\] Tersedia di: \<https://psutil.io/api/\> \[Diakses 1 Desember 2026\].
+
 Romero, A., Ballas, N., Kahou, S.E., Chassang, A., Gatta, C. dan Bengio, Y., 2015. FitNets: hints for thin deep nets. Dalam: *3rd International Conference on Learning Representations (ICLR 2015)*. San Diego, Amerika Serikat, 7-9 Mei 2015. s.l.: s.n. Tersedia di: \<https://arxiv.org/abs/1412.6550\> \[Diakses 1 September 2026\].
 
 Sabaghian, M., Keyvanrad, M.A. dan Moghadami, S.M., 2025. *A novel compression framework for YOLOv8: achieving real-time aerial object detection on edge devices via structured pruning and channel-wise distillation*. \[pracetak\] arXiv:2509.12918v3. Tersedia di: \<https://arxiv.org/abs/2509.12918v3\> \[Diakses 27 November 2026\].
@@ -119,6 +121,8 @@ Shehzadi, T., Noor, R., Ifza, I., Liwicki, M., Stricker, D. dan Afzal, M.Z., 202
 Shu, C., Liu, Y., Gao, J., Yan, Z. dan Shen, C., 2021. Channel-wise knowledge distillation for dense prediction. Dalam: *Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)*. Daring, 11-17 Oktober 2021. s.l.: IEEE. pp.5311-5320.
 
 Stanton, S., Izmailov, P., Kirichenko, P., Alemi, A.A. dan Wilson, A.G., 2021. Does knowledge distillation really work? Dalam: *Advances in Neural Information Processing Systems 34 (NeurIPS 2021)*. Daring, 6-14 Desember 2021. s.l.: Curran Associates. pp.6906-6919.
+
+Tukey, J.W., 1977. *Exploratory data analysis*. Reading, MA: Addison-Wesley.
 
 Ultralytics, n.d.a. *Knowledge distillation*. \[online\] Tersedia di: \<https://docs.ultralytics.com/guides/knowledge-distillation\> \[Diakses 1 September 2026\].
 

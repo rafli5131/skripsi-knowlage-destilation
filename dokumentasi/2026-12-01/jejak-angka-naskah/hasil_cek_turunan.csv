@@ -1,0 +1,32 @@
+angka_naskah,letak,perhitungan,hasil_hitung,sumber,status
+"95,8%",Abstrak; Subbab 6.2.4 dan 7.1,"mAP50-95 KD hibrida / mAP50-95 teacher = 0,7469 / 0,7800","95,8%",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv; analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv,cocok
+"92,6%",Abstrak; Subbab 6.2.4 dan 7.1,"mAP50-95 supervised / mAP50-95 teacher = 0,7225 / 0,7800","92,6%",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv; analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv,cocok
+"85,0%",Abstrak; Subbab 6.2.4 dan 7.1,"mAP50-95 KD murni / mAP50-95 teacher = 0,6630 / 0,7800","85,0%",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv; analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv,cocok
+31%,Subbab 4.1 dan 6.2.4,parameter student / teacher = 810.649 / 2.590.425,31%,analisis_performa/tabel/T01_spesifikasi_model.csv,cocok
+37%,Subbab 6.2.4 dan 6.4.4,"GFLOPs student / teacher = 2,43 / 6,50",37%,analisis_performa/tabel/T01_spesifikasi_model.csv,cocok
+"1,49",Subbab 6.4.4,"latensi teacher / KD hibrida, diam = 96,24 / 64,70","1,49",analisis_performa/tabel/T37_runtime_live_setara_ringkasan.csv,cocok
+"1,34",Subbab 6.4.4,"latensi teacher / KD hibrida, berjalan = 95,85 / 71,47","1,34",analisis_performa/tabel/T37_runtime_live_setara_ringkasan.csv,cocok
+"1,38",Subbab 6.4.4,"FPS KD hibrida / teacher, diam = 13,60 / 9,88","1,38",analisis_performa/tabel/T37_runtime_live_setara_ringkasan.csv,cocok
+"1,27",Subbab 6.4.4,"FPS KD hibrida / teacher, berjalan = 12,54 / 9,87","1,27",analisis_performa/tabel/T37_runtime_live_setara_ringkasan.csv,cocok
+"6,77",Subbab 6.4.4,"latensi KD hibrida berjalan - diam = 71,47 - 64,70","6,77",analisis_performa/tabel/T37_runtime_live_setara_ringkasan.csv,cocok
+"83,68",Subbab 6.5.3,"CPU teacher diam / 16 CPU logis = 1.338,90 / 16","83,68",analisis_performa/tabel/T37_runtime_live_setara_ringkasan.csv,cocok
+"13,39",Subbab 6.5.3,"CPU teacher diam / 100% per CPU logis = 1.338,90 / 100 (setara jumlah CPU logis penuh)","13,39",analisis_performa/tabel/T37_runtime_live_setara_ringkasan.csv,cocok
+"32,93",Subbab 6.5.3,"CPU teacher - KD hibrida, diam (% satu CPU logis)","32,93",analisis_performa/tabel/T37_runtime_live_setara_ringkasan.csv,cocok
+"29,77",Subbab 6.5.3,"CPU teacher - KD hibrida, berjalan (% satu CPU logis)","29,77",analisis_performa/tabel/T37_runtime_live_setara_ringkasan.csv,cocok
+"2,06",Subbab 6.5.3,"selisih diam dalam % kapasitas = 32,93 / 16","2,06",analisis_performa/tabel/T37_runtime_live_setara_ringkasan.csv,cocok
+"1,86",Subbab 6.5.3,"selisih berjalan dalam % kapasitas = 29,77 / 16","1,86",analisis_performa/tabel/T37_runtime_live_setara_ringkasan.csv,cocok
+"11,71",Subbab 6.5.3,"RSS teacher - KD hibrida, diam (MiB)","11,71",analisis_performa/tabel/T37_runtime_live_setara_ringkasan.csv,cocok
+"16,11",Subbab 6.5.3,"RSS teacher - KD hibrida, berjalan (MiB)","16,11",analisis_performa/tabel/T37_runtime_live_setara_ringkasan.csv,cocok
+"3,2%",Subbab 6.5.4,selisih RSS diam / RSS teacher,"3,2%",analisis_performa/tabel/T37_runtime_live_setara_ringkasan.csv,cocok
+"4,3%",Subbab 6.5.4,selisih RSS berjalan / RSS teacher,"4,3%",analisis_performa/tabel/T37_runtime_live_setara_ringkasan.csv,cocok
+"2,5%",Subbab 6.5.4,selisih CPU diam / CPU teacher,"2,5%",analisis_performa/tabel/T37_runtime_live_setara_ringkasan.csv,cocok
+"2,2%",Subbab 6.5.4,selisih CPU berjalan / CPU teacher,"2,2%",analisis_performa/tabel/T37_runtime_live_setara_ringkasan.csv,cocok
+"1,51",Subbab 6.5.3,"laju replay KD hibrida / teacher, terendah dari lima varian","1,51",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,cocok
+"2,07",Subbab 6.5.3,"laju replay KD hibrida / teacher, tertinggi dari lima varian","2,07",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,cocok
+"2,33",Subbab 6.4.3,"P95 / median Tabel 6.18, terendah","2,33",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,cocok
+"3,18",Subbab 6.4.3,"P95 / median Tabel 6.18, tertinggi","3,18",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,cocok
+21,Abstrak (sepertiga),frame negatif Set Kamera 1 dengan FP pada KD hibrida (dari 60),21,analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,cocok
+17.090,Tabel 6.1 UJ-KF-01,jumlah kolom frames 24 run,17.090,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,cocok
+"9,69",Tabel 6.1 UJ-KNF-01,FPS efektif terendah dari 24 run,"9,69",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,cocok
+"0,0297",Subbab 6.2.3.1,rata-rata selisih mAP50-95 VAL KD hibrida - supervised tiga seed,"0,0297",analisis_performa/tabel/T28_selisih_kd_hybrid_val.csv,cocok
+"72,5%",Subbab 6.3.3.1,anotasi gawang / seluruh anotasi TEST = 532 / 734,"72,5%",analisis_performa/tabel/T06_akurasi_per_kelas.csv,cocok

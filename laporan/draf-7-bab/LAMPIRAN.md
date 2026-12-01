@@ -1,10 +1,10 @@
 # LAMPIRAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v31 (27 November 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v37 (1 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## LAMPIRAN A KONFIGURASI PELATIHAN
 
-Lampiran ini memuat konfigurasi pelatihan yang sama untuk seluruh varian *student* pada Ultralytics 8.4.130. Nilainya disajikan pada Tabel A.1 sampai Tabel A.3. Parameter lain yang tidak tercantum memakai nilai bawaan Ultralytics 8.4.130.
+Lampiran ini memuat konfigurasi pelatihan yang sama untuk seluruh varian *student* pada Ultralytics 8.4.130. Nilainya disajikan pada Tabel A.1 sampai Tabel A.3. Parameter lain yang tidak tercantum menggunakan nilai bawaan Ultralytics 8.4.130.
 
 ### A.1 Hiperparameter Optimisasi dan *Loss*
 
@@ -38,19 +38,19 @@ Lampiran ini memuat konfigurasi pelatihan yang sama untuk seluruh varian *studen
 
 **Tabel A.2** Augmentasi data
 
-| **Parameter**               | **Nilai** | **Keterangan**                                |
-|-----------------------------|-----------|-----------------------------------------------|
-| hsv_h                       | 0,015     | Rentang perubahan *hue*                       |
-| hsv_s                       | 0,7       | Rentang perubahan saturasi                    |
-| hsv_v                       | 0,4       | Rentang perubahan kecerahan                   |
-| translate                   | 0,1       | Rentang pergeseran citra                      |
-| scale                       | 0,5       | Rentang perubahan skala citra                 |
-| fliplr                      | 0,5       | Peluang pencerminan horizontal                |
-| flipud                      | 0         | Pencerminan vertikal tidak dipakai            |
-| degrees, shear, perspective | 0         | Rotasi, geseran, dan perspektif tidak dipakai |
-| mosaic                      | 1,0       | Peluang augmentasi *mosaic*                   |
-| close_mosaic                | 10        | *Mosaic* dimatikan pada 10 *epoch* terakhir   |
-| mixup, cutmix, copy_paste   | 0         | Tidak dipakai                                 |
+| **Parameter**               | **Nilai** | **Keterangan**                                  |
+|-----------------------------|-----------|-------------------------------------------------|
+| hsv_h                       | 0,015     | Rentang perubahan *hue*                         |
+| hsv_s                       | 0,7       | Rentang perubahan saturasi                      |
+| hsv_v                       | 0,4       | Rentang perubahan kecerahan                     |
+| translate                   | 0,1       | Rentang pergeseran citra                        |
+| scale                       | 0,5       | Rentang perubahan skala citra                   |
+| fliplr                      | 0,5       | Peluang pencerminan horizontal                  |
+| flipud                      | 0         | Pencerminan vertikal tidak dipakai              |
+| degrees, shear, perspective | 0         | Rotasi, geseran, dan perspektif tidak digunakan |
+| mosaic                      | 1,0       | Peluang augmentasi *mosaic*                     |
+| close_mosaic                | 10        | *Mosaic* dimatikan pada 10 *epoch* terakhir     |
+| mixup, cutmix, copy_paste   | 0         | Tidak dipakai                                   |
 
 ### A.3 Parameter Distilasi
 
@@ -96,7 +96,7 @@ Nama sumber diperoleh dengan membuang akhiran .rf.\<hash\> dari nama berkas Robo
 
 ## LAMPIRAN C HASIL *RUNTIME* SETIAP *RUN*
 
-Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan Subbab 6.5. Latensi dihitung dari seluruh *frame* dalam *measurement window* setelah *warm-up*, FPS efektif menurut Persamaan 2.15, CPU sebagai persentase satu CPU logis, dan RSS sebagai rata-rata selama *measurement window*.
+Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan Subbab 6.5. Latensi dihitung dari seluruh *frame* dalam *measurement window* setelah *warm-up*, FPS efektif menurut Persamaan 2.15, dan RSS sebagai rata-rata selama *measurement window*. CPU dinyatakan sebagai persentase kapasitas 16 CPU logis, sedangkan angka di bawahnya dalam kurung adalah nilai yang sama per satu CPU logis (nilai kapasitas dikali 16).
 
 **Tabel C.1** Hasil *runtime* setiap *run*
 
@@ -140,7 +140,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>76,48</td>
 <td>180,21</td>
 <td>9,72</td>
-<td>1.329,91</td>
+<td><p>83,12</p>
+<p>(1.329,91)</p></td>
 <td>370,03</td>
 </tr>
 <tr class="even">
@@ -151,7 +152,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>78,59</td>
 <td>181,84</td>
 <td>10,24</td>
-<td>1.349,11</td>
+<td><p>84,32</p>
+<p>(1.349,11)</p></td>
 <td>369,66</td>
 </tr>
 <tr class="odd">
@@ -162,7 +164,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>78,19</td>
 <td>181,73</td>
 <td>9,69</td>
-<td>1.337,67</td>
+<td><p>83,60</p>
+<p>(1.337,67)</p></td>
 <td>372,06</td>
 </tr>
 <tr class="even">
@@ -173,7 +176,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>52,26</td>
 <td>157,52</td>
 <td>13,20</td>
-<td>1.303,85</td>
+<td><p>81,49</p>
+<p>(1.303,85)</p></td>
 <td>358,63</td>
 </tr>
 <tr class="odd">
@@ -184,7 +188,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>49,28</td>
 <td>161,77</td>
 <td>13,75</td>
-<td>1.302,47</td>
+<td><p>81,40</p>
+<p>(1.302,47)</p></td>
 <td>357,76</td>
 </tr>
 <tr class="even">
@@ -195,7 +200,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>49,83</td>
 <td>162,58</td>
 <td>13,85</td>
-<td>1.311,58</td>
+<td><p>81,97</p>
+<p>(1.311,58)</p></td>
 <td>360,21</td>
 </tr>
 <tr class="odd">
@@ -206,7 +212,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>58,74</td>
 <td>161,82</td>
 <td>12,00</td>
-<td>1.300,69</td>
+<td><p>81,29</p>
+<p>(1.300,69)</p></td>
 <td>354,96</td>
 </tr>
 <tr class="even">
@@ -217,7 +224,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>57,48</td>
 <td>158,52</td>
 <td>12,47</td>
-<td>1.295,37</td>
+<td><p>80,96</p>
+<p>(1.295,37)</p></td>
 <td>359,63</td>
 </tr>
 <tr class="odd">
@@ -228,7 +236,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>59,95</td>
 <td>161,49</td>
 <td>11,94</td>
-<td>1.301,47</td>
+<td><p>81,34</p>
+<p>(1.301,47)</p></td>
 <td>353,19</td>
 </tr>
 <tr class="even">
@@ -239,7 +248,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>59,49</td>
 <td>164,94</td>
 <td>12,13</td>
-<td>1.297,43</td>
+<td><p>81,09</p>
+<p>(1.297,43)</p></td>
 <td>350,73</td>
 </tr>
 <tr class="odd">
@@ -250,7 +260,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>59,04</td>
 <td>163,53</td>
 <td>12,04</td>
-<td>1.301,98</td>
+<td><p>81,37</p>
+<p>(1.301,98)</p></td>
 <td>357,65</td>
 </tr>
 <tr class="even">
@@ -261,7 +272,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>59,13</td>
 <td>163,25</td>
 <td>12,05</td>
-<td>1.301,21</td>
+<td><p>81,33</p>
+<p>(1.301,21)</p></td>
 <td>362,52</td>
 </tr>
 <tr class="odd">
@@ -272,7 +284,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>77,00</td>
 <td>180,86</td>
 <td>9,80</td>
-<td>1.329,97</td>
+<td><p>83,12</p>
+<p>(1.329,97)</p></td>
 <td>371,36</td>
 </tr>
 <tr class="even">
@@ -283,7 +296,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>78,73</td>
 <td>181,19</td>
 <td>9,75</td>
-<td>1.332,64</td>
+<td><p>83,29</p>
+<p>(1.332,64)</p></td>
 <td>367,92</td>
 </tr>
 <tr class="odd">
@@ -294,7 +308,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>75,37</td>
 <td>180,01</td>
 <td>10,07</td>
-<td>1.337,99</td>
+<td><p>83,62</p>
+<p>(1.337,99)</p></td>
 <td>377,97</td>
 </tr>
 <tr class="even">
@@ -305,7 +320,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>56,70</td>
 <td>158,92</td>
 <td>12,87</td>
-<td>1.299,77</td>
+<td><p>81,24</p>
+<p>(1.299,77)</p></td>
 <td>358,13</td>
 </tr>
 <tr class="odd">
@@ -316,7 +332,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>59,52</td>
 <td>160,74</td>
 <td>12,64</td>
-<td>1.307,51</td>
+<td><p>81,72</p>
+<p>(1.307,51)</p></td>
 <td>354,03</td>
 </tr>
 <tr class="even">
@@ -327,7 +344,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>61,31</td>
 <td>161,78</td>
 <td>12,12</td>
-<td>1.304,03</td>
+<td><p>81,50</p>
+<p>(1.304,03)</p></td>
 <td>356,76</td>
 </tr>
 <tr class="odd">
@@ -338,7 +356,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>56,90</td>
 <td>161,84</td>
 <td>12,36</td>
-<td>1.296,41</td>
+<td><p>81,03</p>
+<p>(1.296,41)</p></td>
 <td>361,63</td>
 </tr>
 <tr class="even">
@@ -349,7 +368,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>54,89</td>
 <td>159,98</td>
 <td>13,23</td>
-<td>1.307,93</td>
+<td><p>81,75</p>
+<p>(1.307,93)</p></td>
 <td>362,18</td>
 </tr>
 <tr class="odd">
@@ -360,7 +380,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>59,74</td>
 <td>161,70</td>
 <td>12,31</td>
-<td>1.299,04</td>
+<td><p>81,19</p>
+<p>(1.299,04)</p></td>
 <td>353,68</td>
 </tr>
 <tr class="even">
@@ -371,7 +392,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>58,63</td>
 <td>162,51</td>
 <td>12,10</td>
-<td>1.296,29</td>
+<td><p>81,02</p>
+<p>(1.296,29)</p></td>
 <td>365,05</td>
 </tr>
 <tr class="odd">
@@ -382,7 +404,8 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>58,37</td>
 <td>162,35</td>
 <td>12,17</td>
-<td>1.296,56</td>
+<td><p>81,03</p>
+<p>(1.296,56)</p></td>
 <td>355,69</td>
 </tr>
 <tr class="even">
@@ -393,15 +416,18 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 <td>56,56</td>
 <td>159,18</td>
 <td>12,38</td>
-<td>1.294,10</td>
+<td><p>80,88</p>
+<p>(1.294,10)</p></td>
 <td>359,81</td>
 </tr>
 </tbody>
 </table>
 
+Sumber: hasil pengujian, diolah dari T36 (rincian pada Tabel E.1)
+
 ## LAMPIRAN D AKURASI SETIAP *SEED* PADA TEST
 
-Lampiran ini memuat akurasi setiap *checkpoint* pada 592 citra TEST yang diringkas pada Tabel 6.3 dan Tabel 6.10. *Teacher* diwakili satu *checkpoint*. *Precision*, *recall*, dan F1 dihitung pada *confidence* \> 0,25 dan IoU 0,50 lewat *validator path*.
+Lampiran ini memuat akurasi setiap *checkpoint* pada 592 citra TEST yang diringkas pada Tabel 6.3 dan Tabel 6.10. *Teacher* diwakili satu *checkpoint*. *Precision*, *recall*, dan F1 dihitung pada *confidence* \> 0,25 dan IoU 0,50 melalui *validator path*.
 
 **Tabel D.1** Akurasi setiap *seed* pada TEST
 
@@ -418,81 +444,54 @@ Lampiran ini memuat akurasi setiap *checkpoint* pada 592 citra TEST yang diringk
 | KD murni          | 1337       | 0,9403    | 0,6531       | 0,7404          | 0,9632       | 0,8372 |
 | KD murni          | 2025       | 0,9455    | 0,6616       | 0,7787          | 0,9648       | 0,8618 |
 
-## LAMPIRAN E DAFTAR ISTILAH DAN SINGKATAN
+Sumber: hasil pengujian, diolah dari ringkasan_per_model.csv verifikasi jalur TEST (rincian pada Tabel E.1)
 
-Lampiran ini memuat istilah dan singkatan yang dipakai dalam naskah beserta keterangannya, diurutkan menurut abjad.
+## LAMPIRAN E JEJAK DATA HASIL PENGUJIAN
 
-Tabel E.1 Daftar istilah dan singkatan
+Lampiran ini menunjukkan asal setiap angka hasil pengujian. Data, tabel hasil, dan skrip pengolahan disimpan di repositori penelitian https://github.com/rafli5131/skripsi-knowlage-destilation. Folder analisis_performa/tabel memuat tabel hasil bernomor T01 sampai T45, folder analisis_performa/lab_server memuat hasil verifikasi jalur evaluasi, folder bukti_kebutuhan memuat bukti pengujian fungsional dan log per *frame* 24 *run*, dan folder scripts memuat skrip pengolah. Log mentah *runtime* dan citra kamera OP3 yang tidak disimpan di repositori dicatat *hash* SHA-256-nya pada T36 dan manifest evaluasi, sehingga keasliannya dapat diperiksa bila berkas aslinya dibuka kembali.
 
-| **Istilah atau singkatan** | **Keterangan**                                                                                |
-|----------------------------|-----------------------------------------------------------------------------------------------|
-| *Anchor point*             | Setiap posisi pada peta keluaran detektor tempat model membuat prediksi                       |
-| AP                         | *Average precision*, luas di bawah kurva *precision*-*recall* untuk satu kelas                |
-| BCE                        | *Binary cross-entropy*, *loss* untuk keputusan ada atau tidaknya satu kelas                   |
-| BoT-SORT                   | Algoritme pelacakan objek yang dipakai *node* deteksi untuk memberi ID                        |
-| *Checkpoint*               | Berkas bobot model hasil pelatihan                                                            |
-| CNN                        | *Convolutional neural network*, jaringan saraf konvolusional                                  |
-| *Confidence*               | Skor keyakinan model terhadap satu deteksi                                                    |
-| *Confusion matrix*         | Tabel yang memasangkan kelas label dengan kelas prediksi model                                |
-| CPU                        | *Central processing unit*                                                                     |
-| CSV                        | *Comma-separated values*, format berkas teks berbentuk tabel                                  |
-| DDS                        | *Data Distribution Service*, standar komunikasi yang mendasari ROS 2                          |
-| DFL                        | *Distribution focal loss*, *loss* regresi kotak berbentuk distribusi pada YOLO11              |
-| *Edge device*              | Perangkat berdaya komputasi terbatas tempat model dijalankan secara lokal                     |
-| *Epoch*                    | Satu putaran pelatihan atas seluruh data latih                                                |
-| *Error bar*                | Garis pada grafik yang menunjukkan sebaran nilai, di sini simpangan baku                      |
-| *Error frame*              | *Frame* yang gagal diproses oleh *node* deteksi                                               |
-| F1                         | *F1-score*, rata-rata harmonik *precision* dan *recall*                                       |
-| FN                         | *False negative*, objek berlabel yang tidak terdeteksi                                        |
-| FP                         | *False positive*, deteksi yang tidak memiliki pasangan label                                  |
-| FP32                       | Bilangan titik mengambang 32 bit                                                              |
-| FPS                        | *Frame per second*, jumlah *frame* yang diproses setiap detik                                 |
-| *Frame*                    | Satu citra dari aliran kamera                                                                 |
-| GFLOPs                     | Miliar operasi titik mengambang untuk satu kali inferensi                                     |
-| GMC                        | *Global motion compensation*, kompensasi gerak kamera pada pelacak                            |
-| GPU                        | *Graphics processing unit*                                                                    |
-| *Ground truth*             | Kotak dan kelas acuan dari label himpunan data                                                |
-| ID                         | Nomor identitas objek yang diberikan pelacak                                                  |
-| IDF1                       | *ID F1 score*, metrik pelacakan yang menilai konsistensi identitas objek                      |
-| INT8                       | Bilangan bulat 8 bit                                                                          |
-| IoU                        | *Intersection over union*, rasio irisan dan gabungan dua kotak                                |
-| KD                         | *Knowledge distillation*                                                                      |
-| KD hibrida                 | KD yang menggabungkan *loss* berlabel dengan distilasi fitur, kotak, dan kelas                |
-| KD murni                   | KD yang hanya memakai keluaran *teacher* tanpa *loss* berlabel                                |
-| KF                         | Kebutuhan fungsional                                                                          |
-| KL                         | Kullback-Leibler, ukuran perbedaan dua distribusi peluang                                     |
-| KNF                        | Kebutuhan nonfungsional                                                                       |
-| *Letterbox*                | Penskalaan citra dengan rasio tetap dan penambahan *padding*                                  |
-| mAP                        | *Mean average precision*, rata-rata AP seluruh kelas                                          |
-| mAP50                      | mAP pada ambang IoU 0,50                                                                      |
-| mAP50-95                   | Rata-rata mAP pada ambang IoU 0,50 sampai 0,95                                                |
-| *Measurement window*       | Rentang waktu pengukuran *runtime* setelah *warm-up*                                          |
-| MOTA                       | *Multiple object tracking accuracy*, metrik akurasi pelacakan banyak objek                    |
-| NMS                        | *Non-maximum suppression*, penghapusan kotak yang tumpang tindih                              |
-| ONNX                       | *Open Neural Network Exchange*, format pertukaran model jaringan saraf                        |
-| OP3                        | ROBOTIS OP3, robot humanoid yang dipakai dalam penelitian ini                                 |
-| P95                        | Persentil ke-95                                                                               |
-| *Predict path*             | Jalur evaluasi melalui fungsi *predict* Ultralytics, sama dengan jalur *runtime* robot        |
-| *Projector*                | Lapisan yang menyamakan jumlah kanal fitur *student* dengan fitur *teacher*                   |
-| PTQ                        | *Post-training quantization*, kuantisasi sesudah pelatihan                                    |
-| *Publish*                  | Mengirim pesan ROS 2 ke suatu *topic*                                                         |
-| QAT                        | *Quantization-aware training*, pelatihan yang memperhitungkan kuantisasi                      |
-| QoS                        | *Quality of Service*, pengaturan cara pesan ROS 2 dikirim                                     |
-| *Repetition*               | Pengulangan *run* dengan model dan kondisi yang sama                                          |
-| *Replay*                   | Pemutaran ulang *frame* terekam secara *offline*                                              |
-| ROS 2                      | *Robot Operating System 2*                                                                    |
-| RSS                        | *Resident set size*, memori fisik yang dipakai proses                                         |
-| *Run*                      | Satu kali pengujian *runtime* selama *measurement window*                                     |
-| SD                         | Simpangan baku                                                                                |
-| *Seed*                     | Nilai awal pembangkit bilangan acak semu yang menentukan deret bilangan acak selama pelatihan |
-| SHA-256                    | Fungsi *hash* 256 bit yang dipakai sebagai sidik jari berkas                                  |
-| SSH                        | *Secure Shell*                                                                                |
-| *Student*                  | Model kecil yang dilatih                                                                      |
-| *Sub-controller*           | Pengendali tingkat bawah yang meneruskan perintah ke *servo*, yaitu OpenCR                    |
-| *Subscribe*                | Menerima pesan ROS 2 dari suatu *topic*                                                       |
-| *Teacher*                  | Model besar yang menjadi acuan dalam KD                                                       |
-| TEST, TRAIN, VAL           | Bagian uji, latih, dan validasi himpunan data                                                 |
-| *Timestamp*                | Catatan waktu saat suatu *frame* diambil atau diproses                                        |
-| TP                         | *True positive*, deteksi yang cocok dengan label                                              |
-| *Validator path*           | Jalur evaluasi melalui fungsi *val* Ultralytics                                               |
-| YOLO                       | *You Only Look Once*, keluarga detektor objek satu tahap                                      |
+Tabel E.1 memetakan setiap tabel dan gambar hasil ke berkas sumber dan cara memperoleh angkanya. Tabel E.2 menjelaskan perhitungan angka turunan yang muncul pada teks. Seluruh nilai *student* pada TEST dihitung dari tiga *seed* dengan simpangan baku sampel (pembagi n − 1). Nilai disajikan empat desimal untuk akurasi dan dua desimal untuk *runtime*, dengan pembulatan biasa. Kecocokan angka diperiksa ulang dengan skrip scripts/cek_angka_naskah.py. Skrip membaca salinan naskah di folder laporan/draf-7-bab, menghitung ulang setiap sel angka dari berkas sumbernya dengan pembulatan yang sama, lalu mencatat hasilnya di dokumentasi/2026-12-01/jejak-angka-naskah. Pada naskah ini, 634 sel angka pada 23 tabel diperiksa dan seluruhnya cocok. Skrip yang sama memastikan bahwa rata-rata latensi, FPS efektif, CPU, dan RSS setiap *run* pada T36 sama dengan hasil hitung ulang dari log per *frame*.
+
+**Tabel E.1** Jejak sumber tabel dan gambar hasil pengujian
+
+| **Tabel atau gambar**                                           | **Berkas di repositori**                                                                                                                                                           | **Cara memperoleh angka**                                                                                                                                                                                                                                                                        |
+|-----------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Tabel 6.1                                                       | bukti_kebutuhan/​kasus_uji_kf_knf.csv; bukti_kebutuhan/​log/​run_live_24/​                                                                                                             | Status kasus uji dari pencocokan log dengan kriteria lulus. Jumlah 17.090 *frame* adalah jumlah kolom frames T36, dan 9,69 FPS adalah nilai fps terendah T36.                                                                                                                                    |
+| Gambar 6.2                                                      | bukti_kebutuhan/​KF-03_id_pelacakan/​bukti_id_bola_per_frame.csv                                                                                                                     | Pusat kotak bola ber-ID 2 pada 382 *frame* sesi pelacakan.                                                                                                                                                                                                                                       |
+| Tabel 6.2                                                       | analisis_performa/​tabel/​T04_ablasi_kd_val.csv; T28_selisih_kd_hybrid_val.csv                                                                                                       | Baris *seed* 42. *Precision*, *recall*, dan F1 pada *confidence* 0,25 (kolom val\_*\_conf025).* Supervised\* dari kolom supervised_student T28.                                                                                                                                                  |
+| Gambar 6.3                                                      | runs/​\<nama run\>/​results.csv (sembilan *run*)                                                                                                                                     | Kolom metrics/mAP50(B) dan metrics/mAP50-95(B); F1 = 2PR/(P + R) per *epoch*. Garis adalah rata-rata tiga *seed*, pita adalah nilai terendah sampai tertinggi.                                                                                                                                   |
+| Tabel 6.3, 6.10, dan D.1; Gambar 6.4, 6.5, dan 6.11 sampai 6.13 | analisis_performa/​lab_server/​verifikasi_jalur_test_20261113/​ringkasan_per_kelompok.csv dan ringkasan_per_model.csv; verifikasi_jalur_test_20261116_teacher/​ringkasan_per_model.csv | Kolom resmi\_ *(*validator path*).* Student *= rata-rata ± simpangan baku sampel tiga* seed*;* teacher *satu* checkpoint\*. Nilainya sama dengan T05.                                                                                                                                            |
+| Tabel 6.4 dan 6.11; Gambar 6.6 dan 6.14                         | analisis_performa/​tabel/​T30_kd_hybrid_test_berpasangan.csv                                                                                                                         | Kolom delta_hybrid_minus_supervised per *seed* (scope overall); rata-rata ± SD dari baris mean_sd_n3.                                                                                                                                                                                            |
+| Tabel 6.5 dan 6.12; Gambar 6.7                                  | analisis_performa/​tabel/​T31_kd_hybrid_test_per_kelas.csv; T06_akurasi_per_kelas.csv                                                                                                | KD hibrida dari T31; *teacher*, *supervised*, dan KD murni dari T06.                                                                                                                                                                                                                             |
+| Tabel 6.6 dan 6.13                                              | Ringkasan verifikasi jalur TEST seperti pada Tabel 6.3                                                                                                                             | Kolom resmi\_ *dibandingkan dengan predict\_*; F1 ambang *runtime* dari kolom robot_F1. Selisih = nilai *predict path* dikurangi nilai *validator path* yang ditampilkan empat desimal.                                                                                                          |
+| Tabel 6.7, 6.9, 6.14, dan 6.15; Gambar 6.8, 6.10, dan 6.16      | analisis_performa/​tabel/​T44_jalur_tunggal_op3_t38_t43.csv; T38_akurasi_op3_empat_model_260.csv                                                                                     | Set Kamera 1 = dataset t38_primary, Set Kamera 2 = t43_combined. *Validator path* = baris historical_valAP_predictPR, *predict path* = predict_protocol, ambang *runtime* = predict_runtime. F1 = kolom F1_D11, yaitu 2PR/(P + R) dari *precision* dan *recall* rata-rata kelas.                 |
+| Tabel 6.8 dan 6.16; Gambar 6.9 dan 6.19                         | analisis_performa/​tabel/​T43_sensitivitas_label_52.csv                                                                                                                              | Baris class macro, kolom mAP50_95 dan F1. Tiga nilai label_set berurutan adalah label penulis, label peninjau kedua, dan konvensi alternatif.                                                                                                                                                    |
+| Gambar 6.15                                                     | analisis_performa/​tabel/​T11_sapuan_confidence.csv                                                                                                                                  | *Precision*, *recall*, dan F1 VAL pada setiap ambang *confidence*.                                                                                                                                                                                                                               |
+| Gambar 6.17                                                     | dokumentasi/​model/​gabungan/​confusion_matrix_empat_model_jumlah.csv                                                                                                                 | Jumlah kotak per sel. Diagonal sama dengan TP T38, dan kolom terlewat ditambah salah kelas sama dengan FN T38.                                                                                                                                                                                   |
+| Gambar 6.18                                                     | analisis_performa/​tabel/​T43_akurasi_op3_empat_model_260.csv                                                                                                                        | Split combined: TP, FN, dan FP setiap kelas.                                                                                                                                                                                                                                                     |
+| Tabel 6.17, 6.18, dan C.1; Gambar 6.20 dan 6.21                 | analisis_performa/​tabel/​T36_runtime_live_setara_per_run.csv; bukti_kebutuhan/​log/​run_live_24/​\<run\>/​jendela_runtime.csv                                                           | Per *run*: rata-rata, median, dan P95 kolom end_to_end_ms pada *frame* setelah *warm-up*; FPS efektif = (n − 1) dibagi selang capture_stamp_ns *frame* pertama dan terakhir. Tabel ringkas = rata-rata ± simpangan baku sampel tiga *repetition*. Gambar 6.21 merata-ratakan per selang 2 detik. |
+| Tabel 6.19; Gambar 6.22                                         | analisis_performa/​tabel/​T45_rincian_latensi_dan_cpu_op3.csv                                                                                                                        | Baris stage_model_condition_pooled, kolom mean_ms. Sisa = keseluruhan dikurangi prapemrosesan, inferensi, dan pascapemrosesan.                                                                                                                                                                   |
+| Tabel 6.20; Gambar 6.23                                         | T36; T37; log run_live_24; dokumentasi/​2026-12-01/​grafik-naskah-v37/​cpu_ringkasan_16_cpu_logis.csv                                                                                 | CPU per *run* = rata-rata process_cpu_percent (persen satu CPU logis); kapasitas = nilai tersebut dibagi 16. RSS = rata-rata process_rss_bytes dibagi 2²⁰ (1.048.576).                                                                                                                           |
+| Tabel 6.21; Gambar 6.24                                         | analisis_performa/​tabel/​T45_rincian_latensi_dan_cpu_op3.csv                                                                                                                        | Baris offline_replay: cpu_percent_16_cores, cpu_percent_one_core, dan feed_fps.                                                                                                                                                                                                                  |
+| Tabel 6.22; Gambar 6.25                                         | analisis_performa/​tabel/​T42_ablasi_teacher_yolo11s_val.csv                                                                                                                         | Kolom teacher_map50_95; student_map50_95 sebagai rata-rata ± SD tiga *seed*.                                                                                                                                                                                                                     |
+| Gambar 6.4, 6.5, 6.11 sampai 6.13, 6.23, dan 6.24               | scripts/​build_grafik_naskah_v37.py; scripts/​build_boxplot_per_metrik_20261130.py                                                                                                   | Grafik dibuat ulang dari berkas di atas; *hash* masukan dan keluaran dicatat pada dokumentasi/2026-12-01/grafik-naskah-v37/manifest_sha256.json.                                                                                                                                                 |
+
+**Tabel E.2** Perhitungan angka turunan pada teks
+
+| **Angka**                              | **Letak**                     | **Perhitungan**                                                                                                                                        |
+|----------------------------------------|-------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 95,8%; 92,6%; 85,0%                    | Abstrak; Subbab 6.2.4 dan 7.1 | mAP50-95 *student* dibagi *teacher*: 0,7469/0,7800; 0,7225/0,7800; 0,6630/0,7800                                                                       |
+| 31% dan 37%                            | Subbab 4.1, 6.2.4, dan 6.4.4  | Parameter 810.649/2.590.425 dan GFLOPs 2,43/6,50 (T01)                                                                                                 |
+| +0,0297                                | Subbab 6.2.3.1                | Rata-rata selisih mAP50-95 VAL KD hibrida dikurangi *supervised* tiga *seed* (T28)                                                                     |
+| 72,5%                                  | Subbab 6.3.3.1                | Anotasi gawang dibagi seluruh anotasi TEST: 532/734 (Tabel B.1)                                                                                        |
+| 1,49 dan 1,34 kali                     | Subbab 6.4.4                  | Latensi *teacher* dibagi KD hibrida: 96,24/64,70 (diam) dan 95,85/71,47 (berjalan)                                                                     |
+| 1,38 dan 1,27 kali                     | Subbab 6.4.4                  | FPS KD hibrida dibagi *teacher*: 13,60/9,88 dan 12,54/9,87                                                                                             |
+| 6,77 ms                                | Subbab 6.4.4                  | Latensi KD hibrida berjalan dikurangi diam: 71,47 − 64,70                                                                                              |
+| 2,3 sampai 3,2 kali                    | Subbab 6.4.3                  | P95 dibagi median Tabel 6.18, terendah 181,26/77,76 dan tertinggi 160,62/50,46                                                                         |
+| 81 sampai 84%; 83,68%                  | Subbab 6.5.3 dan 7.1          | CPU per satu CPU logis dibagi 16, misalnya 1.338,90/16 = 83,68                                                                                         |
+| 13 CPU logis; 1.300%                   | Subbab 6.5.3 dan 7.1          | 1.300% dibagi 100% per CPU logis; batas atas 16 × 100% = 1.600%                                                                                        |
+| 1,9 sampai 2,1 poin; 30 sampai 33 poin | Subbab 6.5.3                  | CPU *teacher* dikurangi KD hibrida: 1.338,90 − 1.305,97 = 32,93 dan 1.333,54 − 1.303,77 = 29,77 poin satu CPU logis, atau 2,06 dan 1,86 poin kapasitas |
+| 12 sampai 16 MiB; 3 sampai 4%          | Subbab 6.5.3 dan 6.5.4        | RSS *teacher* dikurangi KD hibrida: 370,58 − 358,87 = 11,71 dan 372,42 − 356,31 = 16,11, atau 3,2% dan 4,3% RSS *teacher*                              |
+| 2 sampai 3%                            | Subbab 6.5.4                  | Selisih CPU dibagi CPU *teacher*: 32,93/1.338,90 = 2,5% dan 29,77/1.333,54 = 2,2%                                                                      |
+| 1,5 sampai 2,1 kali                    | Subbab 6.5.3                  | Laju *replay* KD hibrida dibagi *teacher* pada varian yang sama, terendah 24,61/16,30 dan tertinggi 56,10/27,13 (Tabel 6.21)                           |
+| sepertiga                              | Abstrak                       | 21 dari 60 *frame* negatif Set Kamera 1 dengan FP (Tabel 6.14)                                                                                         |
