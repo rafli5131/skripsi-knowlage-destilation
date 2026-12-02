@@ -1,8 +1,8 @@
 # BAB 6 PENGUJIAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v40 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v41 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
-Bab ini menyajikan pengujian dengan urutan mengikuti rumusan masalah. Subbab 6.1 memuat pengujian fungsional yang memastikan sistem berjalan sesuai kebutuhan sebelum hasil lainnya dianalisis. Subbab 6.2 sampai Subbab 6.5 menjawab rumusan masalah nomor 1 sampai 4 secara berurutan, yaitu akurasi berdasarkan mAP, *precision*, *recall*, dan *F1-score*, latensi dan FPS, serta penggunaan CPU dan RAM. Subbab 6.6 memuat pengujian tambahan, dan Subbab 6.7 mengevaluasi hasil terhadap setiap rumusan masalah. Setiap pengujian diuraikan dalam empat bagian, yaitu tujuan, prosedur, hasil, dan analisis hasil pengujian.
+Bab ini menyajikan pengujian dengan urutan mengikuti rumusan masalah. Subbab 6.1 memuat pengujian fungsional yang memastikan sistem berjalan sesuai kebutuhan sebelum hasil lainnya dianalisis. Subbab 6.2 sampai Subbab 6.5 menjawab rumusan masalah nomor 1 sampai 4 secara berurutan, yaitu akurasi berdasarkan mAP, *precision*, *recall*, dan *F1-score*, latensi dan FPS, serta penggunaan CPU dan RAM. Subbab 6.6 memuat pengujian tambahan, Subbab 6.7 merangkum perbandingan *teacher* dan KD hibrida, dan Subbab 6.8 mengevaluasi hasil terhadap setiap rumusan masalah. Setiap pengujian diuraikan dalam empat bagian, yaitu tujuan, prosedur, hasil, dan analisis hasil pengujian.
 
 Angka pada bab ini berasal dari log per *frame* 24 *run*, tabel hasil evaluasi, dan berkas verifikasi jalur evaluasi yang disimpan di repositori penelitian. Setiap tabel dan gambar hasil pengujian diberi keterangan sumber.
 
@@ -709,7 +709,51 @@ Pada perbaikan fungsi objektif, konfigurasi terbaik adalah divergensi KL pada di
 
 Selisih *student* dari kedua *teacher* jauh lebih kecil daripada selisih KD hibrida dan *supervised* pada VAL (0,0297), sehingga kedua *teacher* dapat dianggap memberi hasil yang setara. *Teacher* yang lebih akurat tidak otomatis menghasilkan *student* yang lebih akurat, sejalan dengan temuan bahwa *teacher* yang lebih besar tidak selalu menjadi *teacher* yang lebih baik (Cho dan Hariharan, 2019). Perbaikan fungsi objektif menaikkan F1 tetapi menurunkan mAP50-95, dan konfigurasi ini tidak memenuhi aturan seleksi yang ditetapkan sebelum pelatihan. Karena itu, KD hibrida penuh dengan *teacher* YOLO11n tetap menjadi model KD utama.
 
-## 6.7 Evaluasi Keseluruhan
+## 6.7 Perbandingan *Teacher* dan KD Hibrida
+
+KD hibrida penuh adalah model KD utama penelitian ini, sedangkan *teacher* YOLO11n adalah model yang ingin digantikan pada robot. Subbab ini menghimpun hasil keduanya dari Subbab 6.2 sampai Subbab 6.5 agar *trade-off* antara akurasi dan biaya komputasi dapat dibaca langsung. Pengaruh KD terhadap *student*, yang terlihat dari perbandingan dengan *supervised* dan KD murni, tetap mengacu pada subbab-subbab tersebut. Ringkasan perbandingan disajikan pada Tabel 6.23 dan Gambar 6.31. Kolom terakhir Tabel 6.23 adalah nilai KD hibrida dibagi nilai *teacher*, dihitung dari angka yang tercantum pada tabel. Untuk jumlah parameter, GFLOPs, latensi, CPU, dan RSS, nilai di bawah 100% menguntungkan KD hibrida, sedangkan untuk akurasi dan FPS nilai di atas 100% yang menguntungkan KD hibrida. Nilai TEST adalah rata-rata tiga *seed*, sedangkan nilai kamera OP3 dan *runtime* berasal dari KD hibrida *seed* 1337, yaitu *checkpoint* yang dijalankan pada robot.
+
+**Tabel 6.23** Ringkasan perbandingan *teacher* YOLO11n dan KD hibrida penuh
+
+| **Aspek**                                      | ***Teacher* YOLO11n** | **KD hibrida penuh** | **KD hibrida terhadap *teacher*** |
+|------------------------------------------------|-----------------------|----------------------|-----------------------------------|
+| Jumlah parameter                               | 2.590.425             | 810.649              | 31,3%                             |
+| GFLOPs (masukan 640)                           | 6,50                  | 2,43                 | 37,4%                             |
+| mAP50 TEST                                     | 0,9642                | 0,9583 ± 0,0008      | 99,4%                             |
+| mAP50-95 TEST                                  | 0,7800                | 0,7469 ± 0,0022      | 95,8%                             |
+| F1 TEST                                        | 0,9290                | 0,9071 ± 0,0017      | 97,6%                             |
+| mAP50-95 Set Kamera 1 (*predict path*)         | 0,5041                | 0,4307               | 85,4%                             |
+| mAP50-95 Set Kamera 2 (*predict path*)         | 0,5473                | 0,8900               | 162,6%                            |
+| F1 Set Kamera 1                                | 0,7651                | 0,6146               | 80,3%                             |
+| F1 Set Kamera 2                                | 0,6616                | 0,9950               | 150,4%                            |
+| Latensi rata-rata diam (ms)                    | 96,24 ± 3,60          | 64,70 ± 1,92         | 67,2%                             |
+| Latensi rata-rata berjalan (ms)                | 95,85 ± 1,27          | 71,47 ± 2,98         | 74,6%                             |
+| FPS efektif diam                               | 9,88 ± 0,31           | 13,60 ± 0,35         | 137,7%                            |
+| FPS efektif berjalan                           | 9,87 ± 0,17           | 12,54 ± 0,38         | 127,1%                            |
+| CPU proses diam (% kapasitas 16 CPU logis)     | 83,68 ± 0,60          | 81,62 ± 0,31         | 97,5%                             |
+| CPU proses berjalan (% kapasitas 16 CPU logis) | 83,35 ± 0,26          | 81,49 ± 0,24         | 97,8%                             |
+| RSS diam (MiB)                                 | 370,58 ± 1,29         | 358,87 ± 1,24        | 96,8%                             |
+| RSS berjalan (MiB)                             | 372,42 ± 5,11         | 356,31 ± 2,09        | 95,7%                             |
+
+Sumber: hasil pengujian
+
+Gambar 6.31 menunjukkan bahwa KD hibrida mempertahankan 99,4% mAP50, 95,8% mAP50-95, dan 97,6% F1 *teacher* pada TEST dengan jumlah parameter 31,3% dan GFLOPs 37,4% dari *teacher*. Pengurangan ukuran ini terlihat pada robot sebagai latensi rata-rata 67,2% dari *teacher* saat diam dan 74,6% saat berjalan, atau FPS efektif 137,7% dan 127,1% dari *teacher*. Sebaliknya, CPU proses dan RSS KD hibrida masih 95,7 sampai 97,8% dari *teacher*, karena penggunaan CPU pada pengukuran *live* didominasi pelacakan dan OpenBLAS (Subbab 6.5). Penghematan KD hibrida karena itu tampak pada waktu per *frame*, bukan pada beban CPU dan memori proses.
+
+Pada citra kamera OP3, arah perbandingan bergantung pada set. Pada Set Kamera 1, mAP50-95 *predict path* dan F1 KD hibrida hanya 85,4% dan 80,3% dari *teacher*, sejalan dengan *false detection* KD hibrida pada 21 dari 60 *frame* tanpa objek (Tabel 6.14). Pada Set Kamera 2, nilainya justru 162,6% dan 150,4% dari *teacher*, karena *teacher* tidak menghasilkan TP pada 200 gawang parsial (Tabel 6.15). Kedua set berasal dari satu lingkungan laboratorium dengan label yang dibantu prediksi model (Subbab 6.2.4), sehingga perbedaan ini menunjukkan kepekaan kedua model terhadap jenis adegan, bukan keunggulan umum salah satu model di robot.
+
+**Gambar 6.31** Nilai KD hibrida penuh relatif terhadap *teacher* YOLO11n untuk setiap aspek; garis tegak menandai 100%
+
+Sumber: hasil pengujian
+
+Gambar 6.32 menempatkan keempat model pada bidang latensi di robot dan mAP50-95 TEST *checkpoint* yang dijalankan. Dibandingkan dengan *teacher*, KD hibrida lebih cepat 31,54 ms saat diam dan 24,38 ms saat berjalan dengan mAP50-95 lebih rendah 0,0332. *Supervised* dan KD murni berada pada latensi yang berdekatan dengan KD hibrida, yaitu sekitar 65 sampai 74 ms, tetapi mAP50-95-nya lebih rendah, sehingga di antara model berukuran *student*, KD hibrida memberi akurasi TEST tertinggi. Dengan FPS efektif 13,60 saat diam dan 12,54 saat berjalan, KD hibrida juga memiliki selisih yang lebih besar terhadap batas 8 FPS pada KNF-01 dibandingkan dengan *teacher* yang sekitar 9,9 FPS.
+
+**Gambar 6.32** Latensi rata-rata di OP3 terhadap mAP50-95 TEST *checkpoint* yang dijalankan pada robot; *teacher* dan KD hibrida ditonjolkan, *supervised* dan KD murni sebagai pembanding
+
+Sumber: hasil pengujian
+
+Dari sisi pemakaian di robot, KD hibrida menukar penurunan mAP50-95 TEST sekitar 4% dengan latensi rata-rata 25 sampai 33% lebih rendah daripada *teacher*. Pertukaran ini berasal dari ukuran *student*, sedangkan KD menentukan seberapa dekat akurasi *student* dengan *teacher* (Subbab 6.2.4 dan Subbab 6.4.4).
+
+## 6.8 Evaluasi Keseluruhan
 
 Sistem deteksi berbasis ROS 2 berhasil berjalan pada komputer *onboard* OP3, dan seluruh kasus uji kebutuhan lulus, dengan catatan pada pelacakan dan *preview*. Hasil Subbab 6.2 sampai Subbab 6.5 karena itu berasal dari sistem yang telah diverifikasi berjalan sesuai kebutuhan, meskipun penilaian kasus uji dilakukan secara retrospektif dari log yang ada.
 

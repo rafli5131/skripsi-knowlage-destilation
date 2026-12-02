@@ -1,16 +1,16 @@
 # Log progres - 25 November 2026
 
-Naskah skripsi tujuh bab sudah sampai versi **v40** (2 Desember 2026, 127 halaman). Semua gambar sudah terisi. Yang tersisa adalah isian identitas dan tanggal dari penulis, satu penanda cek foto, dan persetujuan pembimbing. Pada 25 November, dokumentasi repositori disesuaikan dengan naskah tersebut: README, draf laporan, log, memory, dan catatan keputusan. Tidak ada eksperimen baru, dan tidak ada berkas yang dihapus.
+Naskah skripsi tujuh bab sudah sampai versi **v41** (2 Desember 2026, 130 halaman). Semua gambar sudah terisi. Yang tersisa adalah isian identitas dan tanggal dari penulis, satu penanda cek foto, dan persetujuan pembimbing. Pada 25 November, dokumentasi repositori disesuaikan dengan naskah tersebut: README, draf laporan, log, memory, dan catatan keputusan. Tidak ada eksperimen baru, dan tidak ada berkas yang dihapus.
 
 ## Lokasi naskah
 
 | Berkas | Lokasi |
 |---|---|
-| Naskah DOCX dan PDF v1 sampai v40 | `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_vNN.docx` dan `.pdf` |
-| Catatan sunting setiap versi | `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` (v1 sampai v6, v9 sampai v16, v21 sampai v40) |
+| Naskah DOCX dan PDF v1 sampai v41 | `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_vNN.docx` dan `.pdf` |
+| Catatan sunting setiap versi | `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` (v1 sampai v6, v9 sampai v16, v21 sampai v41) |
 | Pemeriksaan istilah KBBI | `E:\Kuliah\Thesis\Laporan\Skripsi\CEK_KBBI.md` |
-| Sumber pembangun naskah v40 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v40.zip` dan `sumber_naskah_v40_grafik.zip` (skrip python-docx, proposal, templat, gambar, grafik) |
-| Salinan Markdown naskah terbaru (v40) | [`laporan/draf-7-bab/`](../../laporan/draf-7-bab/README.md) |
+| Sumber pembangun naskah v41 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v41.zip` dan `sumber_naskah_v41_grafik.zip` (skrip python-docx, proposal, templat, gambar, grafik) |
+| Salinan Markdown naskah terbaru (v41) | [`laporan/draf-7-bab/`](../../laporan/draf-7-bab/README.md) |
 
 ## Riwayat naskah 13 sampai 25 November
 
@@ -44,6 +44,7 @@ Naskah skripsi tujuh bab sudah sampai versi **v40** (2 Desember 2026, 127 halama
 | v34 | 27 Nov | Kata janggal diganti: resep pelatihan menjadi pengaturan pelatihan, tarik-menarik menjadi *trade-off*, sidik jari menjadi *hash*, bobot titik menjadi bobot *anchor point*, objektif menjadi fungsi objektif, target/sinyal lunak menjadi *soft target*, medan pandang menjadi *field of view*, lewat menjadi melalui, dibanding menjadi dibandingkan dengan, dibawa ke OP3 menjadi digunakan pada OP3. Sekitar sepertiga "memakai"/"dipakai" menjadi "menggunakan"/"digunakan". Jumlah halaman tetap 116. |
 | v35 | 27 Nov | "Titik mengambang" diganti *floating point* di enam tempat (Bab 1, Bab 2, Lampiran E); "operasi titik mengambang (*floating point operations*, FLOPs)" diringkas menjadi "*floating point operations* (FLOPs)". Jumlah halaman tetap 116. |
 | v36 | 27 Nov | Daftar Istilah dan Singkatan dikembalikan ke halaman awal sesudah Daftar Lampiran (Panduan FILKOM Subbab 3.1 butir 1k), Lampiran E dihapus, dan lima istilah baru ditambahkan. Abstrak dirapikan (kalimat F1 diperbaiki, angka diringkas; Indonesia 280 kata, Inggris 298 kata). Penanda `[PERLU DICEK]` Subbab 5.2.1.2 dihapus. Gambar 2.1 diganti foto OP3 tampak depan; baris "Sumber: dokumentasi penulis" ditambahkan pada lima foto. Naskah 117 halaman. |
+| v41 | 2 Des | Subbab 6.7 "Perbandingan Teacher dan KD Hibrida" (D31): Tabel 6.23 ringkasan 17 aspek dengan rasio KD hibrida terhadap teacher, Gambar 6.31 dot plot rasio, Gambar 6.32 latensi lawan mAP50-95 TEST, empat paragraf pembahasan; Evaluasi Keseluruhan menjadi 6.8; pengantar Bab 6 dan satu paragraf Kesimpulan disesuaikan; 130 halaman |
 | v40 | 2 Des | Atas permintaan penulis (D30): Lampiran E dihapus beserta rujukannya; 52 baris sumber menjadi "Sumber: hasil pengujian" tanpa kode T-nn dan nama berkas; judul "(lanjutan)" dihapus, tabel dan kode program terpotong alami dengan baris nama kolom diulang; Saran butir 6 tentang KD hibrida dengan QAT (Jacob, et al., 2018; Nagel, et al., 2021); 127 halaman |
 | v39 | 2 Des | Audit cetak: baris sumber tidak lagi menyeret gambar berikutnya (halaman 68 dan 83 tidak kosong lagi); judul kolom Tabel 6.19 utuh; "dari berkas di atas" di Tabel E.1 diganti; label grafik "KD hibrida penuh"; Gambar CPU dan RSS dipisah (30 gambar Bab 6); zero-width space, non-breaking hyphen, soft hyphen, dan superskrip Unicode diganti karakter biasa; tujuh gambar yang melewati margin kanan dikecilkan ke 14 cm; Tabel E.2 utuh satu halaman; 132 halaman |
 | v38 | 2 Des | Seluruh grafik Bab 6 dibuat ulang pada 600 dpi dengan sumbu diperbesar; grafik batang perbandingan model diganti *box plot* atau *dot plot*, satu grafik per gambar (v37 6.7 menjadi 6.7 sampai 6.9, 6.8 menjadi 6.10 dan 6.11, 6.16 menjadi 6.19 dan 6.20; 29 gambar Bab 6); paragraf cara membaca *box plot* dan *dot plot*; Lampiran E masuk Daftar Isi dan Daftar Lampiran; Tabel E.1 dan Kode Program 5.1 sampai 5.3 diberi judul "(lanjutan)"; baris sumber diikat ke gambar atau tabelnya; sumber Tabel C.1 pindah ke paragraf pengantar; Tabel E.2 dirujuk dari Bab 6; "log" tegak dan *manifest* miring; Daftar Istilah ditambah *box plot*, CPU logis, dan *dot plot*; prakata ditutup "Penulis"; huruf judul Kode Program Calibri; angka FPS dihapus dari abstrak (273 kata dan 292 *words*); 134 halaman |

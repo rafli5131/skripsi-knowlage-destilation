@@ -1,0 +1,18 @@
+kelompok,aspek,teacher,kd_hibrida_penuh,rasio_kd_terhadap_teacher_persen,arah_lebih_baik
+Ukuran model,Jumlah parameter,2.590.425,810.649,31.3,lebih kecil
+Ukuran model,GFLOPs (masukan 640),"6,50","2,43",37.4,lebih kecil
+Akurasi TEST,mAP50 TEST,"0,9642","0,9583 ± 0,0008",99.4,lebih besar
+Akurasi TEST,mAP50-95 TEST,"0,7800","0,7469 ± 0,0022",95.8,lebih besar
+Akurasi TEST,F1 TEST,"0,9290","0,9071 ± 0,0017",97.6,lebih besar
+Kamera OP3,mAP50-95 Set Kamera 1 (predict path),"0,5041","0,4307",85.4,lebih besar
+Kamera OP3,mAP50-95 Set Kamera 2 (predict path),"0,5473","0,8900",162.6,lebih besar
+Kamera OP3,F1 Set Kamera 1,"0,7651","0,6146",80.3,lebih besar
+Kamera OP3,F1 Set Kamera 2,"0,6616","0,9950",150.4,lebih besar
+Runtime OP3,Latensi rata-rata diam (ms),"96,24 ± 3,60","64,70 ± 1,92",67.2,lebih kecil
+Runtime OP3,Latensi rata-rata berjalan (ms),"95,85 ± 1,27","71,47 ± 2,98",74.6,lebih kecil
+Runtime OP3,FPS efektif diam,"9,88 ± 0,31","13,60 ± 0,35",137.7,lebih besar
+Runtime OP3,FPS efektif berjalan,"9,87 ± 0,17","12,54 ± 0,38",127.1,lebih besar
+Sumber daya OP3,CPU proses diam (% kapasitas 16 CPU logis),"83,68 ± 0,60","81,62 ± 0,31",97.5,lebih kecil
+Sumber daya OP3,CPU proses berjalan (% kapasitas 16 CPU logis),"83,35 ± 0,26","81,49 ± 0,24",97.8,lebih kecil
+Sumber daya OP3,RSS diam (MiB),"370,58 ± 1,29","358,87 ± 1,24",96.8,lebih kecil
+Sumber daya OP3,RSS berjalan (MiB),"372,42 ± 5,11","356,31 ± 2,09",95.7,lebih kecil
