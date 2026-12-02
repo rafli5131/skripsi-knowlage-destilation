@@ -1,6 +1,6 @@
 # BAB 3 METODOLOGI PENELITIAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v39 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v40 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 3.1 Tipe Penelitian
 
@@ -38,7 +38,7 @@ Sebelum pelatihan, himpunan data diaudit untuk memeriksa pasangan citra dan labe
 
 Data lain dikumpulkan dari tiga sumber. Pertama, log pelatihan dan evaluasi setiap *run* beserta berkas konfigurasinya. Kedua, log *runtime* per *frame* dari *node* ROS 2 di OP3 yang mencatat *timestamp* kamera; waktu prapemrosesan, inferensi, dan pascapemrosesan; penggunaan CPU proses; *resident set size* (RSS), yaitu memori fisik yang ditempati proses; serta jumlah deteksi per kelas. Ketiga, dua set *frame* kamera OP3 berlabel untuk pengujian akurasi pada robot, yang diuraikan pada Subbab 3.3.5.
 
-Seluruh log, tabel hasil, dan skrip pengolahan disimpan di repositori penelitian beserta *manifest* *hash* SHA-256 berkasnya. Jejak dari setiap angka hasil pengujian ke berkas sumbernya disajikan pada Lampiran E.
+Seluruh log, tabel hasil, dan skrip pengolahan disimpan di repositori penelitian beserta *manifest* *hash* SHA-256 berkasnya.
 
 ### 3.2.5 Teknik Analisis Data
 

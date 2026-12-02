@@ -1,6 +1,6 @@
 # Handoff naskah skripsi KD OP3
 
-Diperbarui 2 Desember 2026 (naskah v39). Dokumen ini untuk melanjutkan pekerjaan naskah tanpa membaca ulang seluruh riwayat. Repositori ini publik: jangan menulis data pribadi (nama lengkap, NIM, NIK, email) di sini.
+Diperbarui 2 Desember 2026 (naskah v40). Dokumen ini untuk melanjutkan pekerjaan naskah tanpa membaca ulang seluruh riwayat. Repositori ini publik: jangan menulis data pribadi (nama lengkap, NIM, NIK, email) di sini.
 
 ## 1. Goal
 
@@ -19,7 +19,8 @@ Menyelesaikan naskah skripsi FILKOM UB "Implementasi *Knowledge Distillation* un
 
 ## 2. Current state
 
-- **Naskah terbaru: `Skripsi_KD_OP3_v39`** (2 Desember 2026), 132 halaman, siap cetak (audit tata letak, margin, huruf tertanam, dan nomor halaman lolos). v39 merapikan hasil v38: baris sumber tidak menyeret gambar, Tabel 6.19, label "KD hibrida penuh", Gambar CPU dan RSS dipisah (30 gambar Bab 6), karakter tak terlihat dihapus, gambar maksimal 14 cm. Rinciannya di `CATATAN_SUNTING_v39.md`.
+- **Naskah terbaru: `Skripsi_KD_OP3_v40`** (2 Desember 2026), 127 halaman. v40 (D30): Lampiran E dihapus, naskah tidak menyebut kode tabel T-nn (baris sumber "Sumber: hasil pengujian"), tidak ada judul "(lanjutan)" (tabel dan kode terpotong alami dengan baris nama kolom diulang), dan Saran butir 6 tentang KD hibrida dengan QAT. Rincian di `CATATAN_SUNTING_v40.md`.
+- v39: 132 halaman, siap cetak (audit tata letak, margin, huruf tertanam, dan nomor halaman lolos). v39 merapikan hasil v38: baris sumber tidak menyeret gambar, Tabel 6.19, label "KD hibrida penuh", Gambar CPU dan RSS dipisah (30 gambar Bab 6), karakter tak terlihat dihapus, gambar maksimal 14 cm. Rinciannya di `CATATAN_SUNTING_v39.md`.
 - v38 membuat ulang seluruh grafik Bab 6 pada 600 dpi dengan sumbu diperbesar, *box plot* (tiga *seed*) atau *dot plot* (satu nilai per model) satu grafik per gambar sehingga Bab 6 punya 29 gambar, dan memperbaiki temuan audit format (Lampiran E di Daftar Isi, judul "(lanjutan)", baris sumber terikat, Daftar Istilah, penutup prakata, huruf Kode Program, angka di abstrak). Rinciannya di `CATATAN_SUNTING_v38.md`.
 - v37 mengikuti masukan dosen: *box plot* satu metrik per gambar untuk TEST, CPU berskala 0 sampai 100% kapasitas 16 CPU logis (nilai sekitar 1.300% per satu CPU logis tetap dijelaskan), baris sumber pada setiap tabel dan gambar hasil, dan Lampiran E jejak data (D29).
 - Angka tabel naskah diperiksa ulang terhadap data repo dengan `scripts/cek_angka_naskah.py`: 634 sel pada 23 tabel dan 31 angka turunan cocok ([ringkasan](../dokumentasi/2026-12-01/jejak-angka-naskah/RINGKASAN.md)). Jalankan ulang skrip ini setiap kali tabel naskah berubah.
@@ -29,11 +30,11 @@ Menyelesaikan naskah skripsi FILKOM UB "Implementasi *Knowledge Distillation* un
   - D28: untuk citra kamera OP3, jalur evaluasi utama adalah *predict path*; *validator path* sebagai pembanding (disetujui 27 November). TEST tetap *validator path*.
 - Yang masih terbuka:
   - Isian penulis: tanggal ujian, dua "Malang, [tanggal]", dan delapan `[DIISI PENULIS: ...]` di prakata. Penulis meminta ini dibiarkan dulu sampai ia memberi isiannya.
-  - Letak potongan tabel "(lanjutan)" disimpan di `pisah38.json` (sumber naskah; dipakai juga oleh v39). Bila Bab 5 atau Lampiran E berubah, periksa ulang letak potongan dari PDF Word.
-  - Berkas uji `Skripsi_KD_OP3_v38_uji1` sampai `uji7` dan `v39_uji1` sampai `uji7` di folder `kerja` hanya percobaan tata letak dan belum dihapus.
+  - Sejak v40 `pisah38.json` berisi `{}`: jangan menambah judul "(lanjutan)" atau menyebut kode T-nn di naskah lagi (D30). Bila Bab 5 atau Lampiran E berubah, periksa ulang letak potongan dari PDF Word.
+  - Berkas uji `Skripsi_KD_OP3_v38_uji1` sampai `uji7` `v39_uji1` sampai `uji7`, dan `v40_uji1` di folder `kerja` hanya percobaan tata letak dan belum dihapus.
   - Enam foto atau diagram Bab 4 dan 5 (dari skripsi Alvin) beresolusi 132 sampai 179 ppi; tidak ada sumber yang lebih besar, hanya bisa diganti dengan foto ulang.
   - Rujukan baru v37: Tukey (1977) untuk *box plot* dan dokumentasi API psutil (Rodola, n.d.) untuk satuan CPU. Penulis belum diberi tahu tautan unduhnya bila ingin menyimpan salinan di folder Paper.
-- Repositori: `main` sinkron dengan `origin/main` setelah commit v39 (2 Desember). Commit `2389609` menambah handoff ini dan grafik deck 30 November.
+- Repositori: `main` sinkron dengan `origin/main` setelah commit v40 (2 Desember). Commit `2389609` menambah handoff ini dan grafik deck 30 November.
 - Deck Canva progres versi singkat: 36 slide (per log 29 November). Tautannya privat dan tidak dicantumkan di sini.
 - Video dokumentasi keempat model (diam dan berjalan) ada di `dokumentasi/2026-11-25/` dan `dokumentasi/2026-11-26/`. Ini dokumentasi, bukan benchmark.
 
@@ -43,10 +44,11 @@ Naskah dan pembangunnya (laptop):
 
 | Lokasi | Isi |
 |---|---|
-| `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_v39.docx` dan `.pdf` | Naskah terbaru |
-| `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` | Catatan perubahan setiap versi (v1 sampai v39) |
+| `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_v40.docx` dan `.pdf` | Naskah terbaru |
+| `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` | Catatan perubahan setiap versi (v1 sampai v40) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\AUDIT_KATA_v34.md` | Daftar kalimat untuk audit kata (bagian "titik mengambang" tidak berlaku sejak v35) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\CEK_KBBI.md` | Hasil pengecekan KBBI VI Daring |
+| `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v40.zip` dan `sumber_naskah_v40_grafik.zip` | **Sumber pembangun naskah v40** (ekstrak keduanya ke satu folder; `v40_tambal.py` dipanggil sesudah `v39_tambal.py`) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v39.zip` dan `sumber_naskah_v39_grafik.zip` | **Sumber pembangun naskah v39** (ekstrak keduanya ke satu folder; `v39_tambal.py` dipanggil sesudah `v38_tambal.py`) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v38.zip` dan `sumber_naskah_v38_grafik.zip` | **Sumber pembangun naskah v38** (ekstrak keduanya ke satu folder; `v38_tambal.py` dipanggil sesudah `v37_tambal.py`) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v37.zip` | **Sumber pembangun naskah** (zip ini lengkap, termasuk `proposal.docx`, `template.docx`, dan semua gambar `fig/`): `bangun.py`, `v37_tambal.py`, `bangun_util37.py`, `cek37.json`, `lib_docx.py`, `konten_bab4_5.py`, `konten_bab6_7.py`, `abstrak_v2.py`, `refs_v15.py`, `lampiran_data.py`, `fig/`, `grafik/`, `proposal.docx`, `template.docx`, beserta cadangan versi lama |
@@ -60,7 +62,7 @@ Repositori (`E:\Kuliah\Thesis\Kode program\skripsi-knowlage-destilation\`):
 
 | Lokasi | Isi |
 |---|---|
-| `laporan/draf-7-bab/` | Salinan Markdown naskah v39 (data pribadi disamarkan) |
+| `laporan/draf-7-bab/` | Salinan Markdown naskah v40 (data pribadi disamarkan) |
 | `scripts/cek_angka_naskah.py`, `dokumentasi/2026-12-01/jejak-angka-naskah/` | Pemeriksa angka tabel naskah terhadap data repo dan hasilnya |
 | `scripts/build_grafik_naskah_v39.py`, `dokumentasi/2026-12-02/grafik-naskah-v39/` | Grafik Bab 6 naskah v39 (yang dipakai naskah terbaru) |
 | `scripts/build_grafik_naskah_v38.py`, `dokumentasi/2026-12-02/grafik-naskah-v38/` | Seluruh grafik Bab 6 naskah v38 (600 dpi, sumbu diperbesar) |
@@ -98,6 +100,7 @@ Ringkasan v23 sampai v36 (rincian di `CATATAN_SUNTING_vNN.md` dan log 25 Novembe
 | v33 | Sisa kata "penerbitan" disamakan menjadi "melakukan *publish*" |
 | v34 | Kata janggal diganti (pengaturan pelatihan, *trade-off*, *hash* SHA-256, bobot *anchor point*, fungsi objektif, *soft target*, *field of view*, melalui, dibandingkan dengan, digunakan pada OP3); sepertiga "memakai/dipakai" menjadi "menggunakan/digunakan" |
 | v35 | "Titik mengambang" menjadi *floating point* |
+| v40 | Lampiran E dan kode T-nn dihapus dari naskah, tanpa "(lanjutan)", saran KD hibrida dengan QAT (D30); 127 halaman |
 | v39 | Audit cetak: tata letak gambar dan baris sumber, Tabel 6.19, label "KD hibrida penuh", CPU dan RSS dipisah (30 gambar Bab 6), karakter tak terlihat dihapus, gambar maksimal 14 cm; 132 halaman |
 | v38 | Grafik Bab 6 600 dpi dengan sumbu diperbesar, *box plot* atau *dot plot* satu grafik per gambar (29 gambar Bab 6); perbaikan audit format dan kebahasaan; 134 halaman |
 | v37 | Atas masukan dosen: lima *box plot* satu metrik per gambar (Gambar 6.4, 6.5, 6.11 sampai 6.13) menggantikan dua grafik batang TEST, sehingga nomor gambar Bab 6 sesudahnya bergeser; CPU skala 0 sampai 100% kapasitas 16 CPU logis pada Subbab 3.3.5, 6.5, 7.1, Tabel 6.20, 6.21, C.1, Gambar 6.23, 6.24; baris sumber pada 48 tabel dan gambar; Lampiran E jejak data; rujukan Tukey (1977) dan psutil (69 entri) |
@@ -126,7 +129,7 @@ Di luar naskah:
 
 ## 6. Next step
 
-1. Saat penulis mengirim isian (tanggal ujian, dua tanggal tanda tangan, delapan isian prakata), masukkan sebagai v40, pastikan tidak ada penanda `[...]` tersisa, ekspor PDF, dan perbarui repositori **tanpa** menyalin nama ke Markdown publik.
+1. Saat penulis mengirim isian (tanggal ujian, dua tanggal tanda tangan, delapan isian prakata), masukkan sebagai v41, pastikan tidak ada penanda `[...]` tersisa, ekspor PDF, dan perbarui repositori **tanpa** menyalin nama ke Markdown publik.
 2. Tunggu jawaban penulis soal huruf baris judul lima tabel Kode Program. Bila disetujui, samakan hurufnya dengan tabel lain; isi kode tetap *monospace*.
 3. Sarankan penulis menyalin log *runtime* mentah lengkap (`runs/op3_pytorch/20261102_eq_*.csv` dan sejenisnya) serta prediksi, citra, dan label Set Kamera 1 dan 2 dari komputer robot ke laptop atau *flashdisk* sebelum sidang. Data ini tidak ada di laptop maupun di git; *hash*-nya tercatat di T36 dan manifest T43.
 4. Simpan salinan kedua bobot *teacher* di drive pribadi.

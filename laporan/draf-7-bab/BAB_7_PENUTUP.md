@@ -1,6 +1,6 @@
 # BAB 7 PENUTUP
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v39 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v40 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 7.1 Kesimpulan
 
@@ -27,3 +27,5 @@ Saran untuk penelitian berikutnya adalah sebagai berikut.
 4.  Menambahkan data pelatihan dari kamera OP3, terutama gawang parsial dan *frame* tanpa objek, untuk menekan *false detection*.
 
 5.  Mengukur kinerja pelacakan dengan label identitas acuan dan metrik seperti MOTA atau IDF1 pada beberapa objek bergerak bila sistem akan dipakai untuk perilaku yang bergantung pada ID objek.
+
+6.  Menggabungkan KD hibrida dengan kuantisasi, misalnya *quantization-aware training* (QAT), yang menyimulasikan pembulatan bobot dan aktivasi ke bilangan bulat 8 bit selama pelatihan (Jacob, et al., 2018; Nagel, et al., 2021). *Student* hasil KD hibrida dapat dijadikan titik awal QAT, lalu model INT8 yang dihasilkan diuji pada OP3 dengan prosedur yang sama untuk melihat apakah latensi dan penggunaan CPU turun lebih jauh tanpa kehilangan akurasi yang telah dicapai.
