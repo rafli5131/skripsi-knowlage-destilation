@@ -1,6 +1,6 @@
 # BAB 3 METODOLOGI PENELITIAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v38 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v39 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 3.1 Tipe Penelitian
 
@@ -121,7 +121,7 @@ Implementasi pada robot dilakukan dengan menjalankan model sebagai berkas .pt Py
 
 Pengujian terdiri atas pengujian fungsional, pengujian akurasi, dan pengujian *runtime*. Pengujian fungsional memakai metode pengujian kotak hitam (*black-box testing*), yaitu pengujian berdasarkan spesifikasi kebutuhan tanpa memeriksa struktur internal program (Khan dan Khan, 2012; Nidhra dan Dondeti, 2012). Setiap kebutuhan fungsional diberi skenario yang memuat prasyarat, masukan, langkah, dan keluaran yang diharapkan, dan skenario dinyatakan berhasil bila keluaran aktual sesuai dengan keluaran yang diharapkan. Penilaian dilakukan secara retrospektif dari log, *metadata*, dan tangkapan *preview* 24 *run* pengujian *runtime*.
 
-Pengujian akurasi dilakukan pada TEST dan pada citra kamera OP3. Pada TEST, ketiga *seed* setiap varian *student* diuji bersama *teacher*. Metrik utamanya adalah mAP50‑95, dengan mAP50, *precision*, *recall*, dan F1 sebagai metrik pendukung, baik secara keseluruhan maupun per kelas (Subbab 2.2.7). mAP dihitung dari seluruh prediksi dengan *confidence* lebih besar daripada 0,001, sedangkan *precision*, *recall*, dan F1 dihitung pada ambang *confidence* 0,25 dan IoU 0,50, dengan NMS IoU 0,7. Ambang 0,25 ditetapkan sama untuk semua model sebelum evaluasi TEST. F1 keseluruhan dihitung sebagai rata-rata harmonik dari *precision* dan *recall* rata-rata kelas, sedangkan rata-rata F1 per kelas dilaporkan sebagai pelengkap.
+Pengujian akurasi dilakukan pada TEST dan pada citra kamera OP3. Pada TEST, ketiga *seed* setiap varian *student* diuji bersama *teacher*. Metrik utamanya adalah mAP50-95, dengan mAP50, *precision*, *recall*, dan F1 sebagai metrik pendukung, baik secara keseluruhan maupun per kelas (Subbab 2.2.7). mAP dihitung dari seluruh prediksi dengan *confidence* lebih besar daripada 0,001, sedangkan *precision*, *recall*, dan F1 dihitung pada ambang *confidence* 0,25 dan IoU 0,50, dengan NMS IoU 0,7. Ambang 0,25 ditetapkan sama untuk semua model sebelum evaluasi TEST. F1 keseluruhan dihitung sebagai rata-rata harmonik dari *precision* dan *recall* rata-rata kelas, sedangkan rata-rata F1 per kelas dilaporkan sebagai pelengkap.
 
 Pengujian *runtime* dan pengujian akurasi pada citra kamera OP3 dilakukan pada dua kondisi robot. Pada kondisi diam, seluruh *servo* menyala tanpa *gait*. Pada kondisi berjalan, robot menjalankan *gait* di tempat dengan badan ditopang tatakan robot untuk mengurangi beban *servo*, sehingga robot tidak berpindah tempat; perintah mulai dan berhenti *gait* dikirim oleh skrip pengujian ke modul jalan op3_manager. Pada kedua kondisi, *servo* kepala menyala tetapi tidak menerima perintah posisi agar arah kamera tetap.
 
@@ -145,7 +145,7 @@ Hasil pengujian dianalisis dengan memetakan setiap rumusan masalah ke pengujian 
 
 | **Rumusan masalah** | **Pengujian**                                                             | **Metrik**                        | **Model yang dibandingkan**                                                   |
 |---------------------|---------------------------------------------------------------------------|-----------------------------------|-------------------------------------------------------------------------------|
-| Nomor 1             | Akurasi berdasarkan mAP pada TEST dan citra kamera OP3 (Subbab 6.2)       | mAP50 dan mAP50‑95                | KD hibrida, *supervised*, dan *teacher*; KD murni sebagai pembanding tambahan |
+| Nomor 1             | Akurasi berdasarkan mAP pada TEST dan citra kamera OP3 (Subbab 6.2)       | mAP50 dan mAP50-95                | KD hibrida, *supervised*, dan *teacher*; KD murni sebagai pembanding tambahan |
 | Nomor 2             | *Precision*, *recall*, dan F1 pada TEST dan citra kamera OP3 (Subbab 6.3) | *Precision*, *recall*, dan F1     | KD hibrida, *supervised*, dan *teacher*; KD murni sebagai pembanding tambahan |
 | Nomor 3             | Latensi dan FPS pada *runtime live* (Subbab 6.4)                          | Rata-rata latensi dan FPS efektif | KD hibrida, *supervised*, dan *teacher*; KD murni sebagai pembanding tambahan |
 | Nomor 4             | Penggunaan CPU dan RAM pada *runtime live* (Subbab 6.5)                   | Penggunaan CPU dan RSS            | KD hibrida, *supervised*, dan *teacher*; KD murni sebagai pembanding tambahan |

@@ -1,6 +1,6 @@
 # LAMPIRAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v38 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v39 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## LAMPIRAN A KONFIGURASI PELATIHAN
 
@@ -456,37 +456,180 @@ Tabel E.1 memetakan setiap tabel dan gambar hasil ke berkas sumber dan cara memp
 
 **Tabel E.1** Jejak sumber tabel dan gambar hasil pengujian
 
-| **Tabel atau gambar** | **Berkas di repositori**                                                             | **Cara memperoleh angka**                                                                                                                                                                    |
-|-----------------------|--------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Tabel 6.1             | bukti\_​kebutuhan/​kasus\_​uji\_​kf\_​knf.csv; bukti\_​kebutuhan/​log/​run\_​live\_​24/​        | Status kasus uji dari pencocokan log dengan kriteria lulus. Jumlah 17.090 *frame* adalah jumlah kolom frames T36, dan 9,69 FPS adalah nilai fps terendah T36.                                |
-| Gambar 6.2            | bukti\_​kebutuhan/​KF-03\_​id\_​pelacakan/​bukti\_​id\_​bola\_​per\_​frame.csv                | Pusat kotak bola ber-ID 2 pada 382 *frame* sesi pelacakan; warna menunjukkan urutan *frame*.                                                                                                 |
-| Tabel 6.2             | analisis\_​performa/​tabel/​T04\_​ablasi\_​kd\_​val.csv; T28\_​selisih\_​kd\_​hybrid\_​val.csv | Baris *seed* 42. *Precision*, *recall*, dan F1 pada *confidence* 0,25 (kolom val_precision_conf025, val_recall_conf025, dan val_F1_conf025). *Supervised* dari kolom supervised_student T28. |
-| Gambar 6.3            | runs/​\<nama run\>/​results.csv (sembilan *run*)                                       | Kolom metrics/mAP50(B) dan metrics/mAP50-95(B); F1 = 2PR/(P + R) per *epoch*. Garis adalah rata-rata tiga *seed*, pita adalah nilai terendah sampai tertinggi.                               |
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 45%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Tabel atau gambar</strong></th>
+<th><strong>Berkas di repositori</strong></th>
+<th><strong>Cara memperoleh angka</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tabel 6.1</td>
+<td>bukti_kebutuhan/kasus_uji_kf_knf.csv;<br />
+bukti_kebutuhan/log/run_live_24/</td>
+<td>Status kasus uji dari pencocokan log dengan kriteria lulus. Jumlah 17.090 <em>frame</em> adalah jumlah kolom frames T36, dan 9,69 FPS adalah nilai fps terendah T36.</td>
+</tr>
+<tr class="even">
+<td>Gambar 6.2</td>
+<td>bukti_kebutuhan/KF-03_id_pelacakan/<br />
+bukti_id_bola_per_frame.csv</td>
+<td>Pusat kotak bola ber-ID 2 pada 382 <em>frame</em> sesi pelacakan; warna menunjukkan urutan <em>frame</em>.</td>
+</tr>
+<tr class="odd">
+<td>Tabel 6.2</td>
+<td>analisis_performa/tabel/<br />
+T04_ablasi_kd_val.csv; T28_selisih_kd_hybrid_val.csv</td>
+<td>Baris <em>seed</em> 42. <em>Precision</em>, <em>recall</em>, dan F1 pada <em>confidence</em> 0,25 (kolom val_precision_conf025, val_recall_conf025, dan val_F1_conf025). <em>Supervised</em> dari kolom supervised_student T28.</td>
+</tr>
+<tr class="even">
+<td>Gambar 6.3</td>
+<td>runs/&lt;nama run&gt;/results.csv (sembilan <em>run</em>)</td>
+<td>Kolom metrics/mAP50(B) dan metrics/mAP50-95(B); F1 = 2PR/(P + R) per <em>epoch</em>. Garis adalah rata-rata tiga <em>seed</em>, pita adalah nilai terendah sampai tertinggi.</td>
+</tr>
+</tbody>
+</table>
 
 **Tabel E.1** (lanjutan)
 
-| **Tabel atau gambar**                                                   | **Berkas di repositori**                                                                                                                                                                          | **Cara memperoleh angka**                                                                                                                                                                                                                                                                        |
-|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Tabel 6.3, 6.10, dan D.1; Gambar 6.4, 6.5, dan 6.14 sampai 6.16         | analisis\_​performa/​lab\_​server/​verifikasi\_​jalur\_​test\_​20261113/​ringkasan\_​per\_​kelompok.csv dan ringkasan\_​per\_​model.csv; verifikasi\_​jalur\_​test\_​20261116\_​teacher/​ringkasan\_​per\_​model.csv | Kolom berawalan resmi\_ (*validator path*). *Student* = rata-rata ± simpangan baku sampel tiga *seed*; *teacher* satu *checkpoint*. Nilainya sama dengan T05.                                                                                                                                    |
-| Tabel 6.4 dan 6.11; Gambar 6.6 dan 6.17                                 | analisis\_​performa/​tabel/​T30\_​kd\_​hybrid\_​test\_​berpasangan.csv                                                                                                                                   | Kolom delta_hybrid_minus_supervised per *seed* (scope overall); rata-rata ± SD dari baris mean_sd_n3.                                                                                                                                                                                            |
-| Tabel 6.5 dan 6.12; Gambar 6.7 sampai 6.9                               | analisis\_​performa/​tabel/​T31\_​kd\_​hybrid\_​test\_​per\_​kelas.csv; T06\_​akurasi\_​per\_​kelas.csv                                                                                                      | KD hibrida dan *supervised* per *seed* dari T31; *teacher* dan KD murni dari T06.                                                                                                                                                                                                                |
-| Tabel 6.6 dan 6.13                                                      | Ringkasan verifikasi jalur TEST seperti pada Tabel 6.3                                                                                                                                            | Kolom berawalan resmi\_ dibandingkan dengan kolom berawalan predict\_; F1 ambang *runtime* dari kolom robot_F1. Selisih = nilai *predict path* dikurangi nilai *validator path* yang ditampilkan empat desimal.                                                                                  |
-| Tabel 6.7, 6.9, 6.14, dan 6.15; Gambar 6.10, 6.11, 6.13, 6.19, dan 6.20 | analisis\_​performa/​tabel/​T44\_​jalur\_​tunggal\_​op3\_​t38\_​t43.csv; T38\_​akurasi\_​op3\_​empat\_​model\_​260.csv                                                                                         | Set Kamera 1 = dataset t38_primary, Set Kamera 2 = t43_combined. *Validator path* = baris historical_valAP_predictPR, *predict path* = predict_protocol, ambang *runtime* = predict_runtime. F1 = kolom F1_D11, yaitu 2PR/(P + R) dari *precision* dan *recall* rata-rata kelas.                 |
-| Tabel 6.8 dan 6.16; Gambar 6.12 dan 6.23                                | analisis\_​performa/​tabel/​T43\_​sensitivitas\_​label\_​52.csv                                                                                                                                         | Baris class macro, kolom mAP50_95 dan F1. Tiga nilai label_set berurutan adalah label penulis, label peninjau kedua, dan konvensi alternatif.                                                                                                                                                    |
-| Gambar 6.18                                                             | analisis\_​performa/​tabel/​T11\_​sapuan\_​confidence.csv                                                                                                                                              | *Precision*, *recall*, dan F1 VAL pada setiap ambang *confidence*.                                                                                                                                                                                                                               |
-| Gambar 6.21                                                             | dokumentasi/​model/​gabungan/​confusion\_​matrix\_​empat\_​model\_​jumlah.csv                                                                                                                            | Jumlah kotak per sel. Diagonal sama dengan TP T38, dan kolom terlewat ditambah salah kelas sama dengan FN T38.                                                                                                                                                                                   |
-| Gambar 6.22                                                             | analisis\_​performa/​tabel/​T43\_​akurasi\_​op3\_​empat\_​model\_​260.csv                                                                                                                                 | Split combined: TP, FN, dan FP setiap kelas.                                                                                                                                                                                                                                                     |
-| Tabel 6.17, 6.18, dan C.1; Gambar 6.24 dan 6.25                         | analisis\_​performa/​tabel/​T36\_​runtime\_​live\_​setara\_​per\_​run.csv; bukti\_​kebutuhan/​log/​run\_​live\_​24/​\<run\>/​jendela\_​runtime.csv                                                                | Per *run*: rata-rata, median, dan P95 kolom end_to_end_ms pada *frame* setelah *warm-up*; FPS efektif = (n − 1) dibagi selang capture_stamp_ns *frame* pertama dan terakhir. Tabel ringkas = rata-rata ± simpangan baku sampel tiga *repetition*. Gambar 6.25 merata-ratakan per selang 2 detik. |
-| Tabel 6.19; Gambar 6.26                                                 | analisis\_​performa/​tabel/​T45\_​rincian\_​latensi\_​dan\_​cpu\_​op3.csv                                                                                                                                 | Baris stage_model_condition_pooled, kolom mean_ms. Sisa = keseluruhan dikurangi prapemrosesan, inferensi, dan pascapemrosesan.                                                                                                                                                                   |
-| Tabel 6.20; Gambar 6.27                                                 | T36; T37; log run\_​live\_​24; dokumentasi/​2026-12-01/​grafik-naskah-v37/​cpu\_​ringkasan\_​16\_​cpu\_​logis.csv                                                                                          | CPU per *run* = rata-rata process_cpu_percent (persen satu CPU logis); kapasitas = nilai tersebut dibagi 16. RSS = rata-rata process_rss_bytes dibagi 2²⁰ (1.048.576).                                                                                                                           |
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 45%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Tabel atau gambar</strong></th>
+<th><strong>Berkas di repositori</strong></th>
+<th><strong>Cara memperoleh angka</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tabel 6.3, 6.10, dan D.1; Gambar 6.4, 6.5, dan 6.14 sampai 6.16</td>
+<td>analisis_performa/lab_server/<br />
+verifikasi_jalur_test_20261113/<br />
+ringkasan_per_kelompok.csv dan ringkasan_per_model.csv;<br />
+verifikasi_jalur_test_20261116_teacher/<br />
+ringkasan_per_model.csv</td>
+<td>Kolom berawalan resmi_ (<em>validator path</em>). <em>Student</em> = rata-rata ± simpangan baku sampel tiga <em>seed</em>; <em>teacher</em> satu <em>checkpoint</em>. Nilainya sama dengan T05.</td>
+</tr>
+<tr class="even">
+<td>Tabel 6.4 dan 6.11; Gambar 6.6 dan 6.17</td>
+<td>analisis_performa/tabel/<br />
+T30_kd_hybrid_test_berpasangan.csv</td>
+<td>Kolom delta_hybrid_minus_supervised per <em>seed</em> (scope overall); rata-rata ± SD dari baris mean_sd_n3.</td>
+</tr>
+<tr class="odd">
+<td>Tabel 6.5 dan 6.12; Gambar 6.7 sampai 6.9</td>
+<td>analisis_performa/tabel/<br />
+T31_kd_hybrid_test_per_kelas.csv; T06_akurasi_per_kelas.csv</td>
+<td>KD hibrida dan <em>supervised</em> per <em>seed</em> dari T31; <em>teacher</em> dan KD murni dari T06.</td>
+</tr>
+<tr class="even">
+<td>Tabel 6.6 dan 6.13</td>
+<td>Ringkasan verifikasi jalur TEST seperti pada Tabel 6.3</td>
+<td>Kolom berawalan resmi_ dibandingkan dengan kolom berawalan predict_; F1 ambang <em>runtime</em> dari kolom robot_F1. Selisih = nilai <em>predict path</em> dikurangi nilai <em>validator path</em> yang ditampilkan empat desimal.</td>
+</tr>
+<tr class="odd">
+<td>Tabel 6.7, 6.9, 6.14, dan 6.15; Gambar 6.10, 6.11, 6.13, 6.19, dan 6.20</td>
+<td>analisis_performa/tabel/<br />
+T44_jalur_tunggal_op3_t38_t43.csv; T38_akurasi_op3_empat_model_260.csv</td>
+<td>Set Kamera 1 = dataset t38_primary, Set Kamera 2 = t43_combined. <em>Validator path</em> = baris historical_valAP_predictPR, <em>predict path</em> = predict_protocol, ambang <em>runtime</em> = predict_runtime. F1 = kolom F1_D11, yaitu 2PR/(P + R) dari <em>precision</em> dan <em>recall</em> rata-rata kelas.</td>
+</tr>
+<tr class="even">
+<td>Tabel 6.8 dan 6.16; Gambar 6.12 dan 6.23</td>
+<td>analisis_performa/tabel/<br />
+T43_sensitivitas_label_52.csv</td>
+<td>Baris class macro, kolom mAP50_95 dan F1. Tiga nilai label_set berurutan adalah label penulis, label peninjau kedua, dan konvensi alternatif.</td>
+</tr>
+<tr class="odd">
+<td>Gambar 6.18</td>
+<td>analisis_performa/tabel/<br />
+T11_sapuan_confidence.csv</td>
+<td><em>Precision</em>, <em>recall</em>, dan F1 VAL pada setiap ambang <em>confidence</em>.</td>
+</tr>
+<tr class="even">
+<td>Gambar 6.21</td>
+<td>dokumentasi/model/gabungan/<br />
+confusion_matrix_empat_model_jumlah.csv</td>
+<td>Jumlah kotak per sel. Diagonal sama dengan TP T38, dan kolom terlewat ditambah salah kelas sama dengan FN T38.</td>
+</tr>
+<tr class="odd">
+<td>Gambar 6.22</td>
+<td>analisis_performa/tabel/<br />
+T43_akurasi_op3_empat_model_260.csv</td>
+<td>Split combined: TP, FN, dan FP setiap kelas.</td>
+</tr>
+<tr class="even">
+<td>Tabel 6.17, 6.18, dan C.1; Gambar 6.24 dan 6.25</td>
+<td>analisis_performa/tabel/<br />
+T36_runtime_live_setara_per_run.csv;<br />
+bukti_kebutuhan/log/run_live_24/&lt;run&gt;/<br />
+jendela_runtime.csv</td>
+<td>Per <em>run</em>: rata-rata, median, dan P95 kolom end_to_end_ms pada <em>frame</em> setelah <em>warm-up</em>; FPS efektif = (n − 1) dibagi selang capture_stamp_ns <em>frame</em> pertama dan terakhir. Tabel ringkas = rata-rata ± simpangan baku sampel tiga <em>repetition</em>. Gambar 6.25 merata-ratakan per selang 2 detik.</td>
+</tr>
+<tr class="odd">
+<td>Tabel 6.19; Gambar 6.26</td>
+<td>analisis_performa/tabel/<br />
+T45_rincian_latensi_dan_cpu_op3.csv</td>
+<td>Baris stage_model_condition_pooled, kolom mean_ms. Sisa = keseluruhan dikurangi prapemrosesan, inferensi, dan pascapemrosesan.</td>
+</tr>
+</tbody>
+</table>
 
 **Tabel E.1** (lanjutan)
 
-| **Tabel atau gambar**   | **Berkas di repositori**                                          | **Cara memperoleh angka**                                                                                                                                                                                                    |
-|-------------------------|-------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Tabel 6.21; Gambar 6.28 | analisis\_​performa/​tabel/​T45\_​rincian\_​latensi\_​dan\_​cpu\_​op3.csv | Baris offline_replay: cpu_percent_16_cores, cpu_percent_one_core, dan feed_fps.                                                                                                                                              |
-| Tabel 6.22; Gambar 6.29 | analisis\_​performa/​tabel/​T42\_​ablasi\_​teacher\_​yolo11s\_​val.csv   | Kolom teacher_map50_95; student_map50_95 sebagai rata-rata ± SD tiga *seed*.                                                                                                                                                 |
-| Gambar 6.2 sampai 6.29  | scripts/​build\_​grafik\_​naskah\_​v38.py                             | Grafik dibuat ulang pada 600 dpi dari berkas di atas; nilai yang juga ada di tabel dicocokkan terlebih dahulu, dan *hash* masukan serta keluaran dicatat pada dokumentasi/2026-12-02/grafik-naskah-v38/manifest_sha256.json. |
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 45%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Tabel atau gambar</strong></th>
+<th><strong>Berkas di repositori</strong></th>
+<th><strong>Cara memperoleh angka</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tabel 6.20; Gambar 6.27 dan 6.28</td>
+<td>T36; T37; log run_live_24;<br />
+dokumentasi/2026-12-01/grafik-naskah-v37/<br />
+cpu_ringkasan_16_cpu_logis.csv</td>
+<td>CPU per <em>run</em> = rata-rata process_cpu_percent (persen satu CPU logis); kapasitas = nilai tersebut dibagi 16. RSS = rata-rata process_rss_bytes dibagi 2<sup>20</sup> (1.048.576).</td>
+</tr>
+<tr class="even">
+<td>Tabel 6.21; Gambar 6.29</td>
+<td>analisis_performa/tabel/<br />
+T45_rincian_latensi_dan_cpu_op3.csv</td>
+<td>Baris offline_replay: cpu_percent_16_cores, cpu_percent_one_core, dan feed_fps.</td>
+</tr>
+<tr class="odd">
+<td>Tabel 6.22; Gambar 6.30</td>
+<td>analisis_performa/tabel/<br />
+T42_ablasi_teacher_yolo11s_val.csv</td>
+<td>Kolom teacher_map50_95; student_map50_95 sebagai rata-rata ± SD tiga <em>seed</em>.</td>
+</tr>
+<tr class="even">
+<td>Gambar 6.2 sampai 6.30</td>
+<td>scripts/build_grafik_naskah_v39.py</td>
+<td>Grafik dibuat ulang pada 600 dpi dari berkas yang tercantum pada baris lain Tabel E.1; nilai yang juga ada di tabel dicocokkan terlebih dahulu, dan <em>hash</em> masukan serta keluaran dicatat pada<br />
+dokumentasi/2026-12-02/<br />
+grafik-naskah-v39/<br />
+manifest_sha256.json.</td>
+</tr>
+</tbody>
+</table>
 
 **Tabel E.2** Perhitungan angka turunan pada teks
 

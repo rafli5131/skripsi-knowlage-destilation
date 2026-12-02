@@ -1,6 +1,6 @@
 # BAB 6 PENGUJIAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v38 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v39 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menyajikan pengujian dengan urutan mengikuti rumusan masalah. Subbab 6.1 memuat pengujian fungsional yang memastikan sistem berjalan sesuai kebutuhan sebelum hasil lainnya dianalisis. Subbab 6.2 sampai Subbab 6.5 menjawab rumusan masalah nomor 1 sampai 4 secara berurutan, yaitu akurasi berdasarkan mAP, *precision*, *recall*, dan *F1-score*, latensi dan FPS, serta penggunaan CPU dan RAM. Subbab 6.6 memuat pengujian tambahan, dan Subbab 6.7 mengevaluasi hasil terhadap setiap rumusan masalah. Setiap pengujian diuraikan dalam empat bagian, yaitu tujuan, prosedur, hasil, dan analisis hasil pengujian.
 
@@ -551,7 +551,7 @@ Langkah pengujian adalah sebagai berikut.
 
 ### 6.5.3 Hasil Pengujian
 
-Penggunaan CPU dan RSS disajikan pada Tabel 6.20 dan Gambar 6.27, dan nilai setiap *run* disajikan pada Tabel C.1. CPU proses semua model berada di sekitar 81 sampai 84% kapasitas 16 CPU logis komputer *onboard*. Bila dihitung per satu CPU logis, nilai yang sama sekitar 1.300%. Setiap CPU logis bernilai 100% ketika bekerja penuh, sehingga batas atas untuk 16 CPU logis adalah 16 × 100% = 1.600%, dan 1.300% berarti beban proses setara dengan 13 CPU logis yang bekerja penuh. Konversi ke skala kapasitas adalah nilai per satu CPU logis dibagi 16, misalnya 1.300% ÷ 16 = 81,25% dan CPU *teacher* saat diam 1.338,90% ÷ 16 = 83,68%. Dibandingkan dengan KD hibrida, CPU proses *teacher* lebih tinggi sekitar 1,9 sampai 2,1 poin persentase kapasitas, atau 30 sampai 33 poin persentase satu CPU logis, dan RSS-nya lebih besar sekitar 12 sampai 16 MiB.
+Penggunaan CPU dan RSS disajikan pada Tabel 6.20 serta Gambar 6.27 dan Gambar 6.28, dan nilai setiap *run* disajikan pada Tabel C.1. CPU proses semua model berada di sekitar 81 sampai 84% kapasitas 16 CPU logis komputer *onboard*. Bila dihitung per satu CPU logis, nilai yang sama sekitar 1.300%. Setiap CPU logis bernilai 100% ketika bekerja penuh, sehingga batas atas untuk 16 CPU logis adalah 16 × 100% = 1.600%, dan 1.300% berarti beban proses setara dengan 13 CPU logis yang bekerja penuh. Konversi ke skala kapasitas adalah nilai per satu CPU logis dibagi 16, misalnya 1.300% ÷ 16 = 81,25% dan CPU *teacher* saat diam 1.338,90% ÷ 16 = 83,68%. Dibandingkan dengan KD hibrida, CPU proses *teacher* lebih tinggi sekitar 1,9 sampai 2,1 poin persentase kapasitas, atau 30 sampai 33 poin persentase satu CPU logis, dan RSS-nya lebih besar sekitar 12 sampai 16 MiB.
 
 **Tabel 6.20** Penggunaan CPU proses dan RSS pada OP3
 
@@ -636,11 +636,15 @@ Penggunaan CPU dan RSS disajikan pada Tabel 6.20 dan Gambar 6.27, dan nilai seti
 
 Sumber: hasil pengujian, diolah dari T36 dan log per *frame* 24 *run*; konversi pada cpu_ringkasan_16_cpu_logis.csv (rincian pada Tabel E.1)
 
-**Gambar 6.27** Penggunaan CPU proses dalam persen kapasitas 16 CPU logis dan RSS per model dan kondisi dari tiga *repetition*
+**Gambar 6.27** Penggunaan CPU proses dalam persen kapasitas 16 CPU logis per model dan kondisi dari tiga *repetition*
 
 Sumber: hasil pengujian, diolah dari T36 dan log per *frame* 24 *run* (rincian pada Tabel E.1)
 
-*Node* mencatat 4 *thread* operasi dan 2 *thread* antaroperasi PyTorch, tetapi penggunaan CPU proses setara dengan sekitar 13 CPU logis. Hasil *replay* untuk menelusuri selisih ini disajikan pada Tabel 6.21 dan Gambar 6.28.
+**Gambar 6.28** RSS proses per model dan kondisi dari tiga *repetition*
+
+Sumber: hasil pengujian, diolah dari T36 dan log per *frame* 24 *run* (rincian pada Tabel E.1)
+
+*Node* mencatat 4 *thread* operasi dan 2 *thread* antaroperasi PyTorch, tetapi penggunaan CPU proses setara dengan sekitar 13 CPU logis. Hasil *replay* untuk menelusuri selisih ini disajikan pada Tabel 6.21 dan Gambar 6.29.
 
 **Tabel 6.21** Penggunaan CPU proses pada *replay offline* per varian
 
@@ -656,7 +660,7 @@ Keterangan: CPU dalam persen kapasitas 16 CPU logis; angka dalam kurung adalah n
 
 Sumber: hasil pengujian, diolah dari T45 (rincian pada Tabel E.1)
 
-**Gambar 6.28** Penggunaan CPU proses dalam persen kapasitas 16 CPU logis dan laju *replay offline* per varian
+**Gambar 6.29** Penggunaan CPU proses dalam persen kapasitas 16 CPU logis dan laju *replay offline* per varian
 
 Sumber: hasil pengujian, diolah dari T45 (rincian pada Tabel E.1)
 
@@ -684,7 +688,7 @@ Langkah pengujian adalah sebagai berikut.
 
 ### 6.6.3 Hasil Pengujian
 
-Hasil ablasi ukuran *teacher* disajikan pada Tabel 6.22, dan nilai setiap *seed* disajikan pada Gambar 6.29. *Teacher* YOLO11s lebih akurat daripada YOLO11n, tetapi *student* yang dilatih dari YOLO11s tidak lebih baik. Pada ketiga *seed*, *student* dari YOLO11s lebih rendah 0,0002 sampai 0,0014 daripada *student* dari YOLO11n dengan *seed* yang sama.
+Hasil ablasi ukuran *teacher* disajikan pada Tabel 6.22, dan nilai setiap *seed* disajikan pada Gambar 6.30. *Teacher* YOLO11s lebih akurat daripada YOLO11n, tetapi *student* yang dilatih dari YOLO11s tidak lebih baik. Pada ketiga *seed*, *student* dari YOLO11s lebih rendah 0,0002 sampai 0,0014 daripada *student* dari YOLO11n dengan *seed* yang sama.
 
 **Tabel 6.22** Ablasi ukuran *teacher* pada VAL
 
@@ -695,7 +699,7 @@ Hasil ablasi ukuran *teacher* disajikan pada Tabel 6.22, dan nilai setiap *seed*
 
 Sumber: hasil pengujian, diolah dari T42 (rincian pada Tabel E.1)
 
-**Gambar 6.29** mAP50-95 VAL *student* KD hibrida penuh per *seed* menurut ukuran *teacher*; garis titik-titik menunjukkan rata-rata
+**Gambar 6.30** mAP50-95 VAL *student* KD hibrida penuh per *seed* menurut ukuran *teacher*; garis titik-titik menunjukkan rata-rata
 
 Sumber: hasil pengujian, diolah dari T42 (rincian pada Tabel E.1)
 
