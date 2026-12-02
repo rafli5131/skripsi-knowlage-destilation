@@ -1,6 +1,6 @@
 # BAB 2 LANDASAN KEPUSTAKAAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v41 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v42 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 2.1 Kajian Pustaka
 
@@ -64,8 +64,6 @@ ROBOTIS OP3 adalah robot humanoid berukuran kecil buatan ROBOTIS dan merupakan p
 Spesifikasi produsen OP3 mencakup tinggi sekitar 510 mm, bobot sekitar 3,5 kg, dan 20 derajat kebebasan (*degree of freedom*, DOF) dengan aktuator XM430-W350-R. Pengendali utamanya adalah Intel NUC dengan prosesor Intel Core i3 *dual core* dan RAM 8 GB, *sub-controller*-nya OpenCR, kameranya Logitech C920, dan sensornya meliputi giroskop, akselerometer, serta magnetometer tiga sumbu (ROBOTIS, n.d.a). Versi OP3 tahun 2025 dikembangkan untuk ROS 2 (ROBOTIS, n.d.a). Unit yang digunakan dalam penelitian ini menggunakan komputer *onboard* yang berbeda dari spesifikasi tersebut, seperti dijelaskan pada Subbab 1.5. Gambar 2.1 memperlihatkan robot OP3.
 
 **Gambar 2.1** Robot humanoid ROBOTIS OP3
-
-Sumber: dokumentasi penulis
 
 ### 2.2.2 Deteksi Objek dan YOLO11
 
@@ -229,7 +227,7 @@ Keterangan:
 >
 > $L_{\text{det}}$ : *loss* deteksi berlabel bawaan Ultralytics, yang membandingkan prediksi dengan label himpunan data melalui *loss* kotak, *loss* kelas, dan DFL (Lampiran A)
 
-Penerapan ketiga suku distilasi tersebut dan *loss* berlabel pada penelitian ini digambarkan dalam diagram blok pada Gambar 5.8 di Subbab 5.1.2.2.
+Penerapan ketiga suku distilasi tersebut dan *loss* berlabel pada penelitian ini digambarkan dalam diagram blok pada Gambar 5.10 di Subbab 5.1.2.2.
 
 ### 2.2.5 Robot Operating System 2
 

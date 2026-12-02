@@ -1,6 +1,6 @@
 # BAB 4 REKAYASA KEBUTUHAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v41 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v42 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjabarkan kebutuhan sistem deteksi objek pada ROBOTIS OP3 yang menjadi acuan perancangan pada Bab 5 dan pengujian pada Bab 6. Kebutuhan disusun dari rumusan masalah, keterbatasan komputer *onboard* OP3, dan antarmuka ROS 2 yang dipakai robot.
 
@@ -179,8 +179,6 @@ Sumber: Logitech (dikutip dalam Brilliant, 2024)
 Spesifikasi bawaan OP3 memakai baterai LiPo tiga sel 11,1 V 3.300 mAh (ROBOTIS, n.d.a). Unit yang dipakai dalam penelitian ini terpasang baterai LiPo empat sel 14,8 V 2.200 mAh, sesuai label pada baterai (Gambar 4.3a). Selama pengujian pada robot, baterai tersebut tidak digunakan. OpenCR dicatu adaptor 12 V (Gambar 4.3b) dan komputer *onboard* dicatu adaptor 19 V (Gambar 4.3c), sehingga kedua bagian memiliki sumber daya terpisah. Pemeriksaan awal pada 19 Oktober 2026 membaca tegangan masuk OpenCR sebesar 12,7 V.
 
 **Gambar 4.3** Baterai LiPo dan adaptor catu daya
-
-Sumber: dokumentasi penulis
 
 #### 4.5.1.7 Tatakan Robot
 

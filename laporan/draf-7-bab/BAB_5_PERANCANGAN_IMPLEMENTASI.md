@@ -1,6 +1,6 @@
 # BAB 5 PERANCANGAN DAN IMPLEMENTASI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v41 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v42 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjelaskan rancangan perangkat keras dan perangkat lunak yang memenuhi kebutuhan pada Bab 4, lalu implementasinya pada server laboratorium dan pada robot. Bagian perancangan disusun dari gambaran umum sistem, perangkat keras, lalu perangkat lunak. Bagian implementasi mengikuti urutan yang sama dan disertai potongan kode program yang paling menentukan perilaku sistem.
 
@@ -20,13 +20,9 @@ Robot yang digunakan adalah ROBOTIS OP3 dengan tinggi sekitar 510 mm, berat seki
 
 **Gambar 5.2** Desain robot humanoid ROBOTIS OP3
 
-Sumber: Brilliant (2024)
-
 Dimensi robot dari beberapa sisi disajikan pada Gambar 5.3. Tinggi keseluruhan robot sekitar 51 cm dengan panjang kaki sekitar 33 cm, sedangkan bagian badan memiliki tinggi sekitar 9,5 cm dan lebar sekitar 11,7 cm (Brilliant, 2024).
 
 **Gambar 5.3** Dimensi robot ROBOTIS OP3 dari delapan sisi
-
-Sumber: Brilliant (2024)
 
 #### 5.1.1.2 Koneksi Antarkomponen
 
@@ -34,21 +30,23 @@ Koneksi antarkomponen robot disajikan pada Gambar 5.4. Komputer *onboard* sebaga
 
 **Gambar 5.4** Koneksi antarkomponen robot humanoid
 
-Sumber: Brilliant (2024)
-
 **Gambar 5.5** Penyambungan OpenCR dan Intel NUC
 
-Sumber: Brilliant (2024)
+Skema rangkaian pengendali utama disajikan pada Gambar 5.6. Kamera Logitech C920 dan U2D2 terhubung ke *port* USB komputer *onboard* Intel NUC12WSHi5, sedangkan pada susunan bawaan robot catu daya berasal dari baterai LiPo 11,1 V 2.200 mAh. Skema *sub-controller* dan aktuator disajikan pada Gambar 5.7. OpenCR 1.0 menyediakan *port* TTL dan RS-485, dan jalur RS-485 diteruskan ke aktuator XM430-W350-R melalui papan ekstensi 4P JST. Gambar 5.7 menampilkan sebagian aktuator beserta ID-nya sebagai contoh sambungan.
 
-Konfigurasi perangkat keras saat pengujian disajikan pada Gambar 5.6. Kamera terhubung ke komputer *onboard* melalui USB dan menjadi satu-satunya sensor yang dipakai *node* deteksi. Komputer *onboard* mengirim perintah sendi ke *sub-controller* OpenCR, yang kemudian menggerakkan 20 aktuator DYNAMIXEL XM430-W350-R melalui bus RS-485 (ROBOTIS, n.d.a; ROBOTIS, n.d.c). Komputer *onboard* terhubung ke OpenCR melalui U2D2, pengubah USB untuk bus DYNAMIXEL (ROBOTIS, n.d.d). Selama pengujian, OpenCR dicatu adaptor 12 V dan komputer *onboard* dicatu adaptor 19 V, sedangkan baterai LiPo tidak dipakai. Laptop terhubung ke komputer *onboard* dan ke server melalui SSH, sedangkan model berpindah dari server ke robot sebagai berkas.
+**Gambar 5.6** Skema rangkaian pengendali utama
 
-**Gambar 5.6** Konfigurasi perangkat keras saat pengujian
+**Gambar 5.7** Skema rangkaian *sub-controller* dan aktuator
+
+Konfigurasi perangkat keras saat pengujian disajikan pada Gambar 5.8. Kamera terhubung ke komputer *onboard* melalui USB dan menjadi satu-satunya sensor yang dipakai *node* deteksi. Komputer *onboard* mengirim perintah sendi ke *sub-controller* OpenCR, yang kemudian menggerakkan 20 aktuator DYNAMIXEL XM430-W350-R melalui bus RS-485 (ROBOTIS, n.d.a; ROBOTIS, n.d.c). Komputer *onboard* terhubung ke OpenCR melalui U2D2, pengubah USB untuk bus DYNAMIXEL (ROBOTIS, n.d.d). Selama pengujian, OpenCR dicatu adaptor 12 V dan komputer *onboard* dicatu adaptor 19 V, sedangkan baterai LiPo tidak dipakai. Laptop terhubung ke komputer *onboard* dan ke server melalui SSH, sedangkan model berpindah dari server ke robot sebagai berkas.
+
+**Gambar 5.8** Konfigurasi perangkat keras saat pengujian
 
 #### 5.1.1.3 Tata Letak Pengujian
 
-Pada kondisi berjalan, badan OP3 ditopang tatakan robot sehingga kaki dapat menjalankan *gait* di tempat tanpa menanggung seluruh berat badan. Rancangan ini mengurangi beban *servo* selama pengujian berulang dan menjaga posisi kamera terhadap objek uji tetap sama di antara *run*. Bola, gawang, dan robot lain ditempatkan statis pada posisi bertanda di depan kamera. Tata letak tersebut ditunjukkan pada Gambar 5.7. Gambar ini merupakan ilustrasi tampak atas yang tidak berskala, dengan susunan objek mengikuti dokumentasi pengujian pada Gambar 5.16. Kamera diarahkan ke tiang kiri gawang sehingga tiang tersebut berada di tengah *field of view* dan gawang hanya terlihat sebagian. Bola berada di sisi kiri *field of view*, sedangkan robot lain berada di sisi kanan.
+Pada kondisi berjalan, badan OP3 ditopang tatakan robot sehingga kaki dapat menjalankan *gait* di tempat tanpa menanggung seluruh berat badan. Rancangan ini mengurangi beban *servo* selama pengujian berulang dan menjaga posisi kamera terhadap objek uji tetap sama di antara *run*. Bola, gawang, dan robot lain ditempatkan statis pada posisi bertanda di depan kamera. Tata letak tersebut ditunjukkan pada Gambar 5.9. Gambar ini merupakan ilustrasi tampak atas yang tidak berskala, dengan susunan objek mengikuti dokumentasi pengujian pada Gambar 5.18. Kamera diarahkan ke tiang kiri gawang sehingga tiang tersebut berada di tengah *field of view* dan gawang hanya terlihat sebagian. Bola berada di sisi kiri *field of view*, sedangkan robot lain berada di sisi kanan.
 
-**Gambar 5.7** Tata letak pengujian pada robot
+**Gambar 5.9** Tata letak pengujian pada robot
 
 #### 5.1.1.4 Perangkat Pelatihan dan Pengoperasian
 
@@ -64,27 +62,27 @@ Perangkat lunak terdiri atas lima rancangan, yaitu model *student*, pelatihan KD
 
 #### 5.1.2.2 Perancangan Pelatihan KD
 
-Mekanisme satu langkah pelatihan KD hibrida penuh disajikan dalam diagram blok pada Gambar 5.8. Setiap *batch* citra TRAIN diteruskan ke *teacher* dan *student*. *Teacher* YOLO11n FP32 dibekukan dan dijalankan tanpa perhitungan gradien, sehingga keluarannya hanya menjadi acuan. Fitur *neck* *student* pada skala P3, P4, dan P5 diproyeksikan ke jumlah kanal *teacher* melalui *projector*, lalu dibandingkan dengan fitur *teacher* memakai *loss* L2 berbobot (Persamaan 2.4). Bobot setiap titik diambil dari skor kelas *teacher* (Persamaan 2.3). Keluaran kotak dan *logit* kelas *student* dibandingkan dengan keluaran *teacher* melalui *loss* kotak (Persamaan 2.5) dan *loss* kelas bertemperatur (Persamaan 2.6). Ketiga suku dijumlahkan menjadi *loss* KD murni (Persamaan 2.7), lalu ditambah *loss* deteksi berlabel sehingga menjadi *loss* KD hibrida (Persamaan 2.8). Propagasi balik memperbarui bobot *student* dan *projector*, sedangkan bobot *teacher* tidak berubah.
+Mekanisme satu langkah pelatihan KD hibrida penuh disajikan dalam diagram blok pada Gambar 5.10. Setiap *batch* citra TRAIN diteruskan ke *teacher* dan *student*. *Teacher* YOLO11n FP32 dibekukan dan dijalankan tanpa perhitungan gradien, sehingga keluarannya hanya menjadi acuan. Fitur *neck* *student* pada skala P3, P4, dan P5 diproyeksikan ke jumlah kanal *teacher* melalui *projector*, lalu dibandingkan dengan fitur *teacher* memakai *loss* L2 berbobot (Persamaan 2.4). Bobot setiap titik diambil dari skor kelas *teacher* (Persamaan 2.3). Keluaran kotak dan *logit* kelas *student* dibandingkan dengan keluaran *teacher* melalui *loss* kotak (Persamaan 2.5) dan *loss* kelas bertemperatur (Persamaan 2.6). Ketiga suku dijumlahkan menjadi *loss* KD murni (Persamaan 2.7), lalu ditambah *loss* deteksi berlabel sehingga menjadi *loss* KD hibrida (Persamaan 2.8). Propagasi balik memperbarui bobot *student* dan *projector*, sedangkan bobot *teacher* tidak berubah.
 
-**Gambar 5.8** Diagram blok satu langkah pelatihan KD hibrida penuh
+**Gambar 5.10** Diagram blok satu langkah pelatihan KD hibrida penuh
 
-Varian lain memakai sebagian blok pada Gambar 5.8. *Supervised* hanya menggunakan *loss* deteksi berlabel, KD murni memakai *loss* KD murni tanpa *loss* berlabel, dan KD hibrida fitur memakai *loss* berlabel dengan distilasi fitur bawaan Ultralytics, seperti pada Tabel 3.3.
+Varian lain memakai sebagian blok pada Gambar 5.10. *Supervised* hanya menggunakan *loss* deteksi berlabel, KD murni memakai *loss* KD murni tanpa *loss* berlabel, dan KD hibrida fitur memakai *loss* berlabel dengan distilasi fitur bawaan Ultralytics, seperti pada Tabel 3.3.
 
-Urutan pelatihan dan pemilihan model di server laboratorium disajikan pada Gambar 5.9. *Student* YOLO11 skala t diinisialisasi acak, dan seluruh varian *student* dilatih dengan pengaturan yang sama. Varian, *seed*, dan *checkpoint* hasil KD dipilih hanya pada VAL dengan aturan seleksi yang ditetapkan sebelum pelatihan, sedangkan *checkpoint* *supervised* mengikuti *seed* KD hibrida terpilih. Berkas konfigurasi data untuk pelatihan tidak memuat entri TEST, sehingga TEST tidak dapat terbaca selama pelatihan. Sidik jari SHA-256 setiap citra dan label diperiksa sebelum pelatihan dan sebelum evaluasi agar himpunan data yang digunakan dapat dipastikan sama.
+Urutan pelatihan dan pemilihan model di server laboratorium disajikan pada Gambar 5.11. *Student* YOLO11 skala t diinisialisasi acak, dan seluruh varian *student* dilatih dengan pengaturan yang sama. Varian, *seed*, dan *checkpoint* hasil KD dipilih hanya pada VAL dengan aturan seleksi yang ditetapkan sebelum pelatihan, sedangkan *checkpoint* *supervised* mengikuti *seed* KD hibrida terpilih. Berkas konfigurasi data untuk pelatihan tidak memuat entri TEST, sehingga TEST tidak dapat terbaca selama pelatihan. Sidik jari SHA-256 setiap citra dan label diperiksa sebelum pelatihan dan sebelum evaluasi agar himpunan data yang digunakan dapat dipastikan sama.
 
-**Gambar 5.9** Diagram alir pelatihan dan seleksi model
+**Gambar 5.11** Diagram alir pelatihan dan seleksi model
 
 #### 5.1.2.3 Perancangan *Node* Deteksi
 
-*Node* deteksi dirancang sebagai satu proses Python yang menerima citra, menjalankan model, melakukan *publish* hasil, dan mencatat log, dengan alur pada Gambar 5.10. Saat mulai, *node* memeriksa SHA-256 *checkpoint* terhadap daftar model tepercaya (*model registry*) dan memastikan urutan kelas tetap 0 untuk bola, 1 untuk gawang, dan 2 untuk robot. Setiap *callback* memproses satu *frame*: citra diubah ke format OpenCV, diproses Ultralytics dengan *letterbox* 640, NMS, dan asosiasi BoT-SORT, lalu hasilnya di-*publish* dan dicatat. *Frame* awal sebanyak jumlah *warm-up* ditandai dan tidak dihitung dalam FPS efektif.
+*Node* deteksi dirancang sebagai satu proses Python yang menerima citra, menjalankan model, melakukan *publish* hasil, dan mencatat log, dengan alur pada Gambar 5.12. Saat mulai, *node* memeriksa SHA-256 *checkpoint* terhadap daftar model tepercaya (*model registry*) dan memastikan urutan kelas tetap 0 untuk bola, 1 untuk gawang, dan 2 untuk robot. Setiap *callback* memproses satu *frame*: citra diubah ke format OpenCV, diproses Ultralytics dengan *letterbox* 640, NMS, dan asosiasi BoT-SORT, lalu hasilnya di-*publish* dan dicatat. *Frame* awal sebanyak jumlah *warm-up* ditandai dan tidak dihitung dalam FPS efektif.
 
-**Gambar 5.10** Diagram alir *node* deteksi
+**Gambar 5.12** Diagram alir *node* deteksi
 
 #### 5.1.2.4 Perancangan Komunikasi ROS 2
 
-Komunikasi antarkomponen menggunakan *topic* ROS 2 seperti pada Gambar 5.11. *Node* kamera melakukan *publish* citra pada /thesis/image_raw, *node* deteksi melakukan *publish* hasil pada /vision/detections dan *preview* pada /vision/debug_image, sedangkan skrip pengujian kondisi berjalan mengirim perintah mulai dan berhenti ke /robotis/walking/command. *Node* deteksi melakukan *subscribe* citra dengan QoS *best-effort*, *keep-last* dengan *depth* 1, dan *callback* serial. Pengaturan ini sesuai untuk data sensor yang cepat digantikan data baru (Macenski, et al., 2022): bila inferensi tertinggal, *frame* lama dilewati alih-alih ditumpuk.
+Komunikasi antarkomponen menggunakan *topic* ROS 2 seperti pada Gambar 5.13. *Node* kamera melakukan *publish* citra pada /thesis/image_raw, *node* deteksi melakukan *publish* hasil pada /vision/detections dan *preview* pada /vision/debug_image, sedangkan skrip pengujian kondisi berjalan mengirim perintah mulai dan berhenti ke /robotis/walking/command. *Node* deteksi melakukan *subscribe* citra dengan QoS *best-effort*, *keep-last* dengan *depth* 1, dan *callback* serial. Pengaturan ini sesuai untuk data sensor yang cepat digantikan data baru (Macenski, et al., 2022): bila inferensi tertinggal, *frame* lama dilewati alih-alih ditumpuk.
 
-**Gambar 5.11** Komunikasi *topic* ROS 2 pada sistem
+**Gambar 5.13** Komunikasi *topic* ROS 2 pada sistem
 
 #### 5.1.2.5 Perancangan Data *Log*
 
@@ -110,37 +108,27 @@ Implementasi dijelaskan dalam dua bagian, yaitu perangkat keras dan perangkat lu
 
 #### 5.2.1.1 Implementasi Tubuh Robot
 
-Tubuh robot dipakai dalam konfigurasi bawaan OP3 tanpa perubahan mekanik. Kamera C920 terpasang pada kepala, komputer *onboard* berada di badan, dan seluruh aktuator terhubung ke OpenCR. Robot yang dipakai ditunjukkan pada Gambar 5.12, yaitu tampak depan (Gambar 5.12a) dan tampak samping (Gambar 5.12b) saat robot berada pada tatakan.
+Tubuh robot dipakai dalam konfigurasi bawaan OP3 tanpa perubahan mekanik. Kamera C920 terpasang pada kepala, komputer *onboard* berada di badan, dan seluruh aktuator terhubung ke OpenCR. Robot yang dipakai ditunjukkan pada Gambar 5.14, yaitu tampak depan (Gambar 5.14a) dan tampak samping (Gambar 5.14b) saat robot berada pada tatakan.
 
-**Gambar 5.12** Implementasi tubuh robot tampak depan dan samping
-
-Sumber: dokumentasi penulis
+**Gambar 5.14** Implementasi tubuh robot tampak depan dan samping
 
 #### 5.2.1.2 Implementasi Rangkaian Elektronika
 
-Rangkaian elektronika mengikuti susunan bawaan OP3, yaitu komputer *onboard*, U2D2, OpenCR, aktuator, dan kamera seperti pada Gambar 5.4 dan Gambar 5.6. Penelitian ini tidak menambah sensor atau papan elektronika baru. Susunan rangkaian elektronika OP3 dari sisi depan, belakang, dan atas disajikan pada Gambar 5.13 sampai Gambar 5.15.
+Rangkaian elektronika mengikuti susunan bawaan OP3, yaitu komputer *onboard*, U2D2, OpenCR, aktuator, dan kamera seperti pada Gambar 5.4 dan Gambar 5.8. Penelitian ini tidak menambah sensor atau papan elektronika baru. Susunan rangkaian elektronika OP3 dari sisi depan, belakang, dan atas disajikan pada Gambar 5.15 sampai Gambar 5.17.
 
-Pada sisi depan, U2D2 terhubung ke komputer *onboard*, dan tampak tombol daya serta *port* USB komputer *onboard* (Gambar 5.13). Pada sisi belakang tampak sakelar OpenCR, *port* USB, Ethernet, HDMI, kipas, serta *power jack* OpenCR dan komputer *onboard* (Gambar 5.14). Kedua *power jack* inilah yang menerima adaptor 12 V dan 19 V selama pengujian. Pada sisi atas tampak OpenCR beserta *port* *servo*, sakelar, sambungan baterai, dan U2D2 yang terhubung melalui kabel RS-485 (Gambar 5.15) (Brilliant, 2024).
+Pada sisi depan, U2D2 terhubung ke komputer *onboard*, dan tampak tombol daya serta *port* USB komputer *onboard* (Gambar 5.15). Pada sisi belakang tampak sakelar OpenCR, *port* USB, Ethernet, HDMI, kipas, serta *power jack* OpenCR dan komputer *onboard* (Gambar 5.16). Kedua *power jack* inilah yang menerima adaptor 12 V dan 19 V selama pengujian. Pada sisi atas tampak OpenCR beserta *port* *servo*, sakelar, sambungan baterai, dan U2D2 yang terhubung melalui kabel RS-485 (Gambar 5.17) (Brilliant, 2024).
 
-**Gambar 5.13** Rangkaian elektronika tampak depan
+**Gambar 5.15** Rangkaian elektronika tampak depan
 
-Sumber: Brilliant (2024)
+**Gambar 5.16** Rangkaian elektronika tampak belakang
 
-**Gambar 5.14** Rangkaian elektronika tampak belakang
-
-Sumber: Brilliant (2024)
-
-**Gambar 5.15** Rangkaian elektronika tampak atas
-
-Sumber: Brilliant (2024)
+**Gambar 5.17** Rangkaian elektronika tampak atas
 
 #### 5.2.1.3 Implementasi Tatakan dan Area Uji
 
-Selama pengujian kondisi berjalan, badan robot diletakkan pada tatakan dan objek uji ditempatkan statis di depan kamera. Komputer *onboard* diakses dari laptop melalui SSH, sedangkan server laboratorium diakses secara terpisah untuk pelatihan dan evaluasi *offline*. Tatakan dan area uji ditunjukkan pada Gambar 5.16.
+Selama pengujian kondisi berjalan, badan robot diletakkan pada tatakan dan objek uji ditempatkan statis di depan kamera. Komputer *onboard* diakses dari laptop melalui SSH, sedangkan server laboratorium diakses secara terpisah untuk pelatihan dan evaluasi *offline*. Tatakan dan area uji ditunjukkan pada Gambar 5.18.
 
-**Gambar 5.16** Implementasi tatakan dan area uji
-
-Sumber: dokumentasi penulis
+**Gambar 5.18** Implementasi tatakan dan area uji
 
 ### 5.2.2 Implementasi Perangkat Lunak
 
