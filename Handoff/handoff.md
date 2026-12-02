@@ -1,6 +1,6 @@
 # Handoff naskah skripsi KD OP3
 
-Diperbarui 2 Desember 2026 (naskah v43). Dokumen ini untuk melanjutkan pekerjaan naskah tanpa membaca ulang seluruh riwayat. Repositori ini publik: jangan menulis data pribadi (nama lengkap, NIM, NIK, email) di sini.
+Diperbarui 2 Desember 2026 (naskah v44). Dokumen ini untuk melanjutkan pekerjaan naskah tanpa membaca ulang seluruh riwayat. Repositori ini publik: jangan menulis data pribadi (nama lengkap, NIM, NIK, email) di sini.
 
 ## 1. Goal
 
@@ -19,7 +19,8 @@ Menyelesaikan naskah skripsi FILKOM UB "Implementasi *Knowledge Distillation* un
 
 ## 2. Current state
 
-- **Naskah terbaru: `Skripsi_KD_OP3_v43`** (2 Desember 2026), 137 halaman. v43 (D33): Gambar 2.2 dan Tabel 2.3 lapangan KRSBI Humanoid (Pedoman KRI 2024), Subbab 2.2.2 KRSBIH; Gambar 4.2 dan Tabel 4.7 panel belakang Intel NUC12WSHi5 (TPS NUC12WS); Subbab 4.5.1.3 U2D2 dengan Gambar 4.3 dan Tabel 4.8; tabel servo XM430-W350-R diperluas; dua referensi baru dan lima istilah baru (D33). Sumber PDF baru disimpan di folder Paper. Rincian di `CATATAN_SUNTING_v43.md`.
+- **Naskah terbaru: `Skripsi_KD_OP3_v44`** (2 Desember 2026), 134 halaman. v44 (D34): Baris "Sumber" untuk karya penulis sendiri (hasil pengujian dan tangkapan layar Humanoid-Atom) dihapus, perujukan sekunder memakai "disitasi dalam", judul halaman PENGESAHAN, kendali widow/orphan, ukuran huruf tabel diseragamkan, dan sistematika Bab 2 serta Bab 6 disesuaikan (D34). Isian yang masih harus diisi penulis: tujuh `[DIISI PENULIS: ...]` di Prakata, dua `[tanggal]` (Pernyataan Orisinalitas dan Prakata), dan `[tanggal ujian]` di halaman Pengesahan. Rincian di `CATATAN_SUNTING_v44.md`.
+- v43 (D33): Gambar 2.2 dan Tabel 2.3 lapangan KRSBI Humanoid (Pedoman KRI 2024), Subbab 2.2.2 KRSBIH; Gambar 4.2 dan Tabel 4.7 panel belakang Intel NUC12WSHi5 (TPS NUC12WS); Subbab 4.5.1.3 U2D2 dengan Gambar 4.3 dan Tabel 4.8; tabel servo XM430-W350-R diperluas; dua referensi baru dan lima istilah baru (D33). Sumber PDF baru disimpan di folder Paper. Rincian di `CATATAN_SUNTING_v43.md`.
 - v42 (D32): sumber gambar dokumentasi penulis dan Brilliant (2024) dihapus atas permintaan penulis, Gambar 3.2 sampai 3.4 Roboflow, Gambar 5.4 baru, Gambar 5.6 dan 5.7 skema pengendali utama dan sub-controller (berkas gambar hasil sunting di `E:\Kuliah\Thesis\Dokumentasi\Dokumentasi\Dokumentasi\`). DOCX kini sekitar 32 MB, sehingga pengiriman ke laptop memakai SendUserFile lalu file_uuid. Rincian di `CATATAN_SUNTING_v42.md`.
 - v41 (D31) menambah Subbab 6.7 perbandingan teacher dan KD hibrida (Tabel 6.23, Gambar 6.31, Gambar 6.32); Evaluasi Keseluruhan menjadi 6.8. Rincian di `CATATAN_SUNTING_v41.md`.
 - v40 (D30): Lampiran E dihapus, naskah tidak menyebut kode tabel T-nn (baris sumber "Sumber: hasil pengujian"), tidak ada judul "(lanjutan)" (tabel dan kode terpotong alami dengan baris nama kolom diulang), dan Saran butir 6 tentang KD hibrida dengan QAT. Rincian di `CATATAN_SUNTING_v40.md`.
@@ -37,7 +38,7 @@ Menyelesaikan naskah skripsi FILKOM UB "Implementasi *Knowledge Distillation* un
   - Berkas uji `Skripsi_KD_OP3_v38_uji1` sampai `uji7` `v39_uji1` sampai `uji7`, dan `v40_uji1` di folder `kerja` hanya percobaan tata letak dan belum dihapus.
   - Enam foto atau diagram Bab 4 dan 5 (dari skripsi Brilliant, 2024) beresolusi 132 sampai 179 ppi; tidak ada sumber yang lebih besar, hanya bisa diganti dengan foto ulang.
   - Rujukan baru v37: Tukey (1977) untuk *box plot* dan dokumentasi API psutil (Rodola, n.d.) untuk satuan CPU. Penulis belum diberi tahu tautan unduhnya bila ingin menyimpan salinan di folder Paper.
-- Repositori: `main` sinkron dengan `origin/main` setelah commit v43 (2 Desember). Commit `2389609` menambah handoff ini dan grafik deck 30 November.
+- Repositori: `main` sinkron dengan `origin/main` setelah commit v44 (2 Desember). Commit `2389609` menambah handoff ini dan grafik deck 30 November.
 - Deck Canva progres versi singkat: 36 slide (per log 29 November). Tautannya privat dan tidak dicantumkan di sini.
 - Video dokumentasi keempat model (diam dan berjalan) ada di `dokumentasi/2026-11-25/` dan `dokumentasi/2026-11-26/`. Ini dokumentasi, bukan benchmark.
 
@@ -47,11 +48,11 @@ Naskah dan pembangunnya (laptop):
 
 | Lokasi | Isi |
 |---|---|
-| `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_v43.docx` dan `.pdf` | Naskah terbaru |
-| `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` | Catatan perubahan setiap versi (v1 sampai v43) |
+| `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_v44.docx` dan `.pdf` | Naskah terbaru |
+| `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` | Catatan perubahan setiap versi (v1 sampai v44) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\AUDIT_KATA_v34.md` | Daftar kalimat untuk audit kata (bagian "titik mengambang" tidak berlaku sejak v35) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\CEK_KBBI.md` | Hasil pengecekan KBBI VI Daring |
-| `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v43.zip` dan `sumber_naskah_v43_grafik.zip` | **Sumber pembangun naskah v43** (ekstrak keduanya ke satu folder; `v43_tambal.py` dipanggil sesudah `v42_tambal.py`) |
+| `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v44.zip` dan `sumber_naskah_v44_grafik.zip` | **Sumber pembangun naskah v44** (ekstrak keduanya ke satu folder; `v44_tambal.py` dipanggil sesudah `v43_tambal.py`) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v41.zip` dan `sumber_naskah_v41_grafik.zip` | **Sumber pembangun naskah v41** (ekstrak keduanya ke satu folder; `v41_tambal.py` dipanggil sesudah `v40_tambal.py`) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v40.zip` dan `sumber_naskah_v40_grafik.zip` | **Sumber pembangun naskah v40** (ekstrak keduanya ke satu folder; `v40_tambal.py` dipanggil sesudah `v39_tambal.py`) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v39.zip` dan `sumber_naskah_v39_grafik.zip` | **Sumber pembangun naskah v39** (ekstrak keduanya ke satu folder; `v39_tambal.py` dipanggil sesudah `v38_tambal.py`) |
@@ -67,7 +68,7 @@ Repositori (`E:\Kuliah\Thesis\Kode program\skripsi-knowlage-destilation\`):
 
 | Lokasi | Isi |
 |---|---|
-| `laporan/draf-7-bab/` | Salinan Markdown naskah v43 (data pribadi disamarkan) |
+| `laporan/draf-7-bab/` | Salinan Markdown naskah v44 (data pribadi disamarkan) |
 | `scripts/cek_angka_naskah.py`, `dokumentasi/2026-12-01/jejak-angka-naskah/` | Pemeriksa angka tabel naskah terhadap data repo dan hasilnya |
 | `scripts/build_grafik_naskah_v41.py`, `dokumentasi/2026-12-02/grafik-naskah-v41/` | Tabel 6.23 dan Gambar 6.31 sampai 6.32 (perbandingan teacher dan KD hibrida) |
 | `scripts/build_grafik_naskah_v39.py`, `dokumentasi/2026-12-02/grafik-naskah-v39/` | Grafik Bab 6 naskah v39 (yang dipakai naskah terbaru) |
@@ -106,6 +107,7 @@ Ringkasan v23 sampai v36 (rincian di `CATATAN_SUNTING_vNN.md` dan log 25 Novembe
 | v33 | Sisa kata "penerbitan" disamakan menjadi "melakukan *publish*" |
 | v34 | Kata janggal diganti (pengaturan pelatihan, *trade-off*, *hash* SHA-256, bobot *anchor point*, fungsi objektif, *soft target*, *field of view*, melalui, dibandingkan dengan, digunakan pada OP3); sepertiga "memakai/dipakai" menjadi "menggunakan/digunakan" |
 | v35 | "Titik mengambang" menjadi *floating point* |
+| v44 | Sumber karya sendiri dihapus, perujukan sekunder, PENGESAHAN, widow/orphan, ukuran huruf tabel, sistematika (D34); 134 halaman |
 | v43 | KRSBIH dan lapangan, panel belakang NUC12WSHi5, subbab U2D2, tabel servo diperluas (D33); 137 halaman |
 | v42 | Sumber gambar dokumentasi penulis dan Brilliant (2024) dihapus, gambar Roboflow dan skema pengendali utama serta sub-controller ditambahkan (D32); 133 halaman |
 | v41 | Subbab 6.7 perbandingan teacher dan KD hibrida (Tabel 6.23, Gambar 6.31 dan 6.32), D31; 130 halaman |
@@ -138,7 +140,7 @@ Di luar naskah:
 
 ## 6. Next step
 
-1. Saat penulis mengirim isian (tanggal ujian, dua tanggal tanda tangan, delapan isian prakata), masukkan sebagai v43, pastikan tidak ada penanda `[...]` tersisa, ekspor PDF, dan perbarui repositori **tanpa** menyalin nama ke Markdown publik.
+1. Saat penulis mengirim isian (tanggal ujian, dua tanggal tanda tangan, delapan isian prakata), masukkan sebagai v45, pastikan tidak ada penanda `[...]` tersisa, ekspor PDF, dan perbarui repositori **tanpa** menyalin nama ke Markdown publik.
 2. Tunggu jawaban penulis soal huruf baris judul lima tabel Kode Program. Bila disetujui, samakan hurufnya dengan tabel lain; isi kode tetap *monospace*.
 3. Sarankan penulis menyalin log *runtime* mentah lengkap (`runs/op3_pytorch/20261102_eq_*.csv` dan sejenisnya) serta prediksi, citra, dan label Set Kamera 1 dan 2 dari komputer robot ke laptop atau *flashdisk* sebelum sidang. Data ini tidak ada di laptop maupun di git; *hash*-nya tercatat di T36 dan manifest T43.
 4. Simpan salinan kedua bobot *teacher* di drive pribadi.

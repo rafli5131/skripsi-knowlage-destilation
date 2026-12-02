@@ -1,6 +1,6 @@
 # BAB 4 REKAYASA KEBUTUHAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v43 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v44 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjabarkan kebutuhan sistem deteksi objek pada ROBOTIS OP3 yang menjadi acuan perancangan pada Bab 5 dan pengujian pada Bab 6. Kebutuhan disusun dari rumusan masalah, keterbatasan komputer *onboard* OP3, dan antarmuka ROS 2 yang dipakai robot.
 
@@ -111,7 +111,7 @@ Letak 20 aktuator beserta nomor ID-nya disajikan pada Gambar 4.1. Aktuator ID 19
 
 **Gambar 4.1** Kerangka robot OP3 dan letak ID aktuator XM430-W350-R
 
-Sumber: ROBOTIS (2018, dikutip dalam Brilliant, 2024)
+Sumber: ROBOTIS (2018) disitasi dalam Brilliant (2024)
 
 #### 4.5.1.2 Komputer *Onboard* Intel NUC
 
@@ -119,14 +119,14 @@ Komputer *onboard* menjalankan Ubuntu, ROS 2, *node* deteksi, dan op3_manager. P
 
 **Tabel 4.6** Spesifikasi prosesor Intel Core i5-1240P
 
-| **Komponen**             | **Spesifikasi**                                  |
-|--------------------------|--------------------------------------------------|
-| Jumlah inti              | 12 (4 *Performance-core* dan 8 *Efficient-core*) |
-| Jumlah *thread*          | 16                                               |
-| Frekuensi turbo maksimum | 4,40 GHz                                         |
-| *Cache*                  | 12 MB Intel Smart Cache                          |
-| Daya dasar prosesor      | 28 W                                             |
-| Grafis terintegrasi      | Intel Iris Xe Graphics                           |
+| **Komponen**               | **Spesifikasi**                                  |
+|----------------------------|--------------------------------------------------|
+| Jumlah inti                | 12 (4 *Performance-core* dan 8 *Efficient-core*) |
+| Jumlah *thread*            | 16                                               |
+| Frekuensi *turbo* maksimum | 4,40 GHz                                         |
+| *Cache*                    | 12 MB Intel Smart Cache                          |
+| Daya dasar prosesor        | 28 W                                             |
+| Grafis terintegrasi        | Intel Iris Xe Graphics                           |
 
 Sumber: Intel Corporation (n.d.)
 
@@ -301,7 +301,7 @@ Kamera Logitech C920 adalah kamera bawaan OP3 (ROBOTIS, n.d.a). Kamera ini mendu
 
 **Gambar 4.4** Kamera Logitech C920
 
-Sumber: Logitech (dikutip dalam Brilliant, 2024)
+Sumber: Logitech (n.d.) disitasi dalam Brilliant (2024)
 
 #### 4.5.1.7 Catu Daya
 
