@@ -1,6 +1,6 @@
 # HALAMAN AWAL
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v42 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v43 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 > Data pribadi (nama, NIM, NIK, email, dan nama pihak dalam prakata) sengaja tidak dicantumkan di repositori publik. Bagian pengesahan, pernyataan, dan prakata hanya diringkas isinya; teks lengkapnya ada di naskah DOCX/PDF.
 
@@ -80,6 +80,9 @@ The ROBOTIS OP3 humanoid robot runs all image processing on its onboard CPU, so 
 | KF                         | Kebutuhan fungsional                                                                                                                     |
 | KL                         | Kullback-Leibler, ukuran perbedaan dua distribusi peluang                                                                                |
 | KNF                        | Kebutuhan nonfungsional                                                                                                                  |
+| KRI                        | Kontes Robot Indonesia                                                                                                                   |
+| KRSBI                      | Kontes Robot Sepak Bola Indonesia                                                                                                        |
+| KRSBIH                     | KRSBI Humanoid, divisi KRSBI untuk robot berbentuk manusia                                                                               |
 | *Letterbox*                | Penskalaan citra dengan rasio tetap dan penambahan *padding*                                                                             |
 | mAP                        | *Mean average precision*, rata-rata AP seluruh kelas                                                                                     |
 | mAP50                      | mAP pada ambang IoU 0,50                                                                                                                 |
@@ -114,5 +117,7 @@ The ROBOTIS OP3 humanoid robot runs all image processing on its onboard CPU, so 
 | *Timestamp*                | Catatan waktu saat suatu *frame* diambil atau diproses                                                                                   |
 | TP                         | *True positive*, deteksi yang cocok dengan label                                                                                         |
 | *Trade-off*                | Hubungan saling mengorbankan antara dua sifat, misalnya akurasi dan kecepatan                                                            |
+| TTL                        | *Transistor-transistor logic*, salah satu antarmuka bus DYNAMIXEL                                                                        |
+| UART                       | *Universal asynchronous receiver-transmitter*, antarmuka komunikasi serial                                                               |
 | *Validator path*           | Jalur evaluasi melalui fungsi *val* Ultralytics                                                                                          |
 | YOLO                       | *You Only Look Once*, keluarga detektor objek satu tahap                                                                                 |

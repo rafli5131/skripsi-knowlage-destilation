@@ -1,6 +1,6 @@
 # BAB 2 LANDASAN KEPUSTAKAAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v42 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v43 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 2.1 Kajian Pustaka
 
@@ -65,19 +65,48 @@ Spesifikasi produsen OP3 mencakup tinggi sekitar 510 mm, bobot sekitar 3,5 kg,
 
 **Gambar 2.1** Robot humanoid ROBOTIS OP3
 
-### 2.2.2 Deteksi Objek dan YOLO11
+### 2.2.2 Kontes Robot Sepak Bola Indonesia Humanoid
+
+Kontes Robot Sepak Bola Indonesia (KRSBI) adalah salah satu divisi Kontes Robot Indonesia (KRI), ajang robotika mahasiswa yang diselenggarakan setiap tahun sejak 2001. KRSBI pertama kali diadakan pada 2013, dan sejak 2017 juga dikembangkan untuk robot beroda, sehingga divisi untuk robot berkaki atau berbentuk manusia dinamai KRSBI Humanoid (KRSBIH) (Balai Pengembangan Talenta Indonesia, 2023). Aturan main KRSBIH 2024 diadopsi dari *RoboCup Soccer Humanoid League Rules* tahun 2016 sampai 2019 untuk kelas *KidSize* dengan sedikit modifikasi (Balai Pengembangan Talenta Indonesia, 2023).
+
+Setiap tim mendaftarkan dua sampai lima robot. Robot harus menyerupai struktur tubuh manusia dengan tinggi 40 sampai 100 cm dan berat maksimum 20 kg (Balai Pengembangan Talenta Indonesia, 2023). Robot yang bertanding harus otonom dan tidak boleh dikendalikan dari peralatan luar. Robot wajib memiliki kamera di kepala sebagai sensor eksternal, paling banyak dua kamera, sedangkan sensor eksternal lain untuk mendeteksi lingkungan, seperti sensor ultrasonik dan pemancar cahaya, tidak diperbolehkan (Balai Pengembangan Talenta Indonesia, 2023). Ketentuan ini menjadikan kamera sumber utama informasi robot tentang bola, gawang, dan robot lain, yaitu tiga kelas objek yang dideteksi dalam penelitian ini. Dengan tinggi sekitar 510 mm (Subbab 2.2.1), OP3 berada dalam rentang tinggi robot tersebut.
+
+Lapangan KRSBIH disajikan pada Gambar 2.2, sedangkan ukurannya disajikan pada Tabel 2.3. Lapangan berukuran 9 m × 6 m dan dilapisi rumput sintetis hijau setinggi 2 sampai 2,5 cm. Tiang gawang terbuat dari kayu berpenampang bujur sangkar 10 cm dan berwarna putih (Balai Pengembangan Talenta Indonesia, 2023). Bola yang digunakan adalah bola kulit atau kulit artifisial berwarna oranye dengan keliling sekitar 43 sampai 44 cm (Balai Pengembangan Talenta Indonesia, 2023). Ketentuan bola ini berbeda dari RoboCup yang mewajibkan bola sebagian berwarna putih (Subbab 1.1), dan himpunan data penelitian ini memuat bola oranye maupun bola putih bercorak (Gambar 3.2).
+
+**Gambar 2.2** Lapangan KRSBI Humanoid
+
+Sumber: Balai Pengembangan Talenta Indonesia (2023)
+
+**Tabel 2.3** Ukuran lapangan KRSBI Humanoid tingkat nasional
+
+| **Bagian lapangan**                      | **Ukuran** |
+|------------------------------------------|------------|
+| Panjang lapangan                         | 9 m        |
+| Lebar lapangan                           | 6 m        |
+| Kedalaman gawang                         | 0,6 m      |
+| Lebar gawang                             | 2,6 m      |
+| Tinggi gawang                            | 1,8 m      |
+| Panjang area gawang                      | 1 m        |
+| Lebar area gawang                        | 5 m        |
+| Jarak titik penalti                      | 2,1 m      |
+| Diameter lingkaran tengah                | 1,5 m      |
+| Lebar garis batas (*border strip width*) | 8 cm       |
+
+Sumber: Balai Pengembangan Talenta Indonesia (2023)
+
+### 2.2.3 Deteksi Objek dan YOLO11
 
 YOLO merumuskan deteksi objek sebagai masalah regresi kotak pembatas yang terpisah secara spasial beserta probabilitas kelasnya. Citra dibagi menjadi *grid* $S \times S$, dan satu jaringan memprediksi kotak pembatas serta probabilitas kelas secara langsung dari citra utuh (Redmon, et al., 2016).
 
-YOLO11 tersusun atas tiga komponen. *Backbone* mengubah citra menjadi peta fitur multiskala, *neck* menggabungkan dan memperkuat fitur antarskala, dan *head* menghasilkan prediksi (Khanam dan Hussain, 2024). Blok C3k2 menggantikan blok C2f pada versi sebelumnya, blok SPPF dipertahankan, dan blok C2PSA ditambahkan (Khanam dan Hussain, 2024). Ultralytics menyediakan beberapa skala YOLO11; skala terkecil, YOLO11n, berukuran 2,6 juta parameter dan 6,5 miliar *floating point operations* (FLOPs) pada masukan 640 piksel (Ultralytics, n.d.d). Pada konfigurasi model penelitian ini, *head* Detect menerima fitur dari tiga skala. Gambar 2.2 memperlihatkan susunan umum arsitektur tersebut.
+YOLO11 tersusun atas tiga komponen. *Backbone* mengubah citra menjadi peta fitur multiskala, *neck* menggabungkan dan memperkuat fitur antarskala, dan *head* menghasilkan prediksi (Khanam dan Hussain, 2024). Blok C3k2 menggantikan blok C2f pada versi sebelumnya, blok SPPF dipertahankan, dan blok C2PSA ditambahkan (Khanam dan Hussain, 2024). Ultralytics menyediakan beberapa skala YOLO11; skala terkecil, YOLO11n, berukuran 2,6 juta parameter dan 6,5 miliar *floating point operations* (FLOPs) pada masukan 640 piksel (Ultralytics, n.d.d). Pada konfigurasi model penelitian ini, *head* Detect menerima fitur dari tiga skala. Gambar 2.3 memperlihatkan susunan umum arsitektur tersebut.
 
-**Gambar 2.2** Susunan umum arsitektur YOLO11
+**Gambar 2.3** Susunan umum arsitektur YOLO11
 
 Sumber: Diadaptasi dari Khanam dan Hussain (2024)
 
 Sejumlah detektor satu tahap memodelkan letak tepi kotak sebagai distribusi umum alih-alih satu nilai tunggal melalui *distribution focal loss* (DFL) yang diperkenalkan dalam *generalized focal loss* (Li, et al., 2020). Pendahulu YOLO11, yaitu YOLOv8, memakai *binary cross-entropy* (BCE) untuk klasifikasi, *complete* IoU (CIoU) untuk regresi, dan DFL dalam *loss*-nya (Sabaghian, Keyvanrad, dan Moghadami, 2025). Prediksi yang bertumpang tindih kemudian disaring dengan *non-maximum suppression* (NMS): kotak diurutkan menurut skornya, kotak berskor tertinggi dipilih, lalu kotak lain yang tumpang tindihnya dengan kotak itu melebihi ambang dibuang (Bodla, et al., 2017).
 
-### 2.2.3 *Knowledge Distillation*
+### 2.2.4 *Knowledge Distillation*
 
 KD melatih model kecil agar meniru model besar. Hinton, Vinyals, dan Dean (2015) menaikkan temperatur $T$ pada fungsi *softmax* agar model besar menghasilkan distribusi probabilitas kelas yang lebih lunak, lalu memakainya sebagai target bagi model kecil. Probabilitas kelas ke-$i$ dihitung dengan Persamaan 2.1.
 
@@ -123,7 +152,7 @@ Ukuran *teacher* tidak selalu sebanding dengan mutu *student*. Cho dan Hariharan
 
 Keberhasilan KD juga tidak berarti *student* benar-benar meniru *teacher*. Stanton, et al. (2021, p. 6906) menunjukkan bahwa KD dapat memperbaiki generalisasi *student*, tetapi sebaran prediksi *student* sering tetap berbeda cukup jauh dari sebaran prediksi *teacher*, bahkan ketika kapasitas *student* memadai. Karena itu, mutu *student* hasil KD pada penelitian ini dinilai dari metrik deteksi terhadap label, bukan dari kemiripannya dengan *teacher*.
 
-### 2.2.4 KD pada Detektor Objek
+### 2.2.5 KD pada Detektor Objek
 
 Distilasi fitur memindahkan representasi lapisan tengah. FitNets menggunakan representasi tengah *teacher* sebagai *hint* dan menambahkan lapisan regresi pada lapisan *student* yang dipandu agar keluarannya sebanding dengan *hint* tersebut (Romero, et al., 2015). Chen, et al. (2017, p. 743) menerapkan gagasan ini pada detektor objek dengan *hint learning* dan lapisan adaptasi, serta *cross-entropy* berbobot untuk menangani ketidakseimbangan antara kelas latar dan objek. Wang, et al. (2019) membatasi imitasi fitur pada daerah di sekitar *anchor* objek melalui *imitation mask*, sedangkan Shu, et al. (2021) menormalkan peta aktivasi setiap kanal menjadi peta probabilitas lunak lalu meminimalkan divergensi KL antara *teacher* dan *student*.
 
@@ -229,7 +258,7 @@ Keterangan:
 
 Penerapan ketiga suku distilasi tersebut dan *loss* berlabel pada penelitian ini digambarkan dalam diagram blok pada Gambar 5.10 di Subbab 5.1.2.2.
 
-### 2.2.5 Robot Operating System 2
+### 2.2.6 Robot Operating System 2
 
 ROS 2 berbasis *Data Distribution Service* (DDS), yaitu standar terbuka untuk komunikasi (Macenski, et al., 2022). Program ROS 2 tersusun atas *node* dengan antarmuka *topic*, *service*, dan *action*. *Topic* adalah pertukaran pesan asinkron dengan arsitektur *publish-subscribe* anonim, dan perilaku pengirimannya diatur melalui pengaturan *Quality of Service* (QoS) (Macenski, et al., 2022).
 
@@ -239,11 +268,11 @@ Cara *node* dijalankan juga memengaruhi kinerja komunikasi. Komunikasi antarpros
 
 Latensi pada sistem ROS 2 multi-*node* dipengaruhi oleh lapisan ROS 2 dan *middleware* di antara publikasi pesan dan pemanggilan *callback* pada *subscriber* (Kronauer, et al., 2021). Karena itu, penelitian ini membedakan waktu pemrosesan model dari waktu yang dihabiskan sistem ROS 2.
 
-### 2.2.6 Pelacakan Objek BoT-SORT
+### 2.2.7 Pelacakan Objek BoT-SORT
 
 Pelacakan objek menjaga identitas setiap objek antar-*frame*. BoT-SORT adalah pelacak berbasis deteksi (*tracking-by-detection*) yang menggabungkan informasi gerak dan tampilan, kompensasi gerak kamera, serta vektor keadaan filter Kalman yang lebih akurat (Aharon, Orfaig, dan Bobrovsky, 2022). Dalam penelitian ini, BoT-SORT dijalankan pada *node* deteksi, tetapi akurasi pelacakan tidak termasuk metrik yang diuji.
 
-### 2.2.7 Metrik Akurasi Deteksi
+### 2.2.8 Metrik Akurasi Deteksi
 
 Setiap kotak hasil deteksi digolongkan sebagai *true positive* (TP) bila benar mendeteksi suatu kotak *ground truth*, *false positive* (FP) bila mendeteksi objek yang tidak ada atau salah letak, dan *false negative* (FN) untuk kotak *ground truth* yang tidak terdeteksi (Padilla, et al., 2021). Kebenaran letak ditentukan dengan IoU, yaitu perbandingan luas irisan dan luas gabungan kotak prediksi $B_{p}$ dan kotak *ground truth* $B_{gt}$, seperti pada Persamaan 2.9 (Padilla, et al., 2021).
 
@@ -313,7 +342,7 @@ Keterangan:
 >
 > $C$ : jumlah kelas; pada penelitian ini $C = 3$, yaitu bola, gawang, dan robot
 
-### 2.2.8 Metrik Kinerja *Runtime*
+### 2.2.9 Metrik Kinerja *Runtime*
 
 Waktu eksekusi pada komputer bersifat nondeterministik. Hoefler dan Belli (2015, pp. 4-5) menganjurkan agar hasil nondeterministik dilaporkan beserta selang kepercayaannya, dan agar data tidak diasumsikan berdistribusi normal tanpa pemeriksaan diagnostik. Ukuran nonparametrik seperti median dan persentil lain tidak mengandaikan bentuk distribusi tertentu, dan persentil selain median diperlukan untuk persoalan seperti latensi terburuk (Hoefler dan Belli, 2015, pp. 5-6). MLPerf memakai latensi persentil ke-90 sebagai metrik skenario *single-stream* (Reddi, et al., 2020).
 
@@ -331,7 +360,7 @@ Keterangan:
 >
 > $N - 1$ : jumlah selang antara dua *frame* yang berurutan
 
-### 2.2.9 Variasi Antar-*Seed* dan Reproduksibilitas
+### 2.2.10 Variasi Antar-*Seed* dan Reproduksibilitas
 
 Pelatihan dan inferensi dalam penelitian ini memakai PyTorch, pustaka pembelajaran mendalam dengan gaya pemrograman imperatif (Paszke, et al., 2019). Banyak langkah dalam pelatihan jaringan saraf menggunakan bilangan acak yang dihasilkan oleh pembangkit bilangan acak semu. *Seed* adalah nilai awal yang diberikan kepada pembangkit tersebut. Dengan *seed* yang sama, pembangkit menghasilkan deret bilangan yang sama sehingga langkah yang bergantung pada bilangan acak dapat diulang. PyTorch menyediakan fungsi manual_seed untuk menetapkan *seed* pada CPU dan GPU, sedangkan pustaka yang memiliki pembangkit sendiri, seperti NumPy, perlu diberi *seed* secara terpisah (PyTorch, 2026). Pada Ultralytics, argumen *seed* menetapkan *seed* pelatihan agar hasilnya dapat diulang pada konfigurasi yang sama, argumen *deterministic* memaksa pemakaian algoritme deterministik, dan pelatihan dengan argumen *pretrained* bernilai *false* dimulai dari bobot yang diinisialisasi secara acak (Ultralytics, n.d.b).
 

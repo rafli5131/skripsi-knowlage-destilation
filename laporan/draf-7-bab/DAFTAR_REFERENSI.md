@@ -1,6 +1,6 @@
 # DAFTAR REFERENSI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v42 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v43 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Addufairi, M.A.N. dan Setyawan, G.E., 2026. Deteksi objek manusia pada robot humanoid menggunakan YOLOv11. *Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer*, \[online\] 10(1). Tersedia di: \<https://j-ptiik.ub.ac.id/index.php/j-ptiik/article/view/15887\> \[Diakses 1 September 2026\].
 
@@ -9,6 +9,10 @@ Adipratama, I.R., 2026. *Sistem deteksi bola pada robot sepak bola humanoid meng
 Aharon, N., Orfaig, R. dan Bobrovsky, B.-Z., 2022. *BoT-SORT: robust associations multi-pedestrian tracking*. \[pracetak\] arXiv:2206.14651v1. Tersedia di: \<https://arxiv.org/abs/2206.14651\> \[Diakses 1 September 2026\].
 
 Arik, K. dan Ağgül, B., 2026. Knowledge distillation and pseudo-labeling for lightweight YOLOv11-based structural crack detection. *Scientific Reports*, 16(1), 23589.
+
+ASUSTeK Computer Inc., 2024. *ASUS NUC Board/Kit/Mini PC NUC12WS technical product specification*. Revisi 1.5. \[online\] Tersedia di: \<https://inquirecontent2.ingrammicro.com/Additional-pdf2/1082013825.pdf\> \[Diakses 2 Desember 2026\].
+
+Balai Pengembangan Talenta Indonesia, 2023. *Pedoman Kontes Robot Indonesia (KRI) pendidikan tinggi tahun 2024*. Jakarta: Pusat Prestasi Nasional, Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. \[online\] Tersedia di: \<https://web.archive.org/web/20240814151606/https://kri.kemdikbud.go.id/storage/unduhan/buku-pedoman-kri-2024-291902.pdf\> \[Diakses 2 Desember 2026\].
 
 Barry, D., Shah, M., Keijsers, M., Khan, H. dan Hopman, B., 2019. xYOLO: a model for real-time object detection in humanoid soccer on low-end hardware. Dalam: *2019 International Conference on Image and Vision Computing New Zealand (IVCNZ)*. Dunedin, Selandia Baru, 2-4 Desember 2019. s.l.: IEEE. pp.1-6.
 
