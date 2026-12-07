@@ -1,14 +1,14 @@
 # BAB 7 PENUTUP
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v46 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v47 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 7.1 Kesimpulan
 
 Sistem deteksi objek berbasis ROS 2 Jazzy yang menjalankan *student* YOLO11 skala t hasil KD sebagai berkas .pt FP32 pada CPU komputer *onboard* OP3 telah diimplementasikan. Sistem menerima citra kamera, melakukan *publish* hasil deteksi bola, gawang, dan robot, menampilkan *preview*, dan mencatat data *runtime* per *frame*. Seluruh kasus uji kebutuhan lulus dengan catatan pada pelacakan dan *preview*. Berdasarkan hasil pengujian, jawaban atas rumusan masalah adalah sebagai berikut.
 
-1.  Pada data uji (TEST), KD hibrida lebih akurat daripada *supervised*, dengan mAP50-95 0,7469 berbanding 0,7225, lebih tinggi pada ketiga pasangan *seed*, dan setara dengan 95,8% *teacher* YOLO11n (0,7800). Keunggulan ini tidak konsisten pada citra kamera OP3 karena urutan model berubah menurut set citra dan cara pelabelan.
+1.  Pada data uji (TEST), KD hibrida lebih akurat daripada *supervised*, dengan mAP50-95 0,7469 berbanding 0,7225, lebih tinggi pada ketiga pasangan *seed*, dan mencapai 95,8% mAP50-95 *teacher* YOLO11n (0,7800). Keunggulan ini tidak konsisten pada citra kamera OP3 karena urutan model berubah menurut set citra dan cara pelabelan.
 
-2.  KD hibrida tidak unggul pada *precision*, *recall*, dan F1. Pada ambang yang dipakai robot, F1-nya (0,9334) setara dengan *supervised* (0,9337) dan sedikit di bawah *teacher* (0,9354). Pada Set Kamera 1, KD hibrida menghasilkan *false detection* pada 21 dari 60 *frame* tanpa objek.
+2.  KD hibrida tidak unggul pada *precision*, *recall*, dan F1. Pada TEST dengan ambang yang dipakai robot, F1-nya (0,9334) setara dengan *supervised* (0,9337) dan sedikit di bawah *teacher* (0,9354). Pada Set Kamera 1, KD hibrida menghasilkan *false detection* pada 21 dari 60 *frame* tanpa objek.
 
 3.  Kedua *student* lebih cepat daripada *teacher*. Latensi rata-rata KD hibrida 64,70 ms (13,60 FPS) saat diam dan 71,47 ms (12,54 FPS) saat berjalan, berbanding sekitar 96 ms (9,9 FPS) pada *teacher*. Kecepatan KD hibrida dan *supervised* berdekatan, sehingga keunggulan kecepatan berasal dari ukuran *student*, bukan dari KD. Semua model melampaui 8 FPS.
 

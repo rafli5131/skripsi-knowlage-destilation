@@ -1,6 +1,6 @@
 # BAB 1 PENDAHULUAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v46 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v47 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 1.1 Latar Belakang
 
@@ -88,7 +88,7 @@ BAB 3 Metodologi Penelitian memuat tipe penelitian, strategi dan rancangan penel
 
 BAB 4 Rekayasa Kebutuhan memuat kajian masalah, identifikasi *stakeholder*, kebutuhan fungsional sistem, spesifikasi sistem, serta analisis kebutuhan perangkat keras dan perangkat lunak sistem deteksi objek pada OP3.
 
-BAB 5 Perancangan dan Implementasi memuat perancangan perangkat keras dan perangkat lunak setiap subsistem, yaitu pelatihan model, inferensi, dan *node* ROS 2, beserta implementasinya pada server dan robot.
+BAB 5 Perancangan dan Implementasi memuat perancangan perangkat keras dan perangkat lunak setiap subsistem, yaitu pelatihan model beserta rumusan *loss* KD, inferensi, dan *node* ROS 2, beserta implementasinya pada server dan robot.
 
 BAB 6 Pengujian memuat pengujian fungsional, lalu pengujian yang menjawab rumusan masalah secara berurutan, yaitu akurasi berdasarkan mAP, *precision*, *recall*, dan *F1-score*, latensi dan FPS, serta penggunaan CPU dan RAM pada kondisi robot diam dan berjalan, diikuti pengujian tambahan dan perbandingan *teacher* dengan KD hibrida. Setiap pengujian diuraikan dari tujuan, prosedur, hasil, dan analisis hasil, lalu bab ini ditutup dengan evaluasi keseluruhan.
 
