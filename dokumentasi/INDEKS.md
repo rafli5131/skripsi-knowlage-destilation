@@ -1,6 +1,6 @@
 # Indeks dokumentasi percobaan OP3
 
-> **7 Desember 2026:** Naskah v48: atas permintaan penulis, rujukan Brilliant (2024) sebagai sumber dihapus karena foto dan diagram terkait berasal dari penulis dan dokumentasi laboratorium (D38); Gambar 4.1 dan 4.4 tetap bersumber langsung ke produsen (ROBOTIS e-Manual Quick Start dan Logitech), tinggi robot dirujuk ke ROBOTIS, dan Brilliant (2024) keluar dari Daftar Referensi.
+> **7 Desember 2026:** Naskah v48: atas permintaan penulis, baris sumber Gambar 4.1 dan 4.4 yang merujuk skripsi kakak tingkat (Brilliant, 2024) dihapus karena foto dan diagramnya berasal dari penulis dan dokumentasi laboratorium; sitasi Brilliant (2024) di teks tetap (D38).
 >
 > **7 Desember 2026:** Naskah v47: perbaikan hasil audit menyeluruh v46 (D37): abstrak menyebut "sekitar sepertiga" *frame* tanpa objek, kesimpulan butir 1 dan 2 diperjelas, pembuka paragraf kedua Subbab 6.2.4 tidak lagi berulang, sistematika Bab 5 menyebut rumusan *loss* KD, dan empat istilah ditambahkan ke daftar istilah (C2PSA, *confidence floor*, *confidence sweep*, SPPF). **Titik bimbingan:** naskah yang diserahkan ke dosen pembimbing adalah **v44** (2 Desember 2026, 134 halaman). v45 dan sesudahnya adalah revisi mandiri penulis yang belum ditinjau dosen pembimbing (D37).
 >

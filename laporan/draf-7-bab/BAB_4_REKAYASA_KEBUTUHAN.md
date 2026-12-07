@@ -111,8 +111,6 @@ Letak 20 aktuator beserta nomor ID-nya disajikan pada Gambar 4.1. Aktuator ID 19
 
 **Gambar 4.1** Kerangka robot OP3 dan letak ID aktuator XM430-W350-R
 
-Sumber: ROBOTIS (n.d.e)
-
 #### 4.5.1.2 Komputer *Onboard* Intel NUC
 
 Komputer *onboard* menjalankan Ubuntu, ROS 2, *node* deteksi, dan op3_manager. Prosesornya adalah Intel Core i5-1240P dengan spesifikasi pada Tabel 4.6 (Intel Corporation, n.d.). Prosesor ini memiliki grafis terintegrasi, tetapi penelitian ini menjalankan inferensi pada CPU melalui PyTorch. Memori yang terbaca oleh sistem operasi pada unit yang dipakai adalah 7,33 GiB dengan sistem operasi Ubuntu 24.04.5 LTS (Tabel 3.1). Pada *snapshot* sistem 22 Oktober 2026, *governor* CPU berada pada mode powersave dengan intel_pstate aktif dan *turbo* diizinkan. *Snapshot* ini menggambarkan kondisi perangkat, tetapi tidak membuktikan bahwa pengaturan tersebut tetap sama sepanjang seluruh sesi pengujian. Karena *gait* dan *node* deteksi berbagi prosesor yang sama, ukuran model menentukan sisa kapasitas CPU bagi proses lain pada robot.
@@ -300,8 +298,6 @@ Sumber: ROBOTIS (n.d.b)
 Kamera Logitech C920 adalah kamera bawaan OP3 (ROBOTIS, n.d.a). Kamera ini mendukung resolusi 1920 × 1080 piksel pada 30 fps, memiliki fokus otomatis, dan bidang pandang diagonal 78 derajat (Logitech, n.d.). Pada penelitian ini, kamera diminta mengirim citra 640 × 480 piksel berformat YUYV pada 30 FPS, lalu *node* kamera melakukan *publish* citra tersebut sebagai pesan ROS 2 berpengodean rgb8 pada /thesis/image_raw. Nilai 30 FPS adalah permintaan konfigurasi, bukan laju yang terukur. Citra kemudian disesuaikan ke sisi panjang 640 dengan *letterbox* tanpa mengubah rasio aspeknya. Bentuk kamera disajikan pada Gambar 4.4.
 
 **Gambar 4.4** Kamera Logitech C920
-
-Sumber: Logitech (n.d.)
 
 #### 4.5.1.7 Catu Daya
 

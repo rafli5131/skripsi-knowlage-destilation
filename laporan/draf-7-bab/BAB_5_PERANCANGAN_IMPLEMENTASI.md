@@ -20,13 +20,13 @@ Robot yang digunakan adalah ROBOTIS OP3 dengan tinggi sekitar 510 mm, berat seki
 
 **Gambar 5.2** Desain robot humanoid ROBOTIS OP3
 
-Dimensi robot dari beberapa sisi disajikan pada Gambar 5.3. Tinggi keseluruhan robot sekitar 51 cm (ROBOTIS, n.d.a). Pada Gambar 5.3, panjang kaki sekitar 33 cm, sedangkan bagian badan memiliki tinggi sekitar 9,5 cm dan lebar sekitar 11,7 cm.
+Dimensi robot dari beberapa sisi disajikan pada Gambar 5.3. Tinggi keseluruhan robot sekitar 51 cm dengan panjang kaki sekitar 33 cm, sedangkan bagian badan memiliki tinggi sekitar 9,5 cm dan lebar sekitar 11,7 cm (Brilliant, 2024).
 
 **Gambar 5.3** Dimensi robot ROBOTIS OP3 dari delapan sisi
 
 #### 5.1.1.2 Koneksi Antarkomponen
 
-Koneksi antarkomponen robot disajikan pada Gambar 5.4. Komputer *onboard* sebagai pengendali utama terhubung ke U2D2 melalui USB, U2D2 terhubung ke OpenCR melalui RS-485, dan setiap aktuator terhubung ke OpenCR melalui jalur RS-485. Penyambungan fisik OpenCR dan komputer *onboard* disajikan pada Gambar 5.5. Gambar 5.4 menggambarkan susunan bawaan robot dengan baterai LiPo sebagai sumber daya.
+Koneksi antarkomponen robot disajikan pada Gambar 5.4. Komputer *onboard* sebagai pengendali utama terhubung ke U2D2 melalui USB, U2D2 terhubung ke OpenCR melalui RS-485, dan setiap aktuator terhubung ke OpenCR melalui jalur RS-485 (Brilliant, 2024). Penyambungan fisik OpenCR dan komputer *onboard* disajikan pada Gambar 5.5. Gambar 5.4 menggambarkan susunan bawaan robot dengan baterai LiPo sebagai sumber daya.
 
 **Gambar 5.4** Koneksi antarkomponen robot humanoid
 
@@ -212,7 +212,7 @@ Tubuh robot dipakai dalam konfigurasi bawaan OP3 tanpa perubahan mekanik. Kamera
 
 Rangkaian elektronika mengikuti susunan bawaan OP3, yaitu komputer *onboard*, U2D2, OpenCR, aktuator, dan kamera seperti pada Gambar 5.4 dan Gambar 5.8. Penelitian ini tidak menambah sensor atau papan elektronika baru. Susunan rangkaian elektronika OP3 dari sisi depan, belakang, dan atas disajikan pada Gambar 5.15 sampai Gambar 5.17.
 
-Pada sisi depan, U2D2 terhubung ke komputer *onboard*, dan tampak tombol daya serta *port* USB komputer *onboard* (Gambar 5.15). Pada sisi belakang tampak sakelar OpenCR, *port* USB, Ethernet, HDMI, kipas, serta *power jack* OpenCR dan komputer *onboard* (Gambar 5.16). Kedua *power jack* inilah yang menerima adaptor 12 V dan 19 V selama pengujian. Pada sisi atas tampak OpenCR beserta *port* *servo*, sakelar, sambungan baterai, dan U2D2 yang terhubung melalui kabel RS-485 (Gambar 5.17).
+Pada sisi depan, U2D2 terhubung ke komputer *onboard*, dan tampak tombol daya serta *port* USB komputer *onboard* (Gambar 5.15). Pada sisi belakang tampak sakelar OpenCR, *port* USB, Ethernet, HDMI, kipas, serta *power jack* OpenCR dan komputer *onboard* (Gambar 5.16). Kedua *power jack* inilah yang menerima adaptor 12 V dan 19 V selama pengujian. Pada sisi atas tampak OpenCR beserta *port* *servo*, sakelar, sambungan baterai, dan U2D2 yang terhubung melalui kabel RS-485 (Gambar 5.17) (Brilliant, 2024).
 
 **Gambar 5.15** Rangkaian elektronika tampak depan
 
