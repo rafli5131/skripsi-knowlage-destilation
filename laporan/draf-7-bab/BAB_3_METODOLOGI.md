@@ -1,6 +1,6 @@
 # BAB 3 METODOLOGI PENELITIAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v45 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v46 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 3.1 Tipe Penelitian
 
@@ -22,7 +22,7 @@ Pengujian terdiri atas pengujian fungsional dan empat pengujian yang masing-masi
 
 ### 3.2.2 Subjek Penelitian
 
-Subjek penelitian terdiri atas model deteksi objek dan robot. *Teacher* adalah YOLO11n FP32 tiga kelas dengan 2.590.425 parameter yang telah dilatih sebelumnya dan dibekukan selama pelatihan *student*. *Student* adalah YOLO11 skala t dengan faktor kedalaman 0,50 dan faktor lebar 0,125, berjumlah 810.649 parameter, dan diinisialisasi acak. Dari arsitektur *student* tersebut dilatih varian *supervised*, KD murni, dan KD hibrida yang diuraikan pada Subbab 3.3.4.
+Subjek penelitian terdiri atas model deteksi objek dan robot. *Teacher* adalah YOLO11n FP32 tiga kelas dengan 2.590.425 parameter yang telah dilatih sebelumnya dan dibekukan selama pelatihan *student*. YOLO11n dipilih sebagai *teacher* karena model tersebut adalah detektor yang digunakan pada robot OP3, sehingga *student* hasil KD dibandingkan langsung dengan model yang dijalankan robot. Pengaruh ukuran *teacher* diperiksa melalui ablasi pada Subbab 6.6. *Student* adalah YOLO11 skala t dengan faktor kedalaman 0,50 dan faktor lebar 0,125, berjumlah 810.649 parameter, dan diinisialisasi acak. Dari arsitektur *student* tersebut dilatih varian *supervised*, KD murni, dan KD hibrida yang diuraikan pada Subbab 3.3.4.
 
 Robot yang digunakan adalah satu unit ROBOTIS OP3 dengan komputer *onboard* dan kamera sesuai Subbab 1.5. Penelitian ini tidak melibatkan partisipan manusia.
 
@@ -115,8 +115,8 @@ Implementasi pelatihan dilakukan pada server laboratorium memakai Ultralytics. S
 | **Varian**       | **Fungsi objektif pelatihan**                                                                                    | **Peran dalam penelitian**                                                            |
 |------------------|------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
 | *Supervised*     | $L_{\text{det}}$ dengan label TRAIN                                                                              | Pembanding berarsitektur sama untuk memisahkan pengaruh KD dari pengaruh ukuran model |
-| KD murni         | $L_{\text{murni}}$ (Persamaan 2.7) tanpa label, dengan $\lambda_{f} = \lambda_{b} = \lambda_{c} = 1$ dan $T = 2$ | Varian KD tanpa *loss* label                                                          |
-| KD hibrida penuh | $L_{\text{hibrida}}$ (Persamaan 2.8) dengan bobot dan temperatur yang sama                                       | Varian KD dengan *loss* label serta distilasi fitur, kotak, dan kelas                 |
+| KD murni         | $L_{\text{murni}}$ (Persamaan 5.5) tanpa label, dengan $\lambda_{f} = \lambda_{b} = \lambda_{c} = 1$ dan $T = 2$ | Varian KD tanpa *loss* label                                                          |
+| KD hibrida penuh | $L_{\text{hibrida}}$ (Persamaan 5.6) dengan bobot dan temperatur yang sama                                       | Varian KD dengan *loss* label serta distilasi fitur, kotak, dan kelas                 |
 | KD hibrida fitur | $L_{\text{det}}$ ditambah distilasi fitur bawaan Ultralytics dengan argumen dis 6,0                              | Varian KD dengan *loss* label dan distilasi fitur saja                                |
 
 Model hasil KD dan *seed* yang dijalankan di robot dipilih hanya berdasarkan hasil pada VAL, dengan aturan seleksi yang ditetapkan sebelum pelatihan. TEST tidak digunakan untuk memilih varian, *checkpoint*, *seed*, maupun ambang, dan hanya dipakai untuk evaluasi akhir. Perbaikan fungsi objektif KD hibrida diuji pada delapan konfigurasi dengan *seed* 42, lalu konfigurasi terbaik dikonfirmasi dengan tiga *seed*; konfigurasi itu hanya menggantikan model hasil KD apabila memenuhi aturan seleksi di VAL. Sebagai pengujian tambahan, *student* juga dilatih dengan *teacher* YOLO11s dan dievaluasi di VAL saja untuk melihat pengaruh ukuran *teacher* yang dibahas pada Subbab 2.2.4. Hasil pengujian tambahan ini tidak menggantikan *teacher* utama.
@@ -135,7 +135,7 @@ Pengujian *runtime* dilakukan secara *live* di OP3. KD hibrida, *supervised*, da
 
 Seluruh *run* memakai pengaturan yang sama: inferensi FP32 pada CPU dengan masukan 640, *confidence* 0,25, NMS IoU 0,45, pelacakan BoT-SORT, empat *thread* intra-op dan dua *thread* inter-op yang ditetapkan saat inisialisasi *node*, 30 *frame* *warm-up* yang tidak dianalisis, *measurement window* 60 detik, serta *preview* deteksi yang ditampilkan melalui SSH pada laptop. Setiap model diuji tiga kali pada setiap kondisi, sehingga terdapat 24 *run* aktif. Rencana awal menggilir urutan model pada setiap putaran dengan jeda minimal 120 detik. Pada pelaksanaannya, *run* dikelompokkan per model dalam blok selama 2 dan 3 November 2026, dan set *teacher* pada kondisi berjalan direkam ulang setelah objek ditata kembali; penyimpangan ini dilaporkan sebagai keterbatasan pada Bab 6. Sebuah *run* dinyatakan sah bila *measurement window*-nya penuh, *error frame* tidak lebih dari 1%, simpangan *servo* kepala tidak lebih dari 2 *count*, dan gerak sendi sesuai kondisi yang diuji. *Run* yang gagal kriteria diganti, dan *run* yang diganti tetap diarsipkan.
 
-Metrik yang dihitung adalah rata-rata, median, dan P95 latensi untuk prapemrosesan, inferensi, pascapemrosesan, dan keseluruhan *callback*; FPS efektif menurut Persamaan 2.15 dari *timestamp* kamera; penggunaan CPU proses, yang dinyatakan sebagai persentase kapasitas 16 CPU logis komputer *onboard* (Subbab 6.5); dan RSS.
+Metrik yang dihitung adalah rata-rata, median, dan P95 latensi untuk prapemrosesan, inferensi, pascapemrosesan, dan keseluruhan *callback*; FPS efektif menurut Persamaan 2.9 dari *timestamp* kamera; penggunaan CPU proses, yang dinyatakan sebagai persentase kapasitas 16 CPU logis komputer *onboard* (Subbab 6.5); dan RSS.
 
 Pengujian akurasi pada citra kamera OP3 mengukur kinerja model dengan kamera yang dipakai robot. Pengujian dilakukan secara *offline* pada komputer *onboard* terhadap dua set *frame* berlabel, dengan metrik dan ambang yang sama dengan pengujian pada TEST. Prediksi pada *frame* tanpa objek dihitung sebagai FP, dan hasil pengujian ini tidak digunakan untuk memilih ulang model maupun ambang. Untuk citra kamera OP3, jalur evaluasi utama adalah *predict path*, yaitu jalur yang sama dengan *node* di robot (*letterbox* 640 dan NMS tanpa *multi-label*), sedangkan *validator path* bawaan Ultralytics disajikan sebagai pembanding.
 

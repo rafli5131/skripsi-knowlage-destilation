@@ -1,6 +1,6 @@
 # LAMPIRAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v45 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v46 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## LAMPIRAN A KONFIGURASI PELATIHAN
 
@@ -96,7 +96,7 @@ Nama sumber diperoleh dengan membuang akhiran .rf.\<hash\> dari nama berkas Robo
 
 ## LAMPIRAN C HASIL *RUNTIME* SETIAP *RUN*
 
-Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan Subbab 6.5. Latensi dihitung dari seluruh *frame* dalam *measurement window* setelah *warm-up*, FPS efektif menurut Persamaan 2.15, dan RSS sebagai rata-rata selama *measurement window*. CPU dinyatakan sebagai persentase kapasitas 16 CPU logis, sedangkan angka di bawahnya dalam kurung adalah nilai yang sama per satu CPU logis (nilai kapasitas dikali 16). Nilai pada Tabel C.1 merupakan hasil pengujian.
+Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan Subbab 6.5. Latensi dihitung dari seluruh *frame* dalam *measurement window* setelah *warm-up*, FPS efektif menurut Persamaan 2.9, dan RSS sebagai rata-rata selama *measurement window*. CPU dinyatakan sebagai persentase kapasitas 16 CPU logis, sedangkan angka di bawahnya dalam kurung adalah nilai yang sama per satu CPU logis (nilai kapasitas dikali 16). Nilai pada Tabel C.1 merupakan hasil pengujian.
 
 **Tabel C.1** Hasil *runtime* setiap *run*
 
@@ -425,7 +425,7 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 
 ## LAMPIRAN D AKURASI SETIAP *SEED* PADA TEST
 
-Lampiran ini memuat akurasi setiap *checkpoint* pada 592 citra TEST yang diringkas pada Tabel 6.3 dan Tabel 6.10. *Teacher* diwakili satu *checkpoint*. *Precision*, *recall*, dan F1 dihitung pada *confidence* \> 0,25 dan IoU 0,50 melalui *validator path*.
+Lampiran ini memuat akurasi setiap *checkpoint* pada 592 citra TEST yang diringkas pada Tabel 6.3 dan Tabel 6.8. *Teacher* diwakili satu *checkpoint*. *Precision*, *recall*, dan F1 dihitung pada *confidence* \> 0,25 dan IoU 0,50 melalui *validator path*.
 
 **Tabel D.1** Akurasi setiap *seed* pada TEST
 
@@ -718,4 +718,40 @@ Kode Program E.2 adalah lanjutan Kode Program 5.5 pada *callback* *node* deteksi
 </tbody>
 </table>
 
-Baris 1 mengirim hasil deteksi ke *topic* /vision/detections, dan baris 2 sampai 6 mengirim citra beranotasi untuk *preview* bila fitur tersebut aktif. Baris 10 menghitung FPS efektif dari *timestamp* kamera sesudah masa *warm-up* (Persamaan 2.15). Baris 13 menghitung latensi, yaitu waktu sejak *callback* mulai memproses *frame* sampai hasil deteksi dan *preview* selesai dikirim. Baris 18 dan 19 mencatat waktu tiap tahap, baris 20 mencatat penggunaan CPU proses, dan baris 21 mencatat RSS. Baris 24 menandai *frame* *warm-up* agar tidak ikut dihitung pada analisis.
+Baris 1 mengirim hasil deteksi ke *topic* /vision/detections, dan baris 2 sampai 6 mengirim citra beranotasi untuk *preview* bila fitur tersebut aktif. Baris 10 menghitung FPS efektif dari *timestamp* kamera sesudah masa *warm-up* (Persamaan 2.9). Baris 13 menghitung latensi, yaitu waktu sejak *callback* mulai memproses *frame* sampai hasil deteksi dan *preview* selesai dikirim. Baris 18 dan 19 mencatat waktu tiap tahap, baris 20 mencatat penggunaan CPU proses, dan baris 21 mencatat RSS. Baris 24 menandai *frame* *warm-up* agar tidak ikut dihitung pada analisis.
+
+## LAMPIRAN F PERBANDINGAN JALUR EVALUASI DAN KEPEKAAN LABEL
+
+Lampiran ini memuat rincian pemeriksaan pada Subbab 6.2, yaitu pengaruh jalur evaluasi terhadap mAP dan kepekaan mAP50-95 terhadap pelabelan.
+
+### F.1 Jalur Evaluasi pada TEST
+
+Evaluator TEST menghitung mAP melalui *validator path* Ultralytics, yang memakai tensor 672 × 672 piksel akibat penyusunan *batch* persegi panjang dengan *padding* 0,5 dan NMS *multi-label*. *Node* di robot memakai *predict path* dengan tensor 640 × 640 piksel untuk citra TEST dan NMS tanpa *multi-label*. Untuk memastikan angka TEST tidak bergantung pada perbedaan tersebut, sepuluh *checkpoint* dievaluasi ulang melalui *predict path* pada CPU. Hasilnya disajikan pada Tabel F.1. Selisih rata-rata kelompok paling besar 0,0035, dan urutan mAP50-95 keempat model tidak berubah.
+
+**Tabel F.1** mAP50-95 pada TEST menurut jalur evaluasi
+
+| **Kelompok**      | ***Validator path*** | ***Predict path*** | **Selisih** |
+|-------------------|----------------------|--------------------|-------------|
+| *Teacher* YOLO11n | 0,7800               | 0,7791             | -0,0009     |
+| KD hibrida penuh  | 0,7469               | 0,7434             | -0,0035     |
+| *Supervised*      | 0,7225               | 0,7248             | +0,0023     |
+| KD murni          | 0,6630               | 0,6647             | +0,0017     |
+
+### F.2 Jalur Evaluasi pada Citra Kamera OP3
+
+Evaluasi ulang citra kamera OP3 melalui *predict path* didahului uji identitas 48 pemeriksaan, yaitu AP *validator path* dan hitungan per kelas *predict path* mereproduksi hasil sebelumnya. Pemisahan faktor pada *teacher* Set Kamera 2 menunjukkan bahwa bentuk *letterbox* jauh lebih berpengaruh daripada NMS *multi-label*. AP50 gawang *teacher* adalah 0,1112 pada bentuk 480 × 640 piksel dan 0,9946 pada bentuk 512 × 672 piksel, sedangkan NMS *multi-label* tidak mengubah angka tersebut. *Confidence sweep* pada *predict path* juga menunjukkan bahwa gawang yang dapat dicocokkan pada *confidence floor* 0,001 hanya 68 dari 200 untuk *teacher*, dibandingkan dengan 200 untuk KD hibrida, 200 untuk *supervised*, dan 191 untuk KD murni. Pada sebagian besar gawang parsial, *teacher* sama sekali tidak menghasilkan kotak di *predict path*. Pada tiga *student* di Set Kamera 1, pemisahan faktor *validator path* tidak mereproduksi AP *validator path* dalam batas toleransi, sehingga faktor pada bagian itu tidak ditafsirkan.
+
+### F.3 Kepekaan terhadap Label
+
+Kepekaan mAP50-95 terhadap pelabelan pada 52 *frame* sampel Set Kamera 2 disajikan pada Tabel F.2 dan Gambar F.1. Peninjau kedua menghasilkan 40 dari 40 pasangan kotak pada IoU ≥ 0,5 untuk setiap kelas, dengan IoU rata-rata 0,6811 untuk bola, 0,6389 untuk gawang, dan 0,8882 untuk robot. Meskipun semua kotak berpasangan, mAP50-95 seluruh model turun sekitar 0,27 sampai 0,38 pada label peninjau kedua, dan urutan model berubah: *supervised* menjadi tertinggi, sedangkan KD hibrida turun ke urutan ketiga. Pada konvensi alternatif, yaitu seluruh rangka gawang dan seluruh tubuh robot, mAP50-95 seluruh model berada pada 0,26 sampai 0,31.
+
+**Tabel F.2** Kepekaan mAP50-95 terhadap label pada 52 *frame* sampel Set Kamera 2
+
+| **Model**         | **Label penulis** | **Label peninjau kedua** | **Konvensi alternatif** |
+|-------------------|-------------------|--------------------------|-------------------------|
+| *Teacher* YOLO11n | 0,7409            | 0,4625                   | 0,2900                  |
+| KD hibrida        | 0,8134            | 0,4328                   | 0,2649                  |
+| *Supervised*      | 0,7888            | 0,5230                   | 0,3094                  |
+| KD murni          | 0,7056            | 0,3995                   | 0,2913                  |
+
+**Gambar F.1** mAP50-95 pada tiga set label Set Kamera 2; sumbu tidak dimulai dari nol

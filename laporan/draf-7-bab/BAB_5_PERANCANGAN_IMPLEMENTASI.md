@@ -1,6 +1,6 @@
 # BAB 5 PERANCANGAN DAN IMPLEMENTASI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v45 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v46 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjelaskan rancangan perangkat keras dan perangkat lunak yang memenuhi kebutuhan pada Bab 4, lalu implementasinya pada server laboratorium dan pada robot. Bagian perancangan disusun dari gambaran umum sistem, perangkat keras, lalu perangkat lunak. Bagian implementasi mengikuti urutan yang sama dan disertai potongan kode program yang paling menentukan perilaku sistem.
 
@@ -62,9 +62,105 @@ Perangkat lunak terdiri atas lima rancangan, yaitu model *student*, pelatihan KD
 
 #### 5.1.2.2 Perancangan Pelatihan KD
 
-Mekanisme satu langkah pelatihan KD hibrida penuh disajikan dalam diagram blok pada Gambar 5.10. Setiap *batch* citra TRAIN diteruskan ke *teacher* dan *student*. *Teacher* YOLO11n FP32 dibekukan dan dijalankan tanpa perhitungan gradien, sehingga keluarannya hanya menjadi acuan. Fitur *neck* *student* pada skala P3, P4, dan P5 diproyeksikan ke jumlah kanal *teacher* melalui *projector*, lalu dibandingkan dengan fitur *teacher* memakai *loss* L2 berbobot (Persamaan 2.4). Bobot setiap titik diambil dari skor kelas *teacher* (Persamaan 2.3). Keluaran kotak dan *logit* kelas *student* dibandingkan dengan keluaran *teacher* melalui *loss* kotak (Persamaan 2.5) dan *loss* kelas bertemperatur (Persamaan 2.6). Ketiga suku dijumlahkan menjadi *loss* KD murni (Persamaan 2.7), lalu ditambah *loss* deteksi berlabel sehingga menjadi *loss* KD hibrida (Persamaan 2.8). Propagasi balik memperbarui bobot *student* dan *projector*, sedangkan bobot *teacher* tidak berubah.
+Mekanisme satu langkah pelatihan KD hibrida penuh disajikan dalam diagram blok pada Gambar 5.10. Setiap *batch* citra TRAIN diteruskan ke *teacher* dan *student*. *Teacher* YOLO11n FP32 dibekukan dan dijalankan tanpa perhitungan gradien, sehingga keluarannya hanya menjadi acuan. Fitur *neck* *student* pada skala P3, P4, dan P5 diproyeksikan ke jumlah kanal *teacher* melalui *projector*, lalu dibandingkan dengan fitur *teacher* memakai *loss* L2 berbobot (Persamaan 5.2). Bobot setiap titik diambil dari skor kelas *teacher* (Persamaan 5.1). Keluaran kotak dan *logit* kelas *student* dibandingkan dengan keluaran *teacher* melalui *loss* kotak (Persamaan 5.3) dan *loss* kelas bertemperatur (Persamaan 5.4). Ketiga suku dijumlahkan menjadi *loss* KD murni (Persamaan 5.5), lalu ditambah *loss* deteksi berlabel sehingga menjadi *loss* KD hibrida (Persamaan 5.6). Propagasi balik memperbarui bobot *student* dan *projector*, sedangkan bobot *teacher* tidak berubah.
 
 **Gambar 5.10** Diagram blok satu langkah pelatihan KD hibrida penuh
+
+Ketiga suku distilasi pada Gambar 5.10 dirumuskan sebagai berikut. Bobot setiap *anchor point* $i$ diambil dari *confidence* kelas tertinggi *teacher* (Persamaan 5.1).
+
+> $w_{i} = \max_{c}{\sigma\left( z_{t,i,c} \right)}$(5.1)
+
+Keterangan:
+
+> $w_{i}$ : bobot *anchor point* ke-$i$; *anchor point* adalah setiap posisi pada peta keluaran tempat detektor menebak objek
+>
+> $z_{t,i,c}$ : *logit* kelas $c$ dari *teacher* pada titik $i$, yaitu rata-rata *logit* dua cabang *head* Detect
+>
+> $\sigma$ : fungsi *sigmoid*, yang mengubah *logit* menjadi nilai *confidence* 0 sampai 1
+>
+> max : nilai terbesar di antara semua kelas $c$, yaitu bola, gawang, dan robot
+
+Dengan bobot ini, titik yang diyakini *teacher* berisi objek berpengaruh lebih besar daripada titik yang berisi latar.
+
+*Loss* fitur pada setiap skala membandingkan fitur *student* yang telah diproyeksikan dengan fitur *teacher* (Persamaan 5.2). Bentuk ini sama dengan *loss* L2 berbobot pada KD bawaan Ultralytics (Ultralytics, n.d.a).
+
+> $L_{\text{fitur}}^{l} = \frac{\sum_{i,c}^{}{w_{i}\left( G_{c,i}^{l} - F_{t,c,i}^{l} \right)^{2}}}{C_{l}\sum_{i}^{}w_{i} + \varepsilon}$(5.2)
+
+Keterangan:
+
+> $L_{\text{fitur}}^{l}$ : *loss* fitur pada skala $l$
+>
+> $l$ : skala peta fitur; penelitian ini memakai tiga skala, yaitu P3, P4, dan P5
+>
+> $G_{c,i}^{l}$ : fitur *student* yang telah diproyeksikan ke jumlah kanal *teacher*, pada kanal $c$ dan posisi $i$
+>
+> $F_{t,c,i}^{l}$ : fitur *teacher* pada kanal $c$ dan posisi $i$
+>
+> $w_{i}$ :bobot *anchor point* $i$ menurut Persamaan 5.1
+>
+> $C_{l}$ : jumlah kanal fitur pada skala $l$
+>
+> $\varepsilon$ : bilangan positif yang sangat kecil agar tidak terjadi pembagian dengan nol
+>
+> $i$, $c$ : nomor posisi dan nomor kanal; penjumlahan mencakup seluruh posisi dan kanal pada semua citra dalam satu *batch*, yaitu kelompok citra yang diproses bersama dalam satu langkah pelatihan
+
+Selisih fitur dikuadratkan agar selisih positif dan negatif sama-sama menambah *loss*, sedangkan penyebut menormalkan hasilnya terhadap jumlah kanal dan total bobot.
+
+*Loss* kotak adalah rata-rata Smooth L1, *loss* regresi kotak yang lazim pada detektor (Chen, et al., 2017, p. 746; Li, et al., 2020), antara keluaran kotak *student* dan *teacher* (Persamaan 5.3).
+
+> $L_{\text{kotak}} = \frac{1}{N}\sum_{n = 1}^{N}{\mathcal{l}_{\text{SL1}}\left( b_{s,n} - b_{t,n} \right)}$(5.3)
+
+Keterangan:
+
+> $L_{\text{kotak}}$ : *loss* kotak
+>
+> $b_{s,n}$, $b_{t,n}$ : elemen keluaran kotak ke-$n$ dari *student* dan dari *teacher*
+>
+> $N$ : jumlah seluruh elemen keluaran kotak; nilai *loss* adalah rata-rata atas semua elemen tersebut
+>
+> $n$ : nomor elemen keluaran kotak, dari 1 sampai $N$
+>
+> $\mathcal{l}_{\text{SL1}}$ : fungsi Smooth L1 dengan ambang 1: selisih yang kurang dari 1 dihitung sebagai setengah kuadratnya, sedangkan selisih yang lebih besar dihitung sebagai nilai mutlaknya dikurangi 0,5, sehingga selisih yang sangat besar tidak mendominasi
+
+*Loss* kelas adalah BCE bertemperatur antara *soft target* *teacher* dan *logit* *student*, lalu dikalikan $T^{2}$ seperti pada Persamaan 2.2 (Persamaan 5.4).
+
+> $L_{\text{kelas}} = - \frac{T^{2}}{M}\sum_{m = 1}^{M}\left\lbrack p_{m}\log{\sigma\left( \frac{z_{s,m}}{T} \right)} + \left( 1 - p_{m} \right)\log\left( 1 - \sigma\left( \frac{z_{s,m}}{T} \right) \right) \right\rbrack$(5.4)
+
+Keterangan:
+
+> $L_{\text{kelas}}$ : *loss* kelas
+>
+> $p_{m}$ :*soft target* *teacher* untuk elemen skor ke-$m$, yaitu $\sigma\left( \frac{z_{t,m}}{T} \right)$
+>
+> $z_{t,m}$, $z_{s,m}$ : *logit* *teacher* dan *student* pada elemen skor ke-$m$
+>
+> $M$ : jumlah seluruh elemen skor kelas dari semua *anchor point* ; nilai *loss* adalah rata-rata atas semua elemen tersebut
+>
+> $m$ : nomor elemen skor, dari 1 sampai $M$
+>
+> $T$, $\sigma$ : temperatur seperti pada Persamaan 2.1 dan fungsi *sigmoid* seperti pada Persamaan 5.1
+>
+> log : logaritma natural
+
+Suku pertama di dalam kurung siku menilai peluang suatu kelas ada, sedangkan suku kedua menilai peluang kelas itu tidak ada, karena detektor menilai setiap kelas secara terpisah.
+
+KD murni menjumlahkan ketiga suku tanpa *loss* berlabel (Persamaan 5.5), sedangkan KD hibrida menambahkannya pada *loss* deteksi berlabel bawaan Ultralytics, $L_{\text{det}}$ (Persamaan 5.6). Pada implementasi, jumlah suku KD dikalikan ukuran *batch* agar sesuai dengan konvensi skala *loss* Ultralytics. Varian hibrida fitur menggunakan $L_{\text{det}}$ ditambah jumlah *loss* fitur yang dikalikan bobot dis, yaitu bentuk KD bawaan Ultralytics. Nilai bobot $\lambda$ dan temperatur $T$ dijelaskan pada Bab 3.
+
+> $L_{\text{murni}} = \lambda_{f}\sum_{l = 3}^{5}L_{\text{fitur}}^{l} + \lambda_{b}L_{\text{kotak}} + \lambda_{c}L_{\text{kelas}}$(5.5)
+>
+> $L_{\text{hibrida}} = L_{\text{det}} + L_{\text{murni}}$(5.6)
+
+Keterangan:
+
+> $L_{\text{murni}}$, $L_{\text{hibrida}}$ : *loss* KD murni dan *loss* KD hibrida
+>
+> $L_{\text{fitur}}^{l}$ : *loss* fitur pada skala $l$ menurut Persamaan 5.2, dijumlahkan untuk $l = 3$ sampai 5, yaitu skala P3, P4, dan P5
+>
+> $L_{\text{kotak}}$, $L_{\text{kelas}}$ : *loss* kotak dan *loss* kelas menurut Persamaan 5.3 dan Persamaan 5.4
+>
+> $\lambda_{f}$, $\lambda_{b}$, $\lambda_{c}$ : bobot *loss* fitur, *loss* kotak, dan *loss* kelas
+>
+> $L_{\text{det}}$ : *loss* deteksi berlabel bawaan Ultralytics, yang membandingkan prediksi dengan label himpunan data melalui *loss* kotak, *loss* kelas, dan DFL (Lampiran A)
 
 Varian lain memakai sebagian blok pada Gambar 5.10. *Supervised* hanya menggunakan *loss* deteksi berlabel, KD murni memakai *loss* KD murni tanpa *loss* berlabel, dan KD hibrida fitur memakai *loss* berlabel dengan distilasi fitur bawaan Ultralytics, seperti pada Tabel 3.3.
 
@@ -416,7 +512,7 @@ Fungsi objektif KD diimplementasikan dalam skrip train_kd.py sebagai pengganti m
 </tbody>
 </table>
 
-Baris 1 sampai 7 memilih mode hybrid_full dan menetapkan bobot fitur, kotak, dan kelas sebesar 1,0 serta temperatur 2,0 sesuai Persamaan 2.8.
+Baris 1 sampai 7 memilih mode hybrid_full dan menetapkan bobot fitur, kotak, dan kelas sebesar 1,0 serta temperatur 2,0 sesuai Persamaan 5.6.
 
 Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *student*, yaitu 100 *epoch*, *batch* 16, ukuran masukan 640, *optimizer* AdamW, dan tanpa bobot *pretrained*. Pelatihan memakai FP32 karena AMP dimatikan. Berkas ini memuat *seed* 42; *run* dengan *seed* lain memakai pengaturan yang sama dengan nilai *seed* yang berbeda.
 
@@ -689,13 +785,13 @@ Baris 1 sampai 3 mendefinisikan fungsi *loss*. Saat model tidak dalam mode pelat
 
 Baris 5 sampai 10 mengosongkan penyimpan fitur, menjalankan *teacher* tanpa perhitungan gradien, menjalankan *student*, lalu menghitung *loss* deteksi berlabel bawaan Ultralytics.
 
-Baris 12 sampai 24 mengambil keluaran *head* kedua model, merata-ratakan skor kelas *teacher* dari dua cabang *head*, lalu membaginya menurut skala P3, P4, dan P5. Skor maksimum setelah *sigmoid* pada setiap posisi menjadi bobot *anchor point* menurut Persamaan 2.3.
+Baris 12 sampai 24 mengambil keluaran *head* kedua model, merata-ratakan skor kelas *teacher* dari dua cabang *head*, lalu membaginya menurut skala P3, P4, dan P5. Skor maksimum setelah *sigmoid* pada setiap posisi menjadi bobot *anchor point* menurut Persamaan 5.1.
 
-Baris 26 sampai 32 menghitung *loss* fitur pada ketiga skala. Fitur *student* diproyeksikan ke jumlah kanal *teacher* oleh *projector*, lalu dibandingkan dengan fitur *teacher* menggunakan bobot *anchor point* (Persamaan 2.4).
+Baris 26 sampai 32 menghitung *loss* fitur pada ketiga skala. Fitur *student* diproyeksikan ke jumlah kanal *teacher* oleh *projector*, lalu dibandingkan dengan fitur *teacher* menggunakan bobot *anchor point* (Persamaan 5.2).
 
-Baris 34 sampai 52 menghitung *loss* kotak dengan Smooth L1 (Persamaan 2.5) dan *loss* kelas dengan BCE bertemperatur yang dikalikan kuadrat temperatur (Persamaan 2.6) untuk setiap cabang *head*. Keluaran *teacher* dilepas dari graf gradien sehingga hanya *student* yang diperbarui. Baris 36, 37, 45, dan 46 menghentikan pelatihan bila bentuk keluaran kedua model berbeda.
+Baris 34 sampai 52 menghitung *loss* kotak dengan Smooth L1 (Persamaan 5.3) dan *loss* kelas dengan BCE bertemperatur yang dikalikan kuadrat temperatur (Persamaan 5.4) untuk setiap cabang *head*. Keluaran *teacher* dilepas dari graf gradien sehingga hanya *student* yang diperbarui. Baris 36, 37, 45, dan 46 menghentikan pelatihan bila bentuk keluaran kedua model berbeda.
 
-Baris 53 sampai 59 merata-ratakan *loss* kotak dan kelas, menjumlahkan ketiga suku KD sesuai bobotnya, lalu menggabungkannya dengan *loss* berlabel. Suku KD dikalikan ukuran *batch* agar mengikuti konvensi skala *loss* Ultralytics (Persamaan 2.8).
+Baris 53 sampai 59 merata-ratakan *loss* kotak dan kelas, menjumlahkan ketiga suku KD sesuai bobotnya, lalu menggabungkannya dengan *loss* berlabel. Suku KD dikalikan ukuran *batch* agar mengikuti konvensi skala *loss* Ultralytics (Persamaan 5.6).
 
 Baris 61 memasang fungsi ini sebagai metode *loss* DistillationModel sebelum pelatihan dimulai.
 

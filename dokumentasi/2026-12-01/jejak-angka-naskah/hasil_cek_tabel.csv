@@ -49,338 +49,338 @@ tabel,baris,kolom,nilai_naskah,nilai_hitung,berkas,kolom_sumber,status
 6.5,Robot,1,"0,8585","0,8585",analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv; analisis_performa/tabel/T06_akurasi_per_kelas.csv,mAP50-95 per kelas,cocok
 6.5,Robot,2,"0,8085 ± 0,0084","0,8085 ± 0,0084",analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv; analisis_performa/tabel/T06_akurasi_per_kelas.csv,mAP50-95 per kelas,cocok
 6.5,Robot,3,"0,7949 ± 0,0062","0,7949 ± 0,0062",analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv; analisis_performa/tabel/T06_akurasi_per_kelas.csv,mAP50-95 per kelas,cocok
-6.6,Teacher YOLO11n,1,"0,7800","0,7800",analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
-6.6,Teacher YOLO11n,2,"0,7791","0,7791",analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
-6.6,Teacher YOLO11n,3,"-0,0009","-0,0009",analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
-6.6,KD hibrida penuh,1,"0,7469","0,7469",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
-6.6,KD hibrida penuh,2,"0,7434","0,7434",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
-6.6,KD hibrida penuh,3,"-0,0035","-0,0035",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
-6.6,Supervised,1,"0,7225","0,7225",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
-6.6,Supervised,2,"0,7248","0,7248",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
-6.6,Supervised,3,"+0,0023","+0,0023",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
-6.6,KD murni,1,"0,6630","0,6630",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
-6.6,KD murni,2,"0,6647","0,6647",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
-6.6,KD murni,3,"+0,0017","+0,0017",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
-6.7,Teacher YOLO11n,1,"0,7058","0,7058",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
-6.7,Teacher YOLO11n,2,"0,5004","0,5004",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
-6.7,Teacher YOLO11n,3,"0,9949","0,9949",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
-6.7,Teacher YOLO11n,4,"0,7462","0,7462",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
-6.7,KD hibrida seed 1337,1,"0,7526","0,7526",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
-6.7,KD hibrida seed 1337,2,"0,4885","0,4885",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
-6.7,KD hibrida seed 1337,3,"0,9949","0,9949",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
-6.7,KD hibrida seed 1337,4,"0,8275","0,8275",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
-6.7,Supervised seed 1337,1,"0,7045","0,7045",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
-6.7,Supervised seed 1337,2,"0,4414","0,4414",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
-6.7,Supervised seed 1337,3,"0,9950","0,9950",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
-6.7,Supervised seed 1337,4,"0,7865","0,7865",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
-6.7,KD murni seed 42,1,"0,6301","0,6301",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
-6.7,KD murni seed 42,2,"0,4218","0,4218",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
-6.7,KD murni seed 42,3,"0,8658","0,8658",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
-6.7,KD murni seed 42,4,"0,7074","0,7074",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
-6.9,Teacher YOLO11n,1,"0,5004","0,5004",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
-6.9,Teacher YOLO11n,2,"0,5041","0,5041",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
-6.9,Teacher YOLO11n,3,"0,7462","0,7462",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
-6.9,Teacher YOLO11n,4,"0,5473","0,5473",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
-6.9,KD hibrida seed 1337,1,"0,4885","0,4885",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
-6.9,KD hibrida seed 1337,2,"0,4307","0,4307",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
-6.9,KD hibrida seed 1337,3,"0,8275","0,8275",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
-6.9,KD hibrida seed 1337,4,"0,8900","0,8900",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
-6.9,Supervised seed 1337,1,"0,4414","0,4414",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
-6.9,Supervised seed 1337,2,"0,4216","0,4216",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
-6.9,Supervised seed 1337,3,"0,7865","0,7865",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
-6.9,Supervised seed 1337,4,"0,7828","0,7828",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
-6.9,KD murni seed 42,1,"0,4218","0,4218",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
-6.9,KD murni seed 42,2,"0,4729","0,4729",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
-6.9,KD murni seed 42,3,"0,7074","0,7074",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
-6.9,KD murni seed 42,4,"0,7239","0,7239",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
-6.8,Teacher YOLO11n,1,"0,7409","0,7409",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
-6.8,Teacher YOLO11n,2,"0,4625","0,4625",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
-6.8,Teacher YOLO11n,3,"0,2900","0,2900",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
-6.8,KD hibrida,1,"0,8134","0,8134",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
-6.8,KD hibrida,2,"0,4328","0,4328",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
-6.8,KD hibrida,3,"0,2649","0,2649",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
-6.8,Supervised,1,"0,7888","0,7888",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
-6.8,Supervised,2,"0,5230","0,5230",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
-6.8,Supervised,3,"0,3094","0,3094",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
-6.8,KD murni,1,"0,7056","0,7056",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
-6.8,KD murni,2,"0,3995","0,3995",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
-6.8,KD murni,3,"0,2913","0,2913",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
-6.10,Teacher YOLO11n,1,"0,8915","0,8915",analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv,resmi_*,cocok
-6.10,Teacher YOLO11n,2,"0,9697","0,9697",analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv,resmi_*,cocok
-6.10,Teacher YOLO11n,3,"0,9290","0,9290",analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv,resmi_*,cocok
-6.10,KD hibrida penuh,1,"0,8519 ± 0,0024","0,8519 ± 0,0024",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_*_mean, resmi_*_sd",cocok
-6.10,KD hibrida penuh,2,"0,9698 ± 0,0007","0,9698 ± 0,0007",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_*_mean, resmi_*_sd",cocok
-6.10,KD hibrida penuh,3,"0,9071 ± 0,0017","0,9071 ± 0,0017",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_*_mean, resmi_*_sd",cocok
-6.10,Supervised,1,"0,8609 ± 0,0032","0,8609 ± 0,0032",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_*_mean, resmi_*_sd",cocok
-6.10,Supervised,2,"0,9699 ± 0,0035","0,9699 ± 0,0035",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_*_mean, resmi_*_sd",cocok
-6.10,Supervised,3,"0,9121 ± 0,0026","0,9121 ± 0,0026",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_*_mean, resmi_*_sd",cocok
-6.10,KD murni,1,"0,7547 ± 0,0209","0,7547 ± 0,0209",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_*_mean, resmi_*_sd",cocok
-6.10,KD murni,2,"0,9631 ± 0,0017","0,9631 ± 0,0017",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_*_mean, resmi_*_sd",cocok
-6.10,KD murni,3,"0,8462 ± 0,0136","0,8462 ± 0,0136",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_*_mean, resmi_*_sd",cocok
-6.11,42,1,"-0,0074","-0,0074",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"seed=42, delta_hybrid_minus_supervised",cocok
-6.11,42,2,"+0,0009","+0,0009",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"seed=42, delta_hybrid_minus_supervised",cocok
-6.11,42,3,"-0,0038","-0,0038",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"seed=42, delta_hybrid_minus_supervised",cocok
-6.11,1337,1,"-0,0119","-0,0119",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"seed=1337, delta_hybrid_minus_supervised",cocok
-6.11,1337,2,"+0,0021","+0,0021",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"seed=1337, delta_hybrid_minus_supervised",cocok
-6.11,1337,3,"-0,0058","-0,0058",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"seed=1337, delta_hybrid_minus_supervised",cocok
-6.11,2025,1,"-0,0076","-0,0076",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"seed=2025, delta_hybrid_minus_supervised",cocok
-6.11,2025,2,"-0,0031","-0,0031",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"seed=2025, delta_hybrid_minus_supervised",cocok
-6.11,2025,3,"-0,0057","-0,0057",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"seed=2025, delta_hybrid_minus_supervised",cocok
-6.11,Rata-rata ± SD,1,"-0,0090 ± 0,0025","-0,0090 ± 0,0025",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"mean_sd_n3, delta ± delta_sd",cocok
-6.11,Rata-rata ± SD,2,"-0,0000 ± 0,0028","-0,0000 ± 0,0028",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"mean_sd_n3, delta ± delta_sd",cocok
-6.11,Rata-rata ± SD,3,"-0,0051 ± 0,0011","-0,0051 ± 0,0011",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"mean_sd_n3, delta ± delta_sd",cocok
-6.12,Bola / Teacher,1,"0,9647","0,9647",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Teacher,cocok
-6.12,Bola / Teacher,2,"0,9880","0,9880",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Teacher,cocok
-6.12,Bola / Teacher,3,"0,9762","0,9762",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Teacher,cocok
-6.12,Bola / KD hibrida,1,"0,9383 ± 0,0063","0,9383 ± 0,0063",analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv,mean_sd_n3 hybrid_full ± hybrid_sd,cocok
-6.12,Bola / KD hibrida,2,"0,9759 ± 0,0000","0,9759 ± 0,0000",analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv,mean_sd_n3 hybrid_full ± hybrid_sd,cocok
-6.12,Bola / KD hibrida,3,"0,9567 ± 0,0033","0,9567 ± 0,0033",analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv,mean_sd_n3 hybrid_full ± hybrid_sd,cocok
-6.12,Bola / Supervised,1,"0,9415 ± 0,0107","0,9415 ± 0,0107",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Supervised student,cocok
-6.12,Bola / Supervised,2,"0,9679 ± 0,0070","0,9679 ± 0,0070",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Supervised student,cocok
-6.12,Bola / Supervised,3,"0,9545 ± 0,0031","0,9545 ± 0,0031",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Supervised student,cocok
-6.12,Bola / KD murni,1,"0,7447 ± 0,0431","0,7447 ± 0,0431",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Pure KD,cocok
-6.12,Bola / KD murni,2,"0,9639 ± 0,0000","0,9639 ± 0,0000",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Pure KD,cocok
-6.12,Bola / KD murni,3,"0,8397 ± 0,0272","0,8397 ± 0,0272",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Pure KD,cocok
-6.12,Gawang / Teacher,1,"0,7349","0,7349",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Teacher,cocok
-6.12,Gawang / Teacher,2,"0,9380","0,9380",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Teacher,cocok
-6.12,Gawang / Teacher,3,"0,8241","0,8241",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Teacher,cocok
-6.12,Gawang / KD hibrida,1,"0,7272 ± 0,0037","0,7272 ± 0,0037",analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv,mean_sd_n3 hybrid_full ± hybrid_sd,cocok
-6.12,Gawang / KD hibrida,2,"0,9336 ± 0,0022","0,9336 ± 0,0022",analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv,mean_sd_n3 hybrid_full ± hybrid_sd,cocok
-6.12,Gawang / KD hibrida,3,"0,8176 ± 0,0031","0,8176 ± 0,0031",analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv,mean_sd_n3 hybrid_full ± hybrid_sd,cocok
-6.12,Gawang / Supervised,1,"0,7531 ± 0,0083","0,7531 ± 0,0083",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Supervised student,cocok
-6.12,Gawang / Supervised,2,"0,9417 ± 0,0038","0,9417 ± 0,0038",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Supervised student,cocok
-6.12,Gawang / Supervised,3,"0,8369 ± 0,0059","0,8369 ± 0,0059",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Supervised student,cocok
-6.12,Gawang / KD murni,1,"0,7371 ± 0,0054","0,7371 ± 0,0054",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Pure KD,cocok
-6.12,Gawang / KD murni,2,"0,9311 ± 0,0029","0,9311 ± 0,0029",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Pure KD,cocok
-6.12,Gawang / KD murni,3,"0,8228 ± 0,0023","0,8228 ± 0,0023",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Pure KD,cocok
-6.12,Robot / Teacher,1,"0,9750","0,9750",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Teacher,cocok
-6.12,Robot / Teacher,2,"0,9832","0,9832",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Teacher,cocok
-6.12,Robot / Teacher,3,"0,9791","0,9791",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Teacher,cocok
-6.12,Robot / KD hibrida,1,"0,8904 ± 0,0102","0,8904 ± 0,0102",analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv,mean_sd_n3 hybrid_full ± hybrid_sd,cocok
-6.12,Robot / KD hibrida,2,"1,0000 ± 0,0000","1,0000 ± 0,0000",analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv,mean_sd_n3 hybrid_full ± hybrid_sd,cocok
-6.12,Robot / KD hibrida,3,"0,9420 ± 0,0057","0,9420 ± 0,0057",analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv,mean_sd_n3 hybrid_full ± hybrid_sd,cocok
-6.12,Robot / Supervised,1,"0,8882 ± 0,0114","0,8882 ± 0,0114",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Supervised student,cocok
-6.12,Robot / Supervised,2,"1,0000 ± 0,0000","1,0000 ± 0,0000",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Supervised student,cocok
-6.12,Robot / Supervised,3,"0,9407 ± 0,0064","0,9407 ± 0,0064",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Supervised student,cocok
-6.12,Robot / KD murni,1,"0,7824 ± 0,0241","0,7824 ± 0,0241",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Pure KD,cocok
-6.12,Robot / KD murni,2,"0,9944 ± 0,0049","0,9944 ± 0,0049",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Pure KD,cocok
-6.12,Robot / KD murni,3,"0,8756 ± 0,0167","0,8756 ± 0,0167",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Pure KD,cocok
-6.13,Teacher YOLO11n,1,"0,9290","0,9290",analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv,"resmi_F1, predict_F1, robot_F1",cocok
-6.13,Teacher YOLO11n,2,"0,9120","0,9120",analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv,"resmi_F1, predict_F1, robot_F1",cocok
-6.13,Teacher YOLO11n,3,"0,9354","0,9354",analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv,"resmi_F1, predict_F1, robot_F1",cocok
-6.13,KD hibrida penuh,1,"0,9071","0,9071",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_F1_mean, predict_F1_mean, robot_F1_mean",cocok
-6.13,KD hibrida penuh,2,"0,9090","0,9090",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_F1_mean, predict_F1_mean, robot_F1_mean",cocok
-6.13,KD hibrida penuh,3,"0,9334","0,9334",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_F1_mean, predict_F1_mean, robot_F1_mean",cocok
-6.13,Supervised,1,"0,9121","0,9121",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_F1_mean, predict_F1_mean, robot_F1_mean",cocok
-6.13,Supervised,2,"0,9098","0,9098",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_F1_mean, predict_F1_mean, robot_F1_mean",cocok
-6.13,Supervised,3,"0,9337","0,9337",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_F1_mean, predict_F1_mean, robot_F1_mean",cocok
-6.13,KD murni,1,"0,8462","0,8462",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_F1_mean, predict_F1_mean, robot_F1_mean",cocok
-6.13,KD murni,2,"0,8467","0,8467",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_F1_mean, predict_F1_mean, robot_F1_mean",cocok
-6.13,KD murni,3,"0,9203","0,9203",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_F1_mean, predict_F1_mean, robot_F1_mean",cocok
-6.14,Teacher YOLO11n,1,"0,8690","0,8690",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
-6.14,Teacher YOLO11n,2,"0,6833","0,6833",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
-6.14,Teacher YOLO11n,3,"0,7651","0,7651",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
-6.14,Teacher YOLO11n,4,"0,7728","0,7728",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
-6.14,Teacher YOLO11n,5,2/60,2/60,analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
-6.14,KD hibrida seed 1337,1,"0,6836","0,6836",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
-6.14,KD hibrida seed 1337,2,"0,5583","0,5583",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
-6.14,KD hibrida seed 1337,3,"0,6146","0,6146",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
-6.14,KD hibrida seed 1337,4,"0,6186","0,6186",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
-6.14,KD hibrida seed 1337,5,21/60,21/60,analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
-6.14,Supervised seed 1337,1,"0,7855","0,7855",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
-6.14,Supervised seed 1337,2,"0,5729","0,5729",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
-6.14,Supervised seed 1337,3,"0,6626","0,6626",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
-6.14,Supervised seed 1337,4,"0,6626","0,6626",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
-6.14,Supervised seed 1337,5,0/60,0/60,analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
-6.14,KD murni seed 42,1,"0,7386","0,7386",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
-6.14,KD murni seed 42,2,"0,4729","0,4729",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
-6.14,KD murni seed 42,3,"0,5766","0,5766",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
-6.14,KD murni seed 42,4,"0,5835","0,5835",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
-6.14,KD murni seed 42,5,0/60,0/60,analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
-6.15,Teacher YOLO11n,1,"0,6667","0,6667",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
-6.15,Teacher YOLO11n,2,"0,6567","0,6567",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
-6.15,Teacher YOLO11n,3,"0,6616","0,6616",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
-6.15,Teacher YOLO11n,4,"0,6616","0,6616",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
-6.15,Teacher YOLO11n,5,0/200,0/200,analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
-6.15,KD hibrida seed 1337,1,"0,9983","0,9983",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
-6.15,KD hibrida seed 1337,2,"0,9917","0,9917",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
-6.15,KD hibrida seed 1337,3,"0,9950","0,9950",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
-6.15,KD hibrida seed 1337,4,"0,9958","0,9958",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
-6.15,KD hibrida seed 1337,5,196/200,196/200,analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
-6.15,Supervised seed 1337,1,"1,0000","1,0000",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
-6.15,Supervised seed 1337,2,"0,8317","0,8317",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
-6.15,Supervised seed 1337,3,"0,9081","0,9081",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
-6.15,Supervised seed 1337,4,"0,9081","0,9081",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
-6.15,Supervised seed 1337,5,99/200,99/200,analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
-6.15,KD murni seed 42,1,"0,6667","0,6667",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
-6.15,KD murni seed 42,2,"0,6667","0,6667",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
-6.15,KD murni seed 42,3,"0,6667","0,6667",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
-6.15,KD murni seed 42,4,"0,6667","0,6667",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
-6.15,KD murni seed 42,5,0/200,0/200,analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
-6.16,Teacher YOLO11n,1,"0,6582","0,6582",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
-6.16,Teacher YOLO11n,2,"0,6582","0,6582",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
-6.16,Teacher YOLO11n,3,"0,6582","0,6582",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
-6.16,KD hibrida,1,"0,9876","0,9876",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
-6.16,KD hibrida,2,"0,9876","0,9876",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
-6.16,KD hibrida,3,"0,6711","0,6711",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
-6.16,Supervised,1,"0,9041","0,9041",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
-6.16,Supervised,2,"0,9041","0,9041",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
-6.16,Supervised,3,"0,8675","0,8675",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
-6.16,KD murni,1,"0,6667","0,6667",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
-6.16,KD murni,2,"0,6667","0,6667",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
-6.16,KD murni,3,"0,6583","0,6583",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
-6.17,Teacher,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,Teacher,2,"96,24 ± 3,60","96,24 ± 3,60",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,Teacher,3,"9,88 ± 0,31","9,88 ± 0,31",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,KD hibrida,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,KD hibrida,2,"64,70 ± 1,92","64,70 ± 1,92",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,KD hibrida,3,"13,60 ± 0,35","13,60 ± 0,35",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,Supervised,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,Supervised,2,"73,12 ± 3,27","73,12 ± 3,27",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,Supervised,3,"12,14 ± 0,29","12,14 ± 0,29",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,KD murni,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,KD murni,2,"74,09 ± 1,04","74,09 ± 1,04",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,KD murni,3,"12,07 ± 0,05","12,07 ± 0,05",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,Teacher,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,Teacher,2,"95,85 ± 1,27","95,85 ± 1,27",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,Teacher,3,"9,87 ± 0,17","9,87 ± 0,17",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,KD hibrida,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,KD hibrida,2,"71,47 ± 2,98","71,47 ± 2,98",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,KD hibrida,3,"12,54 ± 0,38","12,54 ± 0,38",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,Supervised,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,Supervised,2,"70,80 ± 2,71","70,80 ± 2,71",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,Supervised,3,"12,64 ± 0,52","12,64 ± 0,52",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,KD murni,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,KD murni,2,"72,65 ± 2,55","72,65 ± 2,55",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.17,KD murni,3,"12,21 ± 0,15","12,21 ± 0,15",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
-6.18,Teacher,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,Teacher,2,"77,76 ± 1,13","77,76 ± 1,13",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,Teacher,3,"181,26 ± 0,91","181,26 ± 0,91",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,KD hibrida,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,KD hibrida,2,"50,46 ± 1,59","50,46 ± 1,59",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,KD hibrida,3,"160,62 ± 2,72","160,62 ± 2,72",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,Supervised,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,Supervised,2,"58,72 ± 1,23","58,72 ± 1,23",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,Supervised,3,"160,61 ± 1,82","160,61 ± 1,82",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,KD murni,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,KD murni,2,"59,22 ± 0,24","59,22 ± 0,24",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,KD murni,3,"163,91 ± 0,90","163,91 ± 0,90",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,Teacher,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,Teacher,2,"77,03 ± 1,68","77,03 ± 1,68",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,Teacher,3,"180,69 ± 0,61","180,69 ± 0,61",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,KD hibrida,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,KD hibrida,2,"59,18 ± 2,33","59,18 ± 2,33",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,KD hibrida,3,"160,48 ± 1,45","160,48 ± 1,45",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,Supervised,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,Supervised,2,"57,18 ± 2,44","57,18 ± 2,44",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,Supervised,3,"161,17 ± 1,03","161,17 ± 1,03",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,KD murni,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,KD murni,2,"57,85 ± 1,13","57,85 ± 1,13",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.18,KD murni,3,"161,34 ± 1,88","161,34 ± 1,88",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
-6.20,Teacher,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,Teacher,2,"83,68 ± 0,60","83,68 ± 0,60",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,Teacher,3,"1.338,90 ± 9,65","1.338,90 ± 9,65",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,Teacher,4,"370,58 ± 1,29","370,58 ± 1,29",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,KD hibrida,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,KD hibrida,2,"81,62 ± 0,31","81,62 ± 0,31",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,KD hibrida,3,"1.305,97 ± 4,91","1.305,97 ± 4,91",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,KD hibrida,4,"358,87 ± 1,24","358,87 ± 1,24",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,Supervised,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,Supervised,2,"81,20 ± 0,21","81,20 ± 0,21",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,Supervised,3,"1.299,18 ± 3,32","1.299,18 ± 3,32",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,Supervised,4,"355,93 ± 3,32","355,93 ± 3,32",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,KD murni,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,KD murni,2,"81,26 ± 0,15","81,26 ± 0,15",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,KD murni,3,"1.300,21 ± 2,44","1.300,21 ± 2,44",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,KD murni,4,"356,97 ± 5,92","356,97 ± 5,92",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,Teacher,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,Teacher,2,"83,35 ± 0,26","83,35 ± 0,26",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,Teacher,3,"1.333,54 ± 4,08","1.333,54 ± 4,08",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,Teacher,4,"372,42 ± 5,11","372,42 ± 5,11",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,KD hibrida,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,KD hibrida,2,"81,49 ± 0,24","81,49 ± 0,24",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,KD hibrida,3,"1.303,77 ± 3,88","1.303,77 ± 3,88",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,KD hibrida,4,"356,31 ± 2,09","356,31 ± 2,09",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,Supervised,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,Supervised,2,"81,32 ± 0,38","81,32 ± 0,38",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,Supervised,3,"1.301,13 ± 6,03","1.301,13 ± 6,03",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,Supervised,4,"359,16 ± 4,76","359,16 ± 4,76",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,KD murni,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,KD murni,2,"80,98 ± 0,08","80,98 ± 0,08",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,KD murni,3,"1.295,65 ± 1,35","1.295,65 ± 1,35",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.20,KD murni,4,"360,18 ± 4,69","360,18 ± 4,69",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
-6.19,Teacher,1,Diam,Diam,analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Teacher,2,"5,43","5,43",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Teacher,3,"76,55","76,55",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Teacher,4,"0,83","0,83",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Teacher,5,"13,37","13,37",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Teacher,6,"96,17","96,17",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD hibrida,1,Diam,Diam,analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD hibrida,2,"4,13","4,13",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD hibrida,3,"45,28","45,28",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD hibrida,4,"0,85","0,85",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD hibrida,5,"14,42","14,42",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD hibrida,6,"64,67","64,67",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Supervised,1,Diam,Diam,analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Supervised,2,"5,57","5,57",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Supervised,3,"53,14","53,14",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Supervised,4,"0,95","0,95",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Supervised,5,"13,40","13,40",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Supervised,6,"73,06","73,06",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD murni,1,Diam,Diam,analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD murni,2,"5,35","5,35",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD murni,3,"53,02","53,02",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD murni,4,"0,97","0,97",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD murni,5,"14,75","14,75",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD murni,6,"74,09","74,09",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Teacher,1,Berjalan,Berjalan,analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Teacher,2,"5,69","5,69",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Teacher,3,"76,79","76,79",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Teacher,4,"0,84","0,84",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Teacher,5,"12,51","12,51",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Teacher,6,"95,84","95,84",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD hibrida,1,Berjalan,Berjalan,analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD hibrida,2,"4,98","4,98",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD hibrida,3,"51,06","51,06",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD hibrida,4,"0,95","0,95",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD hibrida,5,"14,42","14,42",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD hibrida,6,"71,41","71,41",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Supervised,1,Berjalan,Berjalan,analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Supervised,2,"5,05","5,05",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Supervised,3,"50,13","50,13",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Supervised,4,"0,96","0,96",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Supervised,5,"14,59","14,59",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,Supervised,6,"70,73","70,73",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD murni,1,Berjalan,Berjalan,analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD murni,2,"5,28","5,28",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD murni,3,"52,57","52,57",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD murni,4,"0,96","0,96",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD murni,5,"13,83","13,83",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.19,KD murni,6,"72,63","72,63",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
-6.21,Pelacakan dan preview,1,"61,1 (977,1)","61,1 (977,1)",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
-6.21,Pelacakan dan preview,2,"16,30","16,30",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
-6.21,Pelacakan dan preview,3,"60,4 (965,7)","60,4 (965,7)",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
-6.21,Pelacakan dan preview,4,"24,61","24,61",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
-6.21,Tanpa pelacakan,1,"25,0 (399,7)","25,0 (399,7)",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
-6.21,Tanpa pelacakan,2,"27,13","27,13",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
-6.21,Tanpa pelacakan,3,"25,0 (400,0)","25,0 (400,0)",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
-6.21,Tanpa pelacakan,4,"56,10","56,10",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
-6.21,"Pelacakan, OpenCV 1 thread",1,"60,6 (970,4)","60,6 (970,4)",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
-6.21,"Pelacakan, OpenCV 1 thread",2,"16,18","16,18",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
-6.21,"Pelacakan, OpenCV 1 thread",3,"59,9 (958,1)","59,9 (958,1)",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
-6.21,"Pelacakan, OpenCV 1 thread",4,"27,46","27,46",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
-6.21,Pelacakan tanpa GMC,1,"63,4 (1.013,8)","63,4 (1.013,8)",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
-6.21,Pelacakan tanpa GMC,2,"18,21","18,21",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
-6.21,Pelacakan tanpa GMC,3,"63,3 (1.012,3)","63,3 (1.012,3)",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
-6.21,Pelacakan tanpa GMC,4,"33,34","33,34",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
-6.21,"Pelacakan, OpenBLAS 1 thread",1,"25,0 (399,5)","25,0 (399,5)",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
-6.21,"Pelacakan, OpenBLAS 1 thread",2,"21,40","21,40",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
-6.21,"Pelacakan, OpenBLAS 1 thread",3,"25,0 (399,3)","25,0 (399,3)",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
-6.21,"Pelacakan, OpenBLAS 1 thread",4,"35,24","35,24",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
-6.22,YOLO11n (dilatih ulang),1,"0,7760","0,7760",analisis_performa/tabel/T42_ablasi_teacher_yolo11s_val.csv,"teacher_map50_95, student_map50_95",cocok
-6.22,YOLO11n (dilatih ulang),2,"0,7482 ± 0,0003","0,7482 ± 0,0003",analisis_performa/tabel/T42_ablasi_teacher_yolo11s_val.csv,"teacher_map50_95, student_map50_95",cocok
-6.22,YOLO11s (dilatih ulang),1,"0,7843","0,7843",analisis_performa/tabel/T42_ablasi_teacher_yolo11s_val.csv,"teacher_map50_95, student_map50_95",cocok
-6.22,YOLO11s (dilatih ulang),2,"0,7473 ± 0,0003","0,7473 ± 0,0003",analisis_performa/tabel/T42_ablasi_teacher_yolo11s_val.csv,"teacher_map50_95, student_map50_95",cocok
+F.1,Teacher YOLO11n,1,"0,7800","0,7800",analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
+F.1,Teacher YOLO11n,2,"0,7791","0,7791",analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
+F.1,Teacher YOLO11n,3,"-0,0009","-0,0009",analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
+F.1,KD hibrida penuh,1,"0,7469","0,7469",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
+F.1,KD hibrida penuh,2,"0,7434","0,7434",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
+F.1,KD hibrida penuh,3,"-0,0035","-0,0035",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
+F.1,Supervised,1,"0,7225","0,7225",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
+F.1,Supervised,2,"0,7248","0,7248",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
+F.1,Supervised,3,"+0,0023","+0,0023",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
+F.1,KD murni,1,"0,6630","0,6630",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
+F.1,KD murni,2,"0,6647","0,6647",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
+F.1,KD murni,3,"+0,0017","+0,0017",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_mAP50-95, predict_mAP50-95; selisih = nilai predict - nilai validator yang ditampilkan",cocok
+6.6,Teacher YOLO11n,1,"0,7058","0,7058",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
+6.6,Teacher YOLO11n,2,"0,5004","0,5004",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
+6.6,Teacher YOLO11n,3,"0,9949","0,9949",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
+6.6,Teacher YOLO11n,4,"0,7462","0,7462",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
+6.6,KD hibrida seed 1337,1,"0,7526","0,7526",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
+6.6,KD hibrida seed 1337,2,"0,4885","0,4885",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
+6.6,KD hibrida seed 1337,3,"0,9949","0,9949",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
+6.6,KD hibrida seed 1337,4,"0,8275","0,8275",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
+6.6,Supervised seed 1337,1,"0,7045","0,7045",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
+6.6,Supervised seed 1337,2,"0,4414","0,4414",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
+6.6,Supervised seed 1337,3,"0,9950","0,9950",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
+6.6,Supervised seed 1337,4,"0,7865","0,7865",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
+6.6,KD murni seed 42,1,"0,6301","0,6301",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
+6.6,KD murni seed 42,2,"0,4218","0,4218",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
+6.6,KD murni seed 42,3,"0,8658","0,8658",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
+6.6,KD murni seed 42,4,"0,7074","0,7074",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"path=historical_valAP_predictPR; t38_primary, t43_combined",cocok
+6.7,Teacher YOLO11n,1,"0,5004","0,5004",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
+6.7,Teacher YOLO11n,2,"0,5041","0,5041",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
+6.7,Teacher YOLO11n,3,"0,7462","0,7462",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
+6.7,Teacher YOLO11n,4,"0,5473","0,5473",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
+6.7,KD hibrida seed 1337,1,"0,4885","0,4885",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
+6.7,KD hibrida seed 1337,2,"0,4307","0,4307",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
+6.7,KD hibrida seed 1337,3,"0,8275","0,8275",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
+6.7,KD hibrida seed 1337,4,"0,8900","0,8900",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
+6.7,Supervised seed 1337,1,"0,4414","0,4414",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
+6.7,Supervised seed 1337,2,"0,4216","0,4216",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
+6.7,Supervised seed 1337,3,"0,7865","0,7865",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
+6.7,Supervised seed 1337,4,"0,7828","0,7828",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
+6.7,KD murni seed 42,1,"0,4218","0,4218",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
+6.7,KD murni seed 42,2,"0,4729","0,4729",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
+6.7,KD murni seed 42,3,"0,7074","0,7074",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
+6.7,KD murni seed 42,4,"0,7239","0,7239",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,AP50_95; historical_valAP_predictPR vs predict_protocol,cocok
+F.2,Teacher YOLO11n,1,"0,7409","0,7409",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
+F.2,Teacher YOLO11n,2,"0,4625","0,4625",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
+F.2,Teacher YOLO11n,3,"0,2900","0,2900",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
+F.2,KD hibrida,1,"0,8134","0,8134",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
+F.2,KD hibrida,2,"0,4328","0,4328",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
+F.2,KD hibrida,3,"0,2649","0,2649",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
+F.2,Supervised,1,"0,7888","0,7888",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
+F.2,Supervised,2,"0,5230","0,5230",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
+F.2,Supervised,3,"0,3094","0,3094",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
+F.2,KD murni,1,"0,7056","0,7056",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
+F.2,KD murni,2,"0,3995","0,3995",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
+F.2,KD murni,3,"0,2913","0,2913",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, mAP50_95; label_set penulis, peninjau kedua, alternatif",cocok
+6.8,Teacher YOLO11n,1,"0,8915","0,8915",analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv,resmi_*,cocok
+6.8,Teacher YOLO11n,2,"0,9697","0,9697",analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv,resmi_*,cocok
+6.8,Teacher YOLO11n,3,"0,9290","0,9290",analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv,resmi_*,cocok
+6.8,KD hibrida penuh,1,"0,8519 ± 0,0024","0,8519 ± 0,0024",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_*_mean, resmi_*_sd",cocok
+6.8,KD hibrida penuh,2,"0,9698 ± 0,0007","0,9698 ± 0,0007",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_*_mean, resmi_*_sd",cocok
+6.8,KD hibrida penuh,3,"0,9071 ± 0,0017","0,9071 ± 0,0017",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_*_mean, resmi_*_sd",cocok
+6.8,Supervised,1,"0,8609 ± 0,0032","0,8609 ± 0,0032",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_*_mean, resmi_*_sd",cocok
+6.8,Supervised,2,"0,9699 ± 0,0035","0,9699 ± 0,0035",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_*_mean, resmi_*_sd",cocok
+6.8,Supervised,3,"0,9121 ± 0,0026","0,9121 ± 0,0026",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_*_mean, resmi_*_sd",cocok
+6.8,KD murni,1,"0,7547 ± 0,0209","0,7547 ± 0,0209",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_*_mean, resmi_*_sd",cocok
+6.8,KD murni,2,"0,9631 ± 0,0017","0,9631 ± 0,0017",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_*_mean, resmi_*_sd",cocok
+6.8,KD murni,3,"0,8462 ± 0,0136","0,8462 ± 0,0136",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_*_mean, resmi_*_sd",cocok
+6.9,42,1,"-0,0074","-0,0074",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"seed=42, delta_hybrid_minus_supervised",cocok
+6.9,42,2,"+0,0009","+0,0009",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"seed=42, delta_hybrid_minus_supervised",cocok
+6.9,42,3,"-0,0038","-0,0038",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"seed=42, delta_hybrid_minus_supervised",cocok
+6.9,1337,1,"-0,0119","-0,0119",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"seed=1337, delta_hybrid_minus_supervised",cocok
+6.9,1337,2,"+0,0021","+0,0021",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"seed=1337, delta_hybrid_minus_supervised",cocok
+6.9,1337,3,"-0,0058","-0,0058",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"seed=1337, delta_hybrid_minus_supervised",cocok
+6.9,2025,1,"-0,0076","-0,0076",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"seed=2025, delta_hybrid_minus_supervised",cocok
+6.9,2025,2,"-0,0031","-0,0031",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"seed=2025, delta_hybrid_minus_supervised",cocok
+6.9,2025,3,"-0,0057","-0,0057",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"seed=2025, delta_hybrid_minus_supervised",cocok
+6.9,Rata-rata ± SD,1,"-0,0090 ± 0,0025","-0,0090 ± 0,0025",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"mean_sd_n3, delta ± delta_sd",cocok
+6.9,Rata-rata ± SD,2,"-0,0000 ± 0,0028","-0,0000 ± 0,0028",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"mean_sd_n3, delta ± delta_sd",cocok
+6.9,Rata-rata ± SD,3,"-0,0051 ± 0,0011","-0,0051 ± 0,0011",analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv,"mean_sd_n3, delta ± delta_sd",cocok
+6.10,Bola / Teacher,1,"0,9647","0,9647",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Teacher,cocok
+6.10,Bola / Teacher,2,"0,9880","0,9880",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Teacher,cocok
+6.10,Bola / Teacher,3,"0,9762","0,9762",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Teacher,cocok
+6.10,Bola / KD hibrida,1,"0,9383 ± 0,0063","0,9383 ± 0,0063",analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv,mean_sd_n3 hybrid_full ± hybrid_sd,cocok
+6.10,Bola / KD hibrida,2,"0,9759 ± 0,0000","0,9759 ± 0,0000",analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv,mean_sd_n3 hybrid_full ± hybrid_sd,cocok
+6.10,Bola / KD hibrida,3,"0,9567 ± 0,0033","0,9567 ± 0,0033",analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv,mean_sd_n3 hybrid_full ± hybrid_sd,cocok
+6.10,Bola / Supervised,1,"0,9415 ± 0,0107","0,9415 ± 0,0107",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Supervised student,cocok
+6.10,Bola / Supervised,2,"0,9679 ± 0,0070","0,9679 ± 0,0070",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Supervised student,cocok
+6.10,Bola / Supervised,3,"0,9545 ± 0,0031","0,9545 ± 0,0031",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Supervised student,cocok
+6.10,Bola / KD murni,1,"0,7447 ± 0,0431","0,7447 ± 0,0431",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Pure KD,cocok
+6.10,Bola / KD murni,2,"0,9639 ± 0,0000","0,9639 ± 0,0000",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Pure KD,cocok
+6.10,Bola / KD murni,3,"0,8397 ± 0,0272","0,8397 ± 0,0272",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Pure KD,cocok
+6.10,Gawang / Teacher,1,"0,7349","0,7349",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Teacher,cocok
+6.10,Gawang / Teacher,2,"0,9380","0,9380",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Teacher,cocok
+6.10,Gawang / Teacher,3,"0,8241","0,8241",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Teacher,cocok
+6.10,Gawang / KD hibrida,1,"0,7272 ± 0,0037","0,7272 ± 0,0037",analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv,mean_sd_n3 hybrid_full ± hybrid_sd,cocok
+6.10,Gawang / KD hibrida,2,"0,9336 ± 0,0022","0,9336 ± 0,0022",analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv,mean_sd_n3 hybrid_full ± hybrid_sd,cocok
+6.10,Gawang / KD hibrida,3,"0,8176 ± 0,0031","0,8176 ± 0,0031",analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv,mean_sd_n3 hybrid_full ± hybrid_sd,cocok
+6.10,Gawang / Supervised,1,"0,7531 ± 0,0083","0,7531 ± 0,0083",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Supervised student,cocok
+6.10,Gawang / Supervised,2,"0,9417 ± 0,0038","0,9417 ± 0,0038",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Supervised student,cocok
+6.10,Gawang / Supervised,3,"0,8369 ± 0,0059","0,8369 ± 0,0059",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Supervised student,cocok
+6.10,Gawang / KD murni,1,"0,7371 ± 0,0054","0,7371 ± 0,0054",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Pure KD,cocok
+6.10,Gawang / KD murni,2,"0,9311 ± 0,0029","0,9311 ± 0,0029",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Pure KD,cocok
+6.10,Gawang / KD murni,3,"0,8228 ± 0,0023","0,8228 ± 0,0023",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Pure KD,cocok
+6.10,Robot / Teacher,1,"0,9750","0,9750",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Teacher,cocok
+6.10,Robot / Teacher,2,"0,9832","0,9832",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Teacher,cocok
+6.10,Robot / Teacher,3,"0,9791","0,9791",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Teacher,cocok
+6.10,Robot / KD hibrida,1,"0,8904 ± 0,0102","0,8904 ± 0,0102",analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv,mean_sd_n3 hybrid_full ± hybrid_sd,cocok
+6.10,Robot / KD hibrida,2,"1,0000 ± 0,0000","1,0000 ± 0,0000",analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv,mean_sd_n3 hybrid_full ± hybrid_sd,cocok
+6.10,Robot / KD hibrida,3,"0,9420 ± 0,0057","0,9420 ± 0,0057",analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv,mean_sd_n3 hybrid_full ± hybrid_sd,cocok
+6.10,Robot / Supervised,1,"0,8882 ± 0,0114","0,8882 ± 0,0114",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Supervised student,cocok
+6.10,Robot / Supervised,2,"1,0000 ± 0,0000","1,0000 ± 0,0000",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Supervised student,cocok
+6.10,Robot / Supervised,3,"0,9407 ± 0,0064","0,9407 ± 0,0064",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Supervised student,cocok
+6.10,Robot / KD murni,1,"0,7824 ± 0,0241","0,7824 ± 0,0241",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Pure KD,cocok
+6.10,Robot / KD murni,2,"0,9944 ± 0,0049","0,9944 ± 0,0049",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Pure KD,cocok
+6.10,Robot / KD murni,3,"0,8756 ± 0,0167","0,8756 ± 0,0167",analisis_performa/tabel/T06_akurasi_per_kelas.csv,Pure KD,cocok
+6.11,Teacher YOLO11n,1,"0,9290","0,9290",analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv,"resmi_F1, predict_F1, robot_F1",cocok
+6.11,Teacher YOLO11n,2,"0,9120","0,9120",analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv,"resmi_F1, predict_F1, robot_F1",cocok
+6.11,Teacher YOLO11n,3,"0,9354","0,9354",analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv,"resmi_F1, predict_F1, robot_F1",cocok
+6.11,KD hibrida penuh,1,"0,9071","0,9071",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_F1_mean, predict_F1_mean, robot_F1_mean",cocok
+6.11,KD hibrida penuh,2,"0,9090","0,9090",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_F1_mean, predict_F1_mean, robot_F1_mean",cocok
+6.11,KD hibrida penuh,3,"0,9334","0,9334",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_F1_mean, predict_F1_mean, robot_F1_mean",cocok
+6.11,Supervised,1,"0,9121","0,9121",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_F1_mean, predict_F1_mean, robot_F1_mean",cocok
+6.11,Supervised,2,"0,9098","0,9098",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_F1_mean, predict_F1_mean, robot_F1_mean",cocok
+6.11,Supervised,3,"0,9337","0,9337",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_F1_mean, predict_F1_mean, robot_F1_mean",cocok
+6.11,KD murni,1,"0,8462","0,8462",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_F1_mean, predict_F1_mean, robot_F1_mean",cocok
+6.11,KD murni,2,"0,8467","0,8467",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_F1_mean, predict_F1_mean, robot_F1_mean",cocok
+6.11,KD murni,3,"0,9203","0,9203",analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv,"resmi_F1_mean, predict_F1_mean, robot_F1_mean",cocok
+6.12,Teacher YOLO11n,1,"0,8690","0,8690",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
+6.12,Teacher YOLO11n,2,"0,6833","0,6833",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
+6.12,Teacher YOLO11n,3,"0,7651","0,7651",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
+6.12,Teacher YOLO11n,4,"0,7728","0,7728",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
+6.12,Teacher YOLO11n,5,2/60,2/60,analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
+6.12,KD hibrida seed 1337,1,"0,6836","0,6836",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
+6.12,KD hibrida seed 1337,2,"0,5583","0,5583",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
+6.12,KD hibrida seed 1337,3,"0,6146","0,6146",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
+6.12,KD hibrida seed 1337,4,"0,6186","0,6186",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
+6.12,KD hibrida seed 1337,5,21/60,21/60,analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
+6.12,Supervised seed 1337,1,"0,7855","0,7855",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
+6.12,Supervised seed 1337,2,"0,5729","0,5729",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
+6.12,Supervised seed 1337,3,"0,6626","0,6626",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
+6.12,Supervised seed 1337,4,"0,6626","0,6626",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
+6.12,Supervised seed 1337,5,0/60,0/60,analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
+6.12,KD murni seed 42,1,"0,7386","0,7386",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
+6.12,KD murni seed 42,2,"0,4729","0,4729",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
+6.12,KD murni seed 42,3,"0,5766","0,5766",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
+6.12,KD murni seed 42,4,"0,5835","0,5835",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
+6.12,KD murni seed 42,5,0/60,0/60,analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv; analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv,"t38_primary: precision, recall, F1_D11, F1 predict_runtime, negative_frames_FP",cocok
+6.13,Teacher YOLO11n,1,"0,6667","0,6667",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
+6.13,Teacher YOLO11n,2,"0,6567","0,6567",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
+6.13,Teacher YOLO11n,3,"0,6616","0,6616",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
+6.13,Teacher YOLO11n,4,"0,6616","0,6616",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
+6.13,Teacher YOLO11n,5,0/200,0/200,analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
+6.13,KD hibrida seed 1337,1,"0,9983","0,9983",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
+6.13,KD hibrida seed 1337,2,"0,9917","0,9917",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
+6.13,KD hibrida seed 1337,3,"0,9950","0,9950",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
+6.13,KD hibrida seed 1337,4,"0,9958","0,9958",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
+6.13,KD hibrida seed 1337,5,196/200,196/200,analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
+6.13,Supervised seed 1337,1,"1,0000","1,0000",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
+6.13,Supervised seed 1337,2,"0,8317","0,8317",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
+6.13,Supervised seed 1337,3,"0,9081","0,9081",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
+6.13,Supervised seed 1337,4,"0,9081","0,9081",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
+6.13,Supervised seed 1337,5,99/200,99/200,analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
+6.13,KD murni seed 42,1,"0,6667","0,6667",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
+6.13,KD murni seed 42,2,"0,6667","0,6667",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
+6.13,KD murni seed 42,3,"0,6667","0,6667",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
+6.13,KD murni seed 42,4,"0,6667","0,6667",analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
+6.13,KD murni seed 42,5,0/200,0/200,analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv,"t43_combined: precision, recall, F1_D11, goal_TP",cocok
+6.14,Teacher YOLO11n,1,"0,6582","0,6582",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
+6.14,Teacher YOLO11n,2,"0,6582","0,6582",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
+6.14,Teacher YOLO11n,3,"0,6582","0,6582",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
+6.14,KD hibrida,1,"0,9876","0,9876",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
+6.14,KD hibrida,2,"0,9876","0,9876",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
+6.14,KD hibrida,3,"0,6711","0,6711",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
+6.14,Supervised,1,"0,9041","0,9041",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
+6.14,Supervised,2,"0,9041","0,9041",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
+6.14,Supervised,3,"0,8675","0,8675",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
+6.14,KD murni,1,"0,6667","0,6667",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
+6.14,KD murni,2,"0,6667","0,6667",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
+6.14,KD murni,3,"0,6583","0,6583",analisis_performa/tabel/T43_sensitivitas_label_52.csv,"class=macro, F1; label_set penulis, peninjau kedua, alternatif",cocok
+6.15,Teacher,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,Teacher,2,"96,24 ± 3,60","96,24 ± 3,60",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,Teacher,3,"9,88 ± 0,31","9,88 ± 0,31",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,KD hibrida,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,KD hibrida,2,"64,70 ± 1,92","64,70 ± 1,92",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,KD hibrida,3,"13,60 ± 0,35","13,60 ± 0,35",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,Supervised,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,Supervised,2,"73,12 ± 3,27","73,12 ± 3,27",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,Supervised,3,"12,14 ± 0,29","12,14 ± 0,29",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,KD murni,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,KD murni,2,"74,09 ± 1,04","74,09 ± 1,04",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,KD murni,3,"12,07 ± 0,05","12,07 ± 0,05",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,Teacher,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,Teacher,2,"95,85 ± 1,27","95,85 ± 1,27",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,Teacher,3,"9,87 ± 0,17","9,87 ± 0,17",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,KD hibrida,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,KD hibrida,2,"71,47 ± 2,98","71,47 ± 2,98",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,KD hibrida,3,"12,54 ± 0,38","12,54 ± 0,38",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,Supervised,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,Supervised,2,"70,80 ± 2,71","70,80 ± 2,71",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,Supervised,3,"12,64 ± 0,52","12,64 ± 0,52",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,KD murni,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,KD murni,2,"72,65 ± 2,55","72,65 ± 2,55",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.15,KD murni,3,"12,21 ± 0,15","12,21 ± 0,15",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_mean_ms, fps",cocok
+6.16,Teacher,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,Teacher,2,"77,76 ± 1,13","77,76 ± 1,13",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,Teacher,3,"181,26 ± 0,91","181,26 ± 0,91",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,KD hibrida,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,KD hibrida,2,"50,46 ± 1,59","50,46 ± 1,59",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,KD hibrida,3,"160,62 ± 2,72","160,62 ± 2,72",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,Supervised,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,Supervised,2,"58,72 ± 1,23","58,72 ± 1,23",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,Supervised,3,"160,61 ± 1,82","160,61 ± 1,82",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,KD murni,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,KD murni,2,"59,22 ± 0,24","59,22 ± 0,24",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,KD murni,3,"163,91 ± 0,90","163,91 ± 0,90",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,Teacher,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,Teacher,2,"77,03 ± 1,68","77,03 ± 1,68",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,Teacher,3,"180,69 ± 0,61","180,69 ± 0,61",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,KD hibrida,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,KD hibrida,2,"59,18 ± 2,33","59,18 ± 2,33",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,KD hibrida,3,"160,48 ± 1,45","160,48 ± 1,45",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,Supervised,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,Supervised,2,"57,18 ± 2,44","57,18 ± 2,44",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,Supervised,3,"161,17 ± 1,03","161,17 ± 1,03",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,KD murni,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,KD murni,2,"57,85 ± 1,13","57,85 ± 1,13",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.16,KD murni,3,"161,34 ± 1,88","161,34 ± 1,88",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"latency_median_ms, latency_p95_ms",cocok
+6.18,Teacher,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,Teacher,2,"83,68 ± 0,60","83,68 ± 0,60",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,Teacher,3,"1.338,90 ± 9,65","1.338,90 ± 9,65",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,Teacher,4,"370,58 ± 1,29","370,58 ± 1,29",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,KD hibrida,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,KD hibrida,2,"81,62 ± 0,31","81,62 ± 0,31",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,KD hibrida,3,"1.305,97 ± 4,91","1.305,97 ± 4,91",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,KD hibrida,4,"358,87 ± 1,24","358,87 ± 1,24",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,Supervised,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,Supervised,2,"81,20 ± 0,21","81,20 ± 0,21",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,Supervised,3,"1.299,18 ± 3,32","1.299,18 ± 3,32",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,Supervised,4,"355,93 ± 3,32","355,93 ± 3,32",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,KD murni,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,KD murni,2,"81,26 ± 0,15","81,26 ± 0,15",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,KD murni,3,"1.300,21 ± 2,44","1.300,21 ± 2,44",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,KD murni,4,"356,97 ± 5,92","356,97 ± 5,92",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,Teacher,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,Teacher,2,"83,35 ± 0,26","83,35 ± 0,26",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,Teacher,3,"1.333,54 ± 4,08","1.333,54 ± 4,08",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,Teacher,4,"372,42 ± 5,11","372,42 ± 5,11",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,KD hibrida,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,KD hibrida,2,"81,49 ± 0,24","81,49 ± 0,24",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,KD hibrida,3,"1.303,77 ± 3,88","1.303,77 ± 3,88",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,KD hibrida,4,"356,31 ± 2,09","356,31 ± 2,09",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,Supervised,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,Supervised,2,"81,32 ± 0,38","81,32 ± 0,38",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,Supervised,3,"1.301,13 ± 6,03","1.301,13 ± 6,03",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,Supervised,4,"359,16 ± 4,76","359,16 ± 4,76",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,KD murni,1,Berjalan,Berjalan,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,KD murni,2,"80,98 ± 0,08","80,98 ± 0,08",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,KD murni,3,"1.295,65 ± 1,35","1.295,65 ± 1,35",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.18,KD murni,4,"360,18 ± 4,69","360,18 ± 4,69",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,"cpu_percent_16_cores, cpu_percent_one_core, rss_mib",cocok
+6.17,Teacher,1,Diam,Diam,analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Teacher,2,"5,43","5,43",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Teacher,3,"76,55","76,55",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Teacher,4,"0,83","0,83",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Teacher,5,"13,37","13,37",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Teacher,6,"96,17","96,17",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD hibrida,1,Diam,Diam,analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD hibrida,2,"4,13","4,13",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD hibrida,3,"45,28","45,28",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD hibrida,4,"0,85","0,85",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD hibrida,5,"14,42","14,42",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD hibrida,6,"64,67","64,67",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Supervised,1,Diam,Diam,analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Supervised,2,"5,57","5,57",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Supervised,3,"53,14","53,14",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Supervised,4,"0,95","0,95",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Supervised,5,"13,40","13,40",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Supervised,6,"73,06","73,06",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD murni,1,Diam,Diam,analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD murni,2,"5,35","5,35",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD murni,3,"53,02","53,02",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD murni,4,"0,97","0,97",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD murni,5,"14,75","14,75",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD murni,6,"74,09","74,09",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Teacher,1,Berjalan,Berjalan,analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Teacher,2,"5,69","5,69",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Teacher,3,"76,79","76,79",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Teacher,4,"0,84","0,84",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Teacher,5,"12,51","12,51",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Teacher,6,"95,84","95,84",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD hibrida,1,Berjalan,Berjalan,analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD hibrida,2,"4,98","4,98",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD hibrida,3,"51,06","51,06",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD hibrida,4,"0,95","0,95",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD hibrida,5,"14,42","14,42",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD hibrida,6,"71,41","71,41",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Supervised,1,Berjalan,Berjalan,analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Supervised,2,"5,05","5,05",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Supervised,3,"50,13","50,13",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Supervised,4,"0,96","0,96",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Supervised,5,"14,59","14,59",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,Supervised,6,"70,73","70,73",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD murni,1,Berjalan,Berjalan,analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD murni,2,"5,28","5,28",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD murni,3,"52,57","52,57",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD murni,4,"0,96","0,96",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD murni,5,"13,83","13,83",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.17,KD murni,6,"72,63","72,63",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"stage_model_condition_pooled, mean_ms",cocok
+6.19,Pelacakan dan preview,1,"61,1 (977,1)","61,1 (977,1)",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
+6.19,Pelacakan dan preview,2,"16,30","16,30",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
+6.19,Pelacakan dan preview,3,"60,4 (965,7)","60,4 (965,7)",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
+6.19,Pelacakan dan preview,4,"24,61","24,61",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
+6.19,Tanpa pelacakan,1,"25,0 (399,7)","25,0 (399,7)",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
+6.19,Tanpa pelacakan,2,"27,13","27,13",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
+6.19,Tanpa pelacakan,3,"25,0 (400,0)","25,0 (400,0)",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
+6.19,Tanpa pelacakan,4,"56,10","56,10",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
+6.19,"Pelacakan, OpenCV 1 thread",1,"60,6 (970,4)","60,6 (970,4)",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
+6.19,"Pelacakan, OpenCV 1 thread",2,"16,18","16,18",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
+6.19,"Pelacakan, OpenCV 1 thread",3,"59,9 (958,1)","59,9 (958,1)",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
+6.19,"Pelacakan, OpenCV 1 thread",4,"27,46","27,46",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
+6.19,Pelacakan tanpa GMC,1,"63,4 (1.013,8)","63,4 (1.013,8)",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
+6.19,Pelacakan tanpa GMC,2,"18,21","18,21",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
+6.19,Pelacakan tanpa GMC,3,"63,3 (1.012,3)","63,3 (1.012,3)",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
+6.19,Pelacakan tanpa GMC,4,"33,34","33,34",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
+6.19,"Pelacakan, OpenBLAS 1 thread",1,"25,0 (399,5)","25,0 (399,5)",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
+6.19,"Pelacakan, OpenBLAS 1 thread",2,"21,40","21,40",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
+6.19,"Pelacakan, OpenBLAS 1 thread",3,"25,0 (399,3)","25,0 (399,3)",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
+6.19,"Pelacakan, OpenBLAS 1 thread",4,"35,24","35,24",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
+6.20,YOLO11n (dilatih ulang),1,"0,7760","0,7760",analisis_performa/tabel/T42_ablasi_teacher_yolo11s_val.csv,"teacher_map50_95, student_map50_95",cocok
+6.20,YOLO11n (dilatih ulang),2,"0,7482 ± 0,0003","0,7482 ± 0,0003",analisis_performa/tabel/T42_ablasi_teacher_yolo11s_val.csv,"teacher_map50_95, student_map50_95",cocok
+6.20,YOLO11s (dilatih ulang),1,"0,7843","0,7843",analisis_performa/tabel/T42_ablasi_teacher_yolo11s_val.csv,"teacher_map50_95, student_map50_95",cocok
+6.20,YOLO11s (dilatih ulang),2,"0,7473 ± 0,0003","0,7473 ± 0,0003",analisis_performa/tabel/T42_ablasi_teacher_yolo11s_val.csv,"teacher_map50_95, student_map50_95",cocok
 C.1,Teacher,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,run_id=20261102_eq_teacher_idle_u1,cocok
 C.1,Teacher,2,1,1,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,run_id=20261102_eq_teacher_idle_u1,cocok
 C.1,Teacher,3,"98,91","98,91",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,run_id=20261102_eq_teacher_idle_u1,cocok

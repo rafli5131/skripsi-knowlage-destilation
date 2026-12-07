@@ -1,6 +1,6 @@
 # BAB 2 LANDASAN KEPUSTAKAAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v45 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v46 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 2.1 Kajian Pustaka
 
@@ -98,7 +98,7 @@ Sumber: Balai Pengembangan Talenta Indonesia (2023)
 
 YOLO merumuskan deteksi objek sebagai masalah regresi kotak pembatas yang terpisah secara spasial beserta probabilitas kelasnya. Citra dibagi menjadi *grid* $S \times S$, dan satu jaringan memprediksi kotak pembatas serta probabilitas kelas secara langsung dari citra utuh (Redmon, et al., 2016).
 
-YOLO11 tersusun atas tiga komponen. *Backbone* mengubah citra menjadi peta fitur multiskala, *neck* menggabungkan dan memperkuat fitur antarskala, dan *head* menghasilkan prediksi (Khanam dan Hussain, 2024). Blok C3k2 menggantikan blok C2f pada versi sebelumnya, blok SPPF dipertahankan, dan blok C2PSA ditambahkan (Khanam dan Hussain, 2024). Ultralytics menyediakan beberapa skala YOLO11; skala terkecil, YOLO11n, berukuran 2,6 juta parameter dan 6,5 miliar *floating point operations* (FLOPs) pada masukan 640 piksel (Ultralytics, n.d.d). Pada konfigurasi model penelitian ini, *head* Detect menerima fitur dari tiga skala. Gambar 2.3 memperlihatkan susunan umum arsitektur tersebut.
+YOLO11 tersusun atas tiga komponen. *Backbone* mengubah citra menjadi peta fitur multiskala, *neck* menggabungkan dan memperkuat fitur antarskala, dan *head* menghasilkan prediksi (Khanam dan Hussain, 2024). Blok C3k2 menggantikan blok C2f pada versi sebelumnya, blok *spatial pyramid pooling - fast* (SPPF) dipertahankan, dan blok *convolutional block with parallel spatial attention* (C2PSA) ditambahkan (Khanam dan Hussain, 2024). Ultralytics menyediakan beberapa skala YOLO11; skala terkecil, YOLO11n, berukuran 2,6 juta parameter dan 6,5 miliar *floating point operations* (FLOPs) pada masukan 640 piksel (Ultralytics, n.d.d). Pada konfigurasi model penelitian ini, *head* Detect menerima fitur dari tiga skala. Gambar 2.3 memperlihatkan susunan umum arsitektur tersebut.
 
 **Gambar 2.3** Susunan umum arsitektur YOLO11
 
@@ -158,105 +158,7 @@ Distilasi fitur memindahkan representasi lapisan tengah. FitNets menggunakan rep
 
 Distilasi respons pada detektor padat perlu memperhatikan cara klasifikasinya. Detektor padat memakai fungsi *sigmoid* untuk setiap kelas, sehingga distilasi berbasis *softmax* mengabaikan skor absolut setiap kelas; karena itu, Yang, et al. (2023) memakai BCE untuk mendistilasi setiap peta klasifikasi biner hasil *sigmoid*. Untuk lokalisasi, Zheng, et al. (2022) mengubah kotak pembatas menjadi distribusi probabilitas lalu mendistilasi distribusi tepi kotak dari *teacher* ke *student*.
 
-Ultralytics menyediakan KD bawaan melalui argumen distill_model untuk berkas *teacher* dan argumen dis untuk bobot *loss* distilasi dengan nilai bawaan 6,0. Fitur *student* diselaraskan ke jumlah kanal *teacher* oleh *projector* berupa dua konvolusi 1 × 1 dengan *rectified linear unit* (ReLU), lalu dibandingkan menggunakan *loss* L2 yang dibobot *confidence* kelas *teacher* (Ultralytics, n.d.a).
-
-Penelitian ini memakai tiga suku distilasi. Bobot setiap *anchor point* $i$ diambil dari *confidence* kelas tertinggi *teacher* (Persamaan 2.3).
-
-> $w_{i} = \max_{c}{\sigma\left( z_{t,i,c} \right)}$ (2.3)
-
-Keterangan:
-
-> $w_{i}$ : bobot *anchor point* ke-$i$; *anchor point* adalah setiap posisi pada peta keluaran tempat detektor menebak objek
->
-> $z_{t,i,c}$ : *logit* kelas $c$ dari *teacher* pada titik $i$, yaitu rata-rata *logit* dua cabang *head* Detect
->
-> $\sigma$ : fungsi *sigmoid*, yang mengubah *logit* menjadi nilai *confidence* 0 sampai 1
->
-> max : nilai terbesar di antara semua kelas $c$, yaitu bola, gawang, dan robot
-
-Dengan bobot ini, titik yang diyakini *teacher* berisi objek berpengaruh lebih besar daripada titik yang berisi latar.
-
-*Loss* fitur pada setiap skala membandingkan fitur *student* yang telah diproyeksikan dengan fitur *teacher* (Persamaan 2.4). Bentuk ini sama dengan *loss* L2 berbobot pada KD bawaan Ultralytics (Ultralytics, n.d.a).
-
-> $L_{\text{fitur}}^{l} = \frac{\sum_{i,c}^{}{w_{i}\left( G_{c,i}^{l} - F_{t,c,i}^{l} \right)^{2}}}{C_{l}\sum_{i}^{}w_{i} + \varepsilon}$ (2.4)
-
-Keterangan:
-
-> $L_{\text{fitur}}^{l}$ : *loss* fitur pada skala $l$
->
-> $l$ : skala peta fitur; penelitian ini memakai tiga skala, yaitu P3, P4, dan P5
->
-> $G_{c,i}^{l}$ : fitur *student* yang telah diproyeksikan ke jumlah kanal *teacher*, pada kanal $c$ dan posisi $i$
->
-> $F_{t,c,i}^{l}$ : fitur *teacher* pada kanal $c$ dan posisi $i$
->
-> $w_{i}$ :bobot *anchor point* $i$ menurut Persamaan 2.3
->
-> $C_{l}$ : jumlah kanal fitur pada skala $l$
->
-> $\varepsilon$ : bilangan positif yang sangat kecil agar tidak terjadi pembagian dengan nol
->
-> $i$, $c$ : nomor posisi dan nomor kanal; penjumlahan mencakup seluruh posisi dan kanal pada semua citra dalam satu *batch*, yaitu kelompok citra yang diproses bersama dalam satu langkah pelatihan
-
-Selisih fitur dikuadratkan agar selisih positif dan negatif sama-sama menambah *loss*, sedangkan penyebut menormalkan hasilnya terhadap jumlah kanal dan total bobot.
-
-*Loss* kotak adalah rata-rata Smooth L1, *loss* regresi kotak yang lazim pada detektor (Chen, et al., 2017, p. 746; Li, et al., 2020), antara keluaran kotak *student* dan *teacher* (Persamaan 2.5).
-
-> $L_{\text{kotak}} = \frac{1}{N}\sum_{n = 1}^{N}{\mathcal{l}_{\text{SL1}}\left( b_{s,n} - b_{t,n} \right)}$ (2.5)
-
-Keterangan:
-
-> $L_{\text{kotak}}$ : *loss* kotak
->
-> $b_{s,n}$, $b_{t,n}$ : elemen keluaran kotak ke-$n$ dari *student* dan dari *teacher*
->
-> $N$ : jumlah seluruh elemen keluaran kotak; nilai *loss* adalah rata-rata atas semua elemen tersebut
->
-> $n$ : nomor elemen keluaran kotak, dari 1 sampai $N$
->
-> $\mathcal{l}_{\text{SL1}}$ : fungsi Smooth L1 dengan ambang 1: selisih yang kurang dari 1 dihitung sebagai setengah kuadratnya, sedangkan selisih yang lebih besar dihitung sebagai nilai mutlaknya dikurangi 0,5, sehingga selisih yang sangat besar tidak mendominasi
-
-*Loss* kelas adalah BCE bertemperatur antara *soft target* *teacher* dan *logit* *student*, lalu dikalikan $T^{2}$ seperti pada Persamaan 2.2 (Persamaan 2.6).
-
-> $L_{\text{kelas}} = - \frac{T^{2}}{M}\sum_{m = 1}^{M}\left\lbrack p_{m}\log{\sigma\left( \frac{z_{s,m}}{T} \right)} + \left( 1 - p_{m} \right)\log\left( 1 - \sigma\left( \frac{z_{s,m}}{T} \right) \right) \right\rbrack$ (2.6)
-
-Keterangan:
-
-> $L_{\text{kelas}}$ : *loss* kelas
->
-> $p_{m}$ :*soft target* *teacher* untuk elemen skor ke-$m$, yaitu $\sigma\left( \frac{z_{t,m}}{T} \right)$
->
-> $z_{t,m}$, $z_{s,m}$ : *logit* *teacher* dan *student* pada elemen skor ke-$m$
->
-> $M$ : jumlah seluruh elemen skor kelas dari semua *anchor point* ; nilai *loss* adalah rata-rata atas semua elemen tersebut
->
-> $m$ : nomor elemen skor, dari 1 sampai $M$
->
-> $T$, $\sigma$ : temperatur seperti pada Persamaan 2.1 dan fungsi *sigmoid* seperti pada Persamaan 2.3
->
-> log : logaritma natural
-
-Suku pertama di dalam kurung siku menilai peluang suatu kelas ada, sedangkan suku kedua menilai peluang kelas itu tidak ada, karena detektor menilai setiap kelas secara terpisah.
-
-KD murni menjumlahkan ketiga suku tanpa *loss* berlabel (Persamaan 2.7), sedangkan KD hibrida menambahkannya pada *loss* deteksi berlabel bawaan Ultralytics, $L_{\text{det}}$ (Persamaan 2.8). Pada implementasi, jumlah suku KD dikalikan ukuran *batch* agar sesuai dengan konvensi skala *loss* Ultralytics. Varian hibrida fitur menggunakan $L_{\text{det}}$ ditambah jumlah *loss* fitur yang dikalikan bobot dis, yaitu bentuk KD bawaan Ultralytics. Nilai bobot $\lambda$ dan temperatur $T$ dijelaskan pada Bab 3.
-
-> $L_{\text{murni}} = \lambda_{f}\sum_{l = 3}^{5}L_{\text{fitur}}^{l} + \lambda_{b}L_{\text{kotak}} + \lambda_{c}L_{\text{kelas}}$ (2.7)
->
-> $L_{\text{hibrida}} = L_{\text{det}} + L_{\text{murni}}$ (2.8)
-
-Keterangan:
-
-> $L_{\text{murni}}$, $L_{\text{hibrida}}$ : *loss* KD murni dan *loss* KD hibrida
->
-> $L_{\text{fitur}}^{l}$ : *loss* fitur pada skala $l$ menurut Persamaan 2.4, dijumlahkan untuk $l = 3$ sampai 5, yaitu skala P3, P4, dan P5
->
-> $L_{\text{kotak}}$, $L_{\text{kelas}}$ : *loss* kotak dan *loss* kelas menurut Persamaan 2.5 dan Persamaan 2.6
->
-> $\lambda_{f}$, $\lambda_{b}$, $\lambda_{c}$ : bobot *loss* fitur, *loss* kotak, dan *loss* kelas
->
-> $L_{\text{det}}$ : *loss* deteksi berlabel bawaan Ultralytics, yang membandingkan prediksi dengan label himpunan data melalui *loss* kotak, *loss* kelas, dan DFL (Lampiran A)
-
-Penerapan ketiga suku distilasi tersebut dan *loss* berlabel pada penelitian ini digambarkan dalam diagram blok pada Gambar 5.10 di Subbab 5.1.2.2.
+Ultralytics menyediakan KD bawaan melalui argumen distill_model untuk berkas *teacher* dan argumen dis untuk bobot *loss* distilasi dengan nilai bawaan 6,0. Fitur *student* diselaraskan ke jumlah kanal *teacher* oleh *projector* berupa dua konvolusi 1 × 1 dengan *rectified linear unit* (ReLU), lalu dibandingkan menggunakan *loss* L2 yang dibobot *confidence* kelas *teacher* (Ultralytics, n.d.a). Rumusan suku distilasi yang dipakai pada penelitian ini dijelaskan pada Subbab 5.1.2.2.
 
 ### 2.2.6 Robot Operating System 2
 
@@ -274,9 +176,9 @@ Pelacakan objek menjaga identitas setiap objek antar-*frame*. BoT-SORT adalah pe
 
 ### 2.2.8 Metrik Akurasi Deteksi
 
-Setiap kotak hasil deteksi digolongkan sebagai *true positive* (TP) bila benar mendeteksi suatu kotak *ground truth*, *false positive* (FP) bila mendeteksi objek yang tidak ada atau salah letak, dan *false negative* (FN) untuk kotak *ground truth* yang tidak terdeteksi (Padilla, et al., 2021). Kebenaran letak ditentukan dengan IoU, yaitu perbandingan luas irisan dan luas gabungan kotak prediksi $B_{p}$ dan kotak *ground truth* $B_{gt}$, seperti pada Persamaan 2.9 (Padilla, et al., 2021).
+Setiap kotak hasil deteksi digolongkan sebagai *true positive* (TP) bila benar mendeteksi suatu kotak *ground truth*, *false positive* (FP) bila mendeteksi objek yang tidak ada atau salah letak, dan *false negative* (FN) untuk kotak *ground truth* yang tidak terdeteksi (Padilla, et al., 2021). Kebenaran letak ditentukan dengan IoU, yaitu perbandingan luas irisan dan luas gabungan kotak prediksi $B_{p}$ dan kotak *ground truth* $B_{gt}$, seperti pada Persamaan 2.3 (Padilla, et al., 2021).
 
-> $IoU = \frac{\text{luas}\left( B_{p} \cap B_{gt} \right)}{\text{luas}\left( B_{p} \cup B_{gt} \right)}$ (2.9)
+> $IoU = \frac{\text{luas}\left( B_{p} \cap B_{gt} \right)}{\text{luas}\left( B_{p} \cup B_{gt} \right)}$(2.3)
 
 Keterangan:
 
@@ -294,13 +196,13 @@ IoU hanya dihitung antara kotak prediksi dan kotak *ground truth* dari kelas yan
 
 Nilai *confidence* tidak selalu sebanding dengan peluang suatu prediksi benar. Guo, et al. (2017, pp. 1321-1322) mendapati bahwa jaringan saraf modern cenderung terlalu yakin, sehingga *confidence* prediksinya perlu dikalibrasi sebelum ditafsirkan sebagai peluang. Akibatnya, satu ambang *confidence* yang sama dapat meloloskan proporsi deteksi yang berbeda pada model yang berbeda. Karena itu, penelitian ini melaporkan AP, yang dihitung pada seluruh ambang *confidence*, bersama *precision* dan *recall* pada satu ambang tetap.
 
-*Precision* dan *recall* dihitung dengan Persamaan 2.10 dan Persamaan 2.11 (Padilla, et al., 2021), sedangkan F1 adalah rata-rata harmonik keduanya, seperti pada Persamaan 2.12 (Ultralytics, n.d.c).
+*Precision* dan *recall* dihitung dengan Persamaan 2.4 dan Persamaan 2.5 (Padilla, et al., 2021), sedangkan F1 adalah rata-rata harmonik keduanya, seperti pada Persamaan 2.6 (Ultralytics, n.d.c).
 
-> $P = \frac{TP}{TP + FP}$ (2.10)
+> $P = \frac{TP}{TP + FP}$(2.4)
 >
-> $R = \frac{TP}{TP + FN}$ (2.11)
+> $R = \frac{TP}{TP + FN}$(2.5)
 >
-> $F1 = \frac{2 \cdot P \cdot R}{P + R}$ (2.12)
+> $F1 = \frac{2 \cdot P \cdot R}{P + R}$(2.6)
 
 Keterangan:
 
@@ -312,9 +214,9 @@ Keterangan:
 >
 > $TP$, $FP$, $FN$ : jumlah TP, FP, dan FN seperti dijelaskan pada awal subbab ini
 
-AP adalah luas daerah yang dibatasi kurva *precision* terhadap *recall*. Pasangan *precision* dan *recall* diurutkan menurut ambang *confidence*, *precision* diinterpolasi agar kurvanya monoton, lalu AP dihitung sebagai jumlah Riemann seperti pada Persamaan 2.13 (Padilla, et al., 2021).
+AP adalah luas daerah yang dibatasi kurva *precision* terhadap *recall*. Pasangan *precision* dan *recall* diurutkan menurut ambang *confidence*, *precision* diinterpolasi agar kurvanya monoton, lalu AP dihitung sebagai jumlah Riemann seperti pada Persamaan 2.7 (Padilla, et al., 2021).
 
-> $AP = \sum_{k = 0}^{K}{\left( R_{r}(k) - R_{r}(k + 1) \right)P_{\text{interp}}\left( R_{r}(k) \right)}$ (2.13)
+> $AP = \sum_{k = 0}^{K}{\left( R_{r}(k) - R_{r}(k + 1) \right)P_{\text{interp}}\left( R_{r}(k) \right)}$(2.7)
 
 Keterangan:
 
@@ -328,17 +230,17 @@ Keterangan:
 
 Setiap suku penjumlahan adalah luas persegi panjang dengan lebar selisih dua nilai *recall* acuan yang berurutan dan tinggi *precision* terinterpolasi, sehingga jumlahnya mendekati luas daerah yang dibatasi kurva *precision* terhadap *recall*.
 
-Jumlah Riemann pada Persamaan 2.13 dapat dihitung dengan interpolasi $N$ titik atau interpolasi semua titik. Interpolasi $N$ titik memakai nilai *recall* acuan yang berjarak sama pada selang 0 sampai 1, misalnya 101 titik pada kompetisi COCO dan 11 titik yang semula digunakan PASCAL VOC. Interpolasi semua titik memakai setiap nilai *recall* yang dihasilkan oleh seluruh ambang *confidence*, dan metode ini kemudian dipakai PASCAL VOC. Apa pun metode interpolasinya, AP dihitung untuk setiap kelas secara terpisah (Padilla, et al., 2021).
+Jumlah Riemann pada Persamaan 2.7 dapat dihitung dengan interpolasi $N$ titik atau interpolasi semua titik. Interpolasi $N$ titik memakai nilai *recall* acuan yang berjarak sama pada selang 0 sampai 1, misalnya 101 titik pada kompetisi COCO dan 11 titik yang semula digunakan PASCAL VOC. Interpolasi semua titik memakai setiap nilai *recall* yang dihasilkan oleh seluruh ambang *confidence*, dan metode ini kemudian dipakai PASCAL VOC. Apa pun metode interpolasinya, AP dihitung untuk setiap kelas secara terpisah (Padilla, et al., 2021).
 
-Nilai mAP adalah rata-rata AP atas $C$ kelas, seperti pada Persamaan 2.14 (Padilla, et al., 2021). mAP50 menggunakan ambang IoU 0,50, sedangkan mAP50-95 merata-ratakan mAP pada ambang IoU 0,50 sampai 0,95 dengan selang 0,05. AP pada rentang ambang tersebut merupakan metrik utama himpunan data COCO (Lin, et al., 2014; COCO, n.d.; Ultralytics, n.d.c).
+Nilai mAP adalah rata-rata AP atas $C$ kelas, seperti pada Persamaan 2.8 (Padilla, et al., 2021). mAP50 menggunakan ambang IoU 0,50, sedangkan mAP50-95 merata-ratakan mAP pada ambang IoU 0,50 sampai 0,95 dengan selang 0,05. AP pada rentang ambang tersebut merupakan metrik utama himpunan data COCO (Lin, et al., 2014; COCO, n.d.; Ultralytics, n.d.c).
 
-> $mAP = \frac{1}{C}\sum_{i = 1}^{C}{AP}_{i}$ (2.14)
+> $mAP = \frac{1}{C}\sum_{i = 1}^{C}{AP}_{i}$(2.8)
 
 Keterangan:
 
 > $mAP$ : nilai mAP, yaitu rata-rata AP semua kelas
 >
-> $AP_{i}$ : nilai AP kelas ke-$i$ menurut Persamaan 2.13
+> $AP_{i}$ : nilai AP kelas ke-$i$ menurut Persamaan 2.7
 >
 > $C$ : jumlah kelas; pada penelitian ini $C = 3$, yaitu bola, gawang, dan robot
 
@@ -346,9 +248,9 @@ Keterangan:
 
 Waktu eksekusi pada komputer bersifat nondeterministik. Hoefler dan Belli (2015, pp. 4-5) menganjurkan agar hasil nondeterministik dilaporkan beserta selang kepercayaannya, dan agar data tidak diasumsikan berdistribusi normal tanpa pemeriksaan diagnostik. Ukuran nonparametrik seperti median dan persentil lain tidak mengandaikan bentuk distribusi tertentu, dan persentil selain median diperlukan untuk persoalan seperti latensi terburuk (Hoefler dan Belli, 2015, pp. 5-6). MLPerf memakai latensi persentil ke-90 sebagai metrik skenario *single-stream* (Reddi, et al., 2020).
 
-Penelitian ini melaporkan rata-rata, median, dan persentil ke-95 latensi; alasan pemilihannya dijelaskan pada Subbab 3.2.5. Laju pemrosesan dinyatakan sebagai FPS efektif, yaitu jumlah selang antar-*frame* terproses dibagi rentang *timestamp* kamera dalam *measurement window* (Persamaan 2.15). Penggunaan sumber daya dinyatakan dari penggunaan CPU dan memori proses detektor, dengan definisi operasional pada Bab 3.
+Penelitian ini melaporkan rata-rata, median, dan persentil ke-95 latensi; alasan pemilihannya dijelaskan pada Subbab 3.2.5. Laju pemrosesan dinyatakan sebagai FPS efektif, yaitu jumlah selang antar-*frame* terproses dibagi rentang *timestamp* kamera dalam *measurement window* (Persamaan 2.9). Penggunaan sumber daya dinyatakan dari penggunaan CPU dan memori proses detektor, dengan definisi operasional pada Bab 3.
 
-> $FPS_{\text{efektif}} = \frac{N - 1}{t_{N} - t_{1}}$ (2.15)
+> $FPS_{\text{efektif}} = \frac{N - 1}{t_{N} - t_{1}}$(2.9)
 
 Keterangan:
 

@@ -1,6 +1,6 @@
 # BAB 4 REKAYASA KEBUTUHAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v45 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v46 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjabarkan kebutuhan sistem deteksi objek pada ROBOTIS OP3 yang menjadi acuan perancangan pada Bab 5 dan pengujian pada Bab 6. Kebutuhan disusun dari rumusan masalah, keterbatasan komputer *onboard* OP3, dan antarmuka ROS 2 yang dipakai robot.
 
@@ -47,9 +47,9 @@ Spesifikasi sistem menjelaskan persyaratan nonfungsional yang harus dipenuhi aga
 
 **Tabel 4.3** Kebutuhan nonfungsional
 
-| **Kode** | **Kebutuhan**                                              | **Kriteria**                                                                                             |
-|----------|------------------------------------------------------------|----------------------------------------------------------------------------------------------------------|
-| KNF-01   | Laju pemrosesan *node* deteksi pada komputer *onboard* OP3 | FPS efektif rata-rata setiap *run*, menurut Persamaan 2.15, minimal 8 FPS pada kondisi diam dan berjalan |
+| **Kode** | **Kebutuhan**                                              | **Kriteria**                                                                                            |
+|----------|------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
+| KNF-01   | Laju pemrosesan *node* deteksi pada komputer *onboard* OP3 | FPS efektif rata-rata setiap *run*, menurut Persamaan 2.9, minimal 8 FPS pada kondisi diam dan berjalan |
 
 Selain KNF-01, sistem dirancang dengan spesifikasi berikut agar kebutuhan fungsional dapat dipenuhi pada perangkat OP3.
 

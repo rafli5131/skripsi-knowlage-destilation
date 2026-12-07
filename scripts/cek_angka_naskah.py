@@ -82,8 +82,18 @@ class _Html(HTMLParser):
             self.cell.append(data)
 
 
+def nomor_kini(nomor: str) -> str:
+    """Nomor tabel di skrip ini mengikuti naskah v37 sampai v45. Sejak v46, Tabel 6.6 dan 6.8 pindah ke Lampiran F
+    (Tabel F.1 dan F.2), Tabel 6.7 menjadi 6.6, dan Tabel 6.9 sampai 6.23 bergeser dua nomor."""
+    if not nomor.startswith("6."):
+        return nomor
+    n = int(nomor.split(".")[1])
+    return {6: "F.1", 7: "6.6", 8: "F.2"}.get(n, f"6.{n - 2}" if n >= 9 else nomor)
+
+
 def tabel_naskah(nomor: str) -> list[list[str]]:
-    """Baris isi (tanpa judul kolom) tabel bernomor `nomor` dari salinan Markdown naskah."""
+    """Baris isi (tanpa judul kolom) tabel bernomor `nomor` (penomoran v45) dari salinan Markdown naskah."""
+    nomor = nomor_kini(nomor)
     for berkas in sorted(NASKAH.glob("*.md")):
         L = berkas.read_text(encoding="utf-8").split("\n")
         idx = [i for i, l in enumerate(L) if l.startswith(f"**Tabel {nomor}**")]
@@ -120,7 +130,7 @@ def cocokkan(nomor: str, harapan: list[tuple[str, list[str], str, str]], kolom_l
         sel = baris[kolom_label:]
         assert len(sel) == len(nilai), (nomor, baris, nilai)
         for j, (a, b) in enumerate(zip(sel, nilai)):
-            HASIL.append(dict(tabel=nomor, baris=label, kolom=j + 1, nilai_naskah=a, nilai_hitung=b,
+            HASIL.append(dict(tabel=nomor_kini(nomor), baris=label, kolom=j + 1, nilai_naskah=a, nilai_hitung=b,
                               berkas=berkas, kolom_sumber=kolom, status="cocok" if a == b else "TIDAK COCOK"))
 
 
