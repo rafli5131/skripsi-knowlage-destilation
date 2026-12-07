@@ -1,6 +1,6 @@
 # LAMPIRAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v44 (2 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v45 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## LAMPIRAN A KONFIGURASI PELATIHAN
 
@@ -441,3 +441,281 @@ Lampiran ini memuat akurasi setiap *checkpoint* pada 592 citra TEST yang diringk
 | KD murni          | 42         | 0,9481    | 0,6744       | 0,7451          | 0,9613       | 0,8395 |
 | KD murni          | 1337       | 0,9403    | 0,6531       | 0,7404          | 0,9632       | 0,8372 |
 | KD murni          | 2025       | 0,9455    | 0,6616       | 0,7787          | 0,9648       | 0,8618 |
+
+## LAMPIRAN E KODE PROGRAM
+
+Lampiran ini memuat dua potongan kode yang tidak disajikan pada Bab 5, yaitu pemanggilan pelatihan *student* dan pencatatan data *runtime* setiap *frame* pada *node* deteksi. Kode disalin apa adanya dari berkas sumber; hanya indentasi awal blok yang dihilangkan agar muat pada halaman.
+
+### E.1 Pemanggilan Pelatihan KD Hibrida
+
+Kode Program E.1 memanggil pelatihan *student* melalui Ultralytics. Sebelum bagian ini dijalankan, fungsi *loss* KD hibrida penuh pada Kode Program 5.3 dipasang menggantikan *loss* bawaan.
+
+**Kode Program E.1** Pemanggilan pelatihan *student* KD hibrida penuh
+
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 92%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><pre><code>No</code></pre></th>
+<th><pre><code>Kode Program</code></pre></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><pre><code></code></pre></td>
+<td><pre><code>scripts/train_kd.py, fungsi main</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>1</code></pre></td>
+<td><pre><code>model = YOLO(str(student), task=&quot;detect&quot;)</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>2</code></pre></td>
+<td><pre><code>results = model.train(</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>3</code></pre></td>
+<td><pre><code>    model=str(student),</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>4</code></pre></td>
+<td><pre><code>    data=str(data_yaml),</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>5</code></pre></td>
+<td><pre><code>    distill_model=str(teacher),</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>6</code></pre></td>
+<td><pre><code>    dis=train_dis,</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>7</code></pre></td>
+<td><pre><code>    epochs=int(training[&quot;epochs&quot;]),</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>8</code></pre></td>
+<td><pre><code>    batch=int(training[&quot;batch&quot;]),</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>9</code></pre></td>
+<td><pre><code>    workers=int(training[&quot;workers&quot;]),</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>10</code></pre></td>
+<td><pre><code>    imgsz=int(training[&quot;imgsz&quot;]),</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>11</code></pre></td>
+<td><pre><code>    device=training[&quot;device&quot;],</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>12</code></pre></td>
+<td><pre><code>    seed=int(training[&quot;seed&quot;]),</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>13</code></pre></td>
+<td><pre><code>    optimizer=str(training[&quot;optimizer&quot;]),</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>14</code></pre></td>
+<td><pre><code>    lr0=float(training[&quot;lr0&quot;]),</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>15</code></pre></td>
+<td><pre><code>    lrf=float(training[&quot;lrf&quot;]),</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>16</code></pre></td>
+<td><pre><code>    warmup_epochs=float(training[&quot;warmup_epochs&quot;]),</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>17</code></pre></td>
+<td><pre><code>    weight_decay=float(training[&quot;weight_decay&quot;]),</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>18</code></pre></td>
+<td><pre><code>    close_mosaic=int(training[&quot;close_mosaic&quot;]),</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>19</code></pre></td>
+<td><pre><code>    amp=bool(training[&quot;amp&quot;]),</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>20</code></pre></td>
+<td><pre><code>    patience=int(training[&quot;patience&quot;]),</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>21</code></pre></td>
+<td><pre><code>    pretrained=False,</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>22</code></pre></td>
+<td><pre><code>    val=True,</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>23</code></pre></td>
+<td><pre><code>    plots=False,</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>24</code></pre></td>
+<td><pre><code>    save=True,</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>25</code></pre></td>
+<td><pre><code>    project=str(run_dir.parent),</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>26</code></pre></td>
+<td><pre><code>    name=run_dir.name,</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>27</code></pre></td>
+<td><pre><code>    exist_ok=(data_yaml != source_data_yaml),</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>28</code></pre></td>
+<td><pre><code>    compile=False,</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>29</code></pre></td>
+<td><pre><code>)</code></pre></td>
+</tr>
+</tbody>
+</table>
+
+Baris 1 membentuk *student* dari berkas YAML skala t dengan bobot acak. Baris 5 dan 6 menetapkan *teacher* YOLO11n yang dibekukan serta bobot *loss* fitur. Baris 7 sampai 20 mengambil hiperparameter dari berkas konfigurasi pada Kode Program 5.2 dan Lampiran A. Baris 21 memastikan *student* tidak memakai bobot hasil pelatihan sebelumnya, sedangkan baris 22 menjalankan evaluasi pada VAL setiap *epoch* sebagai dasar pemilihan *checkpoint* terbaik.
+
+### E.2 Pencatatan Data *Runtime* per *Frame*
+
+Kode Program E.2 adalah lanjutan Kode Program 5.5 pada *callback* *node* deteksi. Bagian ini mengirim hasil deteksi, menampilkan *preview*, lalu mencatat satu baris data untuk setiap *frame* yang menjadi dasar pengujian pada Subbab 6.4 dan Subbab 6.5.
+
+**Kode Program E.2** Pencatatan data *runtime* per *frame* pada *node* deteksi
+
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 92%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><pre><code>No</code></pre></th>
+<th><pre><code>Kode Program</code></pre></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><pre><code></code></pre></td>
+<td><pre><code>scripts/op3_pytorch_detector.py, metode on_image</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>1</code></pre></td>
+<td><pre><code>self.publisher.publish(detections)</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>2</code></pre></td>
+<td><pre><code>if self.debug_publisher is not None:</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>3</code></pre></td>
+<td><pre><code>    annotated = result.plot()</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>4</code></pre></td>
+<td><pre><code>    image_message = self.bridge.cv2_to_imgmsg(annotated, encoding=&quot;bgr8&quot;)</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>5</code></pre></td>
+<td><pre><code>    image_message.header = message.header</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>6</code></pre></td>
+<td><pre><code>    self.debug_publisher.publish(image_message)</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>7</code></pre></td>
+<td><pre><code></code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>8</code></pre></td>
+<td><pre><code>self.frame_count += 1</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>9</code></pre></td>
+<td><pre><code>self.capture_timestamps_ns.append(stamp_ns)</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>10</code></pre></td>
+<td><pre><code>effective_fps = effective_fps_after_warmup(self.capture_timestamps_ns, self.warmup_frames)</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>11</code></pre></td>
+<td><pre><code>if self.detection_csv_stream is not None:</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>12</code></pre></td>
+<td><pre><code>    self.detection_csv_stream.flush()</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>13</code></pre></td>
+<td><pre><code>elapsed_ms = (time.perf_counter() - started) * 1000.0</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>14</code></pre></td>
+<td><pre><code>uptime = max(time.monotonic() - self.started, 1e-9)</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>15</code></pre></td>
+<td><pre><code>self.write_row({</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>16</code></pre></td>
+<td><pre><code>    &quot;run_id&quot;: self.run_id, &quot;condition&quot;: self.condition, &quot;frame_index&quot;: self.frame_count,</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>17</code></pre></td>
+<td><pre><code>    &quot;capture_stamp_ns&quot;: stamp_ns, &quot;receive_time_utc&quot;: now_utc, &quot;width&quot;: width, &quot;height&quot;: height,</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>18</code></pre></td>
+<td><pre><code>    &quot;preprocess_ms&quot;: speed.get(&quot;preprocess&quot;, 0.0), &quot;inference_ms&quot;: speed.get(&quot;inference&quot;, 0.0),</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>19</code></pre></td>
+<td><pre><code>    &quot;postprocess_ms&quot;: speed.get(&quot;postprocess&quot;, 0.0), &quot;end_to_end_ms&quot;: elapsed_ms,</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>20</code></pre></td>
+<td><pre><code>    &quot;fps_running&quot;: self.frame_count / uptime, &quot;process_cpu_percent&quot;: self.process.cpu_percent(interval=None),</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>21</code></pre></td>
+<td><pre><code>    &quot;process_rss_bytes&quot;: self.process.memory_info().rss,</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>22</code></pre></td>
+<td><pre><code>    &quot;detection_count&quot;: len(detections.detections), &quot;tracked_count&quot;: tracked_count,</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>23</code></pre></td>
+<td><pre><code>    &quot;n_ball&quot;: class_counts[&quot;ball&quot;], &quot;n_gawang&quot;: class_counts[&quot;gawang&quot;],</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>24</code></pre></td>
+<td><pre><code>    &quot;n_robot&quot;: class_counts[&quot;robot&quot;], &quot;error&quot;: &quot;&quot;, &quot;is_warmup&quot;: is_warmup,</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>25</code></pre></td>
+<td><pre><code>    &quot;effective_fps_after_warmup&quot;: effective_fps,</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>26</code></pre></td>
+<td><pre><code>})</code></pre></td>
+</tr>
+</tbody>
+</table>
+
+Baris 1 mengirim hasil deteksi ke *topic* /vision/detections, dan baris 2 sampai 6 mengirim citra beranotasi untuk *preview* bila fitur tersebut aktif. Baris 10 menghitung FPS efektif dari *timestamp* kamera sesudah masa *warm-up* (Persamaan 2.15). Baris 13 menghitung latensi, yaitu waktu sejak *callback* mulai memproses *frame* sampai hasil deteksi dan *preview* selesai dikirim. Baris 18 dan 19 mencatat waktu tiap tahap, baris 20 mencatat penggunaan CPU proses, dan baris 21 mencatat RSS. Baris 24 menandai *frame* *warm-up* agar tidak ikut dihitung pada analisis.

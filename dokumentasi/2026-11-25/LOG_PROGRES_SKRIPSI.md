@@ -1,16 +1,16 @@
 # Log progres - 25 November 2026
 
-Naskah skripsi tujuh bab sudah sampai versi **v44** (2 Desember 2026, 134 halaman). Semua gambar sudah terisi. Yang tersisa adalah isian identitas dan tanggal dari penulis, satu penanda cek foto, dan persetujuan pembimbing. Pada 25 November, dokumentasi repositori disesuaikan dengan naskah tersebut: README, draf laporan, log, memory, dan catatan keputusan. Tidak ada eksperimen baru, dan tidak ada berkas yang dihapus.
+Naskah skripsi tujuh bab sudah sampai versi **v45** (7 Desember 2026, 136 halaman). Semua gambar sudah terisi. Yang tersisa adalah isian identitas dan tanggal dari penulis, satu penanda cek foto, dan persetujuan pembimbing. Pada 25 November, dokumentasi repositori disesuaikan dengan naskah tersebut: README, draf laporan, log, memory, dan catatan keputusan. Tidak ada eksperimen baru, dan tidak ada berkas yang dihapus.
 
 ## Lokasi naskah
 
 | Berkas | Lokasi |
 |---|---|
-| Naskah DOCX dan PDF v1 sampai v44 | `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_vNN.docx` dan `.pdf` |
-| Catatan sunting setiap versi | `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` (v1 sampai v6, v9 sampai v16, v21 sampai v44) |
+| Naskah DOCX dan PDF v1 sampai v45 | `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_vNN.docx` dan `.pdf` |
+| Catatan sunting setiap versi | `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` (v1 sampai v6, v9 sampai v16, v21 sampai v45) |
 | Pemeriksaan istilah KBBI | `E:\Kuliah\Thesis\Laporan\Skripsi\CEK_KBBI.md` |
-| Sumber pembangun naskah v44 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v44.zip` dan `sumber_naskah_v44_grafik.zip` (skrip python-docx, proposal, templat, gambar, grafik) |
-| Salinan Markdown naskah terbaru (v44) | [`laporan/draf-7-bab/`](../../laporan/draf-7-bab/README.md) |
+| Sumber pembangun naskah v45 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v45.zip` dan `sumber_naskah_v45_grafik.zip` (skrip python-docx, proposal, templat, gambar, grafik) |
+| Salinan Markdown naskah terbaru (v45) | [`laporan/draf-7-bab/`](../../laporan/draf-7-bab/README.md) |
 
 ## Riwayat naskah 13 sampai 25 November
 
@@ -44,6 +44,7 @@ Naskah skripsi tujuh bab sudah sampai versi **v44** (2 Desember 2026, 134 halama
 | v34 | 27 Nov | Kata janggal diganti: resep pelatihan menjadi pengaturan pelatihan, tarik-menarik menjadi *trade-off*, sidik jari menjadi *hash*, bobot titik menjadi bobot *anchor point*, objektif menjadi fungsi objektif, target/sinyal lunak menjadi *soft target*, medan pandang menjadi *field of view*, lewat menjadi melalui, dibanding menjadi dibandingkan dengan, dibawa ke OP3 menjadi digunakan pada OP3. Sekitar sepertiga "memakai"/"dipakai" menjadi "menggunakan"/"digunakan". Jumlah halaman tetap 116. |
 | v35 | 27 Nov | "Titik mengambang" diganti *floating point* di enam tempat (Bab 1, Bab 2, Lampiran E); "operasi titik mengambang (*floating point operations*, FLOPs)" diringkas menjadi "*floating point operations* (FLOPs)". Jumlah halaman tetap 116. |
 | v36 | 27 Nov | Daftar Istilah dan Singkatan dikembalikan ke halaman awal sesudah Daftar Lampiran (Panduan FILKOM Subbab 3.1 butir 1k), Lampiran E dihapus, dan lima istilah baru ditambahkan. Abstrak dirapikan (kalimat F1 diperbaiki, angka diringkas; Indonesia 280 kata, Inggris 298 kata). Penanda `[PERLU DICEK]` Subbab 5.2.1.2 dihapus. Gambar 2.1 diganti foto OP3 tampak depan; baris "Sumber: dokumentasi penulis" ditambahkan pada lima foto. Naskah 117 halaman. |
+| v45 | 7 Des | D35: paragraf Abstract dicetak miring; Lampiran E Kode Program dengan Kode Program E.1 (pemanggilan model.train dengan distill_model, scripts/train_kd.py) dan E.2 (lanjutan callback on_image: publish, preview, latensi, FPS efektif, CPU, RSS, scripts/op3_pytorch_detector.py), format tabel kode disalin dari Kode Program 5.4; 136 halaman |
 | v44 | 2 Des | D34: 58 baris sumber karya sendiri dihapus (55 "Sumber: hasil pengujian" dan 3 "Sumber: Humanoid-Atom (2026)"; sitasi Humanoid-Atom di teks Bab 1 dan Bab 3 tetap), sesuai Panduan FILKOM 3.6.6 butir 28; 11 baris sumber pustaka dan produsen tetap; perujukan sekunder "ROBOTIS (2018) disitasi dalam Brilliant (2024)" dan "Logitech (n.d.) disitasi dalam Brilliant (2024)"; judul halaman LEMBAR PENGESAHAN menjadi PENGESAHAN; widow/orphan control pada gaya Normal; 12 sel Daftar Istilah dan kepala tabel kode diseragamkan 9 pt; dua referensi baru rata kiri; *turbo* miring; sistematika Bab 2 (KRSBIH, pelacakan objek) dan Bab 6 (perbandingan teacher dan KD hibrida); 134 halaman |
 | v43 | 2 Des | D33: Subbab 2.2.2 KRSBI Humanoid dengan Gambar 2.2 lapangan dan Tabel 2.3 ukuran lapangan (Balai Pengembangan Talenta Indonesia, 2023); paragraf papan NUC12WS dengan Gambar 4.2 dan Tabel 4.7 panel belakang (ASUSTeK Computer Inc., 2024); Subbab 4.5.1.3 Antarmuka U2D2 dengan Gambar 4.3 dan Tabel 4.8; Tabel 4.10 servo diperluas menjadi 20 baris dan susunan pin RS-485; istilah KRI, KRSBI, KRSBIH, TTL, UART; nomor Subbab 2.2.3 dan seterusnya, Gambar 2.3, Gambar 4.4 sampai 4.5, serta Tabel 4.9 sampai 4.11 bergeser; 137 halaman |
 | v42 | 2 Des | D32: 12 baris sumber gambar (dokumentasi penulis dan Brilliant, 2024) dihapus; Gambar 3.2 sampai 3.4 tangkapan layar Roboflow (Humanoid-Atom, 2026); Gambar 5.4 diganti diagram koneksi berlabel Intel NUC12; Gambar 5.6 skema pengendali utama (Intel NUC12WSHi5) dan Gambar 5.7 skema sub-controller dan aktuator; nomor Gambar 5.8 sampai 5.18 bergeser dua dengan 19 rujukan disesuaikan; 133 halaman |
