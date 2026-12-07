@@ -1,6 +1,6 @@
 # Handoff naskah skripsi KD OP3
 
-Diperbarui 7 Desember 2026 (naskah v47). Dokumen ini untuk melanjutkan pekerjaan naskah tanpa membaca ulang seluruh riwayat. Repositori ini publik: jangan menulis data pribadi (nama lengkap, NIM, NIK, email) di sini.
+Diperbarui 7 Desember 2026 (naskah v48). Dokumen ini untuk melanjutkan pekerjaan naskah tanpa membaca ulang seluruh riwayat. Repositori ini publik: jangan menulis data pribadi (nama lengkap, NIM, NIK, email) di sini.
 
 ## 1. Goal
 
@@ -20,7 +20,8 @@ Menyelesaikan naskah skripsi FILKOM UB "Implementasi *Knowledge Distillation* un
 ## 2. Current state
 
 - **Titik bimbingan:** naskah yang diserahkan ke dosen pembimbing adalah **v44** (2 Desember 2026, 134 halaman). v45 dan sesudahnya adalah revisi mandiri penulis yang belum ditinjau dosen pembimbing (D37).
-- **Naskah terbaru: `Skripsi_KD_OP3_v47`** (7 Desember 2026), 136 halaman. v47: perbaikan hasil audit menyeluruh v46 (D37): abstrak menyebut "sekitar sepertiga" *frame* tanpa objek, kesimpulan butir 1 dan 2 diperjelas, pembuka paragraf kedua Subbab 6.2.4 tidak lagi berulang, sistematika Bab 5 menyebut rumusan *loss* KD, dan empat istilah ditambahkan ke daftar istilah (C2PSA, *confidence floor*, *confidence sweep*, SPPF). Rincian di `CATATAN_SUNTING_v47.md`. Versi cetak tanpa isi prakata: `Laporan\Skripsi\Untuk di print\Skripsi_KD_OP3_v47_cetak.docx` dan `.pdf`.
+- **Naskah terbaru: `Skripsi_KD_OP3_v48`** (7 Desember 2026), 136 halaman. v48: atas permintaan penulis, rujukan Brilliant (2024) sebagai sumber dihapus karena foto dan diagram terkait berasal dari penulis dan dokumentasi laboratorium (D38); Gambar 4.1 dan 4.4 tetap bersumber langsung ke produsen (ROBOTIS e-Manual Quick Start dan Logitech), tinggi robot dirujuk ke ROBOTIS, dan Brilliant (2024) keluar dari Daftar Referensi. Rincian di `CATATAN_SUNTING_v48.md`. Versi cetak: `Laporan\Skripsi\Untuk di print\Skripsi_KD_OP3_v48_cetak.docx` dan `.pdf`. Kolom judul gambar teknik pada Gambar 5.3 masih memuat nama pembuatnya; keputusan keterangan asalnya ada pada penulis.
+- v47: perbaikan hasil audit menyeluruh v46 (D37): abstrak menyebut "sekitar sepertiga" *frame* tanpa objek, kesimpulan butir 1 dan 2 diperjelas, pembuka paragraf kedua Subbab 6.2.4 tidak lagi berulang, sistematika Bab 5 menyebut rumusan *loss* KD, dan empat istilah ditambahkan ke daftar istilah (C2PSA, *confidence floor*, *confidence sweep*, SPPF). Rincian di `CATATAN_SUNTING_v47.md`. 
 - v46: saran penguji diterapkan (D36): rincian Bab 1 diringkas dan satu batasan masalah dihapus; rumusan tiga suku distilasi dipindah dari Subbab 2.2.5 ke Subbab 5.1.2.2 sebagai Persamaan 5.1 sampai 5.6 dan Gambar 5.10 dibuat ulang; panduan membaca grafik Bab 6 disatukan; perbandingan jalur evaluasi TEST dan kepekaan label dipindah ke Lampiran F baru; analisis dibuka dengan jawaban langsung; keterbatasan dihimpun di Subbab 6.8; kesimpulan dipadatkan. Rincian di `CATATAN_SUNTING_v46.md`. Versi cetak tanpa isi prakata: `Laporan\Skripsi\Untuk di print\Skripsi_KD_OP3_v46_cetak.docx` dan `.pdf`. Subbab 3.2.2 menyebut alasan memilih YOLO11n sebagai *teacher*: model tersebut adalah detektor yang digunakan pada robot OP3 (keterangan penulis).
 - v45 (D35): Abstract berbahasa Inggris dicetak miring; Lampiran E Kode Program berisi pemanggilan pelatihan KD (29 baris) dan pencatatan data runtime per frame (26 baris), disalin apa adanya dari scripts/train_kd.py dan scripts/op3_pytorch_detector.py (D35). Rincian di `CATATAN_SUNTING_v45.md`. Versi cetak v45 tidak dibuat.
 - v44 (D34): Baris "Sumber" untuk karya penulis sendiri (hasil pengujian dan tangkapan layar Humanoid-Atom) dihapus, perujukan sekunder memakai "disitasi dalam", judul halaman PENGESAHAN, kendali widow/orphan, ukuran huruf tabel diseragamkan, dan sistematika Bab 2 serta Bab 6 disesuaikan (D34). Isian yang masih harus diisi penulis: tujuh `[DIISI PENULIS: ...]` di Prakata, dua `[tanggal]` (Pernyataan Orisinalitas dan Prakata), dan `[tanggal ujian]` di halaman Pengesahan. Rincian di `CATATAN_SUNTING_v44.md`.
@@ -42,7 +43,7 @@ Menyelesaikan naskah skripsi FILKOM UB "Implementasi *Knowledge Distillation* un
   - Berkas uji `Skripsi_KD_OP3_v38_uji1` sampai `uji7` `v39_uji1` sampai `uji7`, dan `v40_uji1` di folder `kerja` hanya percobaan tata letak dan belum dihapus.
   - Enam foto atau diagram Bab 4 dan 5 (dari skripsi Brilliant, 2024) beresolusi 132 sampai 179 ppi; tidak ada sumber yang lebih besar, hanya bisa diganti dengan foto ulang.
   - Rujukan baru v37: Tukey (1977) untuk *box plot* dan dokumentasi API psutil (Rodola, n.d.) untuk satuan CPU. Penulis belum diberi tahu tautan unduhnya bila ingin menyimpan salinan di folder Paper.
-- Repositori: `main` sinkron dengan `origin/main` setelah commit v47 (7 Desember). Commit `2389609` menambah handoff ini dan grafik deck 30 November.
+- Repositori: `main` sinkron dengan `origin/main` setelah commit v48 (7 Desember). Commit `2389609` menambah handoff ini dan grafik deck 30 November.
 - Deck Canva progres versi singkat: 36 slide (per log 29 November). Tautannya privat dan tidak dicantumkan di sini.
 - Video dokumentasi keempat model (diam dan berjalan) ada di `dokumentasi/2026-11-25/` dan `dokumentasi/2026-11-26/`. Ini dokumentasi, bukan benchmark.
 
@@ -52,12 +53,12 @@ Naskah dan pembangunnya (laptop):
 
 | Lokasi | Isi |
 |---|---|
-| `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_v47.docx` dan `.pdf` | Naskah terbaru (revisi mandiri) |
+| `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_v48.docx` dan `.pdf` | Naskah terbaru (revisi mandiri) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_v44.docx` dan `.pdf` | Titik bimbingan: versi yang diserahkan ke dosen pembimbing |
-| `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` | Catatan perubahan setiap versi (v1 sampai v47) |
+| `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` | Catatan perubahan setiap versi (v1 sampai v48) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\AUDIT_KATA_v34.md` | Daftar kalimat untuk audit kata (bagian "titik mengambang" tidak berlaku sejak v35) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\CEK_KBBI.md` | Hasil pengecekan KBBI VI Daring |
-| `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v47.zip` dan `sumber_naskah_v47_grafik.zip` | **Sumber pembangun naskah v47** (ekstrak keduanya ke satu folder; `v47_tambal.py` dipanggil sesudah `v46_tambal.py`) |
+| `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v48.zip` dan `sumber_naskah_v48_grafik.zip` | **Sumber pembangun naskah v48** (ekstrak keduanya ke satu folder; `v48_tambal.py` dipanggil sesudah `v47_tambal.py`) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v41.zip` dan `sumber_naskah_v41_grafik.zip` | **Sumber pembangun naskah v41** (ekstrak keduanya ke satu folder; `v41_tambal.py` dipanggil sesudah `v40_tambal.py`) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v40.zip` dan `sumber_naskah_v40_grafik.zip` | **Sumber pembangun naskah v40** (ekstrak keduanya ke satu folder; `v40_tambal.py` dipanggil sesudah `v39_tambal.py`) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v39.zip` dan `sumber_naskah_v39_grafik.zip` | **Sumber pembangun naskah v39** (ekstrak keduanya ke satu folder; `v39_tambal.py` dipanggil sesudah `v38_tambal.py`) |
@@ -73,7 +74,7 @@ Repositori (`E:\Kuliah\Thesis\Kode program\skripsi-knowlage-destilation\`):
 
 | Lokasi | Isi |
 |---|---|
-| `laporan/draf-7-bab/` | Salinan Markdown naskah v47 (data pribadi disamarkan) |
+| `laporan/draf-7-bab/` | Salinan Markdown naskah v48 (data pribadi disamarkan) |
 | `scripts/cek_angka_naskah.py`, `dokumentasi/2026-12-01/jejak-angka-naskah/` | Pemeriksa angka tabel naskah terhadap data repo dan hasilnya |
 | `scripts/build_grafik_naskah_v41.py`, `dokumentasi/2026-12-02/grafik-naskah-v41/` | Tabel 6.23 dan Gambar 6.31 sampai 6.32 (perbandingan teacher dan KD hibrida) |
 | `scripts/build_grafik_naskah_v39.py`, `dokumentasi/2026-12-02/grafik-naskah-v39/` | Grafik Bab 6 naskah v39 (yang dipakai naskah terbaru) |
@@ -112,6 +113,7 @@ Ringkasan v23 sampai v36 (rincian di `CATATAN_SUNTING_vNN.md` dan log 25 Novembe
 | v33 | Sisa kata "penerbitan" disamakan menjadi "melakukan *publish*" |
 | v34 | Kata janggal diganti (pengaturan pelatihan, *trade-off*, *hash* SHA-256, bobot *anchor point*, fungsi objektif, *soft target*, *field of view*, melalui, dibandingkan dengan, digunakan pada OP3); sepertiga "memakai/dipakai" menjadi "menggunakan/digunakan" |
 | v35 | "Titik mengambang" menjadi *floating point* |
+| v48 | Rujukan Brilliant (2024) dihapus; sumber produsen Gambar 4.1 dan 4.4 langsung; referensi ROBOTIS Quick Start (D38); 136 halaman |
 | v47 | Perbaikan audit v46: abstrak, kesimpulan, 6.2.4, sistematika, empat istilah (D37); 136 halaman |
 | v46 | Saran penguji: Bab 1 diringkas, rumusan suku distilasi ke Subbab 5.1.2.2 (Persamaan 5.1 sampai 5.6), Lampiran F jalur evaluasi dan kepekaan label, keterbatasan di 6.8, kesimpulan dipadatkan (D36); 136 halaman |
 | v45 | Abstract miring, Lampiran E Kode Program (D35); 136 halaman |

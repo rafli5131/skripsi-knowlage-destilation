@@ -1,6 +1,6 @@
 # DAFTAR REFERENSI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v47 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v48 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Addufairi, M.A.N. dan Setyawan, G.E., 2026. Deteksi objek manusia pada robot humanoid menggunakan YOLOv11. *Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer*, \[online\] 10(1). Tersedia di: \<https://j-ptiik.ub.ac.id/index.php/j-ptiik/article/view/15887\> \[Diakses 1 September 2026\].
 
@@ -23,8 +23,6 @@ Bodla, N., Singh, B., Chellappa, R. dan Davis, L.S., 2017. Soft-NMS: improving o
 Bordado, M., Silveria, D. dan Laureano, G., 2023. Ball detection and tracking with different embedded systems in the RoboCup soccer context. Dalam: *2023 Latin American Robotics Symposium (LARS), 2023 Brazilian Symposium on Robotics (SBR), and 2023 Workshop on Robotics in Education (WRE)*. Salvador, Brasil, 9-11 Oktober 2023. s.l.: IEEE. pp.514-519.
 
 Bouthillier, X., Delaunay, P., Bronzi, M., Trofimov, A., Nichyporuk, B., Szeto, J., Sepah, N., Raff, E., Madan, K., Voleti, V., Kahou, S.E., Michalski, V., Serdyuk, D., Arbel, T., Pal, C., Varoquaux, G. dan Vincent, P., 2021. Accounting for variance in machine learning benchmarks. Dalam: *Proceedings of Machine Learning and Systems 3 (MLSys 2021)*. Daring, 5-9 April 2021. s.l.: mlsys.org.
-
-Brilliant, A.F., 2024. *Perancangan lokalisasi pada robot humanoid sepak bola menggunakan metode visual-inertial odometry (VIO)*. S1. Universitas Brawijaya.
 
 Chen, G., Choi, W., Yu, X., Han, T. dan Chandraker, M., 2017. Learning efficient object detection models with knowledge distillation. Dalam: *Advances in Neural Information Processing Systems 30 (NIPS 2017)*. Long Beach, Amerika Serikat, 4-9 Desember 2017. s.l.: Curran Associates. pp.742-751.
 
@@ -107,6 +105,8 @@ ROBOTIS, n.d.b. *XM430-W350-T/R e-Manual*. \[online\] Tersedia di: \<https://ema
 ROBOTIS, n.d.c. *OpenCR 1.0 e-Manual*. \[online\] Tersedia di: \<https://emanual.robotis.com/docs/en/parts/controller/opencr10/\> \[Diakses 14 November 2026\].
 
 ROBOTIS, n.d.d. *U2D2 e-Manual*. \[online\] Tersedia di: \<https://emanual.robotis.com/docs/en/parts/interface/u2d2/\> \[Diakses 14 November 2026\].
+
+ROBOTIS, n.d.e. *ROBOTIS OP3 e-Manual: quick start*. \[online\] Tersedia di: \<https://emanual.robotis.com/docs/en/platform/op3/quick_start/\> \[Diakses 7 Desember 2026\].
 
 Rodola, G., n.d. *API reference: psutil*. \[online\] Tersedia di: \<https://psutil.io/api/\> \[Diakses 1 Desember 2026\].
 
