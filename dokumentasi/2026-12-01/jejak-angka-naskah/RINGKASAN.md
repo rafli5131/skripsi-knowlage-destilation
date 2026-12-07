@@ -3,8 +3,8 @@
 Sumber naskah: salinan Markdown di `laporan/draf-7-bab` (Naskah skripsi tujuh bab).
 Generator: `scripts/cek_angka_naskah.py`. Tidak ada pelatihan, evaluasi ulang, atau run robot.
 
-- Sel angka diperiksa: **634** pada 23 tabel (6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 6.11, 6.12, 6.13, 6.14, 6.15, 6.16, 6.17, 6.18, 6.19, 6.20, C.1, D.1, F.1, F.2).
-- Sel cocok: **634**; tidak cocok: **0**.
+- Sel angka diperiksa: **688** pada 24 tabel (6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 6.11, 6.12, 6.13, 6.14, 6.15, 6.16, 6.17, 6.18, 6.19, 6.20, 6.21, C.1, D.1, F.1, F.2).
+- Sel cocok: **688**; tidak cocok: **0**.
 - Angka turunan pada teks diperiksa: **31**; tidak cocok: **0**.
 
 ## Log per frame dan confusion matrix
@@ -18,24 +18,25 @@ Generator: `scripts/cek_angka_naskah.py`. Tidak ada pelatihan, evaluasi ulang, a
 | Tabel | Sel | Cocok | Berkas sumber |
 |---|---|---|---|
 | 6.2 | 25 | 25 | `analisis_performa/tabel/T04_ablasi_kd_val.csv`<br>`analisis_performa/tabel/T28_selisih_kd_hybrid_val.csv` |
-| 6.3 | 8 | 8 | `analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv`<br>`analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv` |
-| 6.4 | 8 | 8 | `analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv` |
-| 6.5 | 9 | 9 | `analisis_performa/tabel/T06_akurasi_per_kelas.csv`<br>`analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv` |
-| 6.6 | 16 | 16 | `analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv` |
+| 6.3 | 54 | 54 | `runs/kd/yolo11_tiny_pure_kd_v4_locked_seed42/results.csv`<br>`runs/kd/yolo11_tiny_pure_kd_v4_seed1337/results.csv`<br>`runs/kd/yolo11_tiny_pure_kd_v4_seed2025/results.csv`<br>`runs/kd_hybrid/yolo11_tiny_hybrid_full_seed1337/results.csv`<br>`runs/kd_hybrid/yolo11_tiny_hybrid_full_seed2025/results.csv`<br>`runs/kd_hybrid/yolo11_tiny_hybrid_full_seed42/results.csv`<br>`runs/supervised/yolo11_tiny_supervised_seed1337/results.csv`<br>`runs/supervised/yolo11_tiny_supervised_seed2025/results.csv`<br>`runs/supervised/yolo11_tiny_supervised_seed42_retry1/results.csv` |
+| 6.4 | 8 | 8 | `analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv`<br>`analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv` |
+| 6.5 | 8 | 8 | `analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv` |
+| 6.6 | 9 | 9 | `analisis_performa/tabel/T06_akurasi_per_kelas.csv`<br>`analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv` |
 | 6.7 | 16 | 16 | `analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv` |
-| 6.8 | 12 | 12 | `analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv`<br>`analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv` |
-| 6.9 | 12 | 12 | `analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv` |
-| 6.10 | 36 | 36 | `analisis_performa/tabel/T06_akurasi_per_kelas.csv`<br>`analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv` |
-| 6.11 | 12 | 12 | `analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv`<br>`analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv` |
-| 6.12 | 20 | 20 | `analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv`<br>`analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv` |
-| 6.13 | 20 | 20 | `analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv` |
-| 6.14 | 12 | 12 | `analisis_performa/tabel/T43_sensitivitas_label_52.csv` |
-| 6.15 | 24 | 24 | `analisis_performa/tabel/T36_runtime_live_setara_per_run.csv` |
+| 6.8 | 16 | 16 | `analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv` |
+| 6.9 | 12 | 12 | `analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv`<br>`analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv` |
+| 6.10 | 12 | 12 | `analisis_performa/tabel/T30_kd_hybrid_test_berpasangan.csv` |
+| 6.11 | 36 | 36 | `analisis_performa/tabel/T06_akurasi_per_kelas.csv`<br>`analisis_performa/tabel/T31_kd_hybrid_test_per_kelas.csv` |
+| 6.12 | 12 | 12 | `analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv`<br>`analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv` |
+| 6.13 | 20 | 20 | `analisis_performa/tabel/T38_akurasi_op3_empat_model_260.csv`<br>`analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv` |
+| 6.14 | 20 | 20 | `analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.csv` |
+| 6.15 | 12 | 12 | `analisis_performa/tabel/T43_sensitivitas_label_52.csv` |
 | 6.16 | 24 | 24 | `analisis_performa/tabel/T36_runtime_live_setara_per_run.csv` |
-| 6.17 | 48 | 48 | `analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv` |
-| 6.18 | 32 | 32 | `analisis_performa/tabel/T36_runtime_live_setara_per_run.csv` |
-| 6.19 | 20 | 20 | `analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv` |
-| 6.20 | 4 | 4 | `analisis_performa/tabel/T42_ablasi_teacher_yolo11s_val.csv` |
+| 6.17 | 24 | 24 | `analisis_performa/tabel/T36_runtime_live_setara_per_run.csv` |
+| 6.18 | 48 | 48 | `analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv` |
+| 6.19 | 32 | 32 | `analisis_performa/tabel/T36_runtime_live_setara_per_run.csv` |
+| 6.20 | 20 | 20 | `analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv` |
+| 6.21 | 4 | 4 | `analisis_performa/tabel/T42_ablasi_teacher_yolo11s_val.csv` |
 | C.1 | 192 | 192 | `analisis_performa/tabel/T36_runtime_live_setara_per_run.csv` |
 | D.1 | 60 | 60 | `analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_model.csv`<br>`analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv` |
 | F.1 | 12 | 12 | `analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv`<br>`analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv` |

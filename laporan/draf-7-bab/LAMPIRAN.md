@@ -1,6 +1,6 @@
 # LAMPIRAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v49 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v50 (8 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## LAMPIRAN A KONFIGURASI PELATIHAN
 
@@ -425,7 +425,7 @@ Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan S
 
 ## LAMPIRAN D AKURASI SETIAP *SEED* PADA TEST
 
-Lampiran ini memuat akurasi setiap *checkpoint* pada 592 citra TEST yang diringkas pada Tabel 6.3 dan Tabel 6.8. *Teacher* diwakili satu *checkpoint*. *Precision*, *recall*, dan F1 dihitung pada *confidence* \> 0,25 dan IoU 0,50 melalui *validator path*.
+Lampiran ini memuat akurasi setiap *checkpoint* pada 592 citra TEST yang diringkas pada Tabel 6.4 dan Tabel 6.9. *Teacher* diwakili satu *checkpoint*. *Precision*, *recall*, dan F1 dihitung pada *confidence* \> 0,25 dan IoU 0,50 melalui *validator path*.
 
 **Tabel D.1** Akurasi setiap *seed* pada TEST
 

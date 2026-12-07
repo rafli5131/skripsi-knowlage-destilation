@@ -1,6 +1,6 @@
 # BAB 5 PERANCANGAN DAN IMPLEMENTASI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v49 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v50 (8 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjelaskan rancangan perangkat keras dan perangkat lunak yang memenuhi kebutuhan pada Bab 4, lalu implementasinya pada server laboratorium dan pada robot. Bagian perancangan disusun dari gambaran umum sistem, perangkat keras, lalu perangkat lunak. Bagian implementasi mengikuti urutan yang sama dan disertai potongan kode program yang paling menentukan perilaku sistem.
 
@@ -56,7 +56,7 @@ Pelatihan dan evaluasi model dijalankan pada server laboratorium dengan GPU NVID
 
 Perangkat lunak terdiri atas lima rancangan, yaitu model *student*, pelatihan KD, *node* deteksi, komunikasi ROS 2, dan data *log*. Dua rancangan pertama berjalan di server, sedangkan tiga rancangan terakhir berjalan di komputer *onboard*.
 
-#### 5.1.2.1 Perancangan Model *Student*
+#### 5.1.2.1 Perancangan Model Student
 
 *Student* dirancang dengan topologi yang sama dengan *teacher* YOLO11n, yaitu *backbone*, *neck*, dan *head* Detect pada tiga skala keluaran P3, P4, dan P5. Perbedaannya hanya pada faktor lebar: lebar kanal *student* separuh lebar *teacher*, sedangkan kedalamannya sama. Karena topologinya sama, setiap peta fitur *student* memiliki pasangan pada *teacher* dengan resolusi spasial yang sama, sehingga distilasi fitur hanya membutuhkan *channel projector* dan tidak membutuhkan penyelarasan resolusi.
 
@@ -168,7 +168,7 @@ Urutan pelatihan dan pemilihan model di server laboratorium disajikan pada Gamba
 
 **Gambar 5.11** Diagram alir pelatihan dan seleksi model
 
-#### 5.1.2.3 Perancangan *Node* Deteksi
+#### 5.1.2.3 Perancangan Node Deteksi
 
 *Node* deteksi dirancang sebagai satu proses Python yang menerima citra, menjalankan model, melakukan *publish* hasil, dan mencatat log, dengan alur pada Gambar 5.12. Saat mulai, *node* memeriksa SHA-256 *checkpoint* terhadap daftar model tepercaya (*model registry*) dan memastikan urutan kelas tetap 0 untuk bola, 1 untuk gawang, dan 2 untuk robot. Setiap *callback* memproses satu *frame*: citra diubah ke format OpenCV, diproses Ultralytics dengan *letterbox* 640, NMS, dan asosiasi BoT-SORT, lalu hasilnya di-*publish* dan dicatat. *Frame* awal sebanyak jumlah *warm-up* ditandai dan tidak dihitung dalam FPS efektif.
 
@@ -180,7 +180,7 @@ Komunikasi antarkomponen menggunakan *topic* ROS 2 seperti pada Gambar 5.13. *No
 
 **Gambar 5.13** Komunikasi *topic* ROS 2 pada sistem
 
-#### 5.1.2.5 Perancangan Data *Log*
+#### 5.1.2.5 Perancangan Data Log
 
 Setiap peluncuran *node* menghasilkan berkas *metadata* JSON dan berkas CSV per *frame*. *Metadata* mencatat konfigurasi aktual, *hash* *checkpoint*, pemetaan kelas, versi perangkat lunak, jumlah *thread* PyTorch aktual, kondisi uji, dan alasan sesi berhenti. Kolom CSV per *frame* disajikan pada Tabel 5.1. Data ini menjadi sumber pengujian KF-01, KF-04, KNF-01, dan pengujian *runtime*.
 
@@ -195,6 +195,26 @@ Setiap peluncuran *node* menghasilkan berkas *metadata* JSON dan berkas CSV per 
 | process_cpu_percent, process_rss_bytes                    | Penggunaan CPU dan RSS proses detektor               |
 | detection_count, tracked_count, n_ball, n_gawang, n_robot | Jumlah deteksi, deteksi ber-ID, dan jumlah per kelas |
 | is_warmup, error                                          | Penanda *frame* *warm-up* dan *error message*        |
+
+Pada sisi pelatihan, Ultralytics menulis satu baris ke berkas results.csv pada akhir setiap *epoch*. Baris tersebut memuat *loss* pada TRAIN dan VAL, *precision*, *recall*, mAP50, mAP50-95, serta laju belajar (Ultralytics, n.d.b). Kolom yang tercatat bergantung pada fungsi objektif setiap metode, seperti disajikan pada Tabel 5.2. Akhiran (B) pada nama kolom metrik menandai metrik kotak pembatas (Ultralytics, n.d.e).
+
+**Tabel 5.2** Kolom berkas results.csv pada pelatihan *student*
+
+| **Kolom**                                      | **Isi**                                                                                          | **Metode**               |
+|------------------------------------------------|--------------------------------------------------------------------------------------------------|--------------------------|
+| epoch                                          | Nomor *epoch*, 1 sampai 100                                                                      | Semua                    |
+| time                                           | Waktu sejak pelatihan dimulai (detik)                                                            | Semua                    |
+| train/box_loss, train/cls_loss, train/dfl_loss | *Loss* kotak, *loss* kelas, dan DFL berlabel pada TRAIN                                          | *Supervised*, KD hibrida |
+| train/dis_loss                                 | Suku KD pada Persamaan 5.6 di TRAIN, sebelum dikalikan ukuran *batch*                            | KD hibrida               |
+| train/feature_kd, train/box_kd, train/class_kd | *Loss* fitur, *loss* kotak, dan *loss* kelas KD (Persamaan 5.2 sampai Persamaan 5.4) pada TRAIN  | KD murni                 |
+| metrics/precision(B), metrics/recall(B)        | *Precision* dan *recall* VAL pada ambang *confidence* yang memaksimalkan rata-rata F1 antarkelas | Semua                    |
+| metrics/mAP50(B), metrics/mAP50-95(B)          | mAP50 dan mAP50-95 VAL                                                                           | Semua                    |
+| val/box_loss, val/cls_loss, val/dfl_loss       | *Loss* kotak, *loss* kelas, dan DFL berlabel pada VAL                                            | *Supervised*, KD hibrida |
+| val/dis_loss                                   | Selalu 0 karena suku KD tidak dihitung saat validasi                                             | KD hibrida               |
+| val/feature_kd, val/box_kd, val/class_kd       | Selalu 0 karena suku KD tidak dihitung saat validasi                                             | KD murni                 |
+| lr/pg0, lr/pg1, lr/pg2                         | Laju belajar kelompok bobot dengan *weight decay*, bobot *batch normalization*, dan bias         | Semua                    |
+
+Kolom metrics/mAP50-95(B) juga menentukan *checkpoint* yang disimpan. Ultralytics menghitung *fitness* deteksi sebagai jumlah berbobot *precision*, *recall*, mAP50, dan mAP50-95 dengan bobot 0, 0, 0, dan 1, sehingga *fitness* sama dengan mAP50-95 VAL (Ultralytics, n.d.e). Bobot pada *epoch* dengan *fitness* tertinggi disimpan sebagai best.pt dan bobot *epoch* terakhir sebagai last.pt, sedangkan *patience* menghentikan pelatihan lebih awal bila metrik VAL tidak membaik selama jumlah *epoch* yang ditetapkan (Ultralytics, n.d.b). Seluruh *checkpoint student* yang dievaluasi pada Bab 6 adalah best.pt. *Precision* dan *recall* pada results.csv berbeda dari *precision* dan *recall* pengujian, yang dihitung pada ambang *confidence* tetap 0,25.
 
 ## 5.2 Implementasi Sistem
 
@@ -228,7 +248,7 @@ Selama pengujian kondisi berjalan, badan robot diletakkan pada tatakan dan objek
 
 ### 5.2.2 Implementasi Perangkat Lunak
 
-#### 5.2.2.1 Implementasi Model *Student*
+#### 5.2.2.1 Implementasi Model Student
 
 *Student* didefinisikan dalam berkas YAML Ultralytics pada Kode Program 5.1. Hasilnya adalah model berparameter 810.649 sebelum *Conv-BN fusion* dengan 2,43 GFLOPs pada masukan 640, dibandingkan dengan 2.590.425 parameter dan 6,50 GFLOPs pada *teacher*. Ukuran *checkpoint* *student* sekitar 1,82 MiB, sedangkan *teacher* sekitar 5,23 MiB (5.481.875 bait).
 
@@ -795,11 +815,11 @@ Baris 53 sampai 59 merata-ratakan *loss* kotak dan kelas, menjumlahkan ketiga su
 
 Baris 61 memasang fungsi ini sebagai metode *loss* DistillationModel sebelum pelatihan dimulai.
 
-#### 5.2.2.3 Implementasi *Node* Deteksi
+#### 5.2.2.3 Implementasi Node Deteksi
 
-*Node* deteksi diimplementasikan dalam skrip op3_pytorch_detector.py dan dijalankan dengan interpreter Python 3.12 yang dapat mengimpor modul ROS 2 Jazzy sekaligus PyTorch dan Ultralytics. Parameter yang dipakai pada pengujian disajikan pada Tabel 5.2. Ambang *runtime* 0,25 dan 0,45 merupakan parameter eksplisit dan berbeda dari ambang evaluasi *offline* (*confidence floor* 0,001 dan NMS 0,7). *Node* hanya menerima citra dan melakukan *publish* hasil; tidak ada antarmuka ke *servo* atau modul gerak.
+*Node* deteksi diimplementasikan dalam skrip op3_pytorch_detector.py dan dijalankan dengan interpreter Python 3.12 yang dapat mengimpor modul ROS 2 Jazzy sekaligus PyTorch dan Ultralytics. Parameter yang dipakai pada pengujian disajikan pada Tabel 5.3. Ambang *runtime* 0,25 dan 0,45 merupakan parameter eksplisit dan berbeda dari ambang evaluasi *offline* (*confidence floor* 0,001 dan NMS 0,7). *Node* hanya menerima citra dan melakukan *publish* hasil; tidak ada antarmuka ke *servo* atau modul gerak.
 
-**Tabel 5.2** Parameter *node* deteksi pada pengujian
+**Tabel 5.3** Parameter *node* deteksi pada pengujian
 
 | **Parameter**                            | **Nilai**                       | **Kegunaan**                             |
 |------------------------------------------|---------------------------------|------------------------------------------|

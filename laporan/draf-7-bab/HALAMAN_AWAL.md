@@ -1,6 +1,6 @@
 # HALAMAN AWAL
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v49 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v50 (8 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 > Data pribadi (nama, NIM, NIK, email, dan nama pihak dalam prakata) sengaja tidak dicantumkan di repositori publik. Bagian pengesahan, pernyataan, dan prakata hanya diringkas isinya; teks lengkapnya ada di naskah DOCX/PDF.
 
@@ -62,6 +62,7 @@ Kata kunci: *knowledge distillation*, deteksi objek, YOLO11, robot humanoid, ROB
 | *Error frame*              | *Frame* yang gagal diproses oleh *node* deteksi                                                                                          |
 | F1                         | *F1-score*, rata-rata harmonik *precision* dan *recall*                                                                                  |
 | *Field of view*            | Bidang yang terlihat oleh kamera                                                                                                         |
+| *Fitness*                  | Nilai yang dipakai Ultralytics untuk memilih *checkpoint* terbaik; pada deteksi sama dengan mAP50-95 VAL                                 |
 | *Floating point*           | Format bilangan pecahan dengan titik desimal yang dapat bergeser                                                                         |
 | FN                         | *False negative*, objek berlabel yang tidak terdeteksi                                                                                   |
 | FP                         | *False positive*, deteksi yang tidak memiliki pasangan label                                                                             |
@@ -96,6 +97,7 @@ Kata kunci: *knowledge distillation*, deteksi objek, YOLO11, robot humanoid, ROB
 | ONNX                       | *Open Neural Network Exchange*, format pertukaran model jaringan saraf                                                                   |
 | OP3                        | ROBOTIS OP3, robot humanoid yang dipakai dalam penelitian ini                                                                            |
 | P95                        | Persentil ke-95                                                                                                                          |
+| *Patience*                 | Batas jumlah *epoch* tanpa perbaikan metrik VAL sebelum pelatihan dihentikan                                                             |
 | *Predict path*             | Jalur evaluasi melalui fungsi *predict* Ultralytics, sama dengan jalur *runtime* robot                                                   |
 | *Projector*                | Lapisan yang menyamakan jumlah kanal fitur *student* dengan fitur *teacher*                                                              |
 | PTQ                        | *Post-training quantization*, kuantisasi sesudah pelatihan                                                                               |

@@ -84,11 +84,18 @@ class _Html(HTMLParser):
 
 def nomor_kini(nomor: str) -> str:
     """Nomor tabel di skrip ini mengikuti naskah v37 sampai v45. Sejak v46, Tabel 6.6 dan 6.8 pindah ke Lampiran F
-    (Tabel F.1 dan F.2), Tabel 6.7 menjadi 6.6, dan Tabel 6.9 sampai 6.23 bergeser dua nomor."""
+    (Tabel F.1 dan F.2), Tabel 6.7 menjadi 6.6, dan Tabel 6.9 sampai 6.23 bergeser dua nomor. Sejak v50, Tabel 6.3
+    baru (epoch terbaik) disisipkan sehingga Tabel 6.3 ke atas versi v46 bergeser satu nomor.
+    Nomor berawalan "=" sudah memakai penomoran naskah terkini dan tidak dipetakan."""
+    if nomor.startswith("="):
+        return nomor[1:]
     if not nomor.startswith("6."):
         return nomor
     n = int(nomor.split(".")[1])
-    return {6: "F.1", 7: "6.6", 8: "F.2"}.get(n, f"6.{n - 2}" if n >= 9 else nomor)
+    v46 = {6: "F.1", 7: "6.6", 8: "F.2"}.get(n, f"6.{n - 2}" if n >= 9 else nomor)
+    if v46.startswith("6.") and int(v46.split(".")[1]) >= 3:
+        return f"6.{int(v46.split('.')[1]) + 1}"
+    return v46
 
 
 def tabel_naskah(nomor: str) -> list[list[str]]:
@@ -369,6 +376,28 @@ def t_c1():
     cocokkan("C.1", h)
 
 
+def t_epoch_terbaik():
+    """Tabel 6.3 (v50): epoch dengan metrics/mAP50-95(B) tertinggi pada results.csv setiap run dan metrik VAL-nya."""
+    h = []
+    for lab, pola in [("KD hibrida penuh", "runs/kd_hybrid/yolo11_tiny_hybrid_full_seed{}"),
+                      ("Supervised", "runs/supervised/yolo11_tiny_supervised_seed{}"),
+                      ("KD murni", "runs/kd/yolo11_tiny_pure_kd_v4_seed{}")]:
+        for seed in ("42", "1337", "2025"):
+            run = pola.format(seed)
+            if lab == "Supervised" and seed == "42":
+                run += "_retry1"
+            if lab == "KD murni" and seed == "42":
+                run = "runs/kd/yolo11_tiny_pure_kd_v4_locked_seed42"
+            with (ROOT / run / "results.csv").open(encoding="utf-8-sig") as fo:
+                rows = list(csv.DictReader(fo))
+            b = max(rows, key=lambda r: float(r["metrics/mAP50-95(B)"]))
+            nilai = [seed, str(int(float(b["epoch"])))] + [
+                f(float(b[k]), 4) for k in ("metrics/mAP50(B)", "metrics/mAP50-95(B)",
+                                             "metrics/precision(B)", "metrics/recall(B)")]
+            h.append((lab, nilai, run + "/results.csv", "epoch dengan metrics/mAP50-95(B) maksimum"))
+    cocokkan("=6.3", h)
+
+
 def t_d1():
     t = teacher()
     kol = ["resmi_mAP50", "resmi_mAP50-95", "resmi_precision", "resmi_recall", "resmi_F1"]
@@ -500,6 +529,7 @@ def cek_cm() -> list[str]:
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     t_62()
+    t_epoch_terbaik()
     t_test("6.3", ["mAP50", "mAP50-95"])
     t_selisih("6.4", ["mAP50", "mAP50-95"])
     t_65()

@@ -92,7 +92,7 @@ def blok(nama, akhir):
     return bersih(awal[i + 1:j]).strip().split("\n\n")
 
 
-abs_id = blok("ABSTRAK", lambda l: l.strip() == "ABSTRACT")[2:]        # buang baris nama penulis dan pembimbing
+abs_id = blok("ABSTRAK", lambda l: l.strip().endswith("ABSTRACT"))[2:]        # buang baris nama penulis dan pembimbing
 abs_en = blok("ABSTRACT", lambda l: "DAFTAR ISI" in l)[2:]
 ada_istilah = any(l.strip().endswith("DAFTAR ISTILAH DAN SINGKATAN") for l in awal)
 istilah = "\n\n".join(blok("DAFTAR ISTILAH DAN SINGKATAN", lambda l: False)) if ada_istilah else ""
