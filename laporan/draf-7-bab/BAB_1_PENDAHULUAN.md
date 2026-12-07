@@ -1,6 +1,6 @@
 # BAB 1 PENDAHULUAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v48 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v49 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 1.1 Latar Belakang
 
@@ -66,7 +66,7 @@ Ruang lingkup penelitian ini dibatasi sebagai berikut.
 
 6.  Pelatihan model dilakukan di server laboratorium yang memakai GPU, sedangkan komputer *onboard* robot hanya menjalankan inferensi.
 
-7.  Unit ROBOTIS OP3 yang digunakan menggunakan komputer *onboard* Intel NUC dengan prosesor Intel Core i5-1240P (12 inti fisik dan 16 *thread* logis) dan kamera Logitech C920, berbeda dari spesifikasi produsen yang mencantumkan Intel Core i3 (ROBOTIS, n.d.a). Inferensi dijalankan pada CPU tanpa akselerator.
+7.  Unit ROBOTIS OP3 dalam penelitian ini memakai komputer *onboard* Intel NUC dengan prosesor Intel Core i5-1240P (12 inti fisik dan 16 *thread* logis) dan kamera Logitech C920, berbeda dari spesifikasi produsen yang mencantumkan Intel Core i3 (ROBOTIS, n.d.a). Inferensi dijalankan pada CPU tanpa akselerator.
 
 8.  Perangkat lunak robot memakai ROS 2 Jazzy pada sistem operasi Ubuntu 24.04.
 
@@ -82,13 +82,13 @@ Skripsi ini disusun dalam tujuh bab dengan uraian singkat sebagai berikut.
 
 BAB 1 Pendahuluan memuat latar belakang, rumusan masalah, tujuan, manfaat, batasan masalah, dan sistematika pembahasan.
 
-BAB 2 Landasan Kepustakaan memuat kajian pustaka tentang penelitian KD pada detektor objek dan penelitian deteksi objek pada robot humanoid, serta dasar teori tentang ROBOTIS OP3, Kontes Robot Sepak Bola Indonesia Humanoid, YOLO11, KD, ROS 2, pelacakan objek, serta metrik akurasi dan kinerja yang digunakan.
+BAB 2 Landasan Kepustakaan memuat kajian pustaka tentang penelitian KD pada detektor objek dan penelitian deteksi objek pada robot humanoid, serta dasar teori tentang ROBOTIS OP3, Kontes Robot Sepak Bola Indonesia Humanoid, YOLO11, KD, ROS 2, pelacakan objek, dan metrik akurasi dan kinerja yang digunakan.
 
 BAB 3 Metodologi Penelitian memuat tipe penelitian, strategi dan rancangan penelitian, serta metode setiap tahap mulai dari studi pustaka sampai analisis dan penarikan kesimpulan.
 
 BAB 4 Rekayasa Kebutuhan memuat kajian masalah, identifikasi *stakeholder*, kebutuhan fungsional sistem, spesifikasi sistem, serta analisis kebutuhan perangkat keras dan perangkat lunak sistem deteksi objek pada OP3.
 
-BAB 5 Perancangan dan Implementasi memuat perancangan perangkat keras dan perangkat lunak setiap subsistem, yaitu pelatihan model beserta rumusan *loss* KD, inferensi, dan *node* ROS 2, beserta implementasinya pada server dan robot.
+BAB 5 Perancangan dan Implementasi memuat perancangan perangkat keras dan perangkat lunak setiap subsistem, yaitu pelatihan model dan rumusan *loss* KD, inferensi, serta *node* ROS 2, beserta implementasinya pada server dan robot.
 
 BAB 6 Pengujian memuat pengujian fungsional, lalu pengujian yang menjawab rumusan masalah secara berurutan, yaitu akurasi berdasarkan mAP, *precision*, *recall*, dan *F1-score*, latensi dan FPS, serta penggunaan CPU dan RAM pada kondisi robot diam dan berjalan, diikuti pengujian tambahan dan perbandingan *teacher* dengan KD hibrida. Setiap pengujian diuraikan dari tujuan, prosedur, hasil, dan analisis hasil, lalu bab ini ditutup dengan evaluasi keseluruhan.
 

@@ -1,6 +1,6 @@
 # BAB 4 REKAYASA KEBUTUHAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v48 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v49 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjabarkan kebutuhan sistem deteksi objek pada ROBOTIS OP3 yang menjadi acuan perancangan pada Bab 5 dan pengujian pada Bab 6. Kebutuhan disusun dari rumusan masalah, keterbatasan komputer *onboard* OP3, dan antarmuka ROS 2 yang dipakai robot.
 
@@ -172,7 +172,7 @@ Sumber: ROBOTIS (n.d.d)
 
 #### 4.5.1.4 OpenCR 1.0
 
-OpenCR 1.0 adalah *sub-controller* yang meneruskan perintah sendi dari komputer *onboard* ke aktuator melalui *port* DYNAMIXEL (ROBOTIS, n.d.c). Spesifikasinya disajikan pada Tabel 4.9. Pada penelitian ini, OpenCR hanya digunakan op3_manager untuk menjalankan *gait*; *node* deteksi tidak berkomunikasi dengan OpenCR. Pada unit yang dipakai, komputer *onboard* berkomunikasi dengan OpenCR, yang memiliki ID 200 pada bus DYNAMIXEL, melalui U2D2 (Subbab 4.5.1.3). Pemeriksaan awal pada 19 Oktober 2026 membaca tegangan masuk OpenCR sebesar 12,7 V. Daya bus aktuator diatur oleh register dynamixel_power pada OpenCR, sehingga aktuator baru merespons setelah daya bus diaktifkan.
+OpenCR 1.0 adalah *sub-controller* yang meneruskan perintah sendi dari komputer *onboard* ke aktuator melalui *port* DYNAMIXEL (ROBOTIS, n.d.c). Spesifikasinya disajikan pada Tabel 4.9. Pada penelitian ini, OpenCR hanya digunakan op3_manager untuk menjalankan *gait*; *node* deteksi tidak berkomunikasi dengan OpenCR. Pada unit yang dipakai, komputer *onboard* berkomunikasi dengan OpenCR, yang memiliki ID 200 pada bus DYNAMIXEL, melalui U2D2 (Subbab 4.5.1.3). Daya bus aktuator diatur oleh register dynamixel_power pada OpenCR, sehingga aktuator baru merespons setelah daya bus diaktifkan.
 
 **Tabel 4.9** Spesifikasi OpenCR 1.0
 
@@ -295,7 +295,7 @@ Sumber: ROBOTIS (n.d.b)
 
 #### 4.5.1.6 Kamera Logitech C920
 
-Kamera Logitech C920 adalah kamera bawaan OP3 (ROBOTIS, n.d.a). Kamera ini mendukung resolusi 1920 × 1080 piksel pada 30 fps, memiliki fokus otomatis, dan bidang pandang diagonal 78 derajat (Logitech, n.d.). Pada penelitian ini, kamera diminta mengirim citra 640 × 480 piksel berformat YUYV pada 30 FPS, lalu *node* kamera melakukan *publish* citra tersebut sebagai pesan ROS 2 berpengodean rgb8 pada /thesis/image_raw. Nilai 30 FPS adalah permintaan konfigurasi, bukan laju yang terukur. Citra kemudian disesuaikan ke sisi panjang 640 dengan *letterbox* tanpa mengubah rasio aspeknya. Bentuk kamera disajikan pada Gambar 4.4.
+Kamera Logitech C920 adalah kamera bawaan OP3 (ROBOTIS, n.d.a). Kamera ini mendukung resolusi 1920 × 1080 piksel pada 30 FPS, memiliki fokus otomatis, dan bidang pandang diagonal 78 derajat (Logitech, n.d.). Pada penelitian ini, kamera diminta mengirim citra 640 × 480 piksel berformat YUYV pada 30 FPS, lalu *node* kamera melakukan *publish* citra tersebut sebagai pesan ROS 2 berpengodean rgb8 pada /thesis/image_raw. Nilai 30 FPS adalah permintaan konfigurasi, bukan laju yang terukur. Citra kemudian disesuaikan ke sisi panjang 640 dengan *letterbox* tanpa mengubah rasio aspeknya. Bentuk kamera disajikan pada Gambar 4.4.
 
 **Gambar 4.4** Kamera Logitech C920
 

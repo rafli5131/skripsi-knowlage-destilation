@@ -1,6 +1,6 @@
 # BAB 2 LANDASAN KEPUSTAKAAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v48 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v49 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 2.1 Kajian Pustaka
 
@@ -61,7 +61,7 @@ Subbab ini menguraikan teori yang mendasari penelitian, mulai dari robot yang di
 
 ROBOTIS OP3 adalah robot humanoid berukuran kecil buatan ROBOTIS dan merupakan penerus ROBOTIS OP (DARwIn-OP) serta ROBOTIS OP2 (ROBOTIS, n.d.a). DARwIn-OP sendiri dikembangkan sebagai robot humanoid terbuka dengan struktur modular berbasis jaringan dan arsitektur *personal computer* (PC) standar, sehingga sistemnya dapat dikembangkan, mudah dipelihara, memakai lingkungan pengembangan yang lazim, dan terjangkau harganya (Ha, Tamura, dan Asama, 2013).
 
-Spesifikasi produsen OP3 mencakup tinggi sekitar 510 mm, bobot sekitar 3,5 kg, dan 20 derajat kebebasan (*degree of freedom*, DOF) dengan aktuator XM430-W350-R. Pengendali utamanya adalah Intel NUC dengan prosesor Intel Core i3 *dual core* dan RAM 8 GB, *sub-controller*-nya OpenCR, kameranya Logitech C920, dan sensornya meliputi giroskop, akselerometer, serta magnetometer tiga sumbu (ROBOTIS, n.d.a). Versi OP3 tahun 2025 dikembangkan untuk ROS 2 (ROBOTIS, n.d.a). Unit yang digunakan dalam penelitian ini menggunakan komputer *onboard* yang berbeda dari spesifikasi tersebut, seperti dijelaskan pada Subbab 1.5. Gambar 2.1 memperlihatkan robot OP3.
+Spesifikasi produsen OP3 mencakup tinggi sekitar 510 mm, bobot sekitar 3,5 kg, dan 20 derajat kebebasan (*degree of freedom*, DOF) dengan aktuator XM430-W350-R. Pengendali utamanya adalah Intel NUC dengan prosesor Intel Core i3 *dual core* dan RAM 8 GB, *sub-controller*-nya OpenCR, kameranya Logitech C920, dan sensornya meliputi giroskop, akselerometer, serta magnetometer tiga sumbu (ROBOTIS, n.d.a). Versi OP3 tahun 2025 dikembangkan untuk ROS 2 (ROBOTIS, n.d.a). Unit dalam penelitian ini memakai komputer *onboard* yang berbeda dari spesifikasi tersebut, seperti dijelaskan pada Subbab 1.5. Gambar 2.1 memperlihatkan robot OP3.
 
 **Gambar 2.1** Robot humanoid ROBOTIS OP3
 
@@ -168,7 +168,7 @@ Pengaturan QoS menentukan cara pesan dikirim. Pada pengaturan *reliability*, mod
 
 Cara *node* dijalankan juga memengaruhi kinerja komunikasi. Komunikasi antarproses paling fleksibel, tetapi menghasilkan latensi dan penggunaan CPU tertinggi. Komunikasi *intra-process* melewati tumpukan *middleware* dengan meneruskan *pointer* dari *publisher* ke *subscriber*, dan keuntungannya paling besar pada pesan berukuran sekitar 1 MB atau lebih yang umumnya berupa citra (Macenski, et al., 2022). Karena kamera dan *node* deteksi pada OP3 melakukan *publish* dan menerima citra melalui *topic*, pengaturan QoS dan cara *node* dijalankan ikut menentukan *frame* yang diproses ketika inferensi lebih lambat daripada laju kamera.
 
-Latensi pada sistem ROS 2 multi-*node* dipengaruhi oleh lapisan ROS 2 dan *middleware* di antara publikasi pesan dan pemanggilan *callback* pada *subscriber* (Kronauer, et al., 2021). Karena itu, penelitian ini membedakan waktu pemrosesan model dari waktu yang dihabiskan sistem ROS 2.
+Latensi pada sistem ROS 2 multi-*node* dipengaruhi oleh lapisan ROS 2 dan *middleware* antara saat pesan di-*publish* dan saat *callback* dipanggil pada *subscriber* (Kronauer, et al., 2021). Karena itu, penelitian ini membedakan waktu pemrosesan model dari waktu yang dihabiskan sistem ROS 2.
 
 ### 2.2.7 Pelacakan Objek BoT-SORT
 
@@ -186,7 +186,7 @@ Keterangan:
 >
 > $B_{p}$ : kotak hasil prediksi model
 >
-> $B_{gt}$ :kotak *ground truth* dari label
+> $B_{gt}$ : kotak *ground truth* dari label
 >
 > $\cap$, $\cup$ : irisan, yaitu daerah yang ditutupi kedua kotak sekaligus, dan gabungan, yaitu seluruh daerah yang ditutupi salah satu atau kedua kotak
 >
@@ -258,7 +258,7 @@ Keterangan:
 >
 > $N$ : jumlah *frame* yang diproses dalam *measurement window*
 >
-> $t_{1}$, $t_{N}$ :*timestamp* kamera, dalam detik, pada *frame* pertama dan *frame* terakhir
+> $t_{1}$, $t_{N}$ : *timestamp* kamera, dalam detik, pada *frame* pertama dan *frame* terakhir
 >
 > $N - 1$ : jumlah selang antara dua *frame* yang berurutan
 

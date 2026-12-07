@@ -1,6 +1,6 @@
 # BAB 5 PERANCANGAN DAN IMPLEMENTASI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v48 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v49 (7 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjelaskan rancangan perangkat keras dan perangkat lunak yang memenuhi kebutuhan pada Bab 4, lalu implementasinya pada server laboratorium dan pada robot. Bagian perancangan disusun dari gambaran umum sistem, perangkat keras, lalu perangkat lunak. Bagian implementasi mengikuti urutan yang sama dan disertai potongan kode program yang paling menentukan perilaku sistem.
 
@@ -32,7 +32,7 @@ Koneksi antarkomponen robot disajikan pada Gambar 5.4. Komputer *onboard* sebaga
 
 **Gambar 5.5** Penyambungan OpenCR dan Intel NUC
 
-Skema rangkaian pengendali utama disajikan pada Gambar 5.6. Kamera Logitech C920 dan U2D2 terhubung ke *port* USB komputer *onboard* Intel NUC12WSHi5, sedangkan pada susunan bawaan robot catu daya berasal dari baterai LiPo 11,1 V 2.200 mAh. Skema *sub-controller* dan aktuator disajikan pada Gambar 5.7. OpenCR 1.0 menyediakan *port* TTL dan RS-485, dan jalur RS-485 diteruskan ke aktuator XM430-W350-R melalui papan ekstensi 4P JST. Gambar 5.7 menampilkan sebagian aktuator beserta ID-nya sebagai contoh sambungan.
+Skema rangkaian pengendali utama disajikan pada Gambar 5.6. Kamera Logitech C920 dan U2D2 terhubung ke *port* USB komputer *onboard* Intel NUC12WSHi5, sedangkan catu daya pada skema tersebut digambarkan dari baterai LiPo 2.200 mAh berlabel 11,1 V. Baterai yang terpasang pada unit penelitian adalah LiPo empat sel 14,8 V 2.200 mAh (Subbab 4.5.1.7), dan selama pengujian komputer *onboard* dicatu adaptor 19 V. Skema *sub-controller* dan aktuator disajikan pada Gambar 5.7. OpenCR 1.0 menyediakan *port* TTL dan RS-485, dan jalur RS-485 diteruskan ke aktuator XM430-W350-R melalui papan ekstensi 4P JST. Gambar 5.7 menampilkan sebagian aktuator beserta ID-nya sebagai contoh sambungan.
 
 **Gambar 5.6** Skema rangkaian pengendali utama
 
@@ -96,7 +96,7 @@ Keterangan:
 >
 > $F_{t,c,i}^{l}$ : fitur *teacher* pada kanal $c$ dan posisi $i$
 >
-> $w_{i}$ :bobot *anchor point* $i$ menurut Persamaan 5.1
+> $w_{i}$ : bobot *anchor point* $i$ menurut Persamaan 5.1
 >
 > $C_{l}$ : jumlah kanal fitur pada skala $l$
 >
@@ -130,11 +130,11 @@ Keterangan:
 
 > $L_{\text{kelas}}$ : *loss* kelas
 >
-> $p_{m}$ :*soft target* *teacher* untuk elemen skor ke-$m$, yaitu $\sigma\left( \frac{z_{t,m}}{T} \right)$
+> $p_{m}$ : *soft target* *teacher* untuk elemen skor ke-$m$, yaitu $\sigma\left( \frac{z_{t,m}}{T} \right)$
 >
 > $z_{t,m}$, $z_{s,m}$ : *logit* *teacher* dan *student* pada elemen skor ke-$m$
 >
-> $M$ : jumlah seluruh elemen skor kelas dari semua *anchor point* ; nilai *loss* adalah rata-rata atas semua elemen tersebut
+> $M$ : jumlah seluruh elemen skor kelas dari semua *anchor point*; nilai *loss* adalah rata-rata atas semua elemen tersebut
 >
 > $m$ : nomor elemen skor, dari 1 sampai $M$
 >
@@ -230,7 +230,7 @@ Selama pengujian kondisi berjalan, badan robot diletakkan pada tatakan dan objek
 
 #### 5.2.2.1 Implementasi Model *Student*
 
-*Student* didefinisikan dalam berkas YAML Ultralytics pada Kode Program 5.1. Hasilnya adalah model berparameter 810.649 sebelum *Conv-BN fusion* dengan 2,43 GFLOPs pada masukan 640, dibandingkan dengan 2.590.425 parameter dan 6,50 GFLOPs pada *teacher*. Ukuran *checkpoint* *student* sekitar 1,82 MiB, sedangkan *teacher* 5.481.875 bait.
+*Student* didefinisikan dalam berkas YAML Ultralytics pada Kode Program 5.1. Hasilnya adalah model berparameter 810.649 sebelum *Conv-BN fusion* dengan 2,43 GFLOPs pada masukan 640, dibandingkan dengan 2.590.425 parameter dan 6,50 GFLOPs pada *teacher*. Ukuran *checkpoint* *student* sekitar 1,82 MiB, sedangkan *teacher* sekitar 5,23 MiB (5.481.875 bait).
 
 **Kode Program 5.1** Konfigurasi model *student*
 
@@ -512,7 +512,7 @@ Fungsi objektif KD diimplementasikan dalam skrip train_kd.py sebagai pengganti m
 </tbody>
 </table>
 
-Baris 1 sampai 7 memilih mode hybrid_full dan menetapkan bobot fitur, kotak, dan kelas sebesar 1,0 serta temperatur 2,0 sesuai Persamaan 5.6.
+Baris 1 sampai 7 memilih mode hybrid_full dan menetapkan bobot fitur, kotak, dan kelas sebesar 1,0 serta temperatur 2,0 sesuai Persamaan 5.4 dan Persamaan 5.5.
 
 Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *student*, yaitu 100 *epoch*, *batch* 16, ukuran masukan 640, *optimizer* AdamW, dan tanpa bobot *pretrained*. Pelatihan memakai FP32 karena AMP dimatikan. Berkas ini memuat *seed* 42; *run* dengan *seed* lain memakai pengaturan yang sama dengan nilai *seed* yang berbeda.
 
