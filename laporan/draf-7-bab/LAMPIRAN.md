@@ -1,6 +1,6 @@
 # LAMPIRAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v51 (8 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v52 (8 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## LAMPIRAN A KONFIGURASI PELATIHAN
 
@@ -743,7 +743,7 @@ Evaluasi ulang citra kamera OP3 melalui *predict path* didahului uji identitas 4
 
 ### F.3 Kepekaan terhadap Label
 
-Kepekaan mAP50-95 terhadap pelabelan pada 52 *frame* sampel Set Kamera 2 disajikan pada Tabel F.2 dan Gambar F.1. Peninjau kedua menghasilkan 40 dari 40 pasangan kotak pada IoU ≥ 0,5 untuk setiap kelas, dengan IoU rata-rata 0,6811 untuk bola, 0,6389 untuk gawang, dan 0,8882 untuk robot. Meskipun semua kotak berpasangan, mAP50-95 seluruh model turun sekitar 0,27 sampai 0,38 pada label peninjau kedua, dan urutan model berubah: *supervised* menjadi tertinggi, sedangkan KD hibrida turun ke urutan ketiga. Pada konvensi alternatif, yaitu seluruh rangka gawang dan seluruh tubuh robot, mAP50-95 seluruh model berada pada 0,26 sampai 0,31.
+Kepekaan mAP50-95 terhadap pelabelan pada 52 *frame* sampel Set Kamera 2 disajikan pada Tabel F.2 dan Gambar F.1. Seperti grafik akurasi pada Bab 6, sumbu mendatar Gambar F.1 tidak dimulai dari nol. Peninjau kedua menghasilkan 40 dari 40 pasangan kotak pada IoU ≥ 0,5 untuk setiap kelas, dengan IoU rata-rata 0,6811 untuk bola, 0,6389 untuk gawang, dan 0,8882 untuk robot. Meskipun semua kotak berpasangan, mAP50-95 seluruh model turun sekitar 0,27 sampai 0,38 pada label peninjau kedua, dan urutan model berubah: *supervised* menjadi tertinggi, sedangkan KD hibrida turun ke urutan ketiga. Pada konvensi alternatif, yaitu seluruh rangka gawang dan seluruh tubuh robot, mAP50-95 seluruh model berada pada 0,26 sampai 0,31.
 
 **Tabel F.2** Kepekaan mAP50-95 terhadap label pada 52 *frame* sampel Set Kamera 2
 
@@ -754,4 +754,4 @@ Kepekaan mAP50-95 terhadap pelabelan pada 52 *frame* sampel Set Kamera 2 disajik
 | *Supervised*      | 0,7888            | 0,5230                   | 0,3094                  |
 | KD murni          | 0,7056            | 0,3995                   | 0,2913                  |
 
-**Gambar F.1** mAP50-95 pada tiga set label Set Kamera 2; sumbu tidak dimulai dari nol
+**Gambar F.1** mAP50-95 pada tiga set label Set Kamera 2

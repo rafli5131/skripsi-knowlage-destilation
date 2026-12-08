@@ -1,6 +1,6 @@
 # BAB 5 PERANCANGAN DAN IMPLEMENTASI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v51 (8 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v52 (8 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjelaskan rancangan perangkat keras dan perangkat lunak yang memenuhi kebutuhan pada Bab 4, lalu implementasinya pada server laboratorium dan pada robot. Bagian perancangan disusun dari gambaran umum sistem, perangkat keras, lalu perangkat lunak. Bagian implementasi mengikuti urutan yang sama dan disertai potongan kode program yang paling menentukan perilaku sistem.
 
@@ -68,7 +68,7 @@ Mekanisme satu langkah pelatihan KD hibrida penuh disajikan dalam diagram blok p
 
 Ketiga suku distilasi pada Gambar 5.10 dirumuskan sebagai berikut. Bobot setiap *anchor point* $i$ diambil dari *confidence* kelas tertinggi *teacher* (Persamaan 5.1).
 
-> $w_{i} = \max_{c}{\sigma\left( z_{t,i,c} \right)}$(5.1)
+> $w_{i} = \max_{c}{\sigma\left( z_{t,i,c} \right)}$ (5.1)
 
 Keterangan:
 
@@ -84,7 +84,7 @@ Dengan bobot ini, titik yang diyakini *teacher* berisi objek berpengaruh lebih b
 
 *Loss* fitur pada setiap skala membandingkan fitur *student* yang telah diproyeksikan dengan fitur *teacher* (Persamaan 5.2). Bentuk ini sama dengan *loss* L2 berbobot pada KD bawaan Ultralytics (Ultralytics, n.d.a).
 
-> $L_{\text{fitur}}^{l} = \frac{\sum_{i,c}^{}{w_{i}\left( G_{c,i}^{l} - F_{t,c,i}^{l} \right)^{2}}}{C_{l}\sum_{i}^{}w_{i} + \varepsilon}$(5.2)
+> $L_{\text{fitur}}^{l} = \frac{\sum_{i,c}^{}{w_{i}\left( G_{c,i}^{l} - F_{t,c,i}^{l} \right)^{2}}}{C_{l}\sum_{i}^{}w_{i} + \varepsilon}$ (5.2)
 
 Keterangan:
 
@@ -108,7 +108,7 @@ Selisih fitur dikuadratkan agar selisih positif dan negatif sama-sama menambah *
 
 *Loss* kotak adalah rata-rata Smooth L1, *loss* regresi kotak yang lazim pada detektor (Chen, et al., 2017, p. 746; Li, et al., 2020), antara keluaran kotak *student* dan *teacher* (Persamaan 5.3).
 
-> $L_{\text{kotak}} = \frac{1}{N}\sum_{n = 1}^{N}{\mathcal{l}_{\text{SL1}}\left( b_{s,n} - b_{t,n} \right)}$(5.3)
+> $L_{\text{kotak}} = \frac{1}{N}\sum_{n = 1}^{N}{\mathcal{l}_{\text{SL1}}\left( b_{s,n} - b_{t,n} \right)}$ (5.3)
 
 Keterangan:
 
@@ -124,7 +124,7 @@ Keterangan:
 
 *Loss* kelas adalah BCE bertemperatur antara *soft target* *teacher* dan *logit* *student*, lalu dikalikan $T^{2}$ seperti pada Persamaan 2.2 (Persamaan 5.4).
 
-> $L_{\text{kelas}} = - \frac{T^{2}}{M}\sum_{m = 1}^{M}\left\lbrack p_{m}\log{\sigma\left( \frac{z_{s,m}}{T} \right)} + \left( 1 - p_{m} \right)\log\left( 1 - \sigma\left( \frac{z_{s,m}}{T} \right) \right) \right\rbrack$(5.4)
+> $L_{\text{kelas}} = - \frac{T^{2}}{M}\sum_{m = 1}^{M}\left\lbrack p_{m}\log{\sigma\left( \frac{z_{s,m}}{T} \right)} + \left( 1 - p_{m} \right)\log\left( 1 - \sigma\left( \frac{z_{s,m}}{T} \right) \right) \right\rbrack$ (5.4)
 
 Keterangan:
 
@@ -146,9 +146,9 @@ Suku pertama di dalam kurung siku menilai peluang suatu kelas ada, sedangkan suk
 
 KD murni menjumlahkan ketiga suku tanpa *loss* berlabel (Persamaan 5.5), sedangkan KD hibrida menambahkannya pada *loss* deteksi berlabel bawaan Ultralytics, $L_{\text{det}}$ (Persamaan 5.6). Pada implementasi, jumlah suku KD dikalikan ukuran *batch* agar sesuai dengan konvensi skala *loss* Ultralytics. Varian hibrida fitur menggunakan $L_{\text{det}}$ ditambah jumlah *loss* fitur yang dikalikan bobot dis, yaitu bentuk KD bawaan Ultralytics. Nilai bobot $\lambda$ dan temperatur $T$ dijelaskan pada Bab 3.
 
-> $L_{\text{murni}} = \lambda_{f}\sum_{l = 3}^{5}L_{\text{fitur}}^{l} + \lambda_{b}L_{\text{kotak}} + \lambda_{c}L_{\text{kelas}}$(5.5)
+> $L_{\text{murni}} = \lambda_{f}\sum_{l = 3}^{5}L_{\text{fitur}}^{l} + \lambda_{b}L_{\text{kotak}} + \lambda_{c}L_{\text{kelas}}$ (5.5)
 >
-> $L_{\text{hibrida}} = L_{\text{det}} + L_{\text{murni}}$(5.6)
+> $L_{\text{hibrida}} = L_{\text{det}} + L_{\text{murni}}$ (5.6)
 
 Keterangan:
 
@@ -413,7 +413,7 @@ Baris 32 menempatkan *head* Detect pada lapisan 16, 19, dan 22, yaitu keluaran P
 
 #### 5.2.2.2 Implementasi Fungsi Objektif KD Hibrida
 
-Fungsi objektif KD diimplementasikan dalam skrip train_kd.py sebagai pengganti metode *loss* pada kelas DistillationModel milik Ultralytics. Nilai bobot dan temperatur dibaca dari berkas konfigurasi pada Kode Program 5.2, sedangkan perhitungan *loss* disajikan pada Kode Program 5.3. *Teacher* dimuat dari *checkpoint* FP32 hasil pelatihan sebelumnya yang alamatnya tercatat pada baris awal berkas konfigurasi.
+Fungsi objektif KD diimplementasikan dalam skrip train_kd.py sebagai pengganti metode *loss* pada kelas DistillationModel milik Ultralytics. Nilai bobot dan temperatur dibaca dari berkas konfigurasi pada Kode Program 5.2, sedangkan perhitungan *loss* disajikan pada Kode Program 5.3. *Teacher* dimuat dari *checkpoint* FP32 hasil pelatihan sebelumnya yang alamatnya tercatat pada baris awal berkas konfigurasi. Pemanggilan pelatihan yang memasang fungsi *loss* ini disajikan pada Kode Program E.1 di Lampiran E.
 
 **Kode Program 5.2** Konfigurasi pelatihan KD hibrida penuh
 
@@ -710,6 +710,23 @@ Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *stud
 <td><pre><code>39</code></pre></td>
 <td><pre><code>    class_losses: list[torch.Tensor] = []</code></pre></td>
 </tr>
+</tbody>
+</table>
+
+**Kode Program 5.3** (lanjutan)
+
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 92%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><pre><code>No</code></pre></th>
+<th><pre><code>Kode Program</code></pre></th>
+</tr>
+</thead>
+<tbody>
 <tr class="odd">
 <td><pre><code>40</code></pre></td>
 <td><pre><code>    for teacher_branch, student_branch in zip(teacher_branches, student_branches):</code></pre></td>
@@ -917,7 +934,7 @@ Baris 7 sampai 10 memuat *checkpoint* dan menghentikan *node* bila pemetaan kela
 
 Baris 11 sampai 13 menempatkan model pada mode evaluasi, pada CPU, dan dalam presisi FP32.
 
-Inti *callback* yang dijalankan untuk setiap *frame* disajikan pada Kode Program 5.5. Sebelum bagian ini, *callback* mengubah pesan citra ROS 2 menjadi larik BGR dengan cv_bridge dan memeriksa bahwa larik tersebut tidak kosong dan memiliki tiga kanal.
+Inti *callback* yang dijalankan untuk setiap *frame* disajikan pada Kode Program 5.5. Sebelum bagian ini, *callback* mengubah pesan citra ROS 2 menjadi larik BGR dengan cv_bridge dan memeriksa bahwa larik tersebut tidak kosong dan memiliki tiga kanal. Bagian *callback* sesudahnya, yang mengirim hasil deteksi dan mencatat data *runtime*, disajikan pada Kode Program E.2 di Lampiran E.
 
 **Kode Program 5.5** Inferensi pada *callback* *node* deteksi
 

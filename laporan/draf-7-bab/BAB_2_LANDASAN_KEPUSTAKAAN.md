@@ -1,6 +1,6 @@
 # BAB 2 LANDASAN KEPUSTAKAAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v51 (8 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v52 (8 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 2.1 Kajian Pustaka
 
@@ -178,7 +178,7 @@ Pelacakan objek menjaga identitas setiap objek antar-*frame*. BoT-SORT adalah pe
 
 Setiap kotak hasil deteksi digolongkan sebagai *true positive* (TP) bila benar mendeteksi suatu kotak *ground truth*, *false positive* (FP) bila mendeteksi objek yang tidak ada atau salah letak, dan *false negative* (FN) untuk kotak *ground truth* yang tidak terdeteksi (Padilla, et al., 2021). Kebenaran letak ditentukan dengan IoU, yaitu perbandingan luas irisan dan luas gabungan kotak prediksi $B_{p}$ dan kotak *ground truth* $B_{gt}$, seperti pada Persamaan 2.3 (Padilla, et al., 2021).
 
-> $IoU = \frac{\text{luas}\left( B_{p} \cap B_{gt} \right)}{\text{luas}\left( B_{p} \cup B_{gt} \right)}$(2.3)
+> $IoU = \frac{\text{luas}\left( B_{p} \cap B_{gt} \right)}{\text{luas}\left( B_{p} \cup B_{gt} \right)}$ (2.3)
 
 Keterangan:
 
@@ -198,11 +198,11 @@ Nilai *confidence* tidak selalu sebanding dengan peluang suatu prediksi benar. G
 
 *Precision* dan *recall* dihitung dengan Persamaan 2.4 dan Persamaan 2.5 (Padilla, et al., 2021), sedangkan F1 adalah rata-rata harmonik keduanya, seperti pada Persamaan 2.6 (Ultralytics, n.d.c).
 
-> $P = \frac{TP}{TP + FP}$(2.4)
+> $P = \frac{TP}{TP + FP}$ (2.4)
 >
-> $R = \frac{TP}{TP + FN}$(2.5)
+> $R = \frac{TP}{TP + FN}$ (2.5)
 >
-> $F1 = \frac{2 \cdot P \cdot R}{P + R}$(2.6)
+> $F1 = \frac{2 \cdot P \cdot R}{P + R}$ (2.6)
 
 Keterangan:
 
@@ -216,7 +216,7 @@ Keterangan:
 
 AP adalah luas daerah yang dibatasi kurva *precision* terhadap *recall*. Pasangan *precision* dan *recall* diurutkan menurut ambang *confidence*, *precision* diinterpolasi agar kurvanya monoton, lalu AP dihitung sebagai jumlah Riemann seperti pada Persamaan 2.7 (Padilla, et al., 2021).
 
-> $AP = \sum_{k = 0}^{K}{\left( R_{r}(k) - R_{r}(k + 1) \right)P_{\text{interp}}\left( R_{r}(k) \right)}$(2.7)
+> $AP = \sum_{k = 0}^{K}{\left( R_{r}(k) - R_{r}(k + 1) \right)P_{\text{interp}}\left( R_{r}(k) \right)}$ (2.7)
 
 Keterangan:
 
@@ -234,7 +234,7 @@ Jumlah Riemann pada Persamaan 2.7 dapat dihitung dengan interpolasi $N$ titik at
 
 Nilai mAP adalah rata-rata AP atas $C$ kelas, seperti pada Persamaan 2.8 (Padilla, et al., 2021). mAP50 menggunakan ambang IoU 0,50, sedangkan mAP50-95 merata-ratakan mAP pada ambang IoU 0,50 sampai 0,95 dengan selang 0,05. AP pada rentang ambang tersebut merupakan metrik utama himpunan data COCO (Lin, et al., 2014; COCO, n.d.; Ultralytics, n.d.c).
 
-> $mAP = \frac{1}{C}\sum_{i = 1}^{C}{AP}_{i}$(2.8)
+> $mAP = \frac{1}{C}\sum_{i = 1}^{C}{AP}_{i}$ (2.8)
 
 Keterangan:
 
@@ -250,7 +250,7 @@ Waktu eksekusi pada komputer bersifat nondeterministik. Hoefler dan Belli (2015,
 
 Penelitian ini melaporkan rata-rata, median, dan persentil ke-95 latensi; alasan pemilihannya dijelaskan pada Subbab 3.2.5. Laju pemrosesan dinyatakan sebagai FPS efektif, yaitu jumlah selang antar-*frame* terproses dibagi rentang *timestamp* kamera dalam *measurement window* (Persamaan 2.9). Penggunaan sumber daya dinyatakan dari penggunaan CPU dan memori proses detektor, dengan definisi operasional pada Bab 3.
 
-> $FPS_{\text{efektif}} = \frac{N - 1}{t_{N} - t_{1}}$(2.9)
+> $FPS_{\text{efektif}} = \frac{N - 1}{t_{N} - t_{1}}$ (2.9)
 
 Keterangan:
 
