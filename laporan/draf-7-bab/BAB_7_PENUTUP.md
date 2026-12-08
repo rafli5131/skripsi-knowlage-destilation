@@ -1,18 +1,18 @@
 # BAB 7 PENUTUP
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v50 (8 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v51 (8 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 7.1 Kesimpulan
 
 Sistem deteksi objek berbasis ROS 2 Jazzy yang menjalankan *student* YOLO11 skala t hasil KD sebagai berkas .pt FP32 pada CPU komputer *onboard* OP3 telah diimplementasikan. Sistem menerima citra kamera, melakukan *publish* hasil deteksi bola, gawang, dan robot, menampilkan *preview*, dan mencatat data *runtime* per *frame*. Seluruh kasus uji kebutuhan lulus dengan catatan pada pelacakan dan *preview*. Berdasarkan hasil pengujian, jawaban atas rumusan masalah adalah sebagai berikut.
 
-1.  Pada data uji (TEST), KD hibrida lebih akurat daripada *supervised*, dengan mAP50-95 0,7469 berbanding 0,7225, lebih tinggi pada ketiga pasangan *seed*, dan mencapai 95,8% mAP50-95 *teacher* YOLO11n (0,7800). Keunggulan ini tidak konsisten pada citra kamera OP3 karena urutan model berubah menurut set citra dan cara pelabelan.
+1.  Pada data uji (TEST), KD hibrida lebih akurat daripada *supervised*, dengan mAP50-95 0,7469 berbanding 0,7225, lebih tinggi pada ketiga pasangan *seed*, dan mencapai 95,8% mAP50-95 *teacher* YOLO11n (0,7800). Pada citra kamera OP3 dengan label penulis, mAP50-95 KD hibrida juga lebih tinggi daripada *supervised* pada kedua set dan kedua jalur evaluasi, tetapi keunggulan ini belum dapat digeneralisasi karena urutan model pada sampel Set Kamera 2 berubah bila memakai label peninjau kedua (Lampiran F).
 
 2.  KD hibrida tidak unggul pada *precision*, *recall*, dan F1. Pada TEST dengan ambang yang dipakai robot, F1-nya (0,9334) setara dengan *supervised* (0,9337) dan sedikit di bawah *teacher* (0,9354). Pada Set Kamera 1, KD hibrida menghasilkan *false detection* pada 21 dari 60 *frame* tanpa objek.
 
 3.  Kedua *student* lebih cepat daripada *teacher*. Latensi rata-rata KD hibrida 64,70 ms (13,60 FPS) saat diam dan 71,47 ms (12,54 FPS) saat berjalan, berbanding sekitar 96 ms (9,9 FPS) pada *teacher*. Kecepatan KD hibrida dan *supervised* berdekatan, sehingga keunggulan kecepatan berasal dari ukuran *student*, bukan dari KD. Semua model melampaui 8 FPS.
 
-4.  Penggunaan CPU (81 sampai 84% kapasitas 16 CPU logis) dan RAM (356 sampai 372 MiB) ketiga model berdekatan, sehingga tidak membedakan model. Beban CPU terutama berasal dari pelacakan dan pustaka OpenBLAS, bukan dari model.
+4.  Penggunaan CPU (81 sampai 84% kapasitas 16 CPU logis) dan RAM (356 sampai 372 MiB) ketiga model berdekatan, sehingga tidak membedakan model. Pada *replay offline*, penggunaan CPU turun dari sekitar 60% menjadi 25% kapasitas ketika pelacakan dimatikan atau OpenBLAS dibatasi satu *thread*, sehingga beban CPU lebih banyak ditentukan oleh komponen di luar model. Jumlah *thread* selama 24 *run live* tidak terekam, sehingga hal ini belum dapat dipastikan pada pengukuran *live*.
 
 Dibandingkan langsung dengan *teacher*, KD hibrida penuh mempertahankan 95,8% mAP50-95 TEST dengan 31% parameter dan 37% GFLOPs *teacher*, serta menurunkan latensi rata-rata di robot menjadi 67 sampai 75% dari *teacher*. Penghematan ini tidak tampak pada CPU dan RSS proses, dan pada citra kamera OP3 arah selisih akurasinya bergantung pada adegan (Subbab 6.7).
 
@@ -22,7 +22,7 @@ Saran untuk penelitian berikutnya adalah sebagai berikut.
 
 1.  Mengevaluasi model pada set *frame* kamera OP3 baru dari beberapa adegan dan sesi, dengan label yang dibuat independen dari prediksi model, sebelum memilih model untuk pemakaian di robot.
 
-2.  Menetapkan jalur inferensi yang sama dengan *runtime* robot sebagai jalur evaluasi utama sejak awal, karena urutan model pada kamera OP3 berubah antarjalur.
+2.  Menyertakan *predict path*, yaitu jalur inferensi yang sama dengan *runtime* robot, sejak tahap seleksi model pada VAL agar model dipilih dengan jalur yang sama dengan pemakaiannya di robot.
 
 3.  Mengulang pengukuran *runtime* dengan urutan model yang digilir dalam satu hari, mencatat jumlah *thread* PyTorch dan OpenBLAS selama *run*, serta membatasi *thread* OpenBLAS agar beban model dapat dipisahkan dari beban pelacakan.
 

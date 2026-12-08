@@ -1,6 +1,6 @@
 # BAB 5 PERANCANGAN DAN IMPLEMENTASI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v50 (8 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v51 (8 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjelaskan rancangan perangkat keras dan perangkat lunak yang memenuhi kebutuhan pada Bab 4, lalu implementasinya pada server laboratorium dan pada robot. Bagian perancangan disusun dari gambaran umum sistem, perangkat keras, lalu perangkat lunak. Bagian implementasi mengikuti urutan yang sama dan disertai potongan kode program yang paling menentukan perilaku sistem.
 
@@ -532,7 +532,7 @@ Fungsi objektif KD diimplementasikan dalam skrip train_kd.py sebagai pengganti m
 </tbody>
 </table>
 
-Baris 1 sampai 7 memilih mode hybrid_full dan menetapkan bobot fitur, kotak, dan kelas sebesar 1,0 serta temperatur 2,0 sesuai Persamaan 5.4 dan Persamaan 5.5.
+Baris 1 sampai 7 memilih mode hybrid_full dan menetapkan bobot fitur, kotak, dan kelas sebesar 1,0 serta temperatur 2,0 sesuai Persamaan 5.4 dan Persamaan 5.5. Baris 3 mengisi argumen dis Ultralytics. Pada mode hybrid_full, argumen ini tidak dipakai untuk menghitung *loss* pelatihan karena fungsi *loss* bawaan digantikan Kode Program 5.3, yang memakai feature_weight. Nilainya disamakan dengan bobot fitur, dan skrip pelatihan menolak konfigurasi yang nilainya berbeda, agar catatan konfigurasi setiap *run* tidak bertentangan. Pada varian KD hibrida fitur, dis bernilai 6,0 dan menjadi bobot *loss* fitur bawaan Ultralytics.
 
 Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *student*, yaitu 100 *epoch*, *batch* 16, ukuran masukan 640, *optimizer* AdamW, dan tanpa bobot *pretrained*. Pelatihan memakai FP32 karena AMP dimatikan. Berkas ini memuat *seed* 42; *run* dengan *seed* lain memakai pengaturan yang sama dengan nilai *seed* yang berbeda.
 

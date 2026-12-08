@@ -1,6 +1,6 @@
 # BAB 1 PENDAHULUAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v50 (8 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v51 (8 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 1.1 Latar Belakang
 
@@ -60,7 +60,7 @@ Ruang lingkup penelitian ini dibatasi sebagai berikut.
 
 3.  *Teacher* yang digunakan adalah YOLO11n yang telah dilatih sebelumnya lalu dibekukan. *Student* adalah YOLO11 berskala khusus dengan faktor kedalaman 0,50 dan faktor lebar 0,125 (810.649 parameter sebelum *Conv-BN fusion*), yang dalam penelitian ini disebut skala t. Skala ini bukan salah satu skala resmi YOLO11, yaitu n, s, m, l, dan x (Ultralytics, n.d.d), sehingga *student* berbeda dari YOLO11n standar.
 
-4.  Model hasil KD yang dimaksud pada rumusan masalah adalah *student* KD hibrida penuh. *Student* KD murni disertakan sebagai pembanding tambahan, sehingga ketiga model yang dibandingkan adalah KD hibrida, *supervised*, dan *teacher* YOLO11n.
+4.  Model hasil KD yang dimaksud pada rumusan masalah adalah *student* KD hibrida penuh. *Student* KD murni disertakan sebagai pembanding tambahan, sehingga ketiga model yang dibandingkan adalah KD hibrida, *supervised*, dan *teacher* YOLO11n. Selanjutnya, *student* KD hibrida penuh disebut KD hibrida bila tidak perlu dibedakan dari varian KD hibrida fitur, dan *teacher* YOLO11n disebut *teacher*.
 
 5.  Seluruh model dijalankan sebagai berkas .pt PyTorch dengan presisi *floating point* 32 bit (FP32). Konversi ke ONNX atau OpenVINO serta kuantisasi, termasuk representasi bilangan bulat 8 bit (INT8), PTQ, dan QAT, tidak termasuk dalam penelitian ini.
 

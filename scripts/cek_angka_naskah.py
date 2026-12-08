@@ -46,7 +46,10 @@ def baca(rel: str) -> list[dict[str, str]]:
 
 def f(x: float, d: int, tanda: bool = False) -> str:
     s = f"{x:,.{d}f}".replace(",", "_").replace(".", ",").replace("_", ".")
-    return ("+" + s) if tanda and not s.startswith("-") and float(x) != 0 else s
+    if s.startswith("-") and not any(c in "123456789" for c in s):
+        s = s[1:]  # nol negatif hasil pembulatan ditulis tanpa tanda (naskah v51)
+    nol = not any(c in "123456789" for c in s)
+    return ("+" + s) if tanda and not s.startswith("-") and not nol else s
 
 
 def pm(v: list[float], d: int, tanda: bool = False) -> str:
