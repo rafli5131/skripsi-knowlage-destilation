@@ -1,6 +1,6 @@
 # BAB 6 PENGUJIAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v52 (8 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v53 (8 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menyajikan pengujian dengan urutan mengikuti rumusan masalah. Subbab 6.1 memuat pengujian fungsional yang memastikan sistem berjalan sesuai kebutuhan sebelum hasil lainnya dianalisis. Subbab 6.2 sampai Subbab 6.5 menjawab rumusan masalah nomor 1 sampai 4 secara berurutan, yaitu akurasi berdasarkan mAP, *precision*, *recall*, dan *F1-score*, latensi dan FPS, serta penggunaan CPU dan RAM. Subbab 6.6 memuat pengujian tambahan, Subbab 6.7 merangkum perbandingan *teacher* dan KD hibrida, dan Subbab 6.8 mengevaluasi hasil terhadap setiap rumusan masalah. Setiap pengujian diuraikan dalam empat bagian, yaitu tujuan, prosedur, hasil, dan analisis hasil pengujian.
 
@@ -597,7 +597,7 @@ Hasil ablasi ukuran *teacher* disajikan pada Tabel 6.21, dan nilai setiap *seed*
 
 **Gambar 6.29** mAP50-95 VAL *student* KD hibrida penuh per *seed* menurut ukuran *teacher*
 
-Pada perbaikan fungsi objektif, konfigurasi terbaik adalah divergensi KL pada distribusi DFL tanpa pembobotan *anchor*. Dengan tiga *seed*, konfigurasi ini memberi mAP50-95 VAL 0,7475 ± 0,0013 dibandingkan dengan 0,7505 ± 0,0018 pada KD hibrida penuh, dengan F1 0,9251 berbanding 0,9205.
+Pada perbaikan fungsi objektif, konfigurasi terbaik adalah divergensi KL pada distribusi DFL tanpa pembobotan *anchor*. Dengan tiga *seed*, konfigurasi ini memberi mAP50-95 VAL 0,7475 ± 0,0013 dibandingkan dengan 0,7505 ± 0,0018 pada KD hibrida penuh, dengan F1 0,9251 berbanding 0,9205. Pada penyaringan yang sama dengan *seed* 42, temperatur kelas 1 dan 4 serta bobot distilasi kotak dan kelas 0,5 dan 2,0 diuji terhadap konfigurasi terbaik saat itu, yang memakai temperatur kelas 2 dan bobot 1. Keempatnya memberi mAP50-95 VAL 0,0010 sampai 0,0031 lebih rendah. Karena hanya memakai satu *seed* dan selisihnya sebanding dengan simpangan baku antar-*seed* KD hibrida penuh (0,0018), hasil ini menunjukkan bahwa nilai di sekitar pengaturan yang dipakai tidak memberi hasil lebih baik, bukan bahwa pengaturan tersebut optimal.
 
 ### 6.6.4 Analisis Hasil Pengujian
 
