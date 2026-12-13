@@ -1,6 +1,6 @@
 # BAB 5 PERANCANGAN DAN IMPLEMENTASI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v54 (10 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v55 (13 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjelaskan rancangan perangkat keras dan perangkat lunak yang memenuhi kebutuhan pada Bab 4, lalu implementasinya pada server laboratorium dan pada robot. Bagian perancangan disusun dari gambaran umum sistem, perangkat keras, lalu perangkat lunak. Bagian implementasi mengikuti urutan yang sama dan disertai potongan kode program yang paling menentukan perilaku sistem.
 
@@ -250,7 +250,7 @@ Selama pengujian kondisi berjalan, badan robot diletakkan pada tatakan dan objek
 
 #### 5.2.2.1 Implementasi Model Student
 
-*Student* didefinisikan dalam berkas YAML Ultralytics pada Kode Program 5.1. Hasilnya adalah model berparameter 810.649 sebelum *Conv-BN fusion* dengan 2,43 GFLOPs pada masukan 640, dibandingkan dengan 2.590.425 parameter dan 6,50 GFLOPs pada *teacher*. Ukuran *checkpoint* *student* sekitar 1,82 MiB, sedangkan *teacher* sekitar 5,23 MiB (5.481.875 bait).
+*Student* didefinisikan dalam berkas YAML Ultralytics pada Kode Program 5.1. Hasilnya adalah model berparameter 810.649 sebelum *Conv-BN fusion* dengan 2,43 GFLOPs (miliar operasi *floating point* untuk satu kali inferensi) pada masukan 640, dibandingkan dengan 2.590.425 parameter dan 6,50 GFLOPs pada *teacher*. Ukuran *checkpoint* *student* sekitar 1,82 MiB, sedangkan *teacher* sekitar 5,23 MiB (5.481.875 bait).
 
 **Kode Program 5.1** Konfigurasi model *student*
 
@@ -698,18 +698,6 @@ Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *stud
 <td><pre><code>36</code></pre></td>
 <td><pre><code>    if not teacher_branches or len(teacher_branches) != len(student_branches):</code></pre></td>
 </tr>
-<tr class="even">
-<td><pre><code>37</code></pre></td>
-<td><pre><code>        raise KDRunError(&quot;Teacher and student Detect head output branches do not match.&quot;)</code></pre></td>
-</tr>
-<tr class="odd">
-<td><pre><code>38</code></pre></td>
-<td><pre><code>    box_losses: list[torch.Tensor] = []</code></pre></td>
-</tr>
-<tr class="even">
-<td><pre><code>39</code></pre></td>
-<td><pre><code>    class_losses: list[torch.Tensor] = []</code></pre></td>
-</tr>
 </tbody>
 </table>
 
@@ -728,90 +716,102 @@ Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *stud
 </thead>
 <tbody>
 <tr class="odd">
+<td><pre><code>37</code></pre></td>
+<td><pre><code>        raise KDRunError(&quot;Teacher and student Detect head output branches do not match.&quot;)</code></pre></td>
+</tr>
+<tr class="even">
+<td><pre><code>38</code></pre></td>
+<td><pre><code>    box_losses: list[torch.Tensor] = []</code></pre></td>
+</tr>
+<tr class="odd">
+<td><pre><code>39</code></pre></td>
+<td><pre><code>    class_losses: list[torch.Tensor] = []</code></pre></td>
+</tr>
+<tr class="even">
 <td><pre><code>40</code></pre></td>
 <td><pre><code>    for teacher_branch, student_branch in zip(teacher_branches, student_branches):</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>41</code></pre></td>
 <td><pre><code>        teacher_boxes = teacher_branch[&quot;boxes&quot;].detach().float()</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>42</code></pre></td>
 <td><pre><code>        student_boxes = student_branch[&quot;boxes&quot;].float()</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>43</code></pre></td>
 <td><pre><code>        teacher_logits = teacher_branch[&quot;scores&quot;].detach().float()</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>44</code></pre></td>
 <td><pre><code>        student_logits = student_branch[&quot;scores&quot;].float()</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>45</code></pre></td>
 <td><pre><code>        if teacher_boxes.shape != student_boxes.shape or teacher_logits.shape != student_logits.shape:</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>46</code></pre></td>
 <td><pre><code>            raise KDRunError(&quot;Teacher/student Detect output shapes differ&quot;)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>47</code></pre></td>
 <td><pre><code>        box_losses.append(F.smooth_l1_loss(student_boxes, teacher_boxes))</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>48</code></pre></td>
 <td><pre><code>        soft_targets = torch.sigmoid(teacher_logits / temperature)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>49</code></pre></td>
 <td><pre><code>        class_losses.append(</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>50</code></pre></td>
 <td><pre><code>            F.binary_cross_entropy_with_logits(student_logits / temperature, soft_targets)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>51</code></pre></td>
 <td><pre><code>            * (temperature**2)</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>52</code></pre></td>
 <td><pre><code>        )</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>53</code></pre></td>
 <td><pre><code>    box_loss = torch.stack(box_losses).mean()</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>54</code></pre></td>
 <td><pre><code>    class_loss = torch.stack(class_losses).mean()</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>55</code></pre></td>
 <td><pre><code>    kd_loss = feature_weight * feature_loss + box_weight * box_loss + class_weight * class_loss</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>56</code></pre></td>
 <td><pre><code>    # Validator Ultralytics menambahkan tensor ini in-place; bentuknya harus</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>57</code></pre></td>
 <td><pre><code>    # sama dengan dis_loss bawaan, yaitu satu elemen, pada train dan VAL.</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>58</code></pre></td>
 <td><pre><code>    loss_items[&quot;dis_loss&quot;] = kd_loss.detach().reshape(1)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>59</code></pre></td>
 <td><pre><code>    return torch.cat([regular_loss, (kd_loss * batch[&quot;img&quot;].shape[0]).reshape(1)]), loss_items</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>60</code></pre></td>
 <td><pre><code></code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>61</code></pre></td>
 <td><pre><code>DistillationModel.loss = hybrid_full_loss</code></pre></td>
 </tr>
