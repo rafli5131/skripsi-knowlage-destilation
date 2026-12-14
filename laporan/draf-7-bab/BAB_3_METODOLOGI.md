@@ -1,6 +1,6 @@
 # BAB 3 METODOLOGI PENELITIAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v60 (14 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v61 (14 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 3.1 Tipe Penelitian
 
@@ -164,13 +164,13 @@ Penelitian dilaksanakan di Fakultas Ilmu Komputer Universitas Brawijaya. Pelatih
 
 Data citra berasal dari himpunan data Roboflow advance_vision_human versi 1 (Humanoid-Atom, 2026) berlisensi CC BY 4.0. Himpunan data ini berisi 6.405 citra berukuran 640 × 640 piksel tanpa augmentasi dengan tiga kelas, yaitu bola (label *ball*), gawang, dan robot. Pembagian bawaan himpunan data dipakai apa adanya: bagian latih (TRAIN) 4.600 citra (6.143 objek), VAL 1.213 citra (1.525 objek), dan TEST 592 citra (734 objek). Himpunan data ini disimpan dan diunduh dari platform Roboflow Universe, dan contoh citra yang memuat setiap kelas disajikan pada Gambar 3.2 sampai Gambar 3.4. Rincian per kelas disajikan pada Tabel B.1 di Lampiran B.
 
+Sebelum pelatihan, himpunan data diaudit untuk memeriksa pasangan citra dan label, keabsahan anotasi, dan kemiripan sumber antarbagian. *Hash* SHA-256 setiap citra dan label dicatat agar dapat dipastikan bahwa data tidak berubah selama eksperimen. Nama sumber yang sama ditemukan di lebih dari satu bagian (Tabel B.2), sehingga TEST hanya digunakan untuk mengukur generalisasi pada tingkat citra, bukan pada adegan baru. TEST juga pernah dipakai untuk mengevaluasi model terdahulu, sehingga hasil pada TEST tidak diklaim sebagai hasil pada data yang belum pernah dibuka.
+
 **Gambar 3.2** Contoh citra yang memuat kelas bola pada himpunan data di Roboflow
 
 **Gambar 3.3** Contoh citra yang memuat kelas gawang pada himpunan data di Roboflow
 
 **Gambar 3.4** Contoh citra yang memuat kelas robot pada himpunan data di Roboflow
-
-Sebelum pelatihan, himpunan data diaudit untuk memeriksa pasangan citra dan label, keabsahan anotasi, dan kemiripan sumber antarbagian. *Hash* SHA-256 setiap citra dan label dicatat agar dapat dipastikan bahwa data tidak berubah selama eksperimen. Nama sumber yang sama ditemukan di lebih dari satu bagian (Tabel B.2), sehingga TEST hanya digunakan untuk mengukur generalisasi pada tingkat citra, bukan pada adegan baru. TEST juga pernah dipakai untuk mengevaluasi model terdahulu, sehingga hasil pada TEST tidak diklaim sebagai hasil pada data yang belum pernah dibuka.
 
 Data lain dikumpulkan dari tiga sumber. Pertama, log pelatihan dan evaluasi setiap *run* beserta berkas konfigurasinya. Kedua, log *runtime* per *frame* dari *node* ROS 2 di OP3 yang mencatat *timestamp* kamera; waktu prapemrosesan, inferensi, dan pascapemrosesan; penggunaan CPU proses; *resident set size* (RSS), yaitu memori fisik yang ditempati proses; serta jumlah deteksi per kelas. Ketiga, dua set *frame* kamera OP3 berlabel untuk pengujian akurasi pada robot, yang diuraikan pada Subbab 3.3.5.
 

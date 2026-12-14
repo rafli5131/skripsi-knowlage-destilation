@@ -26,6 +26,9 @@ def gabung_lanjutan(teks):
     """Tabel atau kode program yang dipotong dengan keterangan "(lanjutan)" di naskah digabung kembali menjadi satu
     tabel, karena Markdown tidak berhalaman: baris isi potongan disisipkan sebelum </tbody> tabel sebelumnya, lalu
     keterangan dan judul kolom potongan dibuang."""
+    pipa = re.compile(r"\n\*\*(?:Tabel|Kode Program) [0-9A-Z]+\.[0-9]+\*\* \(lanjutan\)[ \t]*\n\n\|[^\n]*\n\|[-| :]+\|\n"
+                      r"((?:\|[^\n]*\n)+)")
+    teks = pipa.sub(lambda m: m.group(1), teks)   # tabel pipa: baris potongan langsung menyambung tabel sebelumnya
     pola = re.compile(r"\n\*\*(Tabel|Kode Program) [0-9A-Z]+\.[0-9]+\*\* \(lanjutan\)\s*\n\s*(<table>.*?</table>)", re.S)
     while True:
         m = pola.search(teks)
