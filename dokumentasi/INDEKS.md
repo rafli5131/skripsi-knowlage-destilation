@@ -1,5 +1,7 @@
 # Indeks dokumentasi percobaan OP3
 
+> **14 Desember 2026:** Naskah v58: tanggal Pernyataan Orisinalitas dan Prakata diisi 14 Desember 2026; versi cetak kini dibangun tersendiri (`CETAK=1 python3 bangun.py`, tanpa gambar tanda tangan).
+>
 > **14 Desember 2026:** Naskah v57: tanda tangan penulis (gambar) dipasang di Pernyataan Orisinalitas versi digital; versi cetak tanpa gambar karena Panduan Subbab 3.3.4 mewajibkan tanda tangan asli di atas materai.
 >
 > **13 Desember 2026:** Naskah v56: butir 13 Prakata (pasangan penulis kelak) dihapus atas permintaan penulis; hanya halaman v yang berubah.
@@ -48,7 +50,7 @@
 
 > **26 November 2026:** [Log progres](2026-11-26/LOG_PROGRES_SKRIPSI.md) · video dokumentasi tambahan KD Murni [diam](2026-11-26/video-kd-murni-servo-nyala-diam-DEtVov/README.md) dan [berjalan](2026-11-26/video-kd-murni-berjalan-ulang-UsAdhG/README.md), serta Teacher [diam](2026-11-26/video-teacher-servo-nyala-diam-mVFgzU/README.md) dan [berjalan](2026-11-26/video-teacher-berjalan-rI3JhV/README.md). Sesi video bukan benchmark.
 
-> **25 November 2026:** [Log progres](2026-11-25/LOG_PROGRES_SKRIPSI.md) · [naskah skripsi v57 dalam Markdown](../laporan/draf-7-bab/README.md) (Bab 1-7, halaman awal, daftar referensi, lampiran) · keputusan D25 sampai D27 di [`DECISIONS.md`](../docs/DECISIONS.md). Video dokumentasi tambahan: [KD Hybrid diam](2026-11-25/percobaan-rekam-langsung-hybrid-diam-7XI3a1/README.md), [KD Hybrid gait](2026-11-25/video-hybrid-berjalan-siap-CzQtsf/README.md), [Supervised diam](2026-11-25/video-supervised-diam-5EaLDf/README.md), [Supervised gait](2026-11-25/video-supervised-berjalan-J3VBar/README.md), [percobaan screen record SSH-X](2026-11-25/percobaan-rekam-preview-kd-hybrid-diam-3eJGGJ/README.md), [persiapan terhenti](2026-11-25/persiapan-jalan-hybrid-terhenti-8MJIk8/README.md), dan [gait untuk rekaman manual](2026-11-25/gait-rekam-manual-fnkbDy/README.md). Sesi video bukan benchmark.
+> **25 November 2026:** [Log progres](2026-11-25/LOG_PROGRES_SKRIPSI.md) · [naskah skripsi v58 dalam Markdown](../laporan/draf-7-bab/README.md) (Bab 1-7, halaman awal, daftar referensi, lampiran) · keputusan D25 sampai D27 di [`DECISIONS.md`](../docs/DECISIONS.md). Video dokumentasi tambahan: [KD Hybrid diam](2026-11-25/percobaan-rekam-langsung-hybrid-diam-7XI3a1/README.md), [KD Hybrid gait](2026-11-25/video-hybrid-berjalan-siap-CzQtsf/README.md), [Supervised diam](2026-11-25/video-supervised-diam-5EaLDf/README.md), [Supervised gait](2026-11-25/video-supervised-berjalan-J3VBar/README.md), [percobaan screen record SSH-X](2026-11-25/percobaan-rekam-preview-kd-hybrid-diam-3eJGGJ/README.md), [persiapan terhenti](2026-11-25/persiapan-jalan-hybrid-terhenti-8MJIk8/README.md), dan [gait untuk rekaman manual](2026-11-25/gait-rekam-manual-fnkbDy/README.md). Sesi video bukan benchmark.
 
 > **23 November 2026:** [Log progres](2026-11-23/LOG_PROGRES_SKRIPSI.md) · [log pelengkap OP3](../log_op3_pelengkap/README.md) (log jendela 15 run, metadata capture T38/T43, catatan training teacher) · [laporan sesi](../log_op3_pelengkap/LAPORAN_SESI.md) · [laporan uji laptop Ubuntu](2026-11-23/LAPORAN_UJI_LAPTOP_UBUNTU.md) (40 tes lulus dengan `env -u PYTHONPATH`).
 
