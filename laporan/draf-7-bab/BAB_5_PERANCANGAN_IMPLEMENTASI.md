@@ -1,6 +1,6 @@
 # BAB 5 PERANCANGAN DAN IMPLEMENTASI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v62 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v63 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjelaskan rancangan perangkat keras dan perangkat lunak yang memenuhi kebutuhan pada Bab 4, lalu implementasinya pada server laboratorium dan pada robot. Bagian perancangan disusun dari gambaran umum sistem, perangkat keras, lalu perangkat lunak. Bagian implementasi mengikuti urutan yang sama dan disertai potongan kode program yang paling menentukan perilaku sistem.
 
@@ -594,7 +594,8 @@ Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *stud
 </tr>
 <tr class="odd">
 <td><pre><code>10</code></pre></td>
-<td><pre><code>    regular_loss, loss_items = self.student_model.loss(batch, student_preds)</code></pre></td>
+<td><pre><code>    regular_loss, loss_items = self.student_model.loss(batch,
+        student_preds)</code></pre></td>
 </tr>
 <tr class="even">
 <td><pre><code>11</code></pre></td>
@@ -614,11 +615,13 @@ Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *stud
 </tr>
 <tr class="even">
 <td><pre><code>15</code></pre></td>
-<td><pre><code>        self.decouple_outputs(teacher_head, branch=&quot;one2many&quot;)[&quot;scores&quot;]</code></pre></td>
+<td><pre><code>        self.decouple_outputs(teacher_head,
+            branch=&quot;one2many&quot;)[&quot;scores&quot;]</code></pre></td>
 </tr>
 <tr class="odd">
 <td><pre><code>16</code></pre></td>
-<td><pre><code>        + self.decouple_outputs(teacher_head, branch=&quot;one2one&quot;)[&quot;scores&quot;]</code></pre></td>
+<td><pre><code>        + self.decouple_outputs(teacher_head,
+            branch=&quot;one2one&quot;)[&quot;scores&quot;]</code></pre></td>
 </tr>
 <tr class="even">
 <td><pre><code>17</code></pre></td>
@@ -626,7 +629,8 @@ Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *stud
 </tr>
 <tr class="odd">
 <td><pre><code>18</code></pre></td>
-<td><pre><code>    neck_features = [self._teacher_feats[index] for index in self.feats_idx[:-1]]</code></pre></td>
+<td><pre><code>    neck_features = [self._teacher_feats[index]
+        for index in self.feats_idx[:-1]]</code></pre></td>
 </tr>
 <tr class="even">
 <td><pre><code>19</code></pre></td>
@@ -638,7 +642,8 @@ Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *stud
 </tr>
 <tr class="even">
 <td><pre><code>21</code></pre></td>
-<td><pre><code>        [feature.shape[-2] * feature.shape[-1] for feature in neck_features],</code></pre></td>
+<td><pre><code>        [feature.shape[-2] * feature.shape[-1]
+            for feature in neck_features],</code></pre></td>
 </tr>
 <tr class="odd">
 <td><pre><code>22</code></pre></td>
@@ -650,7 +655,8 @@ Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *stud
 </tr>
 <tr class="odd">
 <td><pre><code>24</code></pre></td>
-<td><pre><code>    teacher_scores = tuple(part.sigmoid().max(dim=1, keepdim=True).values for part in score_parts)</code></pre></td>
+<td><pre><code>    teacher_scores = tuple(part.sigmoid().max(dim=1,
+        keepdim=True).values for part in score_parts)</code></pre></td>
 </tr>
 <tr class="even">
 <td><pre><code>25</code></pre></td>
@@ -666,11 +672,14 @@ Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *stud
 </tr>
 <tr class="odd">
 <td><pre><code>28</code></pre></td>
-<td><pre><code>        teacher_feature = self.decouple_outputs(self._teacher_feats[feature_index])</code></pre></td>
+<td><pre><code>        teacher_feature = self.decouple_outputs(
+            self._teacher_feats[feature_index])</code></pre></td>
 </tr>
 <tr class="even">
 <td><pre><code>29</code></pre></td>
-<td><pre><code>        student_feature = self.projector[level](self.decouple_outputs(self._student_feats[feature_index]))</code></pre></td>
+<td><pre><code>        student_feature = self.projector[level](
+            self.decouple_outputs(
+            self._student_feats[feature_index]))</code></pre></td>
 </tr>
 <tr class="odd">
 <td><pre><code>30</code></pre></td>
@@ -678,7 +687,8 @@ Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *stud
 </tr>
 <tr class="even">
 <td><pre><code>31</code></pre></td>
-<td><pre><code>            student_feature, teacher_feature, feat_idx=level, teacher_scores=teacher_scores</code></pre></td>
+<td><pre><code>            student_feature, teacher_feature, feat_idx=level,
+                teacher_scores=teacher_scores</code></pre></td>
 </tr>
 <tr class="odd">
 <td><pre><code>32</code></pre></td>
@@ -690,19 +700,24 @@ Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *stud
 </tr>
 <tr class="odd">
 <td><pre><code>34</code></pre></td>
-<td><pre><code>    teacher_branches = head_branches(self.decouple_outputs(teacher_head))</code></pre></td>
+<td><pre><code>    teacher_branches = head_branches(self.decouple_outputs(
+        teacher_head))</code></pre></td>
 </tr>
 <tr class="even">
 <td><pre><code>35</code></pre></td>
-<td><pre><code>    student_branches = head_branches(self.decouple_outputs(student_head))</code></pre></td>
+<td><pre><code>    student_branches = head_branches(self.decouple_outputs(
+        student_head))</code></pre></td>
 </tr>
 <tr class="odd">
 <td><pre><code>36</code></pre></td>
-<td><pre><code>    if not teacher_branches or len(teacher_branches) != len(student_branches):</code></pre></td>
+<td><pre><code>    if not teacher_branches \
+        or len(teacher_branches) != len(student_branches):</code></pre></td>
 </tr>
 <tr class="odd">
 <td><pre><code>37</code></pre></td>
-<td><pre><code>        raise KDRunError(&quot;Teacher and student Detect head output branches do not match.&quot;)</code></pre></td>
+<td><pre><code>        raise KDRunError(
+            &quot;Teacher and student Detect head output branches do &quot;
+            &quot;not match.&quot;)</code></pre></td>
 </tr>
 <tr class="even">
 <td><pre><code>38</code></pre></td>
@@ -714,7 +729,8 @@ Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *stud
 </tr>
 <tr class="even">
 <td><pre><code>40</code></pre></td>
-<td><pre><code>    for teacher_branch, student_branch in zip(teacher_branches, student_branches):</code></pre></td>
+<td><pre><code>    for teacher_branch, student_branch in zip(teacher_branches,
+        student_branches):</code></pre></td>
 </tr>
 <tr class="odd">
 <td><pre><code>41</code></pre></td>
@@ -734,15 +750,18 @@ Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *stud
 </tr>
 <tr class="odd">
 <td><pre><code>45</code></pre></td>
-<td><pre><code>        if teacher_boxes.shape != student_boxes.shape or teacher_logits.shape != student_logits.shape:</code></pre></td>
+<td><pre><code>        if teacher_boxes.shape != student_boxes.shape \
+            or teacher_logits.shape != student_logits.shape:</code></pre></td>
 </tr>
 <tr class="even">
 <td><pre><code>46</code></pre></td>
-<td><pre><code>            raise KDRunError(&quot;Teacher/student Detect output shapes differ&quot;)</code></pre></td>
+<td><pre><code>            raise KDRunError(
+                &quot;Teacher/student Detect output shapes differ&quot;)</code></pre></td>
 </tr>
 <tr class="odd">
 <td><pre><code>47</code></pre></td>
-<td><pre><code>        box_losses.append(F.smooth_l1_loss(student_boxes, teacher_boxes))</code></pre></td>
+<td><pre><code>        box_losses.append(F.smooth_l1_loss(student_boxes,
+            teacher_boxes))</code></pre></td>
 </tr>
 <tr class="even">
 <td><pre><code>48</code></pre></td>
@@ -754,7 +773,8 @@ Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *stud
 </tr>
 <tr class="even">
 <td><pre><code>50</code></pre></td>
-<td><pre><code>            F.binary_cross_entropy_with_logits(student_logits / temperature, soft_targets)</code></pre></td>
+<td><pre><code>            F.binary_cross_entropy_with_logits(
+                student_logits / temperature, soft_targets)</code></pre></td>
 </tr>
 <tr class="odd">
 <td><pre><code>51</code></pre></td>
@@ -774,15 +794,18 @@ Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *stud
 </tr>
 <tr class="odd">
 <td><pre><code>55</code></pre></td>
-<td><pre><code>    kd_loss = feature_weight * feature_loss + box_weight * box_loss + class_weight * class_loss</code></pre></td>
+<td><pre><code>    kd_loss = feature_weight * feature_loss \
+        + box_weight * box_loss + class_weight * class_loss</code></pre></td>
 </tr>
 <tr class="even">
 <td><pre><code>56</code></pre></td>
-<td><pre><code>    # Validator Ultralytics menambahkan tensor ini in-place; bentuknya harus</code></pre></td>
+<td><pre><code>    # Validator Ultralytics menambahkan tensor ini in-place;
+    # bentuknya harus</code></pre></td>
 </tr>
 <tr class="odd">
 <td><pre><code>57</code></pre></td>
-<td><pre><code>    # sama dengan dis_loss bawaan, yaitu satu elemen, pada train dan VAL.</code></pre></td>
+<td><pre><code>    # sama dengan dis_loss bawaan, yaitu satu elemen, pada train
+    # dan VAL.</code></pre></td>
 </tr>
 <tr class="even">
 <td><pre><code>58</code></pre></td>
@@ -790,7 +813,8 @@ Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *stud
 </tr>
 <tr class="odd">
 <td><pre><code>59</code></pre></td>
-<td><pre><code>    return torch.cat([regular_loss, (kd_loss * batch[&quot;img&quot;].shape[0]).reshape(1)]), loss_items</code></pre></td>
+<td><pre><code>    return torch.cat([regular_loss,
+        (kd_loss * batch[&quot;img&quot;].shape[0]).reshape(1)]), loss_items</code></pre></td>
 </tr>
 <tr class="even">
 <td><pre><code>60</code></pre></td>
@@ -870,41 +894,46 @@ Pemuatan model saat *node* dimulai disajikan pada Kode Program 5.4. Bagian ini d
 </tr>
 <tr class="odd">
 <td><pre><code>4</code></pre></td>
-<td><pre><code>    torch.set_num_interop_threads(self.requested_torch_interop_threads)</code></pre></td>
+<td><pre><code>    torch.set_num_interop_threads(
+        self.requested_torch_interop_threads)</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>5</code></pre></td>
 <td><pre><code>if str(torch.__version__).startswith(&quot;2.4&quot;) is False:</code></pre></td>
 </tr>
-<tr class="even">
-<td><pre><code>6</code></pre></td>
-<td><pre><code>    self.get_logger().warning(f&quot;PyTorch runtime is {torch.__version__}; verify checkpoint compatibility&quot;)</code></pre></td>
-</tr>
 <tr class="odd">
+<td><pre><code>6</code></pre></td>
+<td><pre><code>    self.get_logger().warning(
+        f&quot;PyTorch runtime is {torch.__version__}; verify &quot;
+        &quot;checkpoint compatibility&quot;)</code></pre></td>
+</tr>
+<tr class="even">
 <td><pre><code>7</code></pre></td>
 <td><pre><code>self.model = ultralytics.YOLO(str(self.model_path), task=&quot;detect&quot;)</code></pre></td>
 </tr>
-<tr class="even">
-<td><pre><code>8</code></pre></td>
-<td><pre><code>checkpoint_names = {int(k): str(v) for k, v in self.model.names.items()}</code></pre></td>
-</tr>
 <tr class="odd">
+<td><pre><code>8</code></pre></td>
+<td><pre><code>checkpoint_names = {int(k): str(v) for k,
+    v in self.model.names.items()}</code></pre></td>
+</tr>
+<tr class="even">
 <td><pre><code>9</code></pre></td>
 <td><pre><code>if checkpoint_names != EXPECTED_NAMES:</code></pre></td>
 </tr>
-<tr class="even">
-<td><pre><code>10</code></pre></td>
-<td><pre><code>    raise ValueError(f&quot;Checkpoint class mapping mismatch: {checkpoint_names}&quot;)</code></pre></td>
-</tr>
 <tr class="odd">
+<td><pre><code>10</code></pre></td>
+<td><pre><code>    raise ValueError(
+        f&quot;Checkpoint class mapping mismatch: {checkpoint_names}&quot;)</code></pre></td>
+</tr>
+<tr class="even">
 <td><pre><code>11</code></pre></td>
 <td><pre><code>self.model.model.eval()</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>12</code></pre></td>
 <td><pre><code>self.model.to(&quot;cpu&quot;)</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>13</code></pre></td>
 <td><pre><code>self.model.model.float()</code></pre></td>
 </tr>
@@ -941,7 +970,8 @@ Inti *callback* yang dijalankan untuk setiap *frame* disajikan pada Kode Program
 </tr>
 <tr class="even">
 <td><pre><code>1</code></pre></td>
-<td><pre><code>inference = self.model.track if self.enable_tracking else self.model.predict</code></pre></td>
+<td><pre><code>inference = self.model.track \
+    if self.enable_tracking else self.model.predict</code></pre></td>
 </tr>
 <tr class="odd">
 <td><pre><code>2</code></pre></td>
@@ -949,11 +979,13 @@ Inti *callback* yang dijalankan untuk setiap *frame* disajikan pada Kode Program
 </tr>
 <tr class="even">
 <td><pre><code>3</code></pre></td>
-<td><pre><code>    &quot;source&quot;: frame, &quot;imgsz&quot;: self.imgsz, &quot;batch&quot;: 1, &quot;device&quot;: &quot;cpu&quot;,</code></pre></td>
+<td><pre><code>    &quot;source&quot;: frame, &quot;imgsz&quot;: self.imgsz, &quot;batch&quot;: 1,
+        &quot;device&quot;: &quot;cpu&quot;,</code></pre></td>
 </tr>
 <tr class="odd">
 <td><pre><code>4</code></pre></td>
-<td><pre><code>    &quot;conf&quot;: self.conf, &quot;iou&quot;: self.iou, &quot;verbose&quot;: False, &quot;save&quot;: False, &quot;plots&quot;: False,</code></pre></td>
+<td><pre><code>    &quot;conf&quot;: self.conf, &quot;iou&quot;: self.iou, &quot;verbose&quot;: False,
+        &quot;save&quot;: False, &quot;plots&quot;: False,</code></pre></td>
 </tr>
 <tr class="even">
 <td><pre><code>5</code></pre></td>
@@ -969,7 +1001,8 @@ Inti *callback* yang dijalankan untuk setiap *frame* disajikan pada Kode Program
 </tr>
 <tr class="odd">
 <td><pre><code>8</code></pre></td>
-<td><pre><code>    inference_options.update({&quot;tracker&quot;: self.tracker_config, &quot;persist&quot;: True})</code></pre></td>
+<td><pre><code>    inference_options.update({&quot;tracker&quot;: self.tracker_config,
+        &quot;persist&quot;: True})</code></pre></td>
 </tr>
 <tr class="even">
 <td><pre><code>9</code></pre></td>
@@ -1069,7 +1102,8 @@ Inti *callback* yang dijalankan untuk setiap *frame* disajikan pada Kode Program
 </tr>
 <tr class="even">
 <td><pre><code>33</code></pre></td>
-<td><pre><code>        hypothesis.hypothesis.class_id = f&quot;{class_id}:{EXPECTED_NAMES[class_id]}&quot;</code></pre></td>
+<td><pre><code>        hypothesis.hypothesis.class_id = \
+            f&quot;{class_id}:{EXPECTED_NAMES[class_id]}&quot;</code></pre></td>
 </tr>
 <tr class="odd">
 <td><pre><code>34</code></pre></td>

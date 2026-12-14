@@ -1,6 +1,6 @@
 # BAB 4 REKAYASA KEBUTUHAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v62 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v63 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjabarkan kebutuhan sistem deteksi objek pada ROBOTIS OP3 yang menjadi acuan perancangan pada Bab 5 dan pengujian pada Bab 6. Kebutuhan disusun dari rumusan masalah, keterbatasan komputer *onboard* OP3, dan antarmuka ROS 2 yang dipakai robot.
 
@@ -210,104 +210,28 @@ OP3 memakai 20 aktuator DYNAMIXEL XM430-W350-R dengan spesifikasi pada Tabel 4.1
 
 **Tabel 4.10** Spesifikasi DYNAMIXEL XM430-W350-R
 
-<table>
-<colgroup>
-<col style="width: 32%" />
-<col style="width: 67%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Komponen</strong></th>
-<th><strong>Spesifikasi</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Mikrokontroler</td>
-<td>ARM Cortex-M3, 72 MHz, 32 bit</td>
-</tr>
-<tr class="even">
-<td>Sensor posisi</td>
-<td><em>Encoder</em> absolut nirsentuh 12 bit, 360° (AS5045)</td>
-</tr>
-<tr class="odd">
-<td>Motor</td>
-<td><em>Coreless</em></td>
-</tr>
-<tr class="even">
-<td><em>Baud rate</em></td>
-<td>9.600 bps sampai 4,5 Mbps</td>
-</tr>
-<tr class="odd">
-<td>Algoritme kendali</td>
-<td>PID</td>
-</tr>
-<tr class="even">
-<td>Resolusi</td>
-<td>4.096 pulsa per putaran</td>
-</tr>
-<tr class="odd">
-<td>Mode operasi</td>
-<td>Kendali arus, kecepatan, posisi (0 sampai 360°), posisi diperluas (<em>multi-turn</em>), posisi berbasis arus, dan PWM (tegangan)</td>
-</tr>
-<tr class="even">
-<td>Berat</td>
-<td>82 g</td>
-</tr>
-<tr class="odd">
-<td>Dimensi (L × T × P)</td>
-<td>28,5 mm × 46,5 mm × 34 mm</td>
-</tr>
-<tr class="even">
-<td>Rasio roda gigi</td>
-<td>353,5 : 1</td>
-</tr>
-<tr class="odd">
-<td>Torsi henti</td>
-<td><p>3,8 N·m pada 11,1 V (2,1 A)</p>
-<p>4,1 N·m pada 12,0 V (2,3 A)</p>
-<p>4,8 N·m pada 14,8 V (2,7 A)</p></td>
-</tr>
-<tr class="even">
-<td>Kecepatan tanpa beban</td>
-<td><p>43 rpm pada 11,1 V</p>
-<p>46 rpm pada 12,0 V</p>
-<p>57 rpm pada 14,8 V</p></td>
-</tr>
-<tr class="odd">
-<td>Suhu operasi</td>
-<td>-5 sampai +80 °C</td>
-</tr>
-<tr class="even">
-<td>Tegangan masukan</td>
-<td>10,0 sampai 14,8 V (disarankan 12,0 V)</td>
-</tr>
-<tr class="odd">
-<td>Sinyal perintah</td>
-<td>Paket digital</td>
-</tr>
-<tr class="even">
-<td>Koneksi fisik</td>
-<td>Bus <em>multidrop</em> RS-485 (varian R) atau TTL (varian T); serial asinkron 8 bit, 1 <em>stop bit</em>, tanpa paritas</td>
-</tr>
-<tr class="odd">
-<td>ID</td>
-<td>253 ID (0 sampai 252)</td>
-</tr>
-<tr class="even">
-<td>Umpan balik</td>
-<td>Antara lain posisi, kecepatan, arus, <em>realtime tick</em>, trayektori, suhu, dan tegangan masukan</td>
-</tr>
-<tr class="odd">
-<td>Material</td>
-<td>Rangka logam (depan dan tengah) dan plastik rekayasa (belakang); roda gigi logam penuh</td>
-</tr>
-<tr class="even">
-<td>Arus siaga</td>
-<td>40 mA</td>
-</tr>
-</tbody>
-</table>
+| **Komponen**        | **Spesifikasi**                                                                                                            |
+|---------------------|----------------------------------------------------------------------------------------------------------------------------|
+| Mikrokontroler      | ARM Cortex-M3, 72 MHz, 32 bit                                                                                              |
+| Sensor posisi       | *Encoder* absolut nirsentuh 12 bit, 360° (AS5045)                                                                          |
+| Motor               | *Coreless*                                                                                                                 |
+| *Baud rate*         | 9.600 bps sampai 4,5 Mbps                                                                                                  |
+| Algoritme kendali   | PID                                                                                                                        |
+| Resolusi            | 4.096 pulsa per putaran                                                                                                    |
+| Mode operasi        | Kendali arus, kecepatan, posisi (0 sampai 360°), posisi diperluas (*multi-turn*), posisi berbasis arus, dan PWM (tegangan) |
+| Berat               | 82 g                                                                                                                       |
+| Dimensi (L × T × P) | 28,5 mm × 46,5 mm × 34 mm                                                                                                  |
+| Rasio roda gigi | 353,5 : 1 |
+| Torsi henti | 3,8 N·m pada 11,1 V (2,1 A) 4,1 N·m pada 12,0 V (2,3 A) 4,8 N·m pada 14,8 V (2,7 A) |
+| Kecepatan tanpa beban | 43 rpm pada 11,1 V 46 rpm pada 12,0 V 57 rpm pada 14,8 V |
+| Suhu operasi | -5 sampai +80 °C |
+| Tegangan masukan | 10,0 sampai 14,8 V (disarankan 12,0 V) |
+| Sinyal perintah | Paket digital |
+| Koneksi fisik | Bus <em>multidrop</em> RS-485 (varian R) atau TTL (varian T); serial asinkron 8 bit, 1 <em>stop bit</em>, tanpa paritas |
+| ID | 253 ID (0 sampai 252) |
+| Umpan balik | Antara lain posisi, kecepatan, arus, <em>realtime tick</em>, trayektori, suhu, dan tegangan masukan |
+| Material | Rangka logam (depan dan tengah) dan plastik rekayasa (belakang); roda gigi logam penuh |
+| Arus siaga | 40 mA |
 
 Sumber: ROBOTIS (n.d.b)
 

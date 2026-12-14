@@ -1,6 +1,6 @@
 # BAB 2 LANDASAN KEPUSTAKAAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v62 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v63 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 2.1 Kajian Pustaka
 
@@ -36,11 +36,11 @@ Dua penelitian memakai ROBOTIS OP3. Lau dan Pottier (2026) menjalankan YOLOv9 pa
 
 **Tabel 2.2** Penelitian terdahulu tentang deteksi objek pada robot humanoid
 
-| **Penelitian**                         | **Robot dan komputer**                                            | **Detektor**                                            | **Perangkat lunak dan *runtime***       | **Metrik dan hasil pokok**                            | **Perbedaan dengan penelitian ini** |
-|----------------------------------------|-------------------------------------------------------------------|---------------------------------------------------------|-----------------------------------------|-------------------------------------------------------|-------------------------------------|
-| Barry, et al. (2019)                   | Robot humanoid berbiaya rendah; Raspberry Pi 3 B                  | xYOLO, turunan Tiny-YOLO                                | Tidak dirinci                           | 9,66 FPS (Tiny-YOLO 0,14 FPS)                         | Tanpa KD; hanya bola dan gawang     |
-| Fiedler, et al. (2019)                 | Robot humanoid *kid-size*; Jetson TX2                             | FCNN untuk bola; metode konvensional untuk objek lain   | ROS, Python                             | 8,1 citra per detik                                   | Tanpa KD; GPU                       |
-| Meneghetti, et al. (2021)              | Robot bergerak; Core i5, V100, dan Xeon                           | MobileNet dan YOLO                                      | Tidak dirinci                           | MobileNetV3 seimbang pada perangkat terbatas          | Hanya bola; tanpa KD                |
+| **Penelitian**            | **Robot dan komputer**                           | **Detektor**                                          | **Perangkat lunak dan *runtime*** | **Metrik dan hasil pokok**                   | **Perbedaan dengan penelitian ini** |
+|---------------------------|--------------------------------------------------|-------------------------------------------------------|-----------------------------------|----------------------------------------------|-------------------------------------|
+| Barry, et al. (2019)      | Robot humanoid berbiaya rendah; Raspberry Pi 3 B | xYOLO, turunan Tiny-YOLO                              | Tidak dirinci                     | 9,66 FPS (Tiny-YOLO 0,14 FPS)                | Tanpa KD; hanya bola dan gawang     |
+| Fiedler, et al. (2019)    | Robot humanoid *kid-size*; Jetson TX2            | FCNN untuk bola; metode konvensional untuk objek lain | ROS, Python                       | 8,1 citra per detik                          | Tanpa KD; GPU                       |
+| Meneghetti, et al. (2021) | Robot bergerak; Core i5, V100, dan Xeon          | MobileNet dan YOLO                                    | Tidak dirinci                     | MobileNetV3 seimbang pada perangkat terbatas | Hanya bola; tanpa KD                |
 | Bordado, Silveria, dan Laureano (2023) | Robot humanoid Marta; Intel NUC 11, Jetson Nano, Raspberry Pi 4 B | YOLOv5 *nano* dan *optical flow*                        | Tidak dirinci                           | mAP50 bola 0,988 (YOLOv5 *small*, validasi)           | Tanpa KD                            |
 | Narayanaswami, et al. (2023)           | NAO v6; Intel Atom E3845                                          | xYOLO dan SSD-MobileNet                                 | Tidak dirinci                           | mAP50 0,956; 7,7 ms pada CPU                          | Robot NAO; tanpa KD                 |
 | Jati, Ilyasa, dan Dominic (2024)       | Robot humanoid sepak bola; Jetson Nano                            | YOLO-NAS, YOLOv8, YOLOv7                                | PyTorch dan TensorRT, FP16              | YOLOv7 28,9 FPS; YOLO-NAS 53,3% berhasil melacak bola | GPU; tanpa KD                       |
@@ -79,12 +79,12 @@ Sumber: Diadaptasi dari RoboCup Humanoid League (2025, p. 9)
 
 **Tabel 2.3** Ukuran lapangan RoboCup Humanoid League kelas *KidSize*
 
-| **Kode** | **Bagian lapangan**       | **Ukuran**  |
-|----------|---------------------------|-------------|
-| A        | Panjang lapangan          | 9 m         |
-| B        | Lebar lapangan            | 6 m         |
-| C        | Kedalaman gawang          | 0,6 m       |
-| D        | Lebar gawang              | 2,6 m       |
+| **Kode** | **Bagian lapangan** | **Ukuran** |
+|----------|---------------------|------------|
+| A        | Panjang lapangan    | 9 m        |
+| B        | Lebar lapangan      | 6 m        |
+| C        | Kedalaman gawang    | 0,6 m      |
+| D        | Lebar gawang        | 2,6 m      |
 | E        | Tinggi gawang             | 1,2 m       |
 | F        | Panjang area gawang       | 1 m         |
 | G        | Lebar area gawang         | 3 m         |

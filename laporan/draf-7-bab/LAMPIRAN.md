@@ -1,6 +1,6 @@
 # LAMPIRAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v62 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v63 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## LAMPIRAN A KONFIGURASI PELATIHAN
 
@@ -49,8 +49,8 @@ Lampiran ini memuat konfigurasi pelatihan yang sama untuk seluruh varian *studen
 | flipud                      | 0         | Pencerminan vertikal tidak dipakai              |
 | degrees, shear, perspective | 0         | Rotasi, geseran, dan perspektif tidak digunakan |
 | mosaic                      | 1,0       | Peluang augmentasi *mosaic*                     |
-| close_mosaic                | 10        | *Mosaic* dimatikan pada 10 *epoch* terakhir     |
-| mixup, cutmix, copy_paste   | 0         | Tidak dipakai                                   |
+| close_mosaic              | 10        | *Mosaic* dimatikan pada 10 *epoch* terakhir |
+| mixup, cutmix, copy_paste | 0         | Tidak dipakai                               |
 
 ### A.3 Parameter Distilasi
 
@@ -625,7 +625,8 @@ Kode Program E.2 adalah lanjutan Kode Program 5.5 pada *callback* *node* deteksi
 </tr>
 <tr class="odd">
 <td><pre><code>4</code></pre></td>
-<td><pre><code>    image_message = self.bridge.cv2_to_imgmsg(annotated, encoding=&quot;bgr8&quot;)</code></pre></td>
+<td><pre><code>    image_message = self.bridge.cv2_to_imgmsg(annotated,
+        encoding=&quot;bgr8&quot;)</code></pre></td>
 </tr>
 <tr class="even">
 <td><pre><code>5</code></pre></td>
@@ -649,7 +650,8 @@ Kode Program E.2 adalah lanjutan Kode Program 5.5 pada *callback* *node* deteksi
 </tr>
 <tr class="odd">
 <td><pre><code>10</code></pre></td>
-<td><pre><code>effective_fps = effective_fps_after_warmup(self.capture_timestamps_ns, self.warmup_frames)</code></pre></td>
+<td><pre><code>effective_fps = effective_fps_after_warmup(
+    self.capture_timestamps_ns, self.warmup_frames)</code></pre></td>
 </tr>
 <tr class="even">
 <td><pre><code>11</code></pre></td>
@@ -673,23 +675,29 @@ Kode Program E.2 adalah lanjutan Kode Program 5.5 pada *callback* *node* deteksi
 </tr>
 <tr class="odd">
 <td><pre><code>16</code></pre></td>
-<td><pre><code>    &quot;run_id&quot;: self.run_id, &quot;condition&quot;: self.condition, &quot;frame_index&quot;: self.frame_count,</code></pre></td>
+<td><pre><code>    &quot;run_id&quot;: self.run_id, &quot;condition&quot;: self.condition,
+        &quot;frame_index&quot;: self.frame_count,</code></pre></td>
 </tr>
 <tr class="even">
 <td><pre><code>17</code></pre></td>
-<td><pre><code>    &quot;capture_stamp_ns&quot;: stamp_ns, &quot;receive_time_utc&quot;: now_utc, &quot;width&quot;: width, &quot;height&quot;: height,</code></pre></td>
+<td><pre><code>    &quot;capture_stamp_ns&quot;: stamp_ns, &quot;receive_time_utc&quot;: now_utc,
+        &quot;width&quot;: width, &quot;height&quot;: height,</code></pre></td>
 </tr>
 <tr class="odd">
 <td><pre><code>18</code></pre></td>
-<td><pre><code>    &quot;preprocess_ms&quot;: speed.get(&quot;preprocess&quot;, 0.0), &quot;inference_ms&quot;: speed.get(&quot;inference&quot;, 0.0),</code></pre></td>
+<td><pre><code>    &quot;preprocess_ms&quot;: speed.get(&quot;preprocess&quot;, 0.0),
+        &quot;inference_ms&quot;: speed.get(&quot;inference&quot;, 0.0),</code></pre></td>
 </tr>
 <tr class="even">
 <td><pre><code>19</code></pre></td>
-<td><pre><code>    &quot;postprocess_ms&quot;: speed.get(&quot;postprocess&quot;, 0.0), &quot;end_to_end_ms&quot;: elapsed_ms,</code></pre></td>
+<td><pre><code>    &quot;postprocess_ms&quot;: speed.get(&quot;postprocess&quot;, 0.0),
+        &quot;end_to_end_ms&quot;: elapsed_ms,</code></pre></td>
 </tr>
 <tr class="odd">
 <td><pre><code>20</code></pre></td>
-<td><pre><code>    &quot;fps_running&quot;: self.frame_count / uptime, &quot;process_cpu_percent&quot;: self.process.cpu_percent(interval=None),</code></pre></td>
+<td><pre><code>    &quot;fps_running&quot;: self.frame_count / uptime,
+        &quot;process_cpu_percent&quot;: self.process.cpu_percent(
+        interval=None),</code></pre></td>
 </tr>
 <tr class="even">
 <td><pre><code>21</code></pre></td>
@@ -697,15 +705,18 @@ Kode Program E.2 adalah lanjutan Kode Program 5.5 pada *callback* *node* deteksi
 </tr>
 <tr class="odd">
 <td><pre><code>22</code></pre></td>
-<td><pre><code>    &quot;detection_count&quot;: len(detections.detections), &quot;tracked_count&quot;: tracked_count,</code></pre></td>
+<td><pre><code>    &quot;detection_count&quot;: len(detections.detections),
+        &quot;tracked_count&quot;: tracked_count,</code></pre></td>
 </tr>
 <tr class="even">
 <td><pre><code>23</code></pre></td>
-<td><pre><code>    &quot;n_ball&quot;: class_counts[&quot;ball&quot;], &quot;n_gawang&quot;: class_counts[&quot;gawang&quot;],</code></pre></td>
+<td><pre><code>    &quot;n_ball&quot;: class_counts[&quot;ball&quot;],
+        &quot;n_gawang&quot;: class_counts[&quot;gawang&quot;],</code></pre></td>
 </tr>
 <tr class="odd">
 <td><pre><code>24</code></pre></td>
-<td><pre><code>    &quot;n_robot&quot;: class_counts[&quot;robot&quot;], &quot;error&quot;: &quot;&quot;, &quot;is_warmup&quot;: is_warmup,</code></pre></td>
+<td><pre><code>    &quot;n_robot&quot;: class_counts[&quot;robot&quot;], &quot;error&quot;: &quot;&quot;,
+        &quot;is_warmup&quot;: is_warmup,</code></pre></td>
 </tr>
 <tr class="even">
 <td><pre><code>25</code></pre></td>

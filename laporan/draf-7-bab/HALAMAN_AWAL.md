@@ -1,6 +1,6 @@
 # HALAMAN AWAL
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v62 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v63 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 > Data pribadi (nama, NIM, NIK, email, dan nama pihak dalam prakata) sengaja tidak dicantumkan di repositori publik. Bagian pengesahan, pernyataan, dan prakata hanya diringkas isinya; teks lengkapnya ada di naskah DOCX/PDF.
 
@@ -56,12 +56,9 @@ Kata kunci: *knowledge distillation*, deteksi objek, YOLO11, robot humanoid, ROB
 | DDS                        | *Data Distribution Service*, standar komunikasi yang mendasari ROS 2                                                                     |
 | DFL                        | *Distribution focal loss*, *loss* regresi kotak berbentuk distribusi pada YOLO11                                                         |
 | *Dot plot*                 | Grafik yang menampilkan satu nilai setiap model sebagai titik pada sumbu bersama                                                         |
-| *Edge device*              | Perangkat berdaya komputasi terbatas tempat model dijalankan secara lokal                                                                |
 | *Epoch*                    | Satu putaran pelatihan atas seluruh data latih                                                                                           |
-| *Error bar*                | Garis pada grafik yang menunjukkan sebaran nilai, di sini simpangan baku                                                                 |
 | *Error frame*              | *Frame* yang gagal diproses oleh *node* deteksi                                                                                          |
 | F1                         | *F1-score*, rata-rata harmonik *precision* dan *recall*                                                                                  |
-| *Field of view*            | Bidang yang terlihat oleh kamera                                                                                                         |
 | *Fitness*                  | Nilai yang dipakai Ultralytics untuk memilih *checkpoint* terbaik; pada deteksi sama dengan mAP50-95 VAL                                 |
 | *Floating point*           | Format bilangan pecahan dengan titik desimal yang dapat bergeser                                                                         |
 | FN                         | *False negative*, objek berlabel yang tidak terdeteksi                                                                                   |
@@ -97,7 +94,6 @@ Kata kunci: *knowledge distillation*, deteksi objek, YOLO11, robot humanoid, ROB
 | *Patience*                 | Batas jumlah *epoch* tanpa perbaikan metrik VAL sebelum pelatihan dihentikan                                                             |
 | *Predict path*             | Jalur evaluasi melalui fungsi *predict* Ultralytics, sama dengan jalur *runtime* robot                                                   |
 | *Projector*                | Lapisan yang menyamakan jumlah kanal fitur *student* dengan fitur *teacher*                                                              |
-| PTQ                        | *Post-training quantization*, kuantisasi sesudah pelatihan                                                                               |
 | *Publish*                  | Mengirim pesan ROS 2 ke suatu *topic*                                                                                                    |
 | QAT                        | *Quantization-aware training*, pelatihan yang memperhitungkan kuantisasi                                                                 |
 | QoS                        | *Quality of Service*, pengaturan cara pesan ROS 2 dikirim                                                                                |

@@ -36,6 +36,16 @@ def gabung_lanjutan(teks):
             return teks
         isi = re.search(r"<tbody>(.*?)</tbody>", m.group(2), re.S).group(1)
         akhir = teks.rfind("</tbody>", 0, m.start())
+        pipa_akhir = teks.rfind("|\n", 0, m.start())
+        if pipa_akhir > akhir:
+            # potongan sebelumnya berupa tabel pipa: baris HTML potongan diubah menjadi baris pipa
+            baris = []
+            for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", isi, re.S):
+                sel = [re.sub(r"\s*\n\s*", " ", re.sub(r"</?p>", "", c)).strip()
+                       for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
+                baris.append("| " + " | ".join(x.replace("|", "\\|") for x in sel) + " |")
+            teks = teks[:pipa_akhir + 2] + "\n".join(baris) + "\n" + teks[pipa_akhir + 2:m.start()] + teks[m.end():]
+            continue
         assert akhir >= 0, m.group(0)[:80]
         teks = teks[:akhir] + isi.strip("\n") + "\n" + teks[akhir:m.start()] + teks[m.end():]
 
