@@ -22,6 +22,21 @@ BERKAS = ["BAB_1_PENDAHULUAN.md", "BAB_2_LANDASAN_KEPUSTAKAAN.md", "BAB_3_METODO
 h1 = [i for i, l in enumerate(L) if l.startswith("# ")]
 
 
+def gabung_lanjutan(teks):
+    """Tabel atau kode program yang dipotong dengan keterangan "(lanjutan)" di naskah digabung kembali menjadi satu
+    tabel, karena Markdown tidak berhalaman: baris isi potongan disisipkan sebelum </tbody> tabel sebelumnya, lalu
+    keterangan dan judul kolom potongan dibuang."""
+    pola = re.compile(r"\n\*\*(Tabel|Kode Program) [0-9A-Z]+\.[0-9]+\*\* \(lanjutan\)\s*\n\s*(<table>.*?</table>)", re.S)
+    while True:
+        m = pola.search(teks)
+        if not m:
+            return teks
+        isi = re.search(r"<tbody>(.*?)</tbody>", m.group(2), re.S).group(1)
+        akhir = teks.rfind("</tbody>", 0, m.start())
+        assert akhir >= 0, m.group(0)[:80]
+        teks = teks[:akhir] + isi.strip("\n") + "\n" + teks[akhir:m.start()] + teks[m.end():]
+
+
 def bersih(baris):
     hasil = []
     for l in baris:
@@ -33,7 +48,7 @@ def bersih(baris):
         if m and not l.rstrip().endswith(".") and len(l) < 220:
             l = f"**{m.group(1)} {m.group(2)}** {m.group(3)}"
         hasil.append(l)
-    teks = "\n".join(hasil)
+    teks = gabung_lanjutan("\n".join(hasil))
     teks = re.sub(r"\n{3,}", "\n\n", teks)
     return teks.strip() + "\n"
 

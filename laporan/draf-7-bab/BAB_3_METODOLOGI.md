@@ -1,6 +1,6 @@
 # BAB 3 METODOLOGI PENELITIAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v58 (14 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v60 (14 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 3.1 Tipe Penelitian
 
@@ -8,85 +8,15 @@ Penelitian ini bertipe implementatif-pengembangan pada bidang Rekayasa Perangkat
 
 Tipe ini dipilih karena penelitian membuat artefak yang utuh melalui tahap analisis kebutuhan, perancangan, implementasi, dan pengujian. Metode KD diimplementasikan untuk menghasilkan model yang dijalankan pada *embedded system*, dan kinerja sistem dipengaruhi lebih dari satu variabel, yaitu varian model dan kondisi robot. Kecukupan tipe ini dipenuhi dengan menganalisis minimal empat kebutuhan fungsional dan satu kebutuhan nonfungsional, memodelkan perangkat keras dan perangkat lunak setiap subsistem, lalu menguji kebutuhan tersebut secara sistematis melalui skenario pengujian fungsional dan pengujian kinerja.
 
-## 3.2 Strategi dan Rancangan Penelitian
+## 3.2 Strategi Penelitian
 
-Strategi penelitian ini adalah pembuatan artefak yang disertai eksperimen pembandingan model. Artefak berupa alur pelatihan KD dan sistem deteksi berbasis ROS 2 pada OP3, sedangkan eksperimen membandingkan KD hibrida dengan model berarsitektur sama yang dilatih secara *supervised* dan dengan *teacher*. Subbab ini menguraikan metode penelitian, subjek, lokasi, teknik pengumpulan data, teknik analisis data, dan peralatan pendukung.
-
-### 3.2.1 Metode Penelitian
+Strategi penelitian ini adalah pembuatan artefak yang disertai eksperimen pembandingan model. Artefak berupa alur pelatihan KD dan sistem deteksi berbasis ROS 2 pada OP3, sedangkan eksperimen membandingkan KD hibrida dengan model berarsitektur sama yang dilatih secara *supervised* dan dengan *teacher*. Subbab ini menguraikan tahapan penelitian, sedangkan metode setiap tahap dijelaskan pada Subbab 3.3 dan rancangan penelitian, yang meliputi subjek, lokasi, teknik pengumpulan dan analisis data, serta peralatan pendukung, dijelaskan pada Subbab 3.4.
 
 Penelitian dilaksanakan mengikuti diagram alir pada Gambar 3.1. Tahap awal berupa studi pustaka serta pengumpulan dan audit himpunan data. Hasil kedua tahap itu menjadi masukan bagi analisis kebutuhan dan perancangan sistem. Setelah itu, *student* dilatih dengan beberapa varian fungsi objektif. Varian KD hibrida disaring dengan satu *seed* pada bagian validasi (VAL), lalu varian terpilih dan pembandingnya dilatih dengan tiga *seed*. *Seed* yang digunakan pada robot juga dipilih pada VAL, sebelum akurasi dievaluasi pada bagian uji (TEST). Model terpilih kemudian diimplementasikan sebagai *node* ROS 2 pada komputer *onboard* OP3.
 
 Pengujian terdiri atas pengujian fungsional dan empat pengujian yang masing-masing menjawab satu rumusan masalah, yaitu mAP, *precision*, *recall*, dan *F1-score*, latensi dan FPS, serta penggunaan CPU dan RAM. Pengujian akurasi dilakukan pada TEST dan pada citra kamera OP3, sedangkan pengujian latensi, FPS, CPU, dan RAM dilakukan secara *live* pada kondisi robot diam dan berjalan. Gambar 3.1 menunjukkan tahapan penelitian beserta subbab dan bab yang menguraikannya, bukan urutan waktu pelaksanaan setiap pengujian. Pemenuhan kebutuhan fungsional dinilai dari log dan bukti yang dihasilkan selama pengujian *runtime*, sehingga pengujian fungsional bersifat retrospektif. Urutan pelaksanaan pengujian dan perbedaannya dengan rencana pada proposal dijelaskan pada Subbab 3.3.5.
 
 **Gambar 3.1** Diagram alir penelitian
-
-### 3.2.2 Subjek Penelitian
-
-Subjek penelitian terdiri atas model deteksi objek dan robot. *Teacher* adalah YOLO11n FP32 tiga kelas dengan 2.590.425 parameter yang telah dilatih sebelumnya dan dibekukan selama pelatihan *student*. YOLO11n dipilih sebagai *teacher* karena model tersebut adalah detektor yang digunakan pada robot OP3, sehingga *student* hasil KD dibandingkan langsung dengan model yang dijalankan robot. *Teacher* tersebut telah dilatih dan diperbarui beberapa kali sebagai bagian dari sistem visi robot sebelum penelitian ini dimulai, sehingga himpunan data yang dipakai untuk melatihnya tidak terdokumentasi lengkap. Karena itu, pengaruh KD dinilai dari perbandingan antar-*student* yang dilatih dengan data dan pengaturan yang sama. Ablasi pada Subbab 6.6 memeriksa pengaruh ukuran *teacher* dan melatih ulang *teacher* YOLO11n pada himpunan data yang sama, sehingga dapat diperiksa apakah pengaruh KD bergantung pada riwayat *teacher* utama. *Student* adalah YOLO11 skala t dengan faktor kedalaman 0,50 dan faktor lebar 0,125, berjumlah 810.649 parameter, dan diinisialisasi acak. Dari arsitektur *student* tersebut dilatih varian *supervised*, KD murni, dan KD hibrida yang diuraikan pada Subbab 3.3.4.
-
-Robot yang digunakan adalah satu unit ROBOTIS OP3 dengan komputer *onboard* dan kamera sesuai Subbab 1.5. Penelitian ini tidak melibatkan partisipan manusia.
-
-### 3.2.3 Lokasi Penelitian
-
-Penelitian dilaksanakan di Fakultas Ilmu Komputer Universitas Brawijaya. Pelatihan dan evaluasi model dilakukan pada server laboratorium fakultas, sedangkan implementasi *node* dan pengujian pada robot bertempat di Lab A2.22 Ruang Kerja Humanoid.
-
-### 3.2.4 Teknik Pengumpulan Data
-
-Data citra berasal dari himpunan data Roboflow advance_vision_human versi 1 (Humanoid-Atom, 2026) berlisensi CC BY 4.0. Himpunan data ini berisi 6.405 citra berukuran 640 × 640 piksel tanpa augmentasi dengan tiga kelas, yaitu bola (label *ball*), gawang, dan robot. Pembagian bawaan himpunan data dipakai apa adanya: bagian latih (TRAIN) 4.600 citra (6.143 objek), VAL 1.213 citra (1.525 objek), dan TEST 592 citra (734 objek). Himpunan data ini disimpan dan diunduh dari platform Roboflow Universe, dan contoh citra yang memuat setiap kelas disajikan pada Gambar 3.2 sampai Gambar 3.4. Rincian per kelas disajikan pada Tabel B.1 di Lampiran B.
-
-**Gambar 3.2** Contoh citra yang memuat kelas bola pada himpunan data di Roboflow
-
-**Gambar 3.3** Contoh citra yang memuat kelas gawang pada himpunan data di Roboflow
-
-**Gambar 3.4** Contoh citra yang memuat kelas robot pada himpunan data di Roboflow
-
-Sebelum pelatihan, himpunan data diaudit untuk memeriksa pasangan citra dan label, keabsahan anotasi, dan kemiripan sumber antarbagian. *Hash* SHA-256 setiap citra dan label dicatat agar dapat dipastikan bahwa data tidak berubah selama eksperimen. Nama sumber yang sama ditemukan di lebih dari satu bagian (Tabel B.2), sehingga TEST hanya digunakan untuk mengukur generalisasi pada tingkat citra, bukan pada adegan baru. TEST juga pernah dipakai untuk mengevaluasi model terdahulu, sehingga hasil pada TEST tidak diklaim sebagai hasil pada data yang belum pernah dibuka.
-
-Data lain dikumpulkan dari tiga sumber. Pertama, log pelatihan dan evaluasi setiap *run* beserta berkas konfigurasinya. Kedua, log *runtime* per *frame* dari *node* ROS 2 di OP3 yang mencatat *timestamp* kamera; waktu prapemrosesan, inferensi, dan pascapemrosesan; penggunaan CPU proses; *resident set size* (RSS), yaitu memori fisik yang ditempati proses; serta jumlah deteksi per kelas. Ketiga, dua set *frame* kamera OP3 berlabel untuk pengujian akurasi pada robot, yang diuraikan pada Subbab 3.3.5.
-
-Seluruh log, tabel hasil, dan skrip pengolahan disimpan di repositori penelitian beserta *manifest* *hash* SHA-256 berkasnya.
-
-### 3.2.5 Teknik Analisis Data
-
-Analisis data bersifat deskriptif. Untuk akurasi, model *supervised*, KD murni, dan varian KD hibrida terpilih masing-masing dilatih dengan tiga *seed*, yaitu 42, 1337, dan 2025. Hasilnya dilaporkan per *seed* serta sebagai rata-rata dan simpangan baku antar-*seed*. Cara ini dipakai karena hasil pelatihan jaringan saraf bervariasi menurut sumber keacakannya, termasuk inisialisasi parameter dan pilihan *seed* (Bouthillier, et al., 2021; Picard, 2021). Pengaruh KD dinyatakan sebagai selisih berpasangan antara model hasil KD dan model *supervised* pada *seed* yang sama. Pada citra kamera OP3, setiap model diwakili oleh satu *checkpoint* yang juga digunakan pada pengujian *runtime*, sehingga hasilnya dilaporkan per model dan per kondisi.
-
-Ketiga *seed* hanya berbeda pada nilai awal pembangkit bilangan acak. Arsitektur *student*, data TRAIN, VAL, dan TEST, pengaturan pelatihan, serta fungsi objektif setiap varian sama pada ketiga *seed*. Karena *student* dilatih tanpa bobot *pretrained*, perbedaan *seed* menghasilkan bobot awal, urutan data, dan augmentasi acak yang berbeda, sehingga setiap *seed* menghasilkan *checkpoint* yang berbeda walaupun pengaturannya sama (Bouthillier, et al., 2021, p. 3; Ultralytics, n.d.b). Angka 42, 1337, dan 2025 hanya menjadi label ketiga *repetition* pelatihan dan tidak menunjukkan urutan mutu model.
-
-Peran ketiga *seed* dalam alur penelitian berbeda. *Seed* 42 dipakai lebih dahulu untuk menyaring varian KD hibrida pada VAL (Tabel 6.2) dan tercantum pada berkas konfigurasi (Kode Program 5.2). *Seed* 1337 dan 2025 menjadi *repetition* bagi varian terpilih dan pembandingnya. *Checkpoint* KD hibrida penuh yang digunakan pada OP3 adalah *seed* 1337 karena memberi mAP50-95 VAL tertinggi di antara ketiga *seed*, dan *checkpoint* KD murni adalah *seed* 42 menurut aturan yang sama (Subbab 6.2.2). *Checkpoint* *supervised* tidak dipilih dari mAP50-95 VAL tertinggi, tetapi memakai *seed* 1337 yang sama dengan KD hibrida. Dengan begitu, perbandingan KD hibrida dan *supervised* di OP3 tetap berupa pasangan ber-*seed* sama, seperti selisih berpasangan pada TEST. Di antara ketiga *seed* *supervised*, *seed* 1337 justru memberi mAP50-95 VAL terendah, yaitu 0,7179, dibandingkan dengan 0,7189 pada *seed* 42 dan 0,7255 pada *seed* 2025. Nilai setiap *seed* pada TEST disajikan pada Tabel D.1 di Lampiran D.
-
-Untuk *runtime*, setiap pasangan model dan kondisi diukur dalam tiga *repetition*. Nilai yang dilaporkan per *repetition* adalah rata-rata, median, dan persentil ke-95 (P95) latensi, FPS efektif, penggunaan CPU, dan RSS, lalu diringkas sebagai rata-rata dan simpangan baku antar-*repetition*. Median dan P95 dilaporkan di samping rata-rata karena latensi per *frame* tidak diasumsikan berdistribusi normal, sedangkan median dan persentil tidak bergantung pada bentuk distribusi tertentu (Hoefler dan Belli, 2015, p. 5). P95 dipilih sebagai ukuran ekor distribusi yang lebih ketat daripada persentil ke-90 pada MLPerf (Reddi, et al., 2020), sehingga lebih peka terhadap *frame* yang lambat. Dengan tiga *seed* dan tiga *repetition*, penelitian ini tidak memakai uji hipotesis statistik. Perbedaan antarmodel dibahas dari besar selisih dan konsistensinya pada setiap *seed* atau *repetition*. Sebaran dilaporkan sebagai nilai setiap *repetition* dan setiap *seed* (Lampiran C dan Lampiran D) beserta simpangan bakunya. Hoefler dan Belli (2015, p. 4) menganjurkan selang kepercayaan untuk data nondeterministik, tetapi selang kepercayaan tidak dilaporkan di sini karena jumlah *seed* dan *repetition* hanya tiga, sehingga selang yang dihasilkan akan sangat lebar dan tidak informatif.
-
-### 3.2.6 Peralatan Pendukung
-
-Perangkat keras dibagi menurut tempat penggunaannya. Server laboratorium dipakai untuk pelatihan model dan evaluasi pada VAL dan TEST karena pelatihan memerlukan GPU. Server ini berupa mesin virtual dengan tiga GPU NVIDIA L40 terpasang, dan pelatihan menggunakan satu GPU. Ablasi ukuran *teacher* dijalankan ulang dengan akun server yang berbeda setelah akun awal tidak lagi tersedia, dan pemeriksaan jalur evaluasi TEST dijalankan pada CPU server. Spesifikasi pada Tabel 3.1 dicatat dari server labkc-l40-debian pada 16 November 2026, sesudah seluruh pelatihan dan pengujian TEST selesai. Komputer *onboard* OP3 menjalankan *node* deteksi sekaligus *gait*, dengan kamera Logitech C920 sebagai sumber citra. Laptop digunakan untuk mengakses OP3 melalui *Secure Shell* (SSH), menampilkan *preview* deteksi, dan menulis laporan. Spesifikasi dan kegunaan setiap perangkat disajikan pada Tabel 3.1.
-
-**Tabel 3.1** Spesifikasi perangkat keras
-
-| **Perangkat**                           | **Spesifikasi**                                                                                                                                                                      | **Kegunaan**                                                                               |
-|-----------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
-| Server laboratorium (mesin virtual KVM) | AMD EPYC 7413 dengan 80 CPU virtual, RAM 283 GiB, tiga GPU NVIDIA L40 46.068 MiB, *driver* NVIDIA 535.261.03 (CUDA 12.2 menurut *driver*), Debian 12                                 | Pelatihan dan evaluasi model, ablasi ukuran *teacher*, dan pemeriksaan jalur evaluasi TEST |
-| Robot ROBOTIS OP3                       | Komputer *onboard* Intel NUC12WSHi5 dengan Intel Core i5-1240P (12 inti fisik dan 16 *thread* logis), RAM 7,33 GiB, Ubuntu 24.04.5 LTS; *sub-controller* OpenCR diakses melalui U2D2 | Menjalankan *node* deteksi dan *gait*                                                      |
-| Kamera Logitech C920                    | Resolusi 640 × 480 piksel, format YUYV, laju yang diminta 30 FPS                                                                                                                     | Sumber citra *live* pada robot                                                             |
-| Tatakan robot                           | Penopang badan OP3                                                                                                                                                                   | Menopang robot selama *gait* di tempat untuk mengurangi beban *servo*                      |
-| Laptop ASUS TUF Gaming A14 FA401WV      | AMD Ryzen AI 9 HX 370 (12 inti, 24 *thread*), RAM 32 GB, NVIDIA GeForce RTX 4060 Laptop GPU, Windows 11                                                                              | Akses SSH ke OP3, penampil *preview* deteksi, dan penulisan laporan                        |
-
-Perangkat lunak tersusun berlapis. Pada OP3, Ubuntu menjadi sistem operasi dan ROS 2 Jazzy menjadi dasar komunikasi antar-*node*. *Node* deteksi ditulis dengan Python dan menjalankan model melalui PyTorch dan Ultralytics, termasuk pelacak BoT-SORT yang tersedia di Ultralytics. OpenCV dan cv_bridge mengubah citra kamera menjadi masukan model, vision_msgs dipakai untuk pesan hasil deteksi, dan psutil mengukur penggunaan CPU serta RSS proses detektor. *Gait* pada kondisi berjalan dijalankan oleh op3_manager dari ROBOTIS. Label *frame* kamera OP3 ditinjau dan diperbaiki dengan op3_label_reviewer, yaitu alat peninjau yang menampilkan *frame* beserta kotak label awal, lalu menyimpan label hasil tinjauan dan nama peninjaunya. Pada server, pelatihan dan evaluasi berjalan pada Debian dengan Python, PyTorch, dan Ultralytics. Versi setiap perangkat lunak disajikan pada Tabel 3.2. Versi dicatat karena hasil yang sepenuhnya dapat diulang tidak dijamin lintas versi PyTorch atau perangkat yang berbeda (PyTorch, 2026).
-
-**Tabel 3.2** Spesifikasi perangkat lunak
-
-| **Perangkat lunak**       | **Versi**                                | **Kegunaan**                                                                                           |
-|---------------------------|------------------------------------------|--------------------------------------------------------------------------------------------------------|
-| Ubuntu                    | 24.04.5                                  | Sistem operasi komputer *onboard* OP3                                                                  |
-| Debian                    | 12 (Bookworm)                            | Sistem operasi server laboratorium                                                                     |
-| ROS 2                     | Jazzy                                    | *Middleware* komunikasi antar-*node* pada OP3 (Macenski, et al., 2022)                                 |
-| Python                    | 3.11.2 (server) dan 3.12.3 (OP3)         | Bahasa pemrograman pelatihan, evaluasi, dan *node*                                                     |
-| PyTorch                   | 2.4.1+cu121 (server) dan 2.4.1+cpu (OP3) | Pustaka pembelajaran mendalam untuk pelatihan dengan GPU dan inferensi pada CPU (Paszke, et al., 2019) |
-| Ultralytics               | 8.4.130                                  | Pelatihan, evaluasi, dan inferensi YOLO11 (Jocher dan Qiu, 2024)                                       |
-| OpenCV                    | 4.11.0                                   | Pengolahan citra pada OP3                                                                              |
-| cv_bridge dan vision_msgs | Jazzy                                    | Konversi citra ROS ke OpenCV dan pesan hasil deteksi                                                   |
-| psutil                    | 7.2.2                                    | Pengukuran penggunaan CPU dan RSS proses detektor                                                      |
-| op3_manager               | Jazzy                                    | Menjalankan *gait* standar pada kondisi berjalan                                                       |
-| op3_label_reviewer        | Paket penelitian                         | Peninjauan dan perbaikan label *frame* kamera OP3                                                      |
 
 ## 3.3 Metode Setiap Tahap
 
@@ -108,9 +38,9 @@ Perancangan dilakukan per subsistem, yaitu subsistem pelatihan model di server, 
 
 ### 3.3.4 Implementasi
 
-Implementasi pelatihan dilakukan pada server laboratorium memakai Ultralytics. Seluruh varian *student* memakai pengaturan pelatihan yang sama, yaitu 100 *epoch*, ukuran *batch* 16, *optimizer* AdamW dengan laju belajar awal 0,001 dan faktor laju belajar akhir 0,01, *warmup* 3 *epoch*, *weight decay* 0,0005, augmentasi *mosaic* yang dimatikan pada 10 *epoch* terakhir, *automatic mixed precision* (AMP) yang dimatikan, *patience* 30, dan ukuran masukan 640. Kedua varian KD hibrida disaring lebih dahulu dengan *seed* 42 pada VAL menggunakan aturan yang ditetapkan sebelum pelatihan. Varian terpilih, model *supervised*, dan KD murni kemudian dilatih dengan ketiga *seed*. Perbedaan antarvarian hanya terletak pada fungsi objektif pelatihan seperti pada Tabel 3.3, sedangkan konfigurasi lengkapnya disajikan pada Tabel A.1 sampai Tabel A.3 di Lampiran A. Bobot distilasi fitur, kotak, dan kelas sebesar 1 serta temperatur 2 ditetapkan sebelum pelatihan dan dipakai sama pada KD murni dan KD hibrida penuh tanpa penyetelan ulang, sehingga KD hibrida penuh hanya berbeda dari KD murni pada penambahan *loss* deteksi berlabel. Nilai temperatur terbaik pada KD detektor berbeda antarpenelitian, misalnya 1 pada Chen, et al. (2017), 4 pada Sharma, et al. (2026), dan 6 pada Sabaghian, Keyvanrad, dan Moghadami (2025). Pada dua penelitian KD dengan YOLO11, temperatur 2 memberi mAP50 tertinggi di antara nilai yang diuji, baik pada distilasi logit kelas (Arik dan Ağgül, 2026) maupun pada distilasi fitur per kanal (Saltık, et al., 2025). Kepekaan hasil terhadap bobot dan temperatur yang dipakai diperiksa pada penyaringan perbaikan fungsi objektif yang dilaporkan pada Subbab 6.6.
+Implementasi pelatihan dilakukan pada server laboratorium memakai Ultralytics. Seluruh varian *student* memakai pengaturan pelatihan yang sama, yaitu 100 *epoch*, ukuran *batch* 16, *optimizer* AdamW dengan laju belajar awal 0,001 dan faktor laju belajar akhir 0,01, *warmup* 3 *epoch*, *weight decay* 0,0005, augmentasi *mosaic* yang dimatikan pada 10 *epoch* terakhir, *automatic mixed precision* (AMP) yang dimatikan, *patience* 30, dan ukuran masukan 640. Kedua varian KD hibrida disaring lebih dahulu dengan *seed* 42 pada VAL menggunakan aturan yang ditetapkan sebelum pelatihan. Varian terpilih, model *supervised*, dan KD murni kemudian dilatih dengan ketiga *seed*. Perbedaan antarvarian hanya terletak pada fungsi objektif pelatihan seperti pada Tabel 3.1, sedangkan konfigurasi lengkapnya disajikan pada Tabel A.1 sampai Tabel A.3 di Lampiran A. Bobot distilasi fitur, kotak, dan kelas sebesar 1 serta temperatur 2 ditetapkan sebelum pelatihan dan dipakai sama pada KD murni dan KD hibrida penuh tanpa penyetelan ulang, sehingga KD hibrida penuh hanya berbeda dari KD murni pada penambahan *loss* deteksi berlabel. Nilai temperatur terbaik pada KD detektor berbeda antarpenelitian, misalnya 1 pada Chen, et al. (2017), 4 pada Sharma, et al. (2026), dan 6 pada Sabaghian, Keyvanrad, dan Moghadami (2025). Pada dua penelitian KD dengan YOLO11, temperatur 2 memberi mAP50 tertinggi di antara nilai yang diuji, baik pada distilasi logit kelas (Arik dan Ağgül, 2026) maupun pada distilasi fitur per kanal (Saltık, et al., 2025). Kepekaan hasil terhadap bobot dan temperatur yang dipakai diperiksa pada penyaringan perbaikan fungsi objektif yang dilaporkan pada Lampiran G.
 
-**Tabel 3.3** Varian pelatihan *student* dan fungsi objektifnya
+**Tabel 3.1** Varian pelatihan *student* dan fungsi objektifnya
 
 | **Varian**       | **Fungsi objektif pelatihan**                                                                                    | **Peran dalam penelitian**                                                            |
 |------------------|------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
@@ -119,7 +49,7 @@ Implementasi pelatihan dilakukan pada server laboratorium memakai Ultralytics. S
 | KD hibrida penuh | $L_{\text{hibrida}}$ (Persamaan 5.6) dengan bobot dan temperatur yang sama                                       | Varian KD dengan *loss* label serta distilasi fitur, kotak, dan kelas                 |
 | KD hibrida fitur | $L_{\text{det}}$ ditambah distilasi fitur bawaan Ultralytics dengan argumen dis 6,0                              | Varian KD dengan *loss* label dan distilasi fitur saja                                |
 
-Model hasil KD dan *seed* yang dijalankan di robot dipilih hanya berdasarkan hasil pada VAL, dengan aturan seleksi yang ditetapkan sebelum pelatihan. TEST tidak digunakan untuk memilih varian, *checkpoint*, *seed*, maupun ambang, dan hanya dipakai untuk evaluasi akhir. Perbaikan fungsi objektif KD hibrida diuji pada delapan konfigurasi dengan *seed* 42, lalu konfigurasi terbaik dikonfirmasi dengan tiga *seed*; konfigurasi itu hanya menggantikan model hasil KD apabila memenuhi aturan seleksi di VAL. Sebagai pengujian tambahan, *student* juga dilatih dengan *teacher* YOLO11s dan dievaluasi di VAL saja untuk melihat pengaruh ukuran *teacher* yang dibahas pada Subbab 2.2.4. Hasil pengujian tambahan ini tidak menggantikan *teacher* utama.
+Model hasil KD dan *seed* yang dijalankan di robot dipilih hanya berdasarkan hasil pada VAL, dengan aturan seleksi yang ditetapkan sebelum pelatihan. TEST tidak digunakan untuk memilih varian, *checkpoint*, *seed*, maupun ambang, dan hanya dipakai untuk evaluasi akhir. Perbaikan fungsi objektif KD hibrida diuji pada delapan konfigurasi dengan *seed* 42, lalu konfigurasi terbaik dikonfirmasi dengan tiga *seed*; konfigurasi itu hanya menggantikan model hasil KD apabila memenuhi aturan seleksi di VAL. Sebagai pengujian tambahan, *student* juga dilatih dengan *teacher* YOLO11s dan dievaluasi di VAL saja untuk melihat pengaruh ukuran *teacher* yang dibahas pada Subbab 2.2.4. Hasil pengujian tambahan ini disajikan pada Lampiran G dan tidak menggantikan *teacher* utama.
 
 Implementasi pada robot dilakukan dengan menjalankan model sebagai berkas .pt PyTorch FP32 pada CPU komputer *onboard* di dalam sebuah *node* ROS 2. *Node* tersebut menerima citra dari *topic* kamera, menjalankan deteksi dan pelacakan BoT-SORT, melakukan *publish* hasil deteksi, serta mencatat log *runtime* per *frame*. Rancangan rinci *node* disajikan pada Bab 5.
 
@@ -129,13 +59,71 @@ Pengujian terdiri atas pengujian fungsional, pengujian akurasi, dan pengujian *r
 
 Pengujian akurasi dilakukan pada TEST dan pada citra kamera OP3. Pada TEST, ketiga *seed* setiap varian *student* diuji bersama *teacher*. Metrik utamanya adalah mAP50-95, dengan mAP50, *precision*, *recall*, dan F1 sebagai metrik pendukung, baik secara keseluruhan maupun per kelas (Subbab 2.2.8). mAP dihitung dari seluruh prediksi dengan *confidence* lebih besar daripada 0,001, sedangkan *precision*, *recall*, dan F1 dihitung pada ambang *confidence* 0,25 dan IoU 0,50, dengan NMS IoU 0,7. Ambang 0,25 ditetapkan sama untuk semua model sebelum evaluasi TEST. F1 keseluruhan dihitung sebagai rata-rata harmonik dari *precision* dan *recall* rata-rata kelas, sedangkan rata-rata F1 per kelas dilaporkan sebagai pelengkap.
 
-Pengujian *runtime* dan pengujian akurasi pada citra kamera OP3 dilakukan pada dua kondisi robot. Pada kondisi diam, seluruh *servo* menyala tanpa *gait*. Pada kondisi berjalan, robot menjalankan *gait* di tempat dengan badan ditopang tatakan robot untuk mengurangi beban *servo*, sehingga robot tidak berpindah tempat; perintah mulai dan berhenti *gait* dikirim oleh skrip pengujian ke modul jalan op3_manager. Pada kedua kondisi, *servo* kepala menyala tetapi tidak menerima perintah posisi agar arah kamera tetap.
+*Precision*, *recall*, dan F1 dihitung dengan Persamaan 3.1 sampai Persamaan 3.3 (Padilla, et al., 2021; Ultralytics, n.d.c).
 
-Pengujian *runtime* dilakukan secara *live* di OP3. KD hibrida, *supervised*, dan *teacher* menjadi pembanding utama, sedangkan KD murni menjadi pembanding pelengkap. Setiap model diuji pada kedua kondisi dengan adegan berisi bola, gawang, serta robot pada posisi bertanda.
+$P = \frac{TP}{TP + FP}$ (3.1)
+
+$R = \frac{TP}{TP + FN}$ (3.2)
+
+$F1 = \frac{2 \cdot P \cdot R}{P + R}$ (3.3)
+
+> Keterangan:
+>
+> $P$ : *precision*, yaitu proporsi deteksi yang benar di antara seluruh deteksi
+>
+> $R$ : *recall*, yaitu proporsi objek pada label yang berhasil terdeteksi
+>
+> $F1$ : rata-rata harmonik *precision* dan *recall*; nilainya tinggi hanya bila keduanya tinggi
+>
+> $TP$, $FP$, $FN$ : jumlah TP, FP, dan FN seperti dijelaskan pada Subbab 2.2.8
+
+AP setiap kelas dihitung sebagai jumlah Riemann pada Persamaan 3.4, dengan *precision* yang diinterpolasi seperti dijelaskan pada Subbab 2.2.8 (Padilla, et al., 2021).
+
+$AP = \sum_{k = 0}^{K}{\left( R_{r}(k) - R_{r}(k + 1) \right)P_{\text{interp}}\left( R_{r}(k) \right)}$ (3.4)
+
+> Keterangan:
+>
+> $AP$ : nilai AP untuk satu kelas
+>
+> $R_{r}(k)$ : nilai *recall* acuan ke-$k$
+>
+> $P_{\text{interp}}(R)$ : *precision* tertinggi pada *recall* yang lebih besar atau sama dengan $R$
+>
+> $k$, $K$ : nomor urut nilai *recall* acuan, dari 0 sampai $K$
+
+Setiap suku penjumlahan adalah luas persegi panjang dengan lebar selisih dua nilai *recall* acuan yang berurutan dan tinggi *precision* terinterpolasi, sehingga jumlahnya mendekati luas daerah yang dibatasi kurva *precision* terhadap *recall*.
+
+Nilai mAP dihitung sebagai rata-rata AP atas tiga kelas menurut Persamaan 3.5 (Padilla, et al., 2021). mAP50 memakai AP pada ambang IoU 0,50, sedangkan mAP50-95 merata-ratakan mAP pada sepuluh ambang IoU 0,50 sampai 0,95.
+
+$mAP = \frac{1}{C}\sum_{i = 1}^{C}{AP}_{i}$ (3.5)
+
+> Keterangan:
+>
+> $mAP$ : nilai mAP, yaitu rata-rata AP semua kelas
+>
+> $AP_{i}$ : nilai AP kelas ke-$i$ menurut Persamaan 3.4
+>
+> $C$ : jumlah kelas; pada penelitian ini $C = 3$, yaitu bola, gawang, dan robot
+
+Pengujian *runtime* dan pengujian akurasi pada citra kamera OP3 dilakukan pada dua kondisi robot. Pada kondisi diam, seluruh *servo* menyala tanpa *gait*. Pada kondisi berjalan, robot menjalankan *gait* di tempat dengan badan ditopang tatakan robot untuk mengurangi beban *servo*, sehingga robot tidak berpindah tempat; perintah mulai dan berhenti *gait* dikirim oleh skrip pengujian ke modul jalan op3_manager. Pada kedua kondisi, *servo* kepala menyala tetapi tidak menerima perintah posisi agar arah kamera tetap. Skrip pengujian mengirim perintah mulai setelah 30 *frame* *warm-up*, lalu menghentikan *gait* setelah 63 detik atau lebih awal bila *servo* kepala bergeser lebih dari dua *count* atau aliran data status *servo* terputus.
+
+Pengujian *runtime* dilakukan secara *live* di OP3. KD hibrida, *supervised*, dan *teacher* menjadi pembanding utama, sedangkan KD murni menjadi pembanding pelengkap. Setiap model diuji pada kedua kondisi dengan adegan berisi bola, gawang, serta robot pada posisi bertanda. Tata letak dan jarak objek uji dijelaskan pada Subbab 5.1.1.3. Seluruh lampu ruangan dinyalakan pada setiap *run* agar pencahayaan antar-*run* sama, karena intensitas, arah, dan perubahan cahaya dapat memengaruhi kinerja deteksi objek (Sapkota, et al., 2025).
 
 Seluruh *run* memakai pengaturan yang sama: inferensi FP32 pada CPU dengan masukan 640, *confidence* 0,25, NMS IoU 0,45, pelacakan BoT-SORT, empat *thread* intra-op dan dua *thread* inter-op yang ditetapkan saat inisialisasi *node*, 30 *frame* *warm-up* yang tidak dianalisis, *measurement window* 60 detik, serta *preview* deteksi yang ditampilkan melalui SSH pada laptop. Setiap model diuji tiga kali pada setiap kondisi, sehingga terdapat 24 *run* aktif. Rencana awal menggilir urutan model pada setiap putaran dengan jeda minimal 120 detik. Pada pelaksanaannya, *run* dikelompokkan per model dalam blok selama 2 dan 3 November 2026, dan set *teacher* pada kondisi berjalan direkam ulang setelah objek ditata kembali; penyimpangan ini dilaporkan sebagai keterbatasan pada Bab 6. Sebuah *run* dinyatakan sah bila *measurement window*-nya penuh, *error frame* tidak lebih dari 1%, simpangan *servo* kepala tidak lebih dari 2 *count*, dan gerak sendi sesuai kondisi yang diuji. *Run* yang gagal kriteria diganti, dan *run* yang diganti tetap diarsipkan.
 
-Metrik yang dihitung adalah rata-rata, median, dan P95 latensi untuk prapemrosesan, inferensi, pascapemrosesan, dan keseluruhan *callback*; FPS efektif menurut Persamaan 2.9 dari *timestamp* kamera; penggunaan CPU proses, yang dinyatakan sebagai persentase kapasitas 16 CPU logis komputer *onboard* (Subbab 6.5); dan RSS.
+Metrik yang dihitung adalah rata-rata, median, dan P95 latensi untuk prapemrosesan, inferensi, pascapemrosesan, dan keseluruhan *callback*; FPS efektif menurut Persamaan 3.6 dari *timestamp* kamera; penggunaan CPU proses, yang dinyatakan sebagai persentase kapasitas 16 CPU logis komputer *onboard* (Subbab 6.5); dan RSS.
+
+$FPS_{\text{efektif}} = \frac{N - 1}{t_{N} - t_{1}}$ (3.6)
+
+> Keterangan:
+>
+> $FPS_{\text{efektif}}$ : laju pemrosesan, dalam *frame* per detik
+>
+> $N$ : jumlah *frame* yang diproses dalam *measurement window*
+>
+> $t_{1}$, $t_{N}$ : *timestamp* kamera, dalam detik, pada *frame* pertama dan *frame* terakhir
+>
+> $N - 1$ : jumlah selang antara dua *frame* yang berurutan
 
 Pengujian akurasi pada citra kamera OP3 mengukur kinerja model dengan kamera yang dipakai robot. Pengujian dilakukan secara *offline* pada komputer *onboard* terhadap dua set *frame* berlabel, dengan metrik dan ambang yang sama dengan pengujian pada TEST. Prediksi pada *frame* tanpa objek dihitung sebagai FP, dan hasil pengujian ini tidak digunakan untuk memilih ulang model maupun ambang. Untuk citra kamera OP3, setiap model dievaluasi melalui dua jalur, yaitu *validator path* bawaan Ultralytics yang juga dipakai pada TEST sehingga angkanya sebanding dengan hasil TEST, dan *predict path* yang sama dengan jalur *node* di robot (*letterbox* 640 dan NMS tanpa *multi-label*). Perbandingan antarmodel pada citra kamera OP3 dinyatakan sebagai temuan hanya bila arahnya sama pada kedua jalur.
 
@@ -145,9 +133,9 @@ Set Kamera 2 direkam pada 12 November 2026 setelah model, ambang, dan protokol d
 
 ### 3.3.6 Analisis dan Penarikan Kesimpulan
 
-Hasil pengujian dianalisis dengan memetakan setiap rumusan masalah ke pengujian dan metriknya, seperti pada Tabel 3.4. Untuk rumusan masalah nomor 1 dan 2, KD hibrida dibandingkan dengan model *supervised* untuk melihat pengaruh KD dan dengan *teacher* untuk melihat sisa selisih terhadap model yang lebih besar. Perbandingan dilakukan pada TEST dan pada citra kamera OP3 untuk setiap kondisi robot. Untuk rumusan masalah nomor 3 dan 4, ketiga model dibandingkan pada setiap kondisi, beserta perubahan dari kondisi diam ke kondisi berjalan; perbandingan dengan *supervised* memisahkan pengaruh KD dari pengaruh ukuran *student*. Pengujian fungsional tidak dipetakan ke rumusan masalah, tetapi dipakai untuk memastikan sistem berjalan sesuai kebutuhan sebelum pengujian akurasi dan *runtime*.
+Hasil pengujian dianalisis dengan memetakan setiap rumusan masalah ke pengujian dan metriknya, seperti pada Tabel 3.2. Untuk rumusan masalah nomor 1 dan 2, KD hibrida dibandingkan dengan model *supervised* untuk melihat pengaruh KD dan dengan *teacher* untuk melihat sisa selisih terhadap model yang lebih besar. Perbandingan dilakukan pada TEST dan pada citra kamera OP3 untuk setiap kondisi robot. Untuk rumusan masalah nomor 3 dan 4, KD hibrida, *supervised*, dan *teacher* dibandingkan pada setiap kondisi, beserta perubahan dari kondisi diam ke kondisi berjalan; perbandingan dengan *supervised* memisahkan pengaruh KD dari pengaruh ukuran *student*. Pengujian fungsional tidak dipetakan ke rumusan masalah, tetapi dipakai untuk memastikan sistem berjalan sesuai kebutuhan sebelum pengujian akurasi dan *runtime*.
 
-**Tabel 3.4** Pemetaan rumusan masalah ke pengujian dan metrik
+**Tabel 3.2** Pemetaan rumusan masalah ke pengujian dan metrik
 
 | **Rumusan masalah** | **Pengujian**                                                             | **Metrik**                        | **Model yang dibandingkan**                                                   |
 |---------------------|---------------------------------------------------------------------------|-----------------------------------|-------------------------------------------------------------------------------|
@@ -157,3 +145,49 @@ Hasil pengujian dianalisis dengan memetakan setiap rumusan masalah ke pengujian 
 | Nomor 4             | Penggunaan CPU dan RAM pada *runtime live* (Subbab 6.5)                   | Penggunaan CPU dan RSS            | KD hibrida, *supervised*, dan *teacher*; KD murni sebagai pembanding tambahan |
 
 Kesimpulan ditarik untuk menjawab setiap rumusan masalah berdasarkan hasil tersebut. Kesimpulan juga menyebut batas yang berasal dari jumlah *seed*, jumlah *repetition*, kemiripan sumber antarbagian himpunan data, dan cara pengambilan set *frame* kamera OP3.
+
+## 3.4 Rancangan Penelitian
+
+Subbab ini menguraikan subjek, lokasi, teknik pengumpulan data, teknik analisis data, dan peralatan pendukung penelitian.
+
+### 3.4.1 Subjek Penelitian
+
+Subjek penelitian terdiri atas model deteksi objek dan robot. *Teacher* adalah YOLO11n FP32 tiga kelas dengan 2.590.425 parameter yang telah dilatih sebelumnya dan dibekukan selama pelatihan *student*. YOLO11n dipilih sebagai *teacher* karena model tersebut adalah detektor yang digunakan pada robot OP3, sehingga *student* hasil KD dibandingkan langsung dengan model yang dijalankan robot. *Teacher* tersebut telah dilatih dan diperbarui beberapa kali sebagai bagian dari sistem visi robot sebelum penelitian ini dimulai, sehingga himpunan data yang dipakai untuk melatihnya tidak terdokumentasi lengkap. Karena itu, pengaruh KD dinilai dari perbandingan antar-*student* yang dilatih dengan data dan pengaturan yang sama. Ablasi pada Lampiran G memeriksa pengaruh ukuran *teacher* dan melatih ulang *teacher* YOLO11n pada himpunan data yang sama, sehingga dapat diperiksa apakah pengaruh KD bergantung pada riwayat *teacher* utama. *Student* adalah YOLO11 skala t dengan faktor kedalaman 0,50 dan faktor lebar 0,125, berjumlah 810.649 parameter, dan diinisialisasi acak. Dari arsitektur *student* tersebut dilatih varian *supervised*, KD murni, dan KD hibrida yang diuraikan pada Subbab 3.3.4.
+
+Robot yang digunakan adalah satu unit ROBOTIS OP3 dengan komputer *onboard* dan kamera sesuai Subbab 1.5. Penelitian ini tidak melibatkan partisipan manusia.
+
+### 3.4.2 Lokasi Penelitian
+
+Penelitian dilaksanakan di Fakultas Ilmu Komputer Universitas Brawijaya. Pelatihan dan evaluasi model dilakukan pada server laboratorium fakultas, sedangkan implementasi *node* dan pengujian pada robot bertempat di Lab A2.22 Ruang Kerja Humanoid.
+
+### 3.4.3 Teknik Pengumpulan Data
+
+Data citra berasal dari himpunan data Roboflow advance_vision_human versi 1 (Humanoid-Atom, 2026) berlisensi CC BY 4.0. Himpunan data ini berisi 6.405 citra berukuran 640 × 640 piksel tanpa augmentasi dengan tiga kelas, yaitu bola (label *ball*), gawang, dan robot. Pembagian bawaan himpunan data dipakai apa adanya: bagian latih (TRAIN) 4.600 citra (6.143 objek), VAL 1.213 citra (1.525 objek), dan TEST 592 citra (734 objek). Himpunan data ini disimpan dan diunduh dari platform Roboflow Universe, dan contoh citra yang memuat setiap kelas disajikan pada Gambar 3.2 sampai Gambar 3.4. Rincian per kelas disajikan pada Tabel B.1 di Lampiran B.
+
+**Gambar 3.2** Contoh citra yang memuat kelas bola pada himpunan data di Roboflow
+
+**Gambar 3.3** Contoh citra yang memuat kelas gawang pada himpunan data di Roboflow
+
+**Gambar 3.4** Contoh citra yang memuat kelas robot pada himpunan data di Roboflow
+
+Sebelum pelatihan, himpunan data diaudit untuk memeriksa pasangan citra dan label, keabsahan anotasi, dan kemiripan sumber antarbagian. *Hash* SHA-256 setiap citra dan label dicatat agar dapat dipastikan bahwa data tidak berubah selama eksperimen. Nama sumber yang sama ditemukan di lebih dari satu bagian (Tabel B.2), sehingga TEST hanya digunakan untuk mengukur generalisasi pada tingkat citra, bukan pada adegan baru. TEST juga pernah dipakai untuk mengevaluasi model terdahulu, sehingga hasil pada TEST tidak diklaim sebagai hasil pada data yang belum pernah dibuka.
+
+Data lain dikumpulkan dari tiga sumber. Pertama, log pelatihan dan evaluasi setiap *run* beserta berkas konfigurasinya. Kedua, log *runtime* per *frame* dari *node* ROS 2 di OP3 yang mencatat *timestamp* kamera; waktu prapemrosesan, inferensi, dan pascapemrosesan; penggunaan CPU proses; *resident set size* (RSS), yaitu memori fisik yang ditempati proses; serta jumlah deteksi per kelas. Ketiga, dua set *frame* kamera OP3 berlabel untuk pengujian akurasi pada robot, yang diuraikan pada Subbab 3.3.5.
+
+Seluruh log, tabel hasil, dan skrip pengolahan disimpan di repositori penelitian beserta *manifest* *hash* SHA-256 berkasnya.
+
+### 3.4.4 Teknik Analisis Data
+
+Analisis data bersifat deskriptif. Untuk akurasi, model *supervised*, KD murni, dan varian KD hibrida terpilih masing-masing dilatih dengan tiga *seed*, yaitu 42, 1337, dan 2025. Hasilnya dilaporkan per *seed* serta sebagai rata-rata dan simpangan baku antar-*seed*. Cara ini dipakai karena hasil pelatihan jaringan saraf bervariasi menurut sumber keacakannya, termasuk inisialisasi parameter dan pilihan *seed* (Bouthillier, et al., 2021; Picard, 2021). Pengaruh KD dinyatakan sebagai selisih berpasangan antara model hasil KD dan model *supervised* pada *seed* yang sama. Pada citra kamera OP3, setiap model diwakili oleh satu *checkpoint* yang juga digunakan pada pengujian *runtime*, sehingga hasilnya dilaporkan per model dan per kondisi.
+
+Ketiga *seed* hanya berbeda pada nilai awal pembangkit bilangan acak. Arsitektur *student*, data TRAIN, VAL, dan TEST, pengaturan pelatihan, serta fungsi objektif setiap varian sama pada ketiga *seed*. Karena *student* dilatih tanpa bobot *pretrained*, perbedaan *seed* menghasilkan bobot awal, urutan data, dan augmentasi acak yang berbeda, sehingga setiap *seed* menghasilkan *checkpoint* yang berbeda walaupun pengaturannya sama (Bouthillier, et al., 2021, p. 3; Ultralytics, n.d.b). Angka 42, 1337, dan 2025 hanya menjadi label ketiga *repetition* pelatihan dan tidak menunjukkan urutan mutu model.
+
+Peran ketiga *seed* dalam alur penelitian berbeda. *Seed* 42 dipakai lebih dahulu untuk menyaring varian KD hibrida pada VAL (Tabel 6.2) dan tercantum pada berkas konfigurasi (Kode Program 5.2). *Seed* 1337 dan 2025 menjadi *repetition* bagi varian terpilih dan pembandingnya. *Checkpoint* KD hibrida penuh yang digunakan pada OP3 adalah *seed* 1337 karena memberi mAP50-95 VAL tertinggi di antara ketiga *seed*, dan *checkpoint* KD murni adalah *seed* 42 menurut aturan yang sama (Subbab 6.2.2). *Checkpoint* *supervised* tidak dipilih dari mAP50-95 VAL tertinggi, tetapi memakai *seed* 1337 yang sama dengan KD hibrida. Dengan begitu, perbandingan KD hibrida dan *supervised* di OP3 tetap berupa pasangan ber-*seed* sama, seperti selisih berpasangan pada TEST. Di antara ketiga *seed* *supervised*, *seed* 1337 justru memberi mAP50-95 VAL terendah, yaitu 0,7179, dibandingkan dengan 0,7189 pada *seed* 42 dan 0,7255 pada *seed* 2025. Nilai setiap *seed* pada TEST disajikan pada Tabel D.1 di Lampiran D.
+
+Untuk *runtime*, setiap pasangan model dan kondisi diukur dalam tiga *repetition*. Nilai yang dilaporkan per *repetition* adalah rata-rata, median, dan persentil ke-95 (P95) latensi, FPS efektif, penggunaan CPU, dan RSS, lalu diringkas sebagai rata-rata dan simpangan baku antar-*repetition*. Median dan P95 dilaporkan di samping rata-rata karena latensi per *frame* tidak diasumsikan berdistribusi normal, sedangkan median dan persentil tidak bergantung pada bentuk distribusi tertentu (Hoefler dan Belli, 2015, p. 5). P95 dipilih sebagai ukuran ekor distribusi yang lebih ketat daripada persentil ke-90 pada MLPerf (Reddi, et al., 2020), sehingga lebih peka terhadap *frame* yang lambat. Dengan tiga *seed* dan tiga *repetition*, penelitian ini tidak memakai uji hipotesis statistik. Perbedaan antarmodel dibahas dari besar selisih dan konsistensinya pada setiap *seed* atau *repetition*. Sebaran dilaporkan sebagai nilai setiap *repetition* dan setiap *seed* (Lampiran C dan Lampiran D) beserta simpangan bakunya. Hoefler dan Belli (2015, p. 4) menganjurkan selang kepercayaan untuk data nondeterministik, tetapi selang kepercayaan tidak dilaporkan di sini karena jumlah *seed* dan *repetition* hanya tiga, sehingga selang yang dihasilkan akan sangat lebar dan tidak informatif.
+
+### 3.4.5 Peralatan Pendukung
+
+Peralatan pendukung penelitian dibagi menurut tempat penggunaannya. Server laboratorium dengan GPU NVIDIA L40 dipakai untuk pelatihan model serta evaluasi pada VAL dan TEST, karena pelatihan memerlukan GPU. Robot ROBOTIS OP3 dengan komputer *onboard* Intel NUC dan kamera Logitech C920 dipakai untuk menjalankan *node* deteksi sekaligus *gait*, dengan tatakan robot sebagai penopang selama kondisi berjalan. Laptop dipakai untuk mengakses OP3 dan server melalui *Secure Shell* (SSH), menampilkan *preview* deteksi, dan menulis laporan.
+
+Perangkat lunak yang dipakai meliputi Ubuntu dan ROS 2 Jazzy pada OP3, Debian pada server, serta Python, PyTorch, dan Ultralytics untuk pelatihan dan inferensi. Spesifikasi perangkat keras, versi perangkat lunak, dan fungsi setiap perangkat dalam penelitian diuraikan pada Subbab 4.5 sebagai bagian dari analisis kebutuhan.

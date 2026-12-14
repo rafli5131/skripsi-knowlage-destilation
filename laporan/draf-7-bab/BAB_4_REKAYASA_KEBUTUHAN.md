@@ -1,6 +1,6 @@
 # BAB 4 REKAYASA KEBUTUHAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v58 (14 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v60 (14 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjabarkan kebutuhan sistem deteksi objek pada ROBOTIS OP3 yang menjadi acuan perancangan pada Bab 5 dan pengujian pada Bab 6. Kebutuhan disusun dari rumusan masalah, keterbatasan komputer *onboard* OP3, dan antarmuka ROS 2 yang dipakai robot.
 
@@ -8,9 +8,11 @@ Bab ini menjabarkan kebutuhan sistem deteksi objek pada ROBOTIS OP3 yang menjadi
 
 Robot humanoid sepak bola memerlukan informasi letak bola, gawang, dan robot lain dari kamera di tubuhnya sendiri (Fiedler, et al., 2019). Pada unit OP3 yang digunakan, seluruh pemrosesan citra dijalankan pada CPU Intel Core i5-1240P di komputer *onboard* yang juga menjalankan *gait* robot, tanpa GPU atau akselerator lain (Subbab 1.5). Lau dan Pottier (2026) hanya memperoleh 4 sampai 8 FPS untuk YOLOv9 pada OP3 bahkan setelah model dikonversi dan dikuantisasi, sehingga ukuran model menjadi batas utama bagi detektor berbasis jaringan saraf pada robot ini.
 
-Masalah yang dihadapi adalah memperoleh detektor kecil yang akurasinya tetap layak untuk tiga kelas dan dapat berjalan sebagai *node* ROS 2 pada CPU tersebut. Penelitian ini menggunakan *student* YOLO11 skala t dengan 810.649 parameter, yaitu sekitar 31% dari 2.590.425 parameter *teacher* YOLO11n, lalu melatihnya dengan KD. Karena arsitektur *student* sama untuk semua varian, biaya inferensinya tidak ditentukan oleh fungsi objektif pelatihan; yang diharapkan berubah melalui KD adalah mutu deteksinya.
+Sebelum penelitian ini, detektor yang dijalankan robot adalah YOLO11n dengan 2.590.425 parameter. Setiap tambahan waktu inferensi mengurangi jumlah *frame* yang dapat diproses dalam satu detik, sehingga informasi letak objek yang diterima perilaku robot menjadi lebih jarang, sedangkan model yang lebih kecil berisiko kehilangan akurasi. Penelitian ini memakai *student* YOLO11 skala t dengan 810.649 parameter, yaitu sekitar 31% *teacher*, lalu melatihnya dengan KD. Karena arsitektur *student* sama untuk semua varian, biaya inferensinya tidak ditentukan oleh fungsi objektif pelatihan; yang diharapkan berubah melalui KD adalah mutu deteksinya.
 
-Sistem juga harus dapat diukur. Rumusan masalah nomor 3 dan 4 menuntut data latensi, FPS, penggunaan CPU, dan RAM pada kondisi robot diam dan berjalan, sehingga *node* deteksi wajib mencatat waktu setiap tahap pemrosesan dan penggunaan sumber daya prosesnya pada setiap *frame*. *Node* deteksi tidak mengendalikan gerak robot; gerak diatur terpisah oleh op3_manager.
+Dari kondisi tersebut, masalah sistem dapat diuraikan menjadi lima bagian. Pertama, model kecil harus menerima citra kamera dan mengeluarkan kelas serta kotak bola, gawang, dan robot melalui antarmuka ROS 2 yang dipakai robot (KF-01 dan KF-02). Kedua, identitas objek perlu dipertahankan antar-*frame* agar objek yang sama dapat diikuti (KF-03). Ketiga, rumusan masalah nomor 3 dan 4 menuntut data latensi, FPS, CPU, dan RAM pada kondisi diam dan berjalan, sehingga *node* deteksi wajib mencatat waktu setiap tahap dan penggunaan sumber daya pada setiap *frame* (KF-04). Keempat, operator perlu melihat hasil deteksi secara langsung tanpa membebani robot, sehingga *preview* ditampilkan di laptop (KF-05). Kelima, laju pemrosesan harus cukup untuk tugas navigasi dan interaksi objek (KNF-01).
+
+Sistem juga memiliki batasan operasional. *Node* deteksi tidak mengendalikan gerak robot karena gerak diatur terpisah oleh op3_manager, model dipindahkan dari server ke robot sebagai berkas sehingga keasliannya perlu diperiksa sebelum dipakai, dan robot dioperasikan dari laptop melalui SSH. Kelima masalah dan batasan tersebut menjadi dasar kebutuhan fungsional, spesifikasi sistem, serta kebutuhan perangkat keras dan perangkat lunak pada subbab berikutnya.
 
 ## 4.2 Identifikasi *Stakeholder*
 
@@ -49,7 +51,7 @@ Spesifikasi sistem menjelaskan persyaratan nonfungsional yang harus dipenuhi aga
 
 | **Kode** | **Kebutuhan**                                              | **Kriteria**                                                                                            |
 |----------|------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
-| KNF-01   | Laju pemrosesan *node* deteksi pada komputer *onboard* OP3 | FPS efektif rata-rata setiap *run*, menurut Persamaan 2.9, minimal 8 FPS pada kondisi diam dan berjalan |
+| KNF-01   | Laju pemrosesan *node* deteksi pada komputer *onboard* OP3 | FPS efektif rata-rata setiap *run*, menurut Persamaan 3.6, minimal 8 FPS pada kondisi diam dan berjalan |
 
 Selain KNF-01, sistem dirancang dengan spesifikasi berikut agar kebutuhan fungsional dapat dipenuhi pada perangkat OP3.
 
@@ -69,7 +71,7 @@ Analisis kebutuhan perangkat keras dan perangkat lunak menjelaskan komponen yang
 
 ### 4.5.1 Kebutuhan Perangkat Keras
 
-Rangkuman kebutuhan perangkat keras disajikan pada Tabel 4.4. Setiap komponen kemudian diuraikan pada subbab berikutnya.
+Tabel 4.4 merangkum perangkat keras beserta kebutuhan yang dipenuhinya. Subbab berikutnya tidak mengulang kegunaan pada tabel tersebut, tetapi menguraikan bentuk fisik, spesifikasi, dan keterkaitan setiap perangkat dengan sistem.
 
 **Tabel 4.4** Kebutuhan perangkat keras
 
@@ -89,7 +91,7 @@ Rangkuman kebutuhan perangkat keras disajikan pada Tabel 4.4. Setiap komponen ke
 
 #### 4.5.1.1 Robot ROBOTIS OP3
 
-ROBOTIS OP3 adalah robot humanoid dengan 20 derajat kebebasan yang digerakkan aktuator DYNAMIXEL XM430-W350-R, dengan komputer Intel NUC sebagai pengendali utama dan OpenCR sebagai *sub-controller* (ROBOTIS, n.d.a). Spesifikasi bawaan OP3 disajikan pada Tabel 4.5. Pengendali utama pada unit yang dipakai dalam penelitian ini berbeda dari spesifikasi bawaan, yaitu Intel NUC12WSHi5 dengan prosesor Intel Core i5-1240P. Seri ini terbaca dari nama host humanoid-NUC12WSHi5 pada *snapshot* sistem 22 Oktober 2026 (Tabel 3.1).
+ROBOTIS OP3 adalah robot humanoid dengan 20 derajat kebebasan yang digerakkan aktuator DYNAMIXEL XM430-W350-R, dengan komputer Intel NUC sebagai pengendali utama dan OpenCR sebagai *sub-controller* (ROBOTIS, n.d.a). Spesifikasi bawaan OP3 disajikan pada Tabel 4.5. Pengendali utama pada unit yang dipakai dalam penelitian ini berbeda dari spesifikasi bawaan, yaitu Intel NUC12WSHi5 dengan prosesor Intel Core i5-1240P. Seri ini terbaca dari nama host humanoid-NUC12WSHi5 pada *snapshot* sistem 22 Oktober 2026.
 
 **Tabel 4.5** Spesifikasi bawaan ROBOTIS OP3
 
@@ -111,9 +113,13 @@ Letak 20 aktuator beserta nomor ID-nya disajikan pada Gambar 4.1. Aktuator ID 19
 
 **Gambar 4.1** Kerangka robot OP3 dan letak ID aktuator XM430-W350-R
 
-#### 4.5.1.2 Komputer Onboard Intel NUC
+#### 4.5.1.2 Komputer Onboard Intel NUC 12 Pro Kit NUC12WSHi5
 
-Komputer *onboard* menjalankan Ubuntu, ROS 2, *node* deteksi, dan op3_manager. Prosesornya adalah Intel Core i5-1240P dengan spesifikasi pada Tabel 4.6 (Intel Corporation, n.d.). Prosesor ini memiliki grafis terintegrasi, tetapi penelitian ini menjalankan inferensi pada CPU melalui PyTorch. Memori yang terbaca oleh sistem operasi pada unit yang dipakai adalah 7,33 GiB dengan sistem operasi Ubuntu 24.04.5 LTS (Tabel 3.1). Pada *snapshot* sistem 22 Oktober 2026, *governor* CPU berada pada mode powersave dengan intel_pstate aktif dan *turbo* diizinkan. *Snapshot* ini menggambarkan kondisi perangkat, tetapi tidak membuktikan bahwa pengaturan tersebut tetap sama sepanjang seluruh sesi pengujian. Karena *gait* dan *node* deteksi berbagi prosesor yang sama, ukuran model menentukan sisa kapasitas CPU bagi proses lain pada robot.
+Komputer *onboard* yang dipakai adalah Intel NUC 12 Pro Kit NUC12WSHi5, yaitu varian *tall kit* dari keluarga papan NUC12WS (ASUSTeK Computer Inc., 2024), dengan bentuk fisik seperti pada Gambar 4.2. Komputer ini menjalankan Ubuntu, ROS 2, *node* deteksi, dan op3_manager. Prosesornya adalah Intel Core i5-1240P dengan spesifikasi pada Tabel 4.6 (Intel Corporation, n.d.). Prosesor ini memiliki grafis terintegrasi, tetapi penelitian ini menjalankan inferensi pada CPU melalui PyTorch. Memori yang terbaca oleh sistem operasi pada unit yang dipakai adalah 7,33 GiB dengan sistem operasi Ubuntu 24.04.5 LTS. Pada *snapshot* sistem 22 Oktober 2026, *governor* CPU berada pada mode powersave dengan intel_pstate aktif dan *turbo* diizinkan. *Snapshot* ini menggambarkan kondisi perangkat, tetapi tidak membuktikan bahwa pengaturan tersebut tetap sama sepanjang seluruh sesi pengujian. Karena *gait* dan *node* deteksi berbagi prosesor yang sama, ukuran model menentukan sisa kapasitas CPU bagi proses lain pada robot.
+
+**Gambar 4.2** Intel NUC 12 Pro Kit NUC12WSHi5 tampak depan
+
+Sumber: ASUSTeK Computer Inc. (2024)
 
 **Tabel 4.6** Spesifikasi prosesor Intel Core i5-1240P
 
@@ -128,9 +134,13 @@ Komputer *onboard* menjalankan Ubuntu, ROS 2, *node* deteksi, dan op3_manager. P
 
 Sumber: Intel Corporation (n.d.)
 
-Komputer *onboard* yang dipakai adalah Intel NUC12WSHi5, yaitu varian *tall kit* dari keluarga papan NUC12WS dengan prosesor Intel Core i5-1240P. Papan ini memiliki dua soket SO-DIMM DDR4 dengan kapasitas hingga 64 GB, satu konektor M.2 22×80 PCIe Gen4 untuk SSD NVMe, LAN hingga 2,5 Gbps, Wi-Fi 6E AX211, dan masukan daya 12 sampai 20 V DC (ASUSTeK Computer Inc., 2024). Rentang masukan daya ini mencakup adaptor 19 V yang mencatu komputer *onboard* selama pengujian (Subbab 4.5.1.7). Konektor pada panel belakang disajikan pada Gambar 4.2 dan Tabel 4.7, sedangkan panel depan menyediakan dua *port* USB 3.2 Gen 2, *jack headset* 3,5 mm, dan tombol daya (ASUSTeK Computer Inc., 2024). Pada unit yang dipakai, kamera dan U2D2 terhubung ke *port* USB komputer *onboard* (Gambar 5.6).
+Papan NUC12WS memiliki dua soket SO-DIMM DDR4 dengan kapasitas hingga 64 GB, satu konektor M.2 22×80 PCIe Gen4 untuk SSD NVMe, LAN hingga 2,5 Gbps, Wi-Fi 6E AX211, dan masukan daya 12 sampai 20 V DC (ASUSTeK Computer Inc., 2024). Seluruh antarmuka tersebut terhubung ke prosesor, yang pada diagram blok papan disebut Intel SoC, seperti pada Gambar 4.3. Rentang masukan daya ini mencakup adaptor 19 V yang mencatu komputer *onboard* selama pengujian (Subbab 4.5.1.7). Konektor pada panel belakang disajikan pada Gambar 4.4 dan Tabel 4.7, sedangkan panel depan menyediakan dua *port* USB 3.2 Gen 2, *jack headset* 3,5 mm, dan tombol daya (ASUSTeK Computer Inc., 2024). Pada unit yang dipakai, kamera dan U2D2 terhubung ke *port* USB komputer *onboard* (Gambar 5.6).
 
-**Gambar 4.2** Konektor panel belakang Intel NUC12WSHi5
+**Gambar 4.3** Diagram blok papan NUC12WS dengan prosesor Intel Core i5-1240P (Intel SoC)
+
+Sumber: ASUSTeK Computer Inc. (2024)
+
+**Gambar 4.4** Konektor panel belakang Intel NUC12WSHi5
 
 Sumber: ASUSTeK Computer Inc. (2024)
 
@@ -150,11 +160,11 @@ Sumber: ASUSTeK Computer Inc. (2024)
 
 #### 4.5.1.3 Antarmuka U2D2
 
-U2D2 adalah pengubah komunikasi USB berukuran kecil yang memungkinkan komputer mengendalikan dan mengoperasikan aktuator DYNAMIXEL. U2D2 mendukung DYNAMIXEL berantarmuka TTL (*transistor-transistor logic*) maupun RS-485, dan juga dapat dihubungkan ke pengendali berantarmuka UART (*universal asynchronous receiver-transmitter*) (ROBOTIS, n.d.d). Tata letak U2D2 disajikan pada Gambar 4.3 dan spesifikasinya pada Tabel 4.8. U2D2 tidak mencatu daya DYNAMIXEL, sehingga aktuator memerlukan sumber daya terpisah (ROBOTIS, n.d.d). Pada unit yang dipakai, U2D2 menghubungkan *port* USB komputer *onboard* dengan OpenCR melalui jalur RS-485 (Gambar 5.4), sedangkan daya bus aktuator berasal dari OpenCR (Subbab 4.5.1.4). U2D2 pada unit ini memakai *port* USB Micro-B seperti pada Gambar 4.3, sedangkan produsen mengganti *port* tersebut menjadi Type-C mulai Agustus 2025 (ROBOTIS, n.d.d).
-
-**Gambar 4.3** Tata letak U2D2 dengan *port* USB Micro-B
+**Gambar 4.5** Tata letak U2D2 dengan *port* USB Micro-B
 
 Sumber: ROBOTIS (n.d.d)
+
+U2D2 adalah pengubah komunikasi USB berukuran kecil yang memungkinkan komputer mengendalikan dan mengoperasikan aktuator DYNAMIXEL. U2D2 mendukung DYNAMIXEL berantarmuka TTL (*transistor-transistor logic*) maupun RS-485, dan juga dapat dihubungkan ke pengendali berantarmuka UART (*universal asynchronous receiver-transmitter*) (ROBOTIS, n.d.d). Tata letak U2D2 disajikan pada Gambar 4.5 dan spesifikasinya pada Tabel 4.8. U2D2 tidak mencatu daya DYNAMIXEL, sehingga aktuator memerlukan sumber daya terpisah (ROBOTIS, n.d.d). Pada unit yang dipakai, U2D2 menghubungkan *port* USB komputer *onboard* dengan OpenCR melalui jalur RS-485 (Gambar 5.4), sedangkan daya bus aktuator berasal dari OpenCR (Subbab 4.5.1.4). U2D2 pada unit ini memakai *port* USB Micro-B seperti pada Gambar 4.5, sedangkan produsen mengganti *port* tersebut menjadi Type-C mulai Agustus 2025 (ROBOTIS, n.d.d).
 
 **Tabel 4.8** Spesifikasi U2D2
 
@@ -172,7 +182,11 @@ Sumber: ROBOTIS (n.d.d)
 
 #### 4.5.1.4 OpenCR 1.0
 
-OpenCR 1.0 adalah *sub-controller* yang meneruskan perintah sendi dari komputer *onboard* ke aktuator melalui *port* DYNAMIXEL (ROBOTIS, n.d.c). Spesifikasinya disajikan pada Tabel 4.9. Pada penelitian ini, OpenCR hanya digunakan op3_manager untuk menjalankan *gait*; *node* deteksi tidak berkomunikasi dengan OpenCR. Pada unit yang dipakai, komputer *onboard* berkomunikasi dengan OpenCR, yang memiliki ID 200 pada bus DYNAMIXEL, melalui U2D2 (Subbab 4.5.1.3). Daya bus aktuator diatur oleh register dynamixel_power pada OpenCR, sehingga aktuator baru merespons setelah daya bus diaktifkan.
+**Gambar 4.6** OpenCR 1.0
+
+Sumber: ROBOTIS (n.d.c)
+
+OpenCR 1.0 adalah *sub-controller* yang meneruskan perintah sendi dari komputer *onboard* ke aktuator melalui *port* DYNAMIXEL (ROBOTIS, n.d.c). Bentuk fisiknya disajikan pada Gambar 4.6 dan spesifikasinya pada Tabel 4.9. Pada penelitian ini, OpenCR hanya digunakan op3_manager untuk menjalankan *gait*; *node* deteksi tidak berkomunikasi dengan OpenCR. Pada unit yang dipakai, komputer *onboard* berkomunikasi dengan OpenCR, yang memiliki ID 200 pada bus DYNAMIXEL, melalui U2D2 (Subbab 4.5.1.3). Daya bus aktuator diatur oleh register dynamixel_power pada OpenCR, sehingga aktuator baru merespons setelah daya bus diaktifkan.
 
 **Tabel 4.9** Spesifikasi OpenCR 1.0
 
@@ -188,7 +202,11 @@ Sumber: ROBOTIS (n.d.c)
 
 #### 4.5.1.5 Servo DYNAMIXEL XM430-W350-R
 
-OP3 memakai 20 aktuator DYNAMIXEL XM430-W350-R dengan spesifikasi pada Tabel 4.10 (ROBOTIS, n.d.b). Akhiran R menunjukkan antarmuka RS-485. Konektor RS-485 aktuator ini memiliki empat pin, yaitu pin 1 GND, pin 2 VDD, pin 3 DATA+, dan pin 4 DATA- (ROBOTIS, n.d.b), sehingga daya dan data dialirkan melalui satu kabel. Setiap aktuator memiliki ID tersendiri pada bus *multidrop*, sehingga beberapa aktuator dapat berbagi satu jalur dan dibedakan melalui ID-nya (Gambar 4.1). Aktuator kepala, yaitu ID 19 dan 20 pada Gambar 4.1, menentukan arah kamera, sehingga resolusi *encoder* juga menentukan kepekaan pemeriksaan posisi kepala pada pengujian kondisi berjalan: dengan 4.096 pulsa per putaran, batas pergeseran dua *count* setara dengan sekitar 0,18 derajat.
+**Gambar 4.7** Servo DYNAMIXEL seri X
+
+Sumber: ROBOTIS (n.d.b)
+
+OP3 memakai 20 aktuator DYNAMIXEL XM430-W350-R dengan spesifikasi pada Tabel 4.10 (ROBOTIS, n.d.b). Bentuk fisik servo DYNAMIXEL seri X, termasuk XM430-W350-R, disajikan pada Gambar 4.7. Akhiran R menunjukkan antarmuka RS-485. Konektor RS-485 aktuator ini memiliki empat pin, yaitu pin 1 GND, pin 2 VDD, pin 3 DATA+, dan pin 4 DATA- (ROBOTIS, n.d.b), sehingga daya dan data dialirkan melalui satu kabel. Setiap aktuator memiliki ID tersendiri pada bus *multidrop*, sehingga beberapa aktuator dapat berbagi satu jalur dan dibedakan melalui ID-nya (Gambar 4.1). Aktuator kepala, yaitu ID 19 dan 20 pada Gambar 4.1, menentukan arah kamera, sehingga resolusi *encoder* juga menentukan kepekaan pemeriksaan posisi kepala pada pengujian kondisi berjalan: dengan 4.096 pulsa per putaran, batas pergeseran dua *count* setara dengan sekitar 0,18 derajat.
 
 **Tabel 4.10** Spesifikasi DYNAMIXEL XM430-W350-R
 
@@ -295,38 +313,55 @@ Sumber: ROBOTIS (n.d.b)
 
 #### 4.5.1.6 Kamera Logitech C920
 
-Kamera Logitech C920 adalah kamera bawaan OP3 (ROBOTIS, n.d.a). Kamera ini mendukung resolusi 1920 × 1080 piksel pada 30 FPS, memiliki fokus otomatis, dan bidang pandang diagonal 78 derajat (Logitech, n.d.). Pada penelitian ini, kamera diminta mengirim citra 640 × 480 piksel berformat YUYV pada 30 FPS, lalu *node* kamera melakukan *publish* citra tersebut sebagai pesan ROS 2 berpengodean rgb8 pada /thesis/image_raw. Nilai 30 FPS adalah permintaan konfigurasi, bukan laju yang terukur. Citra kemudian disesuaikan ke sisi panjang 640 dengan *letterbox* tanpa mengubah rasio aspeknya. Bentuk kamera disajikan pada Gambar 4.4.
+Kamera Logitech C920 adalah kamera bawaan OP3 (ROBOTIS, n.d.a). Kamera ini mendukung resolusi 1920 × 1080 piksel pada 30 FPS, memiliki fokus otomatis, dan bidang pandang diagonal 78 derajat (Logitech, n.d.). Pada penelitian ini, kamera diminta mengirim citra 640 × 480 piksel berformat YUYV pada 30 FPS, lalu *node* kamera melakukan *publish* citra tersebut sebagai pesan ROS 2 berpengodean rgb8 pada /thesis/image_raw. Nilai 30 FPS adalah permintaan konfigurasi, bukan laju yang terukur. Citra kemudian disesuaikan ke sisi panjang 640 dengan *letterbox* tanpa mengubah rasio aspeknya. Bentuk kamera disajikan pada Gambar 4.8.
 
-**Gambar 4.4** Kamera Logitech C920
+**Gambar 4.8** Kamera Logitech C920
 
 #### 4.5.1.7 Catu Daya
 
-Spesifikasi bawaan OP3 memakai baterai LiPo tiga sel 11,1 V 3.300 mAh (ROBOTIS, n.d.a). Unit yang dipakai dalam penelitian ini terpasang baterai LiPo empat sel 14,8 V 2.200 mAh, sesuai label pada baterai (Gambar 4.5a). Selama pengujian pada robot, baterai tersebut tidak digunakan. OpenCR dicatu adaptor 12 V (Gambar 4.5b) dan komputer *onboard* dicatu adaptor 19 V (Gambar 4.5c), sehingga kedua bagian memiliki sumber daya terpisah. Pemeriksaan awal pada 19 Oktober 2026 membaca tegangan masuk OpenCR sebesar 12,7 V.
+**Gambar 4.9** Baterai LiPo dan adaptor catu daya
 
-**Gambar 4.5** Baterai LiPo dan adaptor catu daya
+Spesifikasi bawaan OP3 memakai baterai LiPo tiga sel 11,1 V 3.300 mAh (ROBOTIS, n.d.a). Unit yang dipakai dalam penelitian ini terpasang baterai LiPo empat sel 14,8 V 2.200 mAh, sesuai label pada baterai (Gambar 4.9a). Selama pengujian pada robot, baterai tersebut tidak digunakan. OpenCR dicatu adaptor 12 V (Gambar 4.9b) dan komputer *onboard* dicatu adaptor 19 V (Gambar 4.9c), sehingga kedua bagian memiliki sumber daya terpisah. Pemeriksaan awal pada 19 Oktober 2026 membaca tegangan masuk OpenCR sebesar 12,7 V.
 
 #### 4.5.1.8 Tatakan Robot
 
-Tatakan robot menopang badan OP3 selama *gait* di tempat sehingga kaki tidak menanggung seluruh berat badan. Tatakan dipakai untuk mengurangi beban *servo* selama pengujian berulang dan menjaga posisi kamera terhadap objek uji tetap sama di antara *run*.
+**Gambar 4.10** Tatakan robot
+
+Tatakan robot berupa rangka profil aluminium dengan alas mendatar, tiang tegak, dan lengan mendatar yang menahan badan OP3, seperti pada Gambar 4.10. Dengan badan tertahan pada lengan tersebut, kaki robot dapat bergerak di tempat tanpa menanggung seluruh berat badan, dan posisi kamera terhadap objek uji tidak berubah di antara *run*.
 
 #### 4.5.1.9 Server Laboratorium dan Laptop
 
-Server laboratorium dibutuhkan karena pelatihan model memerlukan GPU. Server berupa mesin virtual KVM labkc-l40-debian dengan Debian 12, AMD EPYC 7413 80 CPU virtual, RAM 283 GiB, dan tiga GPU NVIDIA L40 bermemori 46.068 MiB dengan *driver* NVIDIA 535.261.03 (Tabel 3.1). Spesifikasi ini dicatat pada 16 November 2026, sesudah seluruh pelatihan dan pengujian TEST selesai. Setiap *run* pelatihan menggunakan satu GPU, dan *manifest* setiap *run*, termasuk *run* ablasi ukuran *teacher* yang dijalankan dengan akun server yang berbeda, mencatat GPU NVIDIA L40, Python 3.11.2, PyTorch 2.4.1+cu121, dan Ultralytics 8.4.130. Pemeriksaan jalur evaluasi TEST dijalankan pada CPU server yang sama.
+**Gambar 4.11** Prosesor dan GPU server laboratorium: (a) AMD EPYC 7413, (b) NVIDIA L40
 
-Laptop dibutuhkan sebagai terminal untuk mengakses robot dan server, menampilkan *preview*, dan menganalisis data.
+Sumber: \[BUTUH SITASI: sumber foto AMD EPYC 7413 dan NVIDIA L40\]
+
+Server laboratorium dibutuhkan karena pelatihan model memerlukan GPU. Prosesor dan GPU server disajikan pada Gambar 4.11. Server berupa mesin virtual KVM labkc-l40-debian dengan Debian 12, AMD EPYC 7413 80 CPU virtual, RAM 283 GiB, dan tiga GPU NVIDIA L40 bermemori 46.068 MiB dengan *driver* NVIDIA 535.261.03. Spesifikasi ini dicatat pada 16 November 2026, sesudah seluruh pelatihan dan pengujian TEST selesai. Setiap *run* pelatihan menggunakan satu GPU, dan *manifest* setiap *run*, termasuk *run* ablasi ukuran *teacher* yang dijalankan dengan akun server yang berbeda, mencatat GPU NVIDIA L40, Python 3.11.2, PyTorch 2.4.1+cu121, dan Ultralytics 8.4.130. Pemeriksaan jalur evaluasi TEST dijalankan pada CPU server yang sama.
+
+Laptop dibutuhkan sebagai terminal untuk mengakses robot dan server, menampilkan *preview*, dan menganalisis data. Laptop yang dipakai adalah ASUS TUF Gaming A14 FA401WV dengan prosesor AMD Ryzen AI 9 HX 370 (12 inti, 24 *thread*), RAM 32 GB, NVIDIA GeForce RTX 4060 Laptop GPU, dan Windows 11. Laptop tidak menjalankan pemrosesan deteksi selama pengujian pada robot.
 
 ### 4.5.2 Kebutuhan Perangkat Lunak
 
-Kebutuhan perangkat lunak ditentukan oleh fungsi yang harus dijalankan pada setiap subsistem. Versi yang dipakai telah disajikan pada Tabel 3.2; Tabel 4.11 menjelaskan alasan setiap perangkat lunak dibutuhkan.
+Kebutuhan perangkat lunak ditentukan oleh fungsi yang harus dijalankan pada setiap subsistem. Perangkat lunak yang dibutuhkan beserta versi dan fungsinya dalam penelitian disajikan pada Tabel 4.11, lalu diuraikan pada paragraf berikutnya.
 
 **Tabel 4.11** Kebutuhan perangkat lunak
 
-| **Perangkat lunak**                      | **Kebutuhan yang dipenuhi**                                                                           |
-|------------------------------------------|-------------------------------------------------------------------------------------------------------|
-| Ubuntu 24.04 dan ROS 2 Jazzy             | Sistem operasi dan komunikasi *topic* antara kamera, *node* deteksi, dan penampil pada OP3            |
-| Python, PyTorch, dan Ultralytics 8.4.130 | Menjalankan berkas .pt FP32 yang sama dengan hasil pelatihan, termasuk *letterbox*, NMS, dan BoT-SORT |
-| OpenCV dan cv_bridge                     | Mengubah pesan citra ROS 2 menjadi larik citra masukan model                                          |
-| vision_msgs                              | Format pesan Detection2DArray untuk hasil deteksi (KF-02)                                             |
-| lap 0.5.12                               | Asosiasi deteksi lintas *frame* pada BoT-SORT (KF-03)                                                 |
-| psutil                                   | Pengukuran penggunaan CPU dan RSS proses detektor (KF-04)                                             |
-| op3_manager                              | Menjalankan *gait* pada kondisi berjalan                                                              |
+| **Perangkat lunak**  | **Versi**                             | **Fungsi dalam penelitian**                                    |
+|----------------------|---------------------------------------|----------------------------------------------------------------|
+| Ubuntu               | 24.04.5 (OP3)                         | Sistem operasi komputer *onboard*                              |
+| Debian               | 12 (server)                           | Sistem operasi server laboratorium                             |
+| ROS 2                | Jazzy                                 | Komunikasi *topic* antara kamera, *node* deteksi, dan penampil |
+| Python               | 3.12.3 (OP3), 3.11.2 (server)         | Bahasa pemrograman *node*, pelatihan, dan evaluasi             |
+| PyTorch              | 2.4.1+cpu (OP3), 2.4.1+cu121 (server) | Inferensi pada CPU dan pelatihan dengan GPU                    |
+| Ultralytics          | 8.4.130                               | Pelatihan, evaluasi, inferensi YOLO11, NMS, dan BoT-SORT       |
+| OpenCV dan cv_bridge | 4.11.0 dan Jazzy                      | Konversi pesan citra ROS 2 menjadi masukan model               |
+| vision_msgs          | Jazzy                                 | Format pesan Detection2DArray untuk hasil deteksi (KF-02)      |
+| lap                  | 0.5.12                                | Asosiasi deteksi lintas *frame* pada BoT-SORT (KF-03)          |
+| psutil               | 7.2.2                                 | Pengukuran CPU dan RSS proses detektor (KF-04)                 |
+| op3_manager          | Jazzy                                 | Menjalankan *gait* pada kondisi berjalan                       |
+| op3_label_reviewer   | Paket penelitian                      | Peninjauan dan perbaikan label *frame* kamera OP3              |
+
+Pada komputer *onboard*, Ubuntu menjadi sistem operasi dan ROS 2 Jazzy menyediakan mekanisme *topic* yang menghubungkan *node* kamera, *node* deteksi, dan penampil *preview* (Macenski, et al., 2022). *Gait* pada kondisi berjalan dijalankan oleh op3_manager dari ROBOTIS, sehingga *node* deteksi tidak perlu mengatur gerak robot.
+
+*Node* deteksi ditulis dengan Python dan menjalankan berkas .pt yang sama dengan hasil pelatihan melalui PyTorch dan Ultralytics, termasuk *letterbox*, NMS, dan pelacak BoT-SORT (Paszke, et al., 2019; Jocher dan Qiu, 2024). PyTorch pada robot memakai versi CPU karena komputer *onboard* tidak memiliki GPU diskret. OpenCV dan cv_bridge mengubah pesan citra ROS 2 menjadi larik citra masukan model, vision_msgs menyediakan format pesan Detection2DArray untuk hasil deteksi, lap dipakai BoT-SORT untuk mengasosiasikan deteksi lintas *frame*, dan psutil mengukur penggunaan CPU dan RSS proses detektor sebagai data *runtime*.
+
+Pada server, pelatihan dan evaluasi berjalan pada Debian dengan PyTorch berakselerasi CUDA dan versi Ultralytics yang sama dengan robot, sehingga model yang dievaluasi di server sama dengan model yang dijalankan di robot. Label *frame* kamera OP3 ditinjau dengan op3_label_reviewer, alat peninjau yang dibuat dalam penelitian ini untuk menampilkan *frame* beserta kotak label awal, lalu menyimpan label hasil tinjauan dan nama peninjaunya. Versi setiap perangkat lunak dicatat karena hasil yang sepenuhnya dapat diulang tidak dijamin lintas versi PyTorch atau perangkat yang berbeda (PyTorch, 2026).

@@ -3,7 +3,7 @@
 Sumber naskah: salinan Markdown di `laporan/draf-7-bab` (Naskah skripsi tujuh bab).
 Generator: `scripts/cek_angka_naskah.py`. Tidak ada pelatihan, evaluasi ulang, atau run robot.
 
-- Sel angka diperiksa: **688** pada 24 tabel (6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 6.11, 6.12, 6.13, 6.14, 6.15, 6.16, 6.17, 6.18, 6.19, 6.20, 6.21, C.1, D.1, F.1, F.2).
+- Sel angka diperiksa: **688** pada 24 tabel (6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 6.11, 6.12, 6.13, 6.14, 6.15, 6.16, 6.17, 6.18, 6.19, 6.20, C.1, D.1, F.1, F.2, G.1).
 - Sel cocok: **688**; tidak cocok: **0**.
 - Angka turunan pada teks diperiksa: **31**; tidak cocok: **0**.
 
@@ -36,11 +36,11 @@ Generator: `scripts/cek_angka_naskah.py`. Tidak ada pelatihan, evaluasi ulang, a
 | 6.18 | 48 | 48 | `analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv` |
 | 6.19 | 32 | 32 | `analisis_performa/tabel/T36_runtime_live_setara_per_run.csv` |
 | 6.20 | 20 | 20 | `analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv` |
-| 6.21 | 4 | 4 | `analisis_performa/tabel/T42_ablasi_teacher_yolo11s_val.csv` |
 | C.1 | 192 | 192 | `analisis_performa/tabel/T36_runtime_live_setara_per_run.csv` |
 | D.1 | 60 | 60 | `analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_model.csv`<br>`analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv` |
 | F.1 | 12 | 12 | `analisis_performa/lab_server/verifikasi_jalur_test_20261113/ringkasan_per_kelompok.csv`<br>`analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/ringkasan_per_model.csv` |
 | F.2 | 12 | 12 | `analisis_performa/tabel/T43_sensitivitas_label_52.csv` |
+| G.1 | 4 | 4 | `analisis_performa/tabel/T42_ablasi_teacher_yolo11s_val.csv` |
 
 ## Angka turunan pada teks
 

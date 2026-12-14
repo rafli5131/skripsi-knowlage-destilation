@@ -88,8 +88,16 @@ class _Html(HTMLParser):
 def nomor_kini(nomor: str) -> str:
     """Nomor tabel di skrip ini mengikuti naskah v37 sampai v45. Sejak v46, Tabel 6.6 dan 6.8 pindah ke Lampiran F
     (Tabel F.1 dan F.2), Tabel 6.7 menjadi 6.6, dan Tabel 6.9 sampai 6.23 bergeser dua nomor. Sejak v50, Tabel 6.3
-    baru (epoch terbaik) disisipkan sehingga Tabel 6.3 ke atas versi v46 bergeser satu nomor.
+    baru (epoch terbaik) disisipkan sehingga Tabel 6.3 ke atas versi v46 bergeser satu nomor. Sejak v60, subbab
+    pengujian tambahan pindah ke Lampiran G, sehingga Tabel 6.21 versi v58 menjadi Tabel G.1 dan Tabel 6.22 menjadi 6.21.
     Nomor berawalan "=" sudah memakai penomoran naskah terkini dan tidak dipetakan."""
+    if nomor.startswith("="):
+        return nomor[1:]
+    return {"6.21": "G.1", "6.22": "6.21"}.get(_nomor_v58(nomor), _nomor_v58(nomor))
+
+
+def _nomor_v58(nomor: str) -> str:
+    """Pemetaan dari penomoran v37 sampai v45 ke penomoran v50 sampai v58."""
     if nomor.startswith("="):
         return nomor[1:]
     if not nomor.startswith("6."):

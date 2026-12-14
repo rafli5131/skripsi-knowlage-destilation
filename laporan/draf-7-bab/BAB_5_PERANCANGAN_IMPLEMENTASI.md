@@ -1,6 +1,6 @@
 # BAB 5 PERANCANGAN DAN IMPLEMENTASI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v58 (14 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v60 (14 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjelaskan rancangan perangkat keras dan perangkat lunak yang memenuhi kebutuhan pada Bab 4, lalu implementasinya pada server laboratorium dan pada robot. Bagian perancangan disusun dari gambaran umum sistem, perangkat keras, lalu perangkat lunak. Bagian implementasi mengikuti urutan yang sama dan disertai potongan kode program yang paling menentukan perilaku sistem.
 
@@ -16,41 +16,43 @@ Perangkat keras dibagi menjadi dua kelompok, yaitu perangkat pada robot yang men
 
 #### 5.1.1.1 Desain Robot Humanoid
 
-Robot yang digunakan adalah ROBOTIS OP3 dengan tinggi sekitar 510 mm, berat sekitar 3,5 kg, dan 20 derajat kebebasan (ROBOTIS, n.d.a). Kamera Logitech C920 berada di kepala robot, sehingga arah pandang kamera mengikuti posisi aktuator kepala dan ikut bergoyang ketika robot menjalankan *gait*. Desain robot ditunjukkan pada Gambar 5.2. Penelitian ini tidak mengubah struktur mekanik robot.
+Robot yang digunakan adalah ROBOTIS OP3 dengan tinggi sekitar 510 mm, berat sekitar 3,5 kg, dan 20 derajat kebebasan (ROBOTIS, n.d.a). Kamera Logitech C920 berada di kepala robot, sehingga arah pandang kamera mengikuti posisi aktuator kepala dan ikut bergoyang ketika robot menjalankan *gait*. Desain 3D robot ditunjukkan pada Gambar 5.2. Penelitian ini tidak mengubah struktur mekanik robot.
 
-**Gambar 5.2** Desain robot humanoid ROBOTIS OP3
+**Gambar 5.2** Desain 3D robot humanoid ROBOTIS OP3
 
-Dimensi robot dari beberapa sisi disajikan pada Gambar 5.3. Tinggi keseluruhan robot sekitar 51 cm dengan panjang kaki sekitar 33 cm, sedangkan bagian badan memiliki tinggi sekitar 9,5 cm dan lebar sekitar 11,7 cm (Brilliant, 2024).
+Dimensi robot dari beberapa sisi disajikan pada Gambar 5.3. Menurut pengukuran penulis pada unit yang dipakai, tinggi robot sekitar 53,4 cm, sesuai dengan tinggi 534,23 mm pada Gambar 5.3. Badan robot memiliki tinggi sekitar 11,7 cm dan lebar sekitar 10,8 cm, sedangkan telapak kaki memiliki panjang sekitar 12,7 cm dan lebar sekitar 7,8 cm.
 
 **Gambar 5.3** Dimensi robot ROBOTIS OP3 dari delapan sisi
 
 #### 5.1.1.2 Koneksi Antarkomponen
 
-Koneksi antarkomponen robot disajikan pada Gambar 5.4. Komputer *onboard* sebagai pengendali utama terhubung ke U2D2 melalui USB, U2D2 terhubung ke OpenCR melalui RS-485, dan setiap aktuator terhubung ke OpenCR melalui jalur RS-485 (Brilliant, 2024). Penyambungan fisik OpenCR dan komputer *onboard* disajikan pada Gambar 5.5. Gambar 5.4 menggambarkan susunan bawaan robot dengan baterai LiPo sebagai sumber daya.
+Koneksi antarkomponen robot disajikan pada Gambar 5.4. Komputer *onboard* sebagai pengendali utama terhubung ke U2D2 melalui USB, U2D2 terhubung ke OpenCR melalui RS-485, dan setiap aktuator terhubung ke OpenCR melalui jalur RS-485 (Brilliant, 2024). Penyambungan fisik OpenCR dan komputer *onboard* disajikan pada Gambar 5.5 dengan keterangan nomor: (1) OpenCR 1.0, (2) komputer *onboard* Intel NUC, (3) konektor daya, (4) kabel RS-485 empat pin menuju *servo* DYNAMIXEL, dan (5) U2D2 beserta kabelnya. Gambar 5.4 menggambarkan susunan bawaan robot dengan baterai LiPo sebagai sumber daya.
 
 **Gambar 5.4** Koneksi antarkomponen robot humanoid
 
-**Gambar 5.5** Penyambungan OpenCR dan Intel NUC
-
 Skema rangkaian pengendali utama disajikan pada Gambar 5.6. Kamera Logitech C920 dan U2D2 terhubung ke *port* USB komputer *onboard* Intel NUC12WSHi5, sedangkan catu daya pada skema tersebut digambarkan dari baterai LiPo 2.200 mAh berlabel 11,1 V. Baterai yang terpasang pada unit penelitian adalah LiPo empat sel 14,8 V 2.200 mAh (Subbab 4.5.1.7), dan selama pengujian komputer *onboard* dicatu adaptor 19 V. Skema *sub-controller* dan aktuator disajikan pada Gambar 5.7. OpenCR 1.0 menyediakan *port* TTL dan RS-485, dan jalur RS-485 diteruskan ke aktuator XM430-W350-R melalui papan ekstensi 4P JST. Gambar 5.7 menampilkan sebagian aktuator beserta ID-nya sebagai contoh sambungan.
+
+**Gambar 5.5** Penyambungan OpenCR dan Intel NUC
 
 **Gambar 5.6** Skema rangkaian pengendali utama
 
 **Gambar 5.7** Skema rangkaian *sub-controller* dan aktuator
 
-Konfigurasi perangkat keras saat pengujian disajikan pada Gambar 5.8. Kamera terhubung ke komputer *onboard* melalui USB dan menjadi satu-satunya sensor yang dipakai *node* deteksi. Komputer *onboard* mengirim perintah sendi ke *sub-controller* OpenCR, yang kemudian menggerakkan 20 aktuator DYNAMIXEL XM430-W350-R melalui bus RS-485 (ROBOTIS, n.d.a; ROBOTIS, n.d.c). Komputer *onboard* terhubung ke OpenCR melalui U2D2, pengubah USB untuk bus DYNAMIXEL (ROBOTIS, n.d.d). Selama pengujian, OpenCR dicatu adaptor 12 V dan komputer *onboard* dicatu adaptor 19 V, sedangkan baterai LiPo tidak dipakai. Laptop terhubung ke komputer *onboard* dan ke server melalui SSH, sedangkan model berpindah dari server ke robot sebagai berkas.
-
 **Gambar 5.8** Konfigurasi perangkat keras saat pengujian
+
+Konfigurasi perangkat keras saat pengujian disajikan pada Gambar 5.8. Kamera terhubung ke komputer *onboard* melalui USB dan menjadi satu-satunya sensor yang dipakai *node* deteksi. Komputer *onboard* mengirim perintah sendi ke *sub-controller* OpenCR, yang kemudian menggerakkan 20 aktuator DYNAMIXEL XM430-W350-R melalui bus RS-485 (ROBOTIS, n.d.a; ROBOTIS, n.d.c). Komputer *onboard* terhubung ke OpenCR melalui U2D2, pengubah USB untuk bus DYNAMIXEL (ROBOTIS, n.d.d). Selama pengujian, OpenCR dicatu adaptor 12 V dan komputer *onboard* dicatu adaptor 19 V, sedangkan baterai LiPo tidak dipakai. Laptop terhubung ke komputer *onboard* dan ke server melalui SSH, sedangkan model berpindah dari server ke robot sebagai berkas.
 
 #### 5.1.1.3 Tata Letak Pengujian
 
-Pada kondisi berjalan, badan OP3 ditopang tatakan robot sehingga kaki dapat menjalankan *gait* di tempat tanpa menanggung seluruh berat badan. Rancangan ini mengurangi beban *servo* selama pengujian berulang dan menjaga posisi kamera terhadap objek uji tetap sama di antara *run*. Bola, gawang, dan robot lain ditempatkan statis pada posisi bertanda di depan kamera. Tata letak tersebut ditunjukkan pada Gambar 5.9. Gambar ini merupakan ilustrasi tampak atas yang tidak berskala, dengan susunan objek mengikuti dokumentasi pengujian pada Gambar 5.18. Kamera diarahkan ke tiang kiri gawang sehingga tiang tersebut berada di tengah *field of view* dan gawang hanya terlihat sebagian. Bola berada di sisi kiri *field of view*, sedangkan robot lain berada di sisi kanan.
+Pada kondisi berjalan, badan OP3 ditopang tatakan robot sehingga kaki dapat menjalankan *gait* di tempat tanpa menanggung seluruh berat badan. Bola, gawang, dan robot lain ditempatkan statis pada posisi bertanda seperti pada Gambar 5.9. Gambar tersebut adalah ilustrasi tampak atas dengan garis lapangan mengikuti lapangan sebenarnya, yaitu garis gawang mendatar dan garis area gawang tegak lurus terhadapnya, searah dengan arah hadap robot ke gawang. OP3 diletakkan sekitar 40 cm di depan tiang kiri gawang dengan kamera menghadap tiang tersebut, sehingga gawang hanya terlihat sebagian. Bola dan robot lain masing-masing berjarak sekitar 20 cm dari tiang, bola di sisi kiri dan robot lain di sisi kanan.
+
+Jarak tersebut dipilih dengan tiga pertimbangan. Pertama, pada jarak 40 cm ketiga kelas objek berada di dalam bidang pandang kamera secara bersamaan, sehingga setiap *frame* memuat bola, gawang, dan robot dan beban deteksi antar-*frame* relatif sama. Kamera C920 memiliki bidang pandang diagonal 78 derajat (Logitech, n.d.), sehingga objek yang berjarak sekitar 20 cm di kiri dan kanan tiang masih tercakup. Kedua, jarak 20 cm antara tiang dan objek lain dimaksudkan agar kotak pembatas ketiga objek tidak saling bertumpuk, sehingga setiap objek dapat dideteksi terpisah. Ketiga, posisi bertanda menjaga susunan adegan tetap sama pada ke-24 *run*, sehingga perbedaan latensi dan penggunaan sumber daya antarmodel tidak berasal dari perbedaan adegan.
 
 **Gambar 5.9** Tata letak pengujian pada robot
 
 #### 5.1.1.4 Perangkat Pelatihan dan Pengoperasian
 
-Pelatihan dan evaluasi model dijalankan pada server laboratorium dengan GPU NVIDIA L40 (Tabel 3.1). Laptop hanya berperan sebagai terminal: laptop terhubung ke komputer *onboard* melalui SSH untuk menjalankan perintah dan menampilkan *preview*, serta terhubung ke server untuk menjalankan pelatihan. Tidak ada pemrosesan deteksi yang dijalankan di laptop selama pengujian pada robot.
+Pelatihan dan evaluasi model dijalankan pada server laboratorium dengan GPU NVIDIA L40. Laptop hanya berperan sebagai terminal: laptop terhubung ke komputer *onboard* melalui SSH untuk menjalankan perintah dan menampilkan *preview*, serta terhubung ke server untuk menjalankan pelatihan. Tidak ada pemrosesan deteksi yang dijalankan di laptop selama pengujian pada robot.
 
 ### 5.1.2 Perancangan Perangkat Lunak
 
@@ -62,16 +64,16 @@ Perangkat lunak terdiri atas lima rancangan, yaitu model *student*, pelatihan KD
 
 #### 5.1.2.2 Perancangan Pelatihan KD
 
-Mekanisme satu langkah pelatihan KD hibrida penuh disajikan dalam diagram blok pada Gambar 5.10. Setiap *batch* citra TRAIN diteruskan ke *teacher* dan *student*. *Teacher* YOLO11n FP32 dibekukan dan dijalankan tanpa perhitungan gradien, sehingga keluarannya hanya menjadi acuan. Fitur *neck* *student* pada skala P3, P4, dan P5 diproyeksikan ke jumlah kanal *teacher* melalui *projector*, lalu dibandingkan dengan fitur *teacher* memakai *loss* L2 berbobot (Persamaan 5.2). Bobot setiap titik diambil dari skor kelas *teacher* (Persamaan 5.1). Keluaran kotak dan *logit* kelas *student* dibandingkan dengan keluaran *teacher* melalui *loss* kotak (Persamaan 5.3) dan *loss* kelas bertemperatur (Persamaan 5.4). Ketiga suku dijumlahkan menjadi *loss* KD murni (Persamaan 5.5), lalu ditambah *loss* deteksi berlabel sehingga menjadi *loss* KD hibrida (Persamaan 5.6). Propagasi balik memperbarui bobot *student* dan *projector*, sedangkan bobot *teacher* tidak berubah.
-
 **Gambar 5.10** Diagram blok satu langkah pelatihan KD hibrida penuh
+
+Mekanisme satu langkah pelatihan KD hibrida penuh disajikan dalam diagram blok pada Gambar 5.10. Setiap *batch* citra TRAIN diteruskan ke *teacher* dan *student*. *Teacher* YOLO11n FP32 dibekukan dan dijalankan tanpa perhitungan gradien, sehingga keluarannya hanya menjadi acuan. Fitur *neck* *student* pada skala P3, P4, dan P5 diproyeksikan ke jumlah kanal *teacher* melalui *projector*, lalu dibandingkan dengan fitur *teacher* memakai *loss* L2 berbobot (Persamaan 5.2). Bobot setiap titik diambil dari skor kelas *teacher* (Persamaan 5.1). Keluaran kotak dan *logit* kelas *student* dibandingkan dengan keluaran *teacher* melalui *loss* kotak (Persamaan 5.3) dan *loss* kelas bertemperatur (Persamaan 5.4). Ketiga suku dijumlahkan menjadi *loss* KD murni (Persamaan 5.5), lalu ditambah *loss* deteksi berlabel sehingga menjadi *loss* KD hibrida (Persamaan 5.6). Propagasi balik memperbarui bobot *student* dan *projector*, sedangkan bobot *teacher* tidak berubah.
 
 Ketiga suku distilasi pada Gambar 5.10 dirumuskan sebagai berikut. Bobot setiap *anchor point* $i$ diambil dari *confidence* kelas tertinggi *teacher* (Persamaan 5.1).
 
-> $w_{i} = \max_{c}{\sigma\left( z_{t,i,c} \right)}$ (5.1)
+$w_{i} = \max_{c}{\sigma\left( z_{t,i,c} \right)}$ (5.1)
 
-Keterangan:
-
+> Keterangan:
+>
 > $w_{i}$ : bobot *anchor point* ke-$i$; *anchor point* adalah setiap posisi pada peta keluaran tempat detektor menebak objek
 >
 > $z_{t,i,c}$ : *logit* kelas $c$ dari *teacher* pada titik $i$, yaitu rata-rata *logit* dua cabang *head* Detect
@@ -84,10 +86,10 @@ Dengan bobot ini, titik yang diyakini *teacher* berisi objek berpengaruh lebih b
 
 *Loss* fitur pada setiap skala membandingkan fitur *student* yang telah diproyeksikan dengan fitur *teacher* (Persamaan 5.2). Bentuk ini sama dengan *loss* L2 berbobot pada KD bawaan Ultralytics (Ultralytics, n.d.a).
 
-> $L_{\text{fitur}}^{l} = \frac{\sum_{i,c}^{}{w_{i}\left( G_{c,i}^{l} - F_{t,c,i}^{l} \right)^{2}}}{C_{l}\sum_{i}^{}w_{i} + \varepsilon}$ (5.2)
+$L_{\text{fitur}}^{l} = \frac{\sum_{i,c}^{}{w_{i}\left( G_{c,i}^{l} - F_{t,c,i}^{l} \right)^{2}}}{C_{l}\sum_{i}^{}w_{i} + \varepsilon}$ (5.2)
 
-Keterangan:
-
+> Keterangan:
+>
 > $L_{\text{fitur}}^{l}$ : *loss* fitur pada skala $l$
 >
 > $l$ : skala peta fitur; penelitian ini memakai tiga skala, yaitu P3, P4, dan P5
@@ -108,10 +110,10 @@ Selisih fitur dikuadratkan agar selisih positif dan negatif sama-sama menambah *
 
 *Loss* kotak adalah rata-rata Smooth L1, *loss* regresi kotak yang lazim pada detektor (Chen, et al., 2017, p. 746; Li, et al., 2020), antara keluaran kotak *student* dan *teacher* (Persamaan 5.3).
 
-> $L_{\text{kotak}} = \frac{1}{N}\sum_{n = 1}^{N}{\mathcal{l}_{\text{SL1}}\left( b_{s,n} - b_{t,n} \right)}$ (5.3)
+$L_{\text{kotak}} = \frac{1}{N}\sum_{n = 1}^{N}{\mathcal{l}_{\text{SL1}}\left( b_{s,n} - b_{t,n} \right)}$ (5.3)
 
-Keterangan:
-
+> Keterangan:
+>
 > $L_{\text{kotak}}$ : *loss* kotak
 >
 > $b_{s,n}$, $b_{t,n}$ : elemen keluaran kotak ke-$n$ dari *student* dan dari *teacher*
@@ -124,10 +126,10 @@ Keterangan:
 
 *Loss* kelas adalah BCE bertemperatur antara *soft target* *teacher* dan *logit* *student*, lalu dikalikan $T^{2}$ seperti pada Persamaan 2.2 (Persamaan 5.4).
 
-> $L_{\text{kelas}} = - \frac{T^{2}}{M}\sum_{m = 1}^{M}\left\lbrack p_{m}\log{\sigma\left( \frac{z_{s,m}}{T} \right)} + \left( 1 - p_{m} \right)\log\left( 1 - \sigma\left( \frac{z_{s,m}}{T} \right) \right) \right\rbrack$ (5.4)
+$L_{\text{kelas}} = - \frac{T^{2}}{M}\sum_{m = 1}^{M}\left\lbrack p_{m}\log{\sigma\left( \frac{z_{s,m}}{T} \right)} + \left( 1 - p_{m} \right)\log\left( 1 - \sigma\left( \frac{z_{s,m}}{T} \right) \right) \right\rbrack$ (5.4)
 
-Keterangan:
-
+> Keterangan:
+>
 > $L_{\text{kelas}}$ : *loss* kelas
 >
 > $p_{m}$ : *soft target* *teacher* untuk elemen skor ke-$m$, yaitu $\sigma\left( \frac{z_{t,m}}{T} \right)$
@@ -146,12 +148,12 @@ Suku pertama di dalam kurung siku menilai peluang suatu kelas ada, sedangkan suk
 
 KD murni menjumlahkan ketiga suku tanpa *loss* berlabel (Persamaan 5.5), sedangkan KD hibrida menambahkannya pada *loss* deteksi berlabel bawaan Ultralytics, $L_{\text{det}}$ (Persamaan 5.6). Pada implementasi, jumlah suku KD dikalikan ukuran *batch* agar sesuai dengan konvensi skala *loss* Ultralytics. Varian hibrida fitur menggunakan $L_{\text{det}}$ ditambah jumlah *loss* fitur yang dikalikan bobot dis, yaitu bentuk KD bawaan Ultralytics. Nilai bobot $\lambda$ dan temperatur $T$ beserta dasar penetapannya dijelaskan pada Subbab 3.3.4.
 
-> $L_{\text{murni}} = \lambda_{f}\sum_{l = 3}^{5}L_{\text{fitur}}^{l} + \lambda_{b}L_{\text{kotak}} + \lambda_{c}L_{\text{kelas}}$ (5.5)
+$L_{\text{murni}} = \lambda_{f}\sum_{l = 3}^{5}L_{\text{fitur}}^{l} + \lambda_{b}L_{\text{kotak}} + \lambda_{c}L_{\text{kelas}}$ (5.5)
+
+$L_{\text{hibrida}} = L_{\text{det}} + L_{\text{murni}}$ (5.6)
+
+> Keterangan:
 >
-> $L_{\text{hibrida}} = L_{\text{det}} + L_{\text{murni}}$ (5.6)
-
-Keterangan:
-
 > $L_{\text{murni}}$, $L_{\text{hibrida}}$ : *loss* KD murni dan *loss* KD hibrida
 >
 > $L_{\text{fitur}}^{l}$ : *loss* fitur pada skala $l$ menurut Persamaan 5.2, dijumlahkan untuk $l = 3$ sampai 5, yaitu skala P3, P4, dan P5
@@ -162,7 +164,7 @@ Keterangan:
 >
 > $L_{\text{det}}$ : *loss* deteksi berlabel bawaan Ultralytics, yang membandingkan prediksi dengan label himpunan data melalui *loss* kotak, *loss* kelas, dan DFL (Lampiran A)
 
-Varian lain memakai sebagian blok pada Gambar 5.10. *Supervised* hanya menggunakan *loss* deteksi berlabel, KD murni memakai *loss* KD murni tanpa *loss* berlabel, dan KD hibrida fitur memakai *loss* berlabel dengan distilasi fitur bawaan Ultralytics, seperti pada Tabel 3.3.
+Varian lain memakai sebagian blok pada Gambar 5.10. *Supervised* hanya menggunakan *loss* deteksi berlabel, KD murni memakai *loss* KD murni tanpa *loss* berlabel, dan KD hibrida fitur memakai *loss* berlabel dengan distilasi fitur bawaan Ultralytics, seperti pada Tabel 3.1.
 
 Urutan pelatihan dan pemilihan model di server laboratorium disajikan pada Gambar 5.11. *Student* YOLO11 skala t diinisialisasi acak, dan seluruh varian *student* dilatih dengan pengaturan yang sama. Varian, *seed*, dan *checkpoint* hasil KD dipilih hanya pada VAL dengan aturan seleksi yang ditetapkan sebelum pelatihan, sedangkan *checkpoint* *supervised* mengikuti *seed* KD hibrida terpilih. Berkas konfigurasi data untuk pelatihan tidak memuat entri TEST, sehingga TEST tidak dapat terbaca selama pelatihan. Sidik jari SHA-256 setiap citra dan label diperiksa sebelum pelatihan dan sebelum evaluasi agar himpunan data yang digunakan dapat dipastikan sama.
 
@@ -224,27 +226,25 @@ Implementasi dijelaskan dalam dua bagian, yaitu perangkat keras dan perangkat lu
 
 #### 5.2.1.1 Implementasi Tubuh Robot
 
-Tubuh robot dipakai dalam konfigurasi bawaan OP3 tanpa perubahan mekanik. Kamera C920 terpasang pada kepala, komputer *onboard* berada di badan, dan seluruh aktuator terhubung ke OpenCR. Robot yang dipakai ditunjukkan pada Gambar 5.14, yaitu tampak depan (Gambar 5.14a) dan tampak samping (Gambar 5.14b) saat robot berada pada tatakan.
+Tubuh robot dipakai dalam konfigurasi bawaan OP3 tanpa perubahan mekanik. Kamera C920 terpasang pada kepala, komputer *onboard* berada di badan, dan seluruh aktuator terhubung ke OpenCR. Robot yang dipakai ditunjukkan pada Gambar 5.14 saat berada pada tatakan, yaitu tampak depan (Gambar 5.14a) dan tampak samping (Gambar 5.14b). Menurut pengukuran penulis, tinggi robot beserta tatakan sekitar 67 cm dan lebar tampak samping sekitar 30 cm.
 
 **Gambar 5.14** Implementasi tubuh robot tampak depan dan samping
 
 #### 5.2.1.2 Implementasi Rangkaian Elektronika
 
-Rangkaian elektronika mengikuti susunan bawaan OP3, yaitu komputer *onboard*, U2D2, OpenCR, aktuator, dan kamera seperti pada Gambar 5.4 dan Gambar 5.8. Penelitian ini tidak menambah sensor atau papan elektronika baru. Susunan rangkaian elektronika OP3 dari sisi depan, belakang, dan atas disajikan pada Gambar 5.15 sampai Gambar 5.17.
+Rangkaian elektronika mengikuti susunan bawaan OP3, yaitu komputer *onboard*, U2D2, OpenCR, aktuator, dan kamera seperti pada Gambar 5.4 dan Gambar 5.8. Penelitian ini tidak menambah sensor atau papan elektronika baru.
 
-Pada sisi depan, U2D2 terhubung ke komputer *onboard*, dan tampak tombol daya serta *port* USB komputer *onboard* (Gambar 5.15). Pada sisi belakang tampak sakelar OpenCR, *port* USB, Ethernet, HDMI, kipas, serta *power jack* OpenCR dan komputer *onboard* (Gambar 5.16). Kedua *power jack* inilah yang menerima adaptor 12 V dan 19 V selama pengujian. Pada sisi atas tampak OpenCR beserta *port* *servo*, sakelar, sambungan baterai, dan U2D2 yang terhubung melalui kabel RS-485 (Gambar 5.17) (Brilliant, 2024).
+Susunan rangkaian elektronika OP3 dari sisi depan, belakang, dan atas disajikan pada Gambar 5.15 sampai Gambar 5.17, dengan uraian setiap sisi mengikuti Brilliant (2024). Gambar 5.15 memperlihatkan sisi depan, tempat U2D2 terhubung ke komputer *onboard* serta tampak tombol daya dan *port* USB komputer *onboard*.
 
 **Gambar 5.15** Rangkaian elektronika tampak depan
 
+Gambar 5.16 memperlihatkan sisi belakang, yang memuat sakelar OpenCR, *port* USB, Ethernet, HDMI, kipas, serta *power jack* OpenCR dan komputer *onboard*. Kedua *power jack* inilah yang menerima adaptor 12 V dan 19 V selama pengujian.
+
 **Gambar 5.16** Rangkaian elektronika tampak belakang
 
+Gambar 5.17 memperlihatkan sisi atas, yaitu OpenCR beserta *port* *servo*, sakelar, sambungan baterai, dan U2D2 yang terhubung melalui kabel RS-485.
+
 **Gambar 5.17** Rangkaian elektronika tampak atas
-
-#### 5.2.1.3 Implementasi Tatakan dan Area Uji
-
-Selama pengujian kondisi berjalan, badan robot diletakkan pada tatakan dan objek uji ditempatkan statis di depan kamera. Komputer *onboard* diakses dari laptop melalui SSH, sedangkan server laboratorium diakses secara terpisah untuk pelatihan dan evaluasi *offline*. Tatakan dan area uji ditunjukkan pada Gambar 5.18.
-
-**Gambar 5.18** Implementasi tatakan dan area uji
 
 ### 5.2.2 Implementasi Perangkat Lunak
 
@@ -698,120 +698,103 @@ Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *stud
 <td><pre><code>36</code></pre></td>
 <td><pre><code>    if not teacher_branches or len(teacher_branches) != len(student_branches):</code></pre></td>
 </tr>
-</tbody>
-</table>
-
-**Kode Program 5.3** (lanjutan)
-
-<table>
-<colgroup>
-<col style="width: 7%" />
-<col style="width: 92%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><pre><code>No</code></pre></th>
-<th><pre><code>Kode Program</code></pre></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>37</code></pre></td>
 <td><pre><code>        raise KDRunError(&quot;Teacher and student Detect head output branches do not match.&quot;)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>38</code></pre></td>
 <td><pre><code>    box_losses: list[torch.Tensor] = []</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>39</code></pre></td>
 <td><pre><code>    class_losses: list[torch.Tensor] = []</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>40</code></pre></td>
 <td><pre><code>    for teacher_branch, student_branch in zip(teacher_branches, student_branches):</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>41</code></pre></td>
 <td><pre><code>        teacher_boxes = teacher_branch[&quot;boxes&quot;].detach().float()</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>42</code></pre></td>
 <td><pre><code>        student_boxes = student_branch[&quot;boxes&quot;].float()</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>43</code></pre></td>
 <td><pre><code>        teacher_logits = teacher_branch[&quot;scores&quot;].detach().float()</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>44</code></pre></td>
 <td><pre><code>        student_logits = student_branch[&quot;scores&quot;].float()</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>45</code></pre></td>
 <td><pre><code>        if teacher_boxes.shape != student_boxes.shape or teacher_logits.shape != student_logits.shape:</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>46</code></pre></td>
 <td><pre><code>            raise KDRunError(&quot;Teacher/student Detect output shapes differ&quot;)</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>47</code></pre></td>
 <td><pre><code>        box_losses.append(F.smooth_l1_loss(student_boxes, teacher_boxes))</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>48</code></pre></td>
 <td><pre><code>        soft_targets = torch.sigmoid(teacher_logits / temperature)</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>49</code></pre></td>
 <td><pre><code>        class_losses.append(</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>50</code></pre></td>
 <td><pre><code>            F.binary_cross_entropy_with_logits(student_logits / temperature, soft_targets)</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>51</code></pre></td>
 <td><pre><code>            * (temperature**2)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>52</code></pre></td>
 <td><pre><code>        )</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>53</code></pre></td>
 <td><pre><code>    box_loss = torch.stack(box_losses).mean()</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>54</code></pre></td>
 <td><pre><code>    class_loss = torch.stack(class_losses).mean()</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>55</code></pre></td>
 <td><pre><code>    kd_loss = feature_weight * feature_loss + box_weight * box_loss + class_weight * class_loss</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>56</code></pre></td>
 <td><pre><code>    # Validator Ultralytics menambahkan tensor ini in-place; bentuknya harus</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>57</code></pre></td>
 <td><pre><code>    # sama dengan dis_loss bawaan, yaitu satu elemen, pada train dan VAL.</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>58</code></pre></td>
 <td><pre><code>    loss_items[&quot;dis_loss&quot;] = kd_loss.detach().reshape(1)</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>59</code></pre></td>
 <td><pre><code>    return torch.cat([regular_loss, (kd_loss * batch[&quot;img&quot;].shape[0]).reshape(1)]), loss_items</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>60</code></pre></td>
 <td><pre><code></code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>61</code></pre></td>
 <td><pre><code>DistillationModel.loss = hybrid_full_loss</code></pre></td>
 </tr>
@@ -1108,9 +1091,3 @@ Baris 12 sampai 17 menyiapkan pesan Detection2DArray dengan *header* yang sama d
 Baris 18 sampai 35 mengubah setiap kotak prediksi dari koordinat sudut menjadi titik pusat dan ukuran, lalu mengisi ID kelas, nama kelas, *confidence*, dan ID pelacakan ke dalam pesan Detection2D.
 
 Setelah seluruh kotak diproses, pesan hasil di-*publish* pada /vision/detections. Bila publish_debug_image aktif, citra beranotasi dari result.plot() di-*publish* pada /vision/debug_image. *Callback* kemudian menulis satu baris CSV per *frame* sesuai kolom pada Tabel 5.1.
-
-#### 5.2.2.4 Implementasi Pendukung Pengujian
-
-Kondisi berjalan dibangkitkan oleh skrip pengujian yang dijalankan peneliti, dengan badan OP3 ditopang tatakan robot agar beban *servo* berkurang. Skrip mengirim perintah mulai ke /robotis/walking/command setelah *warm-up* 30 *frame*, menunggu tanda terima, lalu menghentikan *gait* setelah 63 detik atau lebih awal bila *servo* kepala bergeser lebih dari dua *count* atau aliran data status *servo* terputus. *Servo* kepala tidak menerima perintah posisi selama pengujian. Kondisi diam dan berjalan dicatat sebagai label operator, karena *node* deteksi tidak membaca data gerak robot.
-
-Label *frame* kamera OP3 ditinjau dengan op3_label_reviewer, yang menampilkan *frame* beserta kotak label awal lalu menyimpan label hasil tinjauan dan nama peninjau. Pelabelan buta pada sampel Set Kamera 2 memakai alat terpisah yang tidak menampilkan prediksi. Evaluasi akurasi kamera dijalankan secara *offline* oleh paket evaluasi tersendiri yang memverifikasi *hash* *checkpoint*, citra, dan label sebelum menghitung metrik.

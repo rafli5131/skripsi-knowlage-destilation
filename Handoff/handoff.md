@@ -1,6 +1,6 @@
 # Handoff naskah skripsi KD OP3
 
-Diperbarui 14 Desember 2026 (naskah v58). Dokumen ini untuk melanjutkan pekerjaan naskah tanpa membaca ulang seluruh riwayat. Repositori ini publik: jangan menulis data pribadi (nama lengkap, NIM, NIK, email) di sini.
+Diperbarui 14 Desember 2026 (naskah v60). Dokumen ini untuk melanjutkan pekerjaan naskah tanpa membaca ulang seluruh riwayat. Repositori ini publik: jangan menulis data pribadi (nama lengkap, NIM, NIK, email) di sini.
 
 ## 1. Goal
 
@@ -20,7 +20,8 @@ Menyelesaikan naskah skripsi FILKOM UB "Implementasi *Knowledge Distillation* un
 ## 2. Current state
 
 - **Titik bimbingan:** naskah yang diserahkan ke dosen pembimbing adalah **v44** (2 Desember 2026, 134 halaman). v45 dan sesudahnya adalah revisi mandiri penulis yang belum ditinjau dosen pembimbing (D37).
-- **Naskah terbaru: `Skripsi_KD_OP3_v58`** (14 Desember 2026), 140 halaman (i sampai xx, 1 sampai 120). v58: tanggal Pernyataan Orisinalitas dan Prakata diisi 14 Desember 2026; versi cetak kini dibangun tersendiri (`CETAK=1 python3 bangun.py`, tanpa gambar tanda tangan). Versi cetak: `Untuk di print\Skripsi_KD_OP3_v58_cetak.docx` dan `.pdf`. Isian yang tersisa hanya `[tanggal ujian]` di Pengesahan.
+- **Naskah terbaru: `Skripsi_KD_OP3_v60`** (14 Desember 2026), 139 halaman (i sampai xx, 1 sampai 119). v60: 49 butir revisi dosen pembimbing atas v44 diterapkan pada v58 (D45). Abstrak dibuka lebih umum dan ditutup dengan saran; latar belakang ditulis ulang (alasan YOLO, fokus KD, kebaruan tiga butir, hipotesis); rumusan masalah menyebut tiga model; KRSBI-H diganti RoboCup Humanoid League; persamaan P, R, F1, AP, mAP, FPS pindah ke Subbab 3.3.5; BoT-SORT diberi gambar; pengujian tambahan (6.6) pindah ke Lampiran G; foto perangkat keras, diagram blok, diagram alir, dan tata letak uji dibuat ulang; dimensi robot hasil ukur penulis; grafik Bab 6 dengan garis kisi lebih tebal dan warna berbeda; sel kelas Tabel 6.11 digabung; tabel dan kode panjang memakai "(lanjutan)". Versi cetak: `Untuk di print\Skripsi_KD_OP3_v60_cetak.docx` dan `.pdf`. Yang masih perlu dilengkapi penulis: sumber foto server (satu penanda [BUTUH SITASI] di Gambar 4.11), foto Gambar 5.16 dan 5.17 dengan port tersambung, dan meterai elektronik resmi pada PDF v60 (meterai v58 tidak berlaku untuk isi v60). `Skripsi_KD_OP3_v59` adalah berkas buatan penulis sendiri (v58 dengan tempelan gambar meterai) dan bukan dasar v60.
+- v58: v58: tanggal Pernyataan Orisinalitas dan Prakata diisi 14 Desember 2026; versi cetak kini dibangun tersendiri (`CETAK=1 python3 bangun.py`, tanpa gambar tanda tangan). Versi cetak: `Untuk di print\Skripsi_KD_OP3_v58_cetak.docx` dan `.pdf`. Isian yang tersisa hanya `[tanggal ujian]` di Pengesahan.
 - v57: v57: tanda tangan penulis (gambar) dipasang di Pernyataan Orisinalitas versi digital; versi cetak tanpa gambar karena Panduan Subbab 3.3.4 mewajibkan tanda tangan asli di atas materai. Versi cetak `Untuk di print\Skripsi_KD_OP3_v57_cetak.docx` dan `.pdf` sama dengan v56 (tanpa gambar tanda tangan). Gambar tanda tangan hanya ada di sumber lokal (`aset/ttd.png` dalam `sumber_naskah_v57.zip`), tidak di repositori.
 - v56: v56: butir 13 Prakata (pasangan penulis kelak) dihapus atas permintaan penulis; hanya halaman v yang berubah. Rincian di `CATATAN_SUNTING_v56.md`. Versi cetak: `Laporan\Skripsi\Untuk di print\Skripsi_KD_OP3_v56_cetak.docx` dan `.pdf`.
 - v55: v55: hasil audit menyeluruh v54 (ingkaran ganda F1 di 6.3.3, susunan "karena itu" dan klaim KD di 6.8, singkatan GFLOPs, CSV, MOTA, IDF1 dijabarkan, kalimat box plot dipecah, RAM diberi keterangan RSS) dan Prakata diisi 13 butir dari penulis; versi cetak kini sama dengan naskah utama karena Prakata sudah lengkap. Keputusan D43. Rincian di `CATATAN_SUNTING_v55.md`. Versi cetak: `Laporan\Skripsi\Untuk di print\Skripsi_KD_OP3_v55_cetak.docx` dan `.pdf`.
@@ -53,7 +54,7 @@ Menyelesaikan naskah skripsi FILKOM UB "Implementasi *Knowledge Distillation* un
   - Berkas uji `Skripsi_KD_OP3_v38_uji1` sampai `uji7` `v39_uji1` sampai `uji7`, dan `v40_uji1` di folder `kerja` hanya percobaan tata letak dan belum dihapus.
   - Enam foto atau diagram Bab 4 dan 5 (dari skripsi Brilliant, 2024) beresolusi 132 sampai 179 ppi; tidak ada sumber yang lebih besar, hanya bisa diganti dengan foto ulang.
   - Rujukan baru v37: Tukey (1977) untuk *box plot* dan dokumentasi API psutil (Rodola, n.d.) untuk satuan CPU. Penulis belum diberi tahu tautan unduhnya bila ingin menyimpan salinan di folder Paper.
-- Repositori: `main` sinkron dengan `origin/main` setelah commit v58 (14 Desember). Commit `2389609` menambah handoff ini dan grafik deck 30 November.
+- Repositori: `main` sinkron dengan `origin/main` setelah commit v60 (14 Desember). Commit `2389609` menambah handoff ini dan grafik deck 30 November.
 - Deck Canva progres versi singkat: 36 slide (per log 29 November). Tautannya privat dan tidak dicantumkan di sini.
 - Video dokumentasi keempat model (diam dan berjalan) ada di `dokumentasi/2026-11-25/` dan `dokumentasi/2026-11-26/`. Ini dokumentasi, bukan benchmark.
 
@@ -63,12 +64,12 @@ Naskah dan pembangunnya (laptop):
 
 | Lokasi | Isi |
 |---|---|
-| `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_v58.docx` dan `.pdf` | Naskah terbaru (revisi mandiri) |
+| `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_v60.docx` dan `.pdf` | Naskah terbaru (revisi mandiri) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_v44.docx` dan `.pdf` | Titik bimbingan: versi yang diserahkan ke dosen pembimbing |
-| `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` | Catatan perubahan setiap versi (v1 sampai v58) |
+| `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` | Catatan perubahan setiap versi (v1 sampai v60) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\AUDIT_KATA_v34.md` | Daftar kalimat untuk audit kata (bagian "titik mengambang" tidak berlaku sejak v35) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\CEK_KBBI.md` | Hasil pengecekan KBBI VI Daring |
-| `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v58.zip` dan `sumber_naskah_v58_grafik.zip` | **Sumber pembangun naskah v58** (ekstrak keduanya ke satu folder; `v58_tambal.py` dipanggil sesudah `v57_tambal.py`; `CETAK=1` membangun versi cetak) |
+| `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v60.zip` dan `sumber_naskah_v60_grafik.zip` | **Sumber pembangun naskah v60** (berisi tambahan v60 saja: ekstrak `sumber_naskah_v58.zip` dan `sumber_naskah_v58_grafik.zip` lebih dahulu, lalu kedua arsip v60 ke folder yang sama; `v60_tambal.py` dipanggil sesudah `v58_tambal.py` dan memanggil `v60a` sampai `v60e` serta `v60f_tata.py`; gambar baru di `aset/v60/`; `CETAK=1` membangun versi cetak) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v41.zip` dan `sumber_naskah_v41_grafik.zip` | **Sumber pembangun naskah v41** (ekstrak keduanya ke satu folder; `v41_tambal.py` dipanggil sesudah `v40_tambal.py`) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v40.zip` dan `sumber_naskah_v40_grafik.zip` | **Sumber pembangun naskah v40** (ekstrak keduanya ke satu folder; `v40_tambal.py` dipanggil sesudah `v39_tambal.py`) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v39.zip` dan `sumber_naskah_v39_grafik.zip` | **Sumber pembangun naskah v39** (ekstrak keduanya ke satu folder; `v39_tambal.py` dipanggil sesudah `v38_tambal.py`) |
@@ -84,7 +85,7 @@ Repositori (`E:\Kuliah\Thesis\Kode program\skripsi-knowlage-destilation\`):
 
 | Lokasi | Isi |
 |---|---|
-| `laporan/draf-7-bab/` | Salinan Markdown naskah v58 (data pribadi disamarkan) |
+| `laporan/draf-7-bab/` | Salinan Markdown naskah v60 (data pribadi disamarkan) |
 | `scripts/cek_angka_naskah.py`, `dokumentasi/2026-12-01/jejak-angka-naskah/` | Pemeriksa angka tabel naskah terhadap data repo dan hasilnya |
 | `scripts/build_grafik_naskah_v41.py`, `dokumentasi/2026-12-02/grafik-naskah-v41/` | Tabel 6.23 dan Gambar 6.31 sampai 6.32 (perbandingan teacher dan KD hibrida) |
 | `scripts/build_grafik_naskah_v39.py`, `dokumentasi/2026-12-02/grafik-naskah-v39/` | Grafik Bab 6 naskah v39 (yang dipakai naskah terbaru) |
@@ -123,6 +124,8 @@ Ringkasan v23 sampai v36 (rincian di `CATATAN_SUNTING_vNN.md` dan log 25 Novembe
 | v33 | Sisa kata "penerbitan" disamakan menjadi "melakukan *publish*" |
 | v34 | Kata janggal diganti (pengaturan pelatihan, *trade-off*, *hash* SHA-256, bobot *anchor point*, fungsi objektif, *soft target*, *field of view*, melalui, dibandingkan dengan, digunakan pada OP3); sepertiga "memakai/dipakai" menjadi "menggunakan/digunakan" |
 | v35 | "Titik mengambang" menjadi *floating point* |
+| v60 | 49 butir revisi dosen atas v44 (D45); 6.6 pindah ke Lampiran G; 139 halaman |
+| v59 | Berkas buatan penulis (v58 dengan tempelan gambar meterai); bukan dasar v60 |
 | v58 | Tanggal Pernyataan Orisinalitas dan Prakata diisi; 140 halaman |
 | v57 | Tanda tangan gambar di Pernyataan Orisinalitas (versi digital); 140 halaman |
 | v56 | Butir 13 Prakata dihapus; 140 halaman |

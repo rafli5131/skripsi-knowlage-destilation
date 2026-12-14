@@ -1,6 +1,6 @@
 # DAFTAR REFERENSI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v58 (14 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v60 (14 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Addufairi, M.A.N. dan Setyawan, G.E., 2026. Deteksi objek manusia pada robot humanoid menggunakan YOLOv11. *Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer*, \[online\] 10(1). Tersedia di: \<https://j-ptiik.ub.ac.id/index.php/j-ptiik/article/view/15887\> \[Diakses 1 September 2026\].
 
@@ -12,9 +12,9 @@ Arik, K. dan Ağgül, B., 2026. Knowledge distillation and pseudo-labeling for l
 
 ASUSTeK Computer Inc., 2024. *ASUS NUC Board/Kit/Mini PC NUC12WS technical product specification*. Revisi 1.5. \[online\] Tersedia di: \<https://inquirecontent2.ingrammicro.com/Additional-pdf2/1082013825.pdf\> \[Diakses 2 Desember 2026\].
 
-Balai Pengembangan Talenta Indonesia, 2023. *Pedoman Kontes Robot Indonesia (KRI) pendidikan tinggi tahun 2024*. Jakarta: Pusat Prestasi Nasional, Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. \[online\] Tersedia di: \<https://web.archive.org/web/20240814151606/https://kri.kemdikbud.go.id/storage/unduhan/buku-pedoman-kri-2024-291902.pdf\> \[Diakses 2 Desember 2026\].
-
 Barry, D., Shah, M., Keijsers, M., Khan, H. dan Hopman, B., 2019. xYOLO: a model for real-time object detection in humanoid soccer on low-end hardware. Dalam: *2019 International Conference on Image and Vision Computing New Zealand (IVCNZ)*. Dunedin, Selandia Baru, 2-4 Desember 2019. s.l.: IEEE. pp.1-6.
+
+Bestmann, M., Engelke, T., Fiedler, N., Güldenstein, J., Gutsche, J., Hagge, J. dan Vahl, F., 2022. TORSO-21 dataset: typical objects in RoboCup soccer 2021. Dalam: R. Alami, J. Biswas, M. Cakmak dan O. Obst, ed. *RoboCup 2021: Robot World Cup XXIV*. Cham: Springer. pp.65-77.
 
 Billy, 2019. *Knowledge distillation pada sistem pendeteksi objek YOLO untuk robot service*. S1. Institut Teknologi Sepuluh Nopember.
 
@@ -100,6 +100,8 @@ Reddi, V.J., Cheng, C., Kanter, D., Mattson, P., Schmuelling, G., Wu, C.-J., And
 
 Redmon, J., Divvala, S., Girshick, R. dan Farhadi, A., 2016. You only look once: unified, real-time object detection. Dalam: *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*. Las Vegas, Amerika Serikat, 27-30 Juni 2016. s.l.: IEEE. pp.779-788.
 
+RoboCup Humanoid League, 2025. *RoboCup soccer Humanoid League laws of the game 2025*. \[online\] Tersedia di: \<https://humanoid.robocup.org/wp-content/uploads/RC-HL-2025-Rules.pdf\> \[Diakses 14 Desember 2026\].
+
 ROBOTIS, n.d.a. *ROBOTIS OP3 e-Manual: introduction*. \[online\] Tersedia di: \<https://docs.robotis.com/docs/systems/op3/introduction/\> \[Diakses 1 September 2026\].
 
 ROBOTIS, n.d.b. *XM430-W350-T/R e-Manual*. \[online\] Tersedia di: \<https://emanual.robotis.com/docs/en/dxl/x/xm430-w350\> \[Diakses 14 November 2026\].
@@ -115,6 +117,8 @@ Romero, A., Ballas, N., Kahou, S.E., Chassang, A., Gatta, C. dan Bengio, Y., 201
 Sabaghian, M., Keyvanrad, M.A. dan Moghadami, S.M., 2025. *A novel compression framework for YOLOv8: achieving real-time aerial object detection on edge devices via structured pruning and channel-wise distillation*. \[pracetak\] arXiv:2509.12918v3. Tersedia di: \<https://arxiv.org/abs/2509.12918v3\> \[Diakses 27 November 2026\].
 
 Saltık, A.O., Voigt, M., Modak, S., Beckworth, M. dan Stein, A., 2025. Improving lightweight weed detection via knowledge distillation. Dalam: *Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV) Workshops*. Honolulu, Amerika Serikat, 19-20 Oktober 2025. s.l.: IEEE. pp.7219-7228.
+
+Sapkota, R., Flores-Calero, M., Qureshi, R., Badgujar, C., Nepal, U., Poulose, A., Zeno, P., Vaddevolu, U.B.P., Khan, S., Shoman, M., Yan, H. dan Karkee, M., 2025. YOLO advances to its genesis: a decadal and comprehensive review of the You Only Look Once (YOLO) series. *Artificial Intelligence Review*, 58, 274.
 
 Setyawan, G.E., Widasari, E.R., Prasetio, B.H., Umar, Y.P. dan Adipratama, I.R., 2026. Augmented haar cascade classifier for real-time ball detection in humanoid robots under dynamic environments. *International Journal of Advances in Intelligent Informatics*, 12(1), pp.231-246.
 

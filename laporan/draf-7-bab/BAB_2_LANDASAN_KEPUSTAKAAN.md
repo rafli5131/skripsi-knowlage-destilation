@@ -1,6 +1,6 @@
 # BAB 2 LANDASAN KEPUSTAKAAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v58 (14 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v60 (14 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 2.1 Kajian Pustaka
 
@@ -65,34 +65,36 @@ Spesifikasi produsen OP3 mencakup tinggi sekitar 510 mm, bobot sekitar 3,5 kg,
 
 **Gambar 2.1** Robot humanoid ROBOTIS OP3
 
-### 2.2.2 Kontes Robot Sepak Bola Indonesia Humanoid
+### 2.2.2 RoboCup Humanoid League
 
-Kontes Robot Sepak Bola Indonesia (KRSBI) adalah salah satu divisi Kontes Robot Indonesia (KRI), ajang robotika mahasiswa yang diselenggarakan setiap tahun sejak 2001. KRSBI pertama kali diadakan pada 2013, dan sejak 2017 juga dikembangkan untuk robot beroda, sehingga nama KRSBI Humanoid (KRSBIH) dipakai untuk divisi robot berkaki atau robot berwujud manusia (Balai Pengembangan Talenta Indonesia, 2023). Aturan main KRSBIH 2024 diadopsi dari *RoboCup Soccer Humanoid League Rules* tahun 2016 sampai 2019 untuk kelas *KidSize* dengan sedikit modifikasi (Balai Pengembangan Talenta Indonesia, 2023).
+RoboCup Humanoid League adalah liga sepak bola RoboCup untuk robot berbentuk manusia. Aturannya mengacu pada *Laws of the Game* FIFA dengan sejumlah perubahan khusus untuk robot, dan robot dibagi menurut tingginya ke dalam kelas *KidSize* dan *AdultSize* (RoboCup Humanoid League, 2025). Robot kelas *KidSize* memiliki tinggi 40 sampai 100 cm (RoboCup Humanoid League, 2025, p. 14), sehingga OP3 dengan tinggi sekitar 510 mm (Subbab 2.2.1) termasuk kelas tersebut.
 
-Setiap tim mendaftarkan dua sampai lima robot. Bentuk tubuh robot harus mirip tubuh manusia, dengan tinggi 40 sampai 100 cm dan berat maksimum 20 kg (Balai Pengembangan Talenta Indonesia, 2023). Robot yang bertanding harus otonom dan tidak boleh dikendalikan dari peralatan luar. Robot wajib memiliki kamera di kepala sebagai sensor eksternal, paling banyak dua kamera, sedangkan sensor luar lain yang dipakai untuk mengenali lingkungan, misalnya sensor ultrasonik dan pemancar cahaya, dilarang (Balai Pengembangan Talenta Indonesia, 2023). Ketentuan ini menjadikan kamera sumber utama informasi robot tentang bola, gawang, dan robot lain, yaitu tiga kelas objek yang dideteksi dalam penelitian ini. Dengan tinggi sekitar 510 mm (Subbab 2.2.1), OP3 berada dalam rentang tinggi robot tersebut.
+Lapangan kelas *KidSize* berukuran 9 m × 6 m, dikelilingi area batas selebar minimal 1 m, dan berpermukaan rumput sintetis hijau setinggi sekitar 30 mm. Semua garis lapangan memiliki lebar yang sama, yaitu sekitar 5 cm (RoboCup Humanoid League, 2025, pp. 6, 9). Tiang dan mistar gawang berwarna putih dengan lebar dan kedalaman penampang 8 sampai 12 cm (RoboCup Humanoid League, 2025, p. 7), sedangkan bola kelas *KidSize* adalah bola FIFA ukuran 1 (RoboCup Humanoid League, 2025, p. 10). Pencahayaan lapangan menyerupai cahaya buatan atau cahaya alami (RoboCup Humanoid League, 2025, p. 8), sehingga kondisi cahaya pertandingan tidak selalu sama.
 
-Lapangan KRSBIH disajikan pada Gambar 2.2, sedangkan ukurannya disajikan pada Tabel 2.3. Lapangan berukuran 9 m × 6 m dan dilapisi rumput sintetis hijau setinggi 2 sampai 2,5 cm. Tiang gawang terbuat dari kayu berpenampang bujur sangkar 10 cm dan berwarna putih (Balai Pengembangan Talenta Indonesia, 2023). Bola pertandingan berbahan kulit asli atau kulit sintetis dan berwarna oranye dengan keliling sekitar 43 sampai 44 cm (Balai Pengembangan Talenta Indonesia, 2023). Ketentuan bola ini berbeda dari RoboCup yang mewajibkan bola sebagian berwarna putih (Subbab 1.1), dan himpunan data penelitian ini memuat bola oranye maupun bola putih bercorak (Gambar 3.2).
+Bola, gawang, dan robot lain adalah objek utama yang harus dikenali robot di lapangan ini, sehingga ketiganya menjadi kelas deteksi dalam penelitian ini. Himpunan data penelitian memuat bola berwarna oranye maupun bola putih bercorak (Gambar 3.2). Tata letak lapangan disajikan pada Gambar 2.2, sedangkan ukurannya disajikan pada Tabel 2.3.
 
-**Gambar 2.2** Lapangan KRSBI Humanoid
+**Gambar 2.2** Lapangan RoboCup Humanoid League kelas *KidSize*
 
-Sumber: Balai Pengembangan Talenta Indonesia (2023)
+Sumber: Diadaptasi dari RoboCup Humanoid League (2025, p. 9)
 
-**Tabel 2.3** Ukuran lapangan KRSBI Humanoid tingkat nasional
+**Tabel 2.3** Ukuran lapangan RoboCup Humanoid League kelas *KidSize*
 
-| **Bagian lapangan**                      | **Ukuran** |
-|------------------------------------------|------------|
-| Panjang lapangan                         | 9 m        |
-| Lebar lapangan                           | 6 m        |
-| Kedalaman gawang                         | 0,6 m      |
-| Lebar gawang                             | 2,6 m      |
-| Tinggi gawang                            | 1,8 m      |
-| Panjang area gawang                      | 1 m        |
-| Lebar area gawang                        | 5 m        |
-| Jarak titik penalti                      | 2,1 m      |
-| Diameter lingkaran tengah                | 1,5 m      |
-| Lebar garis batas (*border strip width*) | 8 cm       |
+| **Kode** | **Bagian lapangan**       | **Ukuran**  |
+|----------|---------------------------|-------------|
+| A        | Panjang lapangan          | 9 m         |
+| B        | Lebar lapangan            | 6 m         |
+| C        | Kedalaman gawang          | 0,6 m       |
+| D        | Lebar gawang              | 2,6 m       |
+| E        | Tinggi gawang             | 1,2 m       |
+| F        | Panjang area gawang       | 1 m         |
+| G        | Lebar area gawang         | 3 m         |
+| H        | Panjang area penalti      | 2 m         |
+| I        | Lebar area penalti        | 5 m         |
+| J        | Jarak titik penalti       | 1,5 m       |
+| K        | Diameter lingkaran tengah | 1,5 m       |
+| L        | Lebar area batas luar     | minimal 1 m |
 
-Sumber: Balai Pengembangan Talenta Indonesia (2023)
+Sumber: RoboCup Humanoid League (2025, p. 9)
 
 ### 2.2.3 Deteksi Objek dan YOLO11
 
@@ -110,10 +112,10 @@ Sejumlah detektor satu tahap memodelkan letak tepi kotak sebagai distribusi umum
 
 KD melatih model kecil agar meniru model besar. Hinton, Vinyals, dan Dean (2015) menaikkan temperatur $T$ pada fungsi *softmax* agar model besar menghasilkan distribusi probabilitas kelas yang lebih lunak, lalu memakainya sebagai target bagi model kecil. Probabilitas kelas ke-$i$ dihitung dengan Persamaan 2.1.
 
-> $q_{i} = \frac{\exp\left( \frac{z_{i}}{T} \right)}{\sum_{j}^{}{\exp\left( \frac{z_{j}}{T} \right)}}$ (2.1)
+$q_{i} = \frac{\exp\left( \frac{z_{i}}{T} \right)}{\sum_{j}^{}{\exp\left( \frac{z_{j}}{T} \right)}}$ (2.1)
 
-Keterangan:
-
+> Keterangan:
+>
 > $q_{i}$ : probabilitas kelas ke-$i$, yaitu peluang bernilai 0 sampai 1 bahwa objek termasuk kelas tersebut
 >
 > $z_{i}$ : *logit* kelas ke-$i$, yaitu nilai mentah keluaran model sebelum diubah menjadi probabilitas
@@ -128,10 +130,10 @@ Nilai $T = 1$ menghasilkan *softmax* biasa, sedangkan $T$ yang lebih besar mengh
 
 *Loss* pelatihan *student* merupakan rata-rata berbobot dari dua *cross-entropy*, yaitu terhadap *soft target* *teacher* pada temperatur yang sama dan terhadap label yang benar pada temperatur 1. Karena besar gradien dari *soft target* berskala $\frac{1}{T^{2}}$, suku tersebut dikalikan $T^{2}$ (Hinton, Vinyals, dan Dean, 2015). Bentuk ini dituliskan sebagai Persamaan 2.2.
 
-> $L_{\text{KD}} = (1 - \alpha)H\left( y,q_{s}^{(1)} \right) + \alpha T^{2}H\left( q_{t}^{(T)},q_{s}^{(T)} \right)$ (2.2)
+$L_{\text{KD}} = (1 - \alpha)H\left( y,q_{s}^{(1)} \right) + \alpha T^{2}H\left( q_{t}^{(T)},q_{s}^{(T)} \right)$ (2.2)
 
-Keterangan:
-
+> Keterangan:
+>
 > $L_{\text{KD}}$ : nilai *loss* KD, yaitu ukuran kesalahan yang diperkecil selama pelatihan *student*
 >
 > $\alpha$ : bobot bernilai 0 sampai 1 yang mengatur porsi suku label dan suku *teacher*
@@ -172,16 +174,24 @@ Latensi pada sistem ROS 2 multi-*node* dipengaruhi oleh lapisan ROS 2 dan *middl
 
 ### 2.2.7 Pelacakan Objek BoT-SORT
 
-Pelacakan objek menjaga identitas setiap objek antar-*frame*. BoT-SORT adalah pelacak berbasis deteksi (*tracking-by-detection*) yang menggabungkan informasi gerak dan tampilan, kompensasi gerak kamera, serta vektor keadaan filter Kalman yang lebih akurat (Aharon, Orfaig, dan Bobrovsky, 2022). Dalam penelitian ini, BoT-SORT dijalankan pada *node* deteksi, tetapi akurasi pelacakan tidak termasuk metrik yang diuji.
+Pelacakan objek menjaga identitas setiap objek antar-*frame*. BoT-SORT adalah pelacak berbasis deteksi (*tracking-by-detection*) yang menggabungkan informasi gerak dan tampilan, kompensasi gerak kamera, serta vektor keadaan filter Kalman yang lebih akurat (Aharon, Orfaig, dan Bobrovsky, 2022). Alur BoT-SORT disajikan pada Gambar 2.4.
+
+**Gambar 2.4** Alur pelacakan BoT-SORT
+
+Sumber: Aharon, Orfaig, dan Bobrovsky (2022)
+
+Pada setiap *frame*, posisi setiap jejak objek (*tracklet*) dari *frame* sebelumnya diprediksi dengan filter Kalman lalu dikoreksi dengan matriks gerak kamera. Deteksi berskor tinggi dicocokkan lebih dahulu dengan jejak berdasarkan IoU dan, bila diaktifkan, kemiripan tampilan dari ekstraktor *re-identification* (ReID). Deteksi berskor rendah dicocokkan pada tahap kedua dengan jejak yang belum mendapat pasangan. Jejak yang cocok diperbarui, deteksi yang tidak cocok menjadi jejak baru, dan jejak yang lama tidak muncul dihapus (Aharon, Orfaig, dan Bobrovsky, 2022).
+
+Penelitian ini memakai BoT-SORT bawaan Ultralytics 8.4.130 dengan konfigurasi botsort.yaml standar, yaitu tanpa ekstraktor ReID dan dengan kompensasi gerak kamera *sparse optical flow* (Jocher dan Qiu, 2024). BoT-SORT dijalankan pada *node* deteksi untuk menyediakan ID objek, tetapi akurasi pelacakan tidak termasuk metrik yang diuji.
 
 ### 2.2.8 Metrik Akurasi Deteksi
 
 Setiap kotak hasil deteksi digolongkan sebagai *true positive* (TP) bila benar mendeteksi suatu kotak *ground truth*, *false positive* (FP) bila mendeteksi objek yang tidak ada atau salah letak, dan *false negative* (FN) untuk kotak *ground truth* yang tidak terdeteksi (Padilla, et al., 2021). Kebenaran letak ditentukan dengan IoU, yaitu perbandingan luas irisan dan luas gabungan kotak prediksi $B_{p}$ dan kotak *ground truth* $B_{gt}$, seperti pada Persamaan 2.3 (Padilla, et al., 2021).
 
-> $IoU = \frac{\text{luas}\left( B_{p} \cap B_{gt} \right)}{\text{luas}\left( B_{p} \cup B_{gt} \right)}$ (2.3)
+$IoU = \frac{\text{luas}\left( B_{p} \cap B_{gt} \right)}{\text{luas}\left( B_{p} \cup B_{gt} \right)}$ (2.3)
 
-Keterangan:
-
+> Keterangan:
+>
 > IoU : nilai 0 sampai 1; bernilai 0 bila kedua kotak sama sekali tidak tumpang tindih dan bernilai 1 bila kedua kotak berimpit tepat
 >
 > $B_{p}$ : kotak hasil prediksi model
@@ -196,74 +206,22 @@ IoU hanya dihitung antara kotak prediksi dan kotak *ground truth* dari kelas yan
 
 Nilai *confidence* tidak selalu sebanding dengan peluang suatu prediksi benar. Guo, et al. (2017, pp. 1321-1322) mendapati bahwa jaringan saraf modern cenderung terlalu yakin, sehingga *confidence* prediksinya perlu dikalibrasi sebelum ditafsirkan sebagai peluang. Akibatnya, satu ambang *confidence* yang sama dapat meloloskan proporsi deteksi yang berbeda pada model yang berbeda. Karena itu, penelitian ini melaporkan AP, yang dihitung pada seluruh ambang *confidence*, bersama *precision* dan *recall* pada satu ambang tetap.
 
-*Precision* dan *recall* dihitung dengan Persamaan 2.4 dan Persamaan 2.5 (Padilla, et al., 2021), sedangkan F1 adalah rata-rata harmonik keduanya, seperti pada Persamaan 2.6 (Ultralytics, n.d.c).
+*Precision* menyatakan proporsi deteksi yang benar di antara seluruh deteksi, sedangkan *recall* menyatakan proporsi objek pada label yang berhasil terdeteksi (Padilla, et al., 2021). F1 adalah rata-rata harmonik keduanya, sehingga nilainya tinggi hanya bila *precision* dan *recall* sama-sama tinggi (Ultralytics, n.d.c).
 
-> $P = \frac{TP}{TP + FP}$ (2.4)
->
-> $R = \frac{TP}{TP + FN}$ (2.5)
->
-> $F1 = \frac{2 \cdot P \cdot R}{P + R}$ (2.6)
+AP adalah luas daerah yang dibatasi kurva *precision* terhadap *recall* untuk satu kelas. Pasangan *precision* dan *recall* diurutkan menurut ambang *confidence*, lalu *precision* diinterpolasi agar kurvanya monoton (Padilla, et al., 2021).
 
-Keterangan:
+Luas tersebut dapat dihitung dengan interpolasi $N$ titik atau interpolasi semua titik. Interpolasi $N$ titik memakai nilai *recall* acuan yang berjarak sama pada selang 0 sampai 1, misalnya 101 titik pada kompetisi COCO dan 11 titik yang semula digunakan PASCAL VOC. Interpolasi semua titik memakai setiap nilai *recall* yang dihasilkan oleh seluruh ambang *confidence*, dan metode ini kemudian dipakai PASCAL VOC. Apa pun metode interpolasinya, AP dihitung untuk setiap kelas secara terpisah (Padilla, et al., 2021).
 
-> $P$ : *precision*, yaitu proporsi deteksi yang benar di antara seluruh deteksi
->
-> $R$ : *recall*, yaitu proporsi objek pada label yang berhasil terdeteksi
->
-> $F1$ : rata-rata harmonik *precision* dan *recall*; nilainya tinggi hanya bila keduanya tinggi
->
-> $TP$, $FP$, $FN$ : jumlah TP, FP, dan FN seperti dijelaskan pada awal subbab ini
-
-AP adalah luas daerah yang dibatasi kurva *precision* terhadap *recall*. Pasangan *precision* dan *recall* diurutkan menurut ambang *confidence*, *precision* diinterpolasi agar kurvanya monoton, lalu AP dihitung sebagai jumlah Riemann seperti pada Persamaan 2.7 (Padilla, et al., 2021).
-
-> $AP = \sum_{k = 0}^{K}{\left( R_{r}(k) - R_{r}(k + 1) \right)P_{\text{interp}}\left( R_{r}(k) \right)}$ (2.7)
-
-Keterangan:
-
-> $AP$ : nilai AP untuk satu kelas
->
-> $R_{r}(k)$ : nilai *recall* acuan ke-$k$
->
-> $P_{\text{interp}}(R)$ : *precision* tertinggi pada *recall* yang lebih besar atau sama dengan $R$
->
-> $k$, $K$ : nomor urut nilai *recall* acuan, dari 0 sampai $K$
-
-Setiap suku penjumlahan adalah luas persegi panjang dengan lebar selisih dua nilai *recall* acuan yang berurutan dan tinggi *precision* terinterpolasi, sehingga jumlahnya mendekati luas daerah yang dibatasi kurva *precision* terhadap *recall*.
-
-Jumlah Riemann pada Persamaan 2.7 dapat dihitung dengan interpolasi $N$ titik atau interpolasi semua titik. Interpolasi $N$ titik memakai nilai *recall* acuan yang berjarak sama pada selang 0 sampai 1, misalnya 101 titik pada kompetisi COCO dan 11 titik yang semula digunakan PASCAL VOC. Interpolasi semua titik memakai setiap nilai *recall* yang dihasilkan oleh seluruh ambang *confidence*, dan metode ini kemudian dipakai PASCAL VOC. Apa pun metode interpolasinya, AP dihitung untuk setiap kelas secara terpisah (Padilla, et al., 2021).
-
-Nilai mAP adalah rata-rata AP atas $C$ kelas, seperti pada Persamaan 2.8 (Padilla, et al., 2021). mAP50 menggunakan ambang IoU 0,50, sedangkan mAP50-95 merata-ratakan mAP pada ambang IoU 0,50 sampai 0,95 dengan selang 0,05. AP pada rentang ambang tersebut merupakan metrik utama himpunan data COCO (Lin, et al., 2014; COCO, n.d.; Ultralytics, n.d.c).
-
-> $mAP = \frac{1}{C}\sum_{i = 1}^{C}{AP}_{i}$ (2.8)
-
-Keterangan:
-
-> $mAP$ : nilai mAP, yaitu rata-rata AP semua kelas
->
-> $AP_{i}$ : nilai AP kelas ke-$i$ menurut Persamaan 2.7
->
-> $C$ : jumlah kelas; pada penelitian ini $C = 3$, yaitu bola, gawang, dan robot
+Nilai mAP adalah rata-rata AP atas seluruh kelas (Padilla, et al., 2021). mAP50 menggunakan ambang IoU 0,50, sedangkan mAP50-95 merata-ratakan mAP pada ambang IoU 0,50 sampai 0,95 dengan selang 0,05. AP pada rentang ambang tersebut merupakan metrik utama himpunan data COCO (Lin, et al., 2014; COCO, n.d.; Ultralytics, n.d.c). Rumus *precision*, *recall*, F1, AP, dan mAP yang dipakai dalam pengujian disajikan pada Subbab 3.3.5.
 
 ### 2.2.9 Metrik Kinerja *Runtime*
 
 Waktu eksekusi pada komputer bersifat nondeterministik. Hoefler dan Belli (2015, pp. 4-5) menganjurkan agar hasil nondeterministik dilaporkan beserta selang kepercayaannya, dan agar data tidak diasumsikan berdistribusi normal tanpa pemeriksaan diagnostik. Ukuran nonparametrik seperti median dan persentil lain tidak mengandaikan bentuk distribusi tertentu, dan persentil selain median diperlukan untuk persoalan seperti latensi terburuk (Hoefler dan Belli, 2015, pp. 5-6). MLPerf memakai latensi persentil ke-90 sebagai metrik skenario *single-stream* (Reddi, et al., 2020).
 
-Penelitian ini melaporkan rata-rata, median, dan persentil ke-95 latensi; alasan pemilihannya dijelaskan pada Subbab 3.2.5. Laju pemrosesan dinyatakan sebagai FPS efektif, yaitu jumlah selang antar-*frame* terproses dibagi rentang *timestamp* kamera dalam *measurement window* (Persamaan 2.9). Penggunaan sumber daya dinyatakan dari penggunaan CPU dan memori proses detektor, dengan definisi operasional pada Bab 3.
-
-> $FPS_{\text{efektif}} = \frac{N - 1}{t_{N} - t_{1}}$ (2.9)
-
-Keterangan:
-
-> $FPS_{\text{efektif}}$ : laju pemrosesan, dalam *frame* per detik
->
-> $N$ : jumlah *frame* yang diproses dalam *measurement window*
->
-> $t_{1}$, $t_{N}$ : *timestamp* kamera, dalam detik, pada *frame* pertama dan *frame* terakhir
->
-> $N - 1$ : jumlah selang antara dua *frame* yang berurutan
+Penelitian ini melaporkan rata-rata, median, dan persentil ke-95 latensi; alasan pemilihannya dijelaskan pada Subbab 3.4.4. Laju pemrosesan dinyatakan sebagai FPS efektif, yaitu jumlah selang antar-*frame* terproses dibagi rentang *timestamp* kamera dalam *measurement window*, dengan rumus pada Subbab 3.3.5. Penggunaan sumber daya dinyatakan dari penggunaan CPU dan memori proses detektor, dengan definisi operasional pada Bab 3.
 
 ### 2.2.10 Variasi Antar-*Seed* dan Reproduksibilitas
 
 Pelatihan dan inferensi dalam penelitian ini memakai PyTorch, pustaka pembelajaran mendalam dengan gaya pemrograman imperatif (Paszke, et al., 2019). Banyak langkah dalam pelatihan jaringan saraf menggunakan bilangan acak yang dihasilkan oleh pembangkit bilangan acak semu. *Seed* adalah nilai awal yang diberikan kepada pembangkit tersebut. Dengan *seed* yang sama, pembangkit menghasilkan deret bilangan yang sama sehingga langkah yang bergantung pada bilangan acak dapat diulang. PyTorch menyediakan fungsi manual_seed untuk menetapkan *seed* pada CPU dan GPU, sedangkan pustaka yang memiliki pembangkit sendiri, seperti NumPy, perlu diberi *seed* secara terpisah (PyTorch, 2026). Pada Ultralytics, argumen *seed* menetapkan *seed* pelatihan agar hasilnya dapat diulang pada konfigurasi yang sama, argumen *deterministic* memaksa pemakaian algoritme deterministik, dan pelatihan dengan argumen *pretrained* bernilai *false* dimulai dari bobot yang diinisialisasi secara acak (Ultralytics, n.d.b).
 
-Hasil pelatihan jaringan saraf bervariasi menurut sumber keacakannya. Bouthillier, et al. (2021, pp. 1-3) menunjukkan bahwa variasi akibat pengambilan sampel data, inisialisasi parameter, dan pilihan hiperparameter dapat mengubah kesimpulan *benchmark*. Sumber variasi pada prosedur pelatihan dikelompokkan menjadi pengambilan sampel data, augmentasi data, inisialisasi model, *dropout*, dan urutan kunjungan data pada *stochastic gradient descent*. Picard (2021, pp. 1-2) memperlakukan variasi hasil antar-*seed* sebagai akumulasi seluruh faktor acak yang bergantung pada *seed*. Hasilnya menunjukkan bahwa walaupun variansinya tidak terlalu besar, *seed* yang menghasilkan nilai jauh di atas atau jauh di bawah rata-rata mudah ditemukan. Dokumentasi PyTorch versi 2.14 juga menyatakan bahwa hasil yang sepenuhnya dapat diulang tidak dijamin lintas versi PyTorch, *commit*, atau perangkat yang berbeda (PyTorch, 2026). Karena itu, model *supervised*, KD murni, dan varian KD hibrida terpilih dalam penelitian ini dilatih dengan tiga *seed* dan dilaporkan dengan rata-rata serta simpangan baku (Subbab 3.2.5).
+Hasil pelatihan jaringan saraf bervariasi menurut sumber keacakannya. Bouthillier, et al. (2021, pp. 1-3) menunjukkan bahwa variasi akibat pengambilan sampel data, inisialisasi parameter, dan pilihan hiperparameter dapat mengubah kesimpulan *benchmark*. Sumber variasi pada prosedur pelatihan dikelompokkan menjadi pengambilan sampel data, augmentasi data, inisialisasi model, *dropout*, dan urutan kunjungan data pada *stochastic gradient descent*. Picard (2021, pp. 1-2) memperlakukan variasi hasil antar-*seed* sebagai akumulasi seluruh faktor acak yang bergantung pada *seed*. Hasilnya menunjukkan bahwa walaupun variansinya tidak terlalu besar, *seed* yang menghasilkan nilai jauh di atas atau jauh di bawah rata-rata mudah ditemukan. Dokumentasi PyTorch versi 2.14 juga menyatakan bahwa hasil yang sepenuhnya dapat diulang tidak dijamin lintas versi PyTorch, *commit*, atau perangkat yang berbeda (PyTorch, 2026). Karena itu, model *supervised*, KD murni, dan varian KD hibrida terpilih dalam penelitian ini dilatih dengan tiga *seed* dan dilaporkan dengan rata-rata serta simpangan baku (Subbab 3.4.4).

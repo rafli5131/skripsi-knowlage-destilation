@@ -431,10 +431,10 @@ F.2,KD murni,3,"0,2913","0,2913",analisis_performa/tabel/T43_sensitivitas_label_
 6.20,"Pelacakan, OpenBLAS 1 thread",2,"21,40","21,40",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
 6.20,"Pelacakan, OpenBLAS 1 thread",3,"25,0 (399,3)","25,0 (399,3)",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
 6.20,"Pelacakan, OpenBLAS 1 thread",4,"35,24","35,24",analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.csv,"offline_replay: cpu_percent_16_cores (cpu_percent_one_core), feed_fps",cocok
-6.21,YOLO11n (dilatih ulang),1,"0,7760","0,7760",analisis_performa/tabel/T42_ablasi_teacher_yolo11s_val.csv,"teacher_map50_95, student_map50_95",cocok
-6.21,YOLO11n (dilatih ulang),2,"0,7482 ± 0,0003","0,7482 ± 0,0003",analisis_performa/tabel/T42_ablasi_teacher_yolo11s_val.csv,"teacher_map50_95, student_map50_95",cocok
-6.21,YOLO11s (dilatih ulang),1,"0,7843","0,7843",analisis_performa/tabel/T42_ablasi_teacher_yolo11s_val.csv,"teacher_map50_95, student_map50_95",cocok
-6.21,YOLO11s (dilatih ulang),2,"0,7473 ± 0,0003","0,7473 ± 0,0003",analisis_performa/tabel/T42_ablasi_teacher_yolo11s_val.csv,"teacher_map50_95, student_map50_95",cocok
+G.1,YOLO11n (dilatih ulang),1,"0,7760","0,7760",analisis_performa/tabel/T42_ablasi_teacher_yolo11s_val.csv,"teacher_map50_95, student_map50_95",cocok
+G.1,YOLO11n (dilatih ulang),2,"0,7482 ± 0,0003","0,7482 ± 0,0003",analisis_performa/tabel/T42_ablasi_teacher_yolo11s_val.csv,"teacher_map50_95, student_map50_95",cocok
+G.1,YOLO11s (dilatih ulang),1,"0,7843","0,7843",analisis_performa/tabel/T42_ablasi_teacher_yolo11s_val.csv,"teacher_map50_95, student_map50_95",cocok
+G.1,YOLO11s (dilatih ulang),2,"0,7473 ± 0,0003","0,7473 ± 0,0003",analisis_performa/tabel/T42_ablasi_teacher_yolo11s_val.csv,"teacher_map50_95, student_map50_95",cocok
 C.1,Teacher,1,Diam,Diam,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,run_id=20261102_eq_teacher_idle_u1,cocok
 C.1,Teacher,2,1,1,analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,run_id=20261102_eq_teacher_idle_u1,cocok
 C.1,Teacher,3,"98,91","98,91",analisis_performa/tabel/T36_runtime_live_setara_per_run.csv,run_id=20261102_eq_teacher_idle_u1,cocok

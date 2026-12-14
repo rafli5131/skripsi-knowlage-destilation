@@ -1,6 +1,6 @@
 # LAMPIRAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v58 (14 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v60 (14 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## LAMPIRAN A KONFIGURASI PELATIHAN
 
@@ -96,7 +96,7 @@ Nama sumber diperoleh dengan membuang akhiran .rf.\<hash\> dari nama berkas Robo
 
 ## LAMPIRAN C HASIL *RUNTIME* SETIAP *RUN*
 
-Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan Subbab 6.5. Latensi dihitung dari seluruh *frame* dalam *measurement window* setelah *warm-up*, FPS efektif menurut Persamaan 2.9, dan RSS sebagai rata-rata selama *measurement window*. CPU dinyatakan sebagai persentase kapasitas 16 CPU logis, sedangkan angka di bawahnya dalam kurung adalah nilai yang sama per satu CPU logis (nilai kapasitas dikali 16).
+Lampiran ini memuat hasil setiap *run* pengujian *runtime* pada Subbab 6.4 dan Subbab 6.5. Latensi dihitung dari seluruh *frame* dalam *measurement window* setelah *warm-up*, FPS efektif menurut Persamaan 3.6, dan RSS sebagai rata-rata selama *measurement window*. CPU dinyatakan sebagai persentase kapasitas 16 CPU logis, sedangkan angka di bawahnya dalam kurung adalah nilai yang sama per satu CPU logis (nilai kapasitas dikali 16).
 
 **Tabel C.1** Hasil *runtime* setiap *run*
 
@@ -718,7 +718,7 @@ Kode Program E.2 adalah lanjutan Kode Program 5.5 pada *callback* *node* deteksi
 </tbody>
 </table>
 
-Baris 1 mengirim hasil deteksi ke *topic* /vision/detections, dan baris 2 sampai 6 mengirim citra beranotasi untuk *preview* bila fitur tersebut aktif. Baris 10 menghitung FPS efektif dari *timestamp* kamera sesudah masa *warm-up* (Persamaan 2.9). Baris 13 menghitung latensi, yaitu waktu sejak *callback* mulai memproses *frame* sampai hasil deteksi dan *preview* selesai dikirim. Baris 18 dan 19 mencatat waktu tiap tahap, baris 20 mencatat penggunaan CPU proses, dan baris 21 mencatat RSS. Baris 24 menandai *frame* *warm-up* agar tidak ikut dihitung pada analisis.
+Baris 1 mengirim hasil deteksi ke *topic* /vision/detections, dan baris 2 sampai 6 mengirim citra beranotasi untuk *preview* bila fitur tersebut aktif. Baris 10 menghitung FPS efektif dari *timestamp* kamera sesudah masa *warm-up* (Persamaan 3.6). Baris 13 menghitung latensi, yaitu waktu sejak *callback* mulai memproses *frame* sampai hasil deteksi dan *preview* selesai dikirim. Baris 18 dan 19 mencatat waktu tiap tahap, baris 20 mencatat penggunaan CPU proses, dan baris 21 mencatat RSS. Baris 24 menandai *frame* *warm-up* agar tidak ikut dihitung pada analisis.
 
 ## LAMPIRAN F PERBANDINGAN JALUR EVALUASI DAN KEPEKAAN LABEL
 
@@ -755,3 +755,40 @@ Kepekaan mAP50-95 terhadap pelabelan pada 52 *frame* sampel Set Kamera 2 disajik
 | KD murni          | 0,7056            | 0,3995                   | 0,2913                  |
 
 **Gambar F.1** mAP50-95 pada tiga set label Set Kamera 2
+
+## LAMPIRAN G PENGUJIAN TAMBAHAN
+
+Lampiran ini memuat pengujian tambahan yang tidak menjawab rumusan masalah secara langsung, tetapi memeriksa dua hal yang dapat mengubah pilihan model KD.
+
+### G.1 Tujuan Pengujian
+
+Pengujian tambahan bertujuan memeriksa dua hal yang dapat mengubah pilihan model KD, yaitu ukuran *teacher* dan bentuk fungsi objektif KD hibrida. Pengujian ini tidak mengganti model utama yang diuji pada robot.
+
+### G.2 Prosedur Pengujian
+
+Langkah pengujian adalah sebagai berikut.
+
+1.  Melatih ulang *teacher* YOLO11n dan YOLO11s dengan pengaturan yang sama, lalu melatih *student* KD hibrida penuh dari masing-masing *teacher* dengan tiga *seed*.
+
+2.  Menguji delapan konfigurasi perbaikan fungsi objektif KD hibrida dengan *seed* 42, lalu mengulang konfigurasi terbaik dengan tiga *seed*.
+
+3.  Membandingkan seluruh hasil pada VAL dengan aturan seleksi yang ditetapkan sebelum pelatihan.
+
+### G.3 Hasil Pengujian
+
+Hasil ablasi ukuran *teacher* disajikan pada Tabel G.1, dan nilai setiap *seed* disajikan pada Gambar G.1. Garis titik-titik pada gambar tersebut adalah rata-rata tiga *seed* untuk setiap ukuran *teacher*, dan sumbu tegaknya tidak dimulai dari nol. *Teacher* YOLO11s lebih akurat daripada YOLO11n, tetapi *student* yang dilatih dari YOLO11s tidak lebih baik. Pada ketiga *seed*, *student* dari YOLO11s lebih rendah 0,0002 sampai 0,0014 daripada *student* dari YOLO11n dengan *seed* yang sama.
+
+**Tabel G.1** Ablasi ukuran *teacher* pada VAL
+
+| ***Teacher***           | **mAP50-95 *teacher*** | **mAP50-95 *student* (rata-rata ± SD)** |
+|-------------------------|------------------------|-----------------------------------------|
+| YOLO11n (dilatih ulang) | 0,7760                 | 0,7482 ± 0,0003                         |
+| YOLO11s (dilatih ulang) | 0,7843                 | 0,7473 ± 0,0003                         |
+
+Pada perbaikan fungsi objektif, konfigurasi terbaik adalah divergensi KL pada distribusi DFL tanpa pembobotan *anchor*. Dengan tiga *seed*, konfigurasi ini memberi mAP50-95 VAL 0,7475 ± 0,0013 dibandingkan dengan 0,7505 ± 0,0018 pada KD hibrida penuh, dengan F1 0,9251 berbanding 0,9205. Pada penyaringan yang sama dengan *seed* 42, temperatur kelas 1 dan 4 serta bobot distilasi kotak dan kelas 0,5 dan 2,0 diuji terhadap konfigurasi terbaik saat itu, yang memakai temperatur kelas 2 dan bobot 1. Keempatnya memberi mAP50-95 VAL 0,0010 sampai 0,0031 lebih rendah. Karena hanya memakai satu *seed* dan selisihnya sebanding dengan simpangan baku antar-*seed* KD hibrida penuh (0,0018), hasil ini menunjukkan bahwa nilai di sekitar pengaturan yang dipakai tidak memberi hasil lebih baik, bukan bahwa pengaturan tersebut optimal.
+
+**Gambar G.1** mAP50-95 VAL *student* KD hibrida penuh per *seed* menurut ukuran *teacher*
+
+### G.4 Analisis Hasil Pengujian
+
+Selisih *student* dari kedua *teacher* jauh lebih kecil daripada selisih KD hibrida dan *supervised* pada VAL (0,0297), sehingga kedua *teacher* dapat dianggap memberi hasil yang setara. Dengan *teacher* YOLO11n yang dilatih ulang, mAP50-95 VAL *student* tetap lebih tinggi daripada *supervised* pada ketiga *seed*, yaitu +0,0225 sampai +0,0299, sehingga keunggulan KD hibrida tidak bergantung pada riwayat pelatihan *teacher* utama. *Teacher* yang lebih akurat tidak otomatis menghasilkan *student* yang lebih akurat, sejalan dengan temuan bahwa *teacher* yang lebih besar tidak selalu menjadi *teacher* yang lebih baik (Cho dan Hariharan, 2019). Perbaikan fungsi objektif menaikkan F1 tetapi menurunkan mAP50-95, dan konfigurasi ini tidak memenuhi aturan seleksi yang ditetapkan sebelum pelatihan. Karena itu, KD hibrida penuh dengan *teacher* YOLO11n tetap menjadi model KD utama.

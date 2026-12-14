@@ -1,6 +1,6 @@
 # BAB 7 PENUTUP
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v58 (14 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v60 (14 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 7.1 Kesimpulan
 
@@ -12,9 +12,9 @@ Sistem deteksi objek berbasis ROS 2 Jazzy yang menjalankan *student* YOLO11 skal
 
 3.  Kedua *student* lebih cepat daripada *teacher*. Latensi rata-rata KD hibrida 64,70 ms (13,60 FPS) saat diam dan 71,47 ms (12,54 FPS) saat berjalan, berbanding sekitar 96 ms (9,9 FPS) pada *teacher*. Kecepatan KD hibrida dan *supervised* berdekatan, sehingga keunggulan kecepatan berasal dari ukuran *student*, bukan dari KD. Semua model melampaui 8 FPS.
 
-4.  Penggunaan CPU (81 sampai 84% kapasitas 16 CPU logis) dan RAM berupa RSS proses (356 sampai 372 MiB) ketiga model berdekatan, sehingga tidak membedakan model. Pada *replay offline*, penggunaan CPU turun dari sekitar 60% menjadi 25% kapasitas ketika pelacakan dimatikan atau OpenBLAS dibatasi satu *thread*, sehingga beban CPU lebih banyak ditentukan oleh komponen di luar model. Jumlah *thread* selama 24 *run live* tidak terekam, sehingga hal ini belum dapat dipastikan pada pengukuran *live*.
+4.  Penggunaan CPU (81 sampai 84% kapasitas 16 CPU logis) dan RAM berupa RSS proses (356 sampai 372 MiB) KD hibrida, *supervised*, dan *teacher* berdekatan, sehingga tidak membedakan model. Pada *replay offline*, penggunaan CPU turun dari sekitar 60% menjadi 25% kapasitas ketika pelacakan dimatikan atau OpenBLAS dibatasi satu *thread*, sehingga beban CPU lebih banyak ditentukan oleh komponen di luar model. Jumlah *thread* selama 24 *run live* tidak terekam, sehingga hal ini belum dapat dipastikan pada pengukuran *live*.
 
-Dibandingkan langsung dengan *teacher*, KD hibrida penuh mempertahankan 95,8% mAP50-95 TEST dengan 31% parameter dan 37% GFLOPs *teacher*, serta menurunkan latensi rata-rata di robot menjadi 67 sampai 75% dari *teacher*. Penghematan ini tidak tampak pada CPU dan RSS proses, dan pada citra kamera OP3 arah selisih akurasinya bergantung pada adegan (Subbab 6.7).
+Dibandingkan langsung dengan *teacher*, KD hibrida penuh mempertahankan 95,8% mAP50-95 TEST dengan 31% parameter dan 37% GFLOPs *teacher*, serta menurunkan latensi rata-rata di robot menjadi 67 sampai 75% dari *teacher*. Penghematan ini tidak tampak pada CPU dan RSS proses, dan pada citra kamera OP3 arah selisih akurasinya bergantung pada adegan (Subbab 6.6).
 
 ## 7.2 Saran
 
@@ -30,4 +30,4 @@ Saran untuk penelitian berikutnya adalah sebagai berikut.
 
 5.  Mengukur kinerja pelacakan dengan label identitas acuan dan metrik seperti MOTA atau IDF1 pada beberapa objek bergerak bila sistem akan dipakai untuk perilaku yang bergantung pada ID objek.
 
-6.  Menggabungkan KD hibrida dengan kuantisasi, misalnya *quantization-aware training* (QAT), yang menyimulasikan pembulatan bobot dan aktivasi ke bilangan bulat 8 bit selama pelatihan (Jacob, et al., 2018; Nagel, et al., 2021). *Student* hasil KD hibrida dapat dijadikan titik awal QAT, lalu model INT8 yang dihasilkan diuji pada OP3 dengan prosedur yang sama untuk melihat apakah latensi dan penggunaan CPU turun lebih jauh tanpa kehilangan akurasi yang telah dicapai.
+6.  Menggabungkan KD hibrida dengan kuantisasi, misalnya *quantization-aware training* (QAT), yang menyimulasikan pembulatan bobot dan aktivasi ke bilangan bulat 8 bit selama pelatihan (Jacob, et al., 2018; Gholami, et al., 2021; Nagel, et al., 2021). *Student* hasil KD hibrida dapat dijadikan titik awal QAT, lalu model INT8 yang dihasilkan diuji pada OP3 dengan prosedur yang sama untuk melihat apakah latensi dan penggunaan CPU turun lebih jauh tanpa kehilangan akurasi yang telah dicapai.
