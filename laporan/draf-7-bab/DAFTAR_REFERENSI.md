@@ -1,6 +1,6 @@
 # DAFTAR REFERENSI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v66 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v67 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Addufairi, M.A.N. dan Setyawan, G.E., 2026. Deteksi objek manusia pada robot humanoid menggunakan YOLOv11. *Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer*, \[online\] 10(1). Tersedia di: \<https://j-ptiik.ub.ac.id/index.php/j-ptiik/article/view/15887\> \[Diakses 1 September 2026\].
 
@@ -109,6 +109,8 @@ ROBOTIS, n.d.b. *XM430-W350-T/R e-Manual*. \[online\] Tersedia di: \<https://ema
 ROBOTIS, n.d.c. *OpenCR 1.0 e-Manual*. \[online\] Tersedia di: \<https://emanual.robotis.com/docs/en/parts/controller/opencr10/\> \[Diakses 14 November 2026\].
 
 ROBOTIS, n.d.d. *U2D2 e-Manual*. \[online\] Tersedia di: \<https://emanual.robotis.com/docs/en/parts/interface/u2d2/\> \[Diakses 14 November 2026\].
+
+ROBOTIS, n.d.e. *ROBOTIS OP3 e-Manual: quick start*. \[online\] Tersedia di: \<https://emanual.robotis.com/docs/en/platform/op3/quick_start/\> \[Diakses 15 Desember 2026\].
 
 Rodola, G., n.d. *API reference: psutil*. \[online\] Tersedia di: \<https://psutil.io/api/\> \[Diakses 1 Desember 2026\].
 
