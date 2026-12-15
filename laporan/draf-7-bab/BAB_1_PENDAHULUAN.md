@@ -1,6 +1,6 @@
 # BAB 1 PENDAHULUAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v67 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v68 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 1.1 Latar Belakang
 
@@ -80,18 +80,32 @@ Ruang lingkup penelitian ini dibatasi sebagai berikut.
 
 ## 1.6 Sistematika Pembahasan
 
-Skripsi ini disusun dalam tujuh bab dengan uraian singkat sebagai berikut.
+Sistematika pembahasan disusun untuk memberikan gambaran umum mengenai susunan dan isi setiap bab dalam skripsi ini. Sistematika pembahasan skripsi ini adalah sebagai berikut.
 
-**BAB 1 Pendahuluan** memuat latar belakang, rumusan masalah, tujuan, manfaat, batasan masalah, dan sistematika pembahasan.
+**BAB 1 Pendahuluan**
 
-**BAB 2 Landasan Kepustakaan** memuat kajian pustaka tentang penelitian KD pada detektor objek dan penelitian deteksi objek pada robot humanoid, serta dasar teori tentang ROBOTIS OP3, RoboCup Humanoid League, YOLO11, KD, ROS 2, pelacakan objek, dan metrik akurasi serta kinerja.
+Bab ini menjelaskan pendahuluan penelitian, yang meliputi latar belakang, rumusan masalah, tujuan, manfaat, batasan masalah, dan sistematika pembahasan.
 
-**BAB 3 Metodologi Penelitian** memuat tipe penelitian, diagram alir penelitian, metode setiap tahap termasuk rumus metrik pengujian, serta rancangan penelitian yang meliputi subjek, lokasi, teknik pengumpulan dan analisis data, dan peralatan pendukung.
+**BAB 2 Landasan Kepustakaan**
 
-**BAB 4 Rekayasa Kebutuhan** memuat kajian masalah, identifikasi *stakeholder*, kebutuhan fungsional, spesifikasi sistem, serta analisis kebutuhan perangkat keras dan perangkat lunak sistem deteksi objek pada OP3.
+Bab ini menguraikan penelitian terdahulu yang relevan dan dasar teori yang menjadi acuan penelitian. Kajian pustaka membahas penelitian KD pada detektor objek dan penelitian deteksi objek pada robot humanoid, sedangkan dasar teori meliputi ROBOTIS OP3, RoboCup Humanoid League, YOLO11, KD dan penerapannya pada detektor objek, ROS 2, pelacakan objek BoT-SORT, metrik akurasi deteksi dan kinerja *runtime*, serta variasi antar-*seed*.
 
-**BAB 5 Perancangan dan Implementasi** memuat perancangan perangkat keras dan perangkat lunak, yaitu model *student*, rumusan *loss* KD hibrida, *node* deteksi, komunikasi ROS 2, dan data *log*, beserta implementasinya pada server dan robot.
+**BAB 3 Metodologi Penelitian**
 
-**BAB 6 Pengujian** memuat pengujian fungsional, lalu empat pengujian yang menjawab rumusan masalah secara berurutan, yaitu akurasi berdasarkan mAP; *precision*, *recall*, dan *F1-score*; latensi dan FPS; serta penggunaan CPU dan RAM. Setiap pengujian diuraikan dari tujuan, prosedur, hasil, dan analisis hasil, lalu bab ini ditutup dengan perbandingan langsung KD hibrida dan *teacher* serta evaluasi keseluruhan.
+Bab ini menjelaskan tipe penelitian, diagram alir penelitian, dan metode setiap tahap, termasuk rumus metrik pengujian. Rancangan penelitian yang diuraikan meliputi subjek, lokasi, teknik pengumpulan dan analisis data, serta peralatan pendukung.
 
-**BAB 7 Penutup** memuat kesimpulan yang menjawab rumusan masalah dan saran untuk penelitian berikutnya.
+**BAB 4 Rekayasa Kebutuhan**
+
+Bab ini menguraikan kajian masalah, identifikasi *stakeholder*, kebutuhan fungsional, spesifikasi sistem, serta analisis kebutuhan perangkat keras dan perangkat lunak sistem deteksi objek pada OP3.
+
+**BAB 5 Perancangan dan Implementasi**
+
+Bab ini menjelaskan perancangan perangkat keras dan perangkat lunak, yang meliputi model *student*, rumusan *loss* KD hibrida, *node* deteksi, komunikasi ROS 2, dan data *log*, beserta implementasinya pada server laboratorium dan robot.
+
+**BAB 6 Pengujian**
+
+Bab ini memuat pengujian fungsional dan empat pengujian yang menjawab rumusan masalah secara berurutan, yaitu akurasi berdasarkan mAP; *precision*, *recall*, dan *F1-score*; latensi dan FPS; serta penggunaan CPU dan RAM. Setiap pengujian diuraikan mulai dari tujuan, prosedur, dan hasil sampai analisis hasil. Bab ini ditutup dengan perbandingan langsung KD hibrida dan *teacher* serta evaluasi keseluruhan.
+
+**BAB 7 Penutup**
+
+Bab ini memuat kesimpulan yang menjawab setiap rumusan masalah dan saran untuk penelitian selanjutnya.
