@@ -1,6 +1,6 @@
 # HALAMAN AWAL
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v64 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v65 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 > Data pribadi (nama, NIM, NIK, email, dan nama pihak dalam prakata) sengaja tidak dicantumkan di repositori publik. Bagian pengesahan, pernyataan, dan prakata hanya diringkas isinya; teks lengkapnya ada di naskah DOCX/PDF.
 
@@ -72,6 +72,7 @@ Kata kunci: *knowledge distillation*, deteksi objek, YOLO11, robot humanoid, ROB
 | *Ground truth*             | Kotak dan kelas acuan dari label himpunan data                                                                                           |
 | *Hash*                     | Nilai ringkas berukuran tetap yang dihitung dari isi berkas; perubahan kecil pada berkas menghasilkan nilai yang berbeda                 |
 | ID                         | Nomor identitas objek yang diberikan pelacak                                                                                             |
+| IDC                        | *Insulation-displacement connector*, konektor yang dipasang dengan menjepit kabel pipih berjajar                                         |
 | IDF1                       | *ID F1 score*, metrik pelacakan yang menilai konsistensi identitas objek                                                                 |
 | INT8                       | Bilangan bulat 8 bit                                                                                                                     |
 | IoU                        | *Intersection over union*, rasio irisan dan gabungan dua kotak                                                                           |

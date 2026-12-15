@@ -1,16 +1,16 @@
 # Log progres - 25 November 2026
 
-Naskah skripsi tujuh bab sudah sampai versi **v64** (15 Desember 2026, 136 halaman). Naskah yang diserahkan ke dosen pembimbing adalah v44; v45 dan sesudahnya revisi mandiri penulis (D37). Semua gambar sudah terisi. Yang tersisa adalah isian identitas dan tanggal dari penulis, satu penanda cek foto, dan persetujuan pembimbing. Pada 25 November, dokumentasi repositori disesuaikan dengan naskah tersebut: README, draf laporan, log, memory, dan catatan keputusan. Tidak ada eksperimen baru, dan tidak ada berkas yang dihapus.
+Naskah skripsi tujuh bab sudah sampai versi **v65** (15 Desember 2026, 136 halaman). Naskah yang diserahkan ke dosen pembimbing adalah v44; v45 dan sesudahnya revisi mandiri penulis (D37). Semua gambar sudah terisi. Yang tersisa adalah isian identitas dan tanggal dari penulis, satu penanda cek foto, dan persetujuan pembimbing. Pada 25 November, dokumentasi repositori disesuaikan dengan naskah tersebut: README, draf laporan, log, memory, dan catatan keputusan. Tidak ada eksperimen baru, dan tidak ada berkas yang dihapus.
 
 ## Lokasi naskah
 
 | Berkas | Lokasi |
 |---|---|
-| Naskah DOCX dan PDF v1 sampai v64 | `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_vNN.docx` dan `.pdf` |
-| Catatan sunting setiap versi | `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` (v1 sampai v6, v9 sampai v16, v21 sampai v58, v60 sampai v64) |
+| Naskah DOCX dan PDF v1 sampai v65 | `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_vNN.docx` dan `.pdf` |
+| Catatan sunting setiap versi | `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` (v1 sampai v6, v9 sampai v16, v21 sampai v58, v60 sampai v65) |
 | Pemeriksaan istilah KBBI | `E:\Kuliah\Thesis\Laporan\Skripsi\CEK_KBBI.md` |
-| Sumber pembangun naskah v64 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v58.zip` dan `sumber_naskah_v58_grafik.zip` (skrip python-docx, proposal, templat, gambar, grafik), ditimpa tambahan `sumber_naskah_v64.zip` dan `sumber_naskah_v61_grafik.zip` |
-| Salinan Markdown naskah terbaru (v64) | [`laporan/draf-7-bab/`](../../laporan/draf-7-bab/README.md) |
+| Sumber pembangun naskah v65 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v58.zip` dan `sumber_naskah_v58_grafik.zip` (skrip python-docx, proposal, templat, gambar, grafik), ditimpa tambahan `sumber_naskah_v65.zip` dan `sumber_naskah_v61_grafik.zip` |
+| Salinan Markdown naskah terbaru (v65) | [`laporan/draf-7-bab/`](../../laporan/draf-7-bab/README.md) |
 
 ## Riwayat naskah 13 sampai 25 November
 
@@ -48,6 +48,7 @@ Naskah skripsi tujuh bab sudah sampai versi **v64** (15 Desember 2026, 136 halam
 | v46 | 7 Des | D36: saran penguji. Bab 1: rincian blok YOLO11 dan FPS Lau dan Pottier diringkas, batasan imgsz/letterbox dihapus; kepanjangan SPPF dan C2PSA dipindah ke Subbab 2.2.3. Rumusan tiga suku distilasi dari Subbab 2.2.5 ke Subbab 5.1.2.2 (Persamaan 2.3 sampai 2.8 menjadi 5.1 sampai 5.6, persamaan Bab 2 sesudahnya 2.3 sampai 2.9), label persamaan di Gambar 5.10 diperbarui. Bab 6: panduan box plot dan dot plot disatukan di 6.2.2, keterangan grafik diberi "sumbu tidak dimulai dari nol", Tabel 6.6, Tabel 6.8, dan Gambar 6.12 lama serta rincian uji identitas, letterbox, dan confidence sweep pindah ke Lampiran F (Tabel F.1, F.2, Gambar F.1), nomor sesudahnya bergeser; analisis 6.2.4 dibuka dengan jawaban langsung; keterbatasan dihimpun di 6.8; teks CPU satu skala dengan 1.300% disebut sekali. Bab 7: kesimpulan dipadatkan. Bab 3: alasan memilih YOLO11n sebagai teacher (detektor yang digunakan pada OP3) dan rujukan ke ablasi ukuran teacher. `scripts/cek_angka_naskah.py` mengikuti penomoran baru (634 sel dan 31 angka turunan cocok); 136 halaman |
 | v47 | 7 Des | D37: perbaikan audit menyeluruh v46. Abstrak dan Abstract: "sekitar sepertiga" *frame* tanpa objek (21 dari 60). Kesimpulan butir 1 "mencapai 95,8% mAP50-95 *teacher*", butir 2 menyebut TEST. Pembuka paragraf kedua 6.2.4 tidak berulang. Sistematika Bab 5 menyebut rumusan *loss* KD. Daftar istilah: C2PSA, *confidence floor*, *confidence sweep*, SPPF. Revisi mandiri sesudah titik bimbingan v44; 136 halaman |
 | v48 | 7 Des | D38: atas permintaan penulis, baris sumber "ROBOTIS (2018) disitasi dalam Brilliant (2024)" di bawah Gambar 4.1 dan "Logitech (n.d.) disitasi dalam Brilliant (2024)" di bawah Gambar 4.4 dihapus karena gambarnya dari penulis dan dokumentasi lab. Sitasi Brilliant (2024) di teks Bab 5 dan entrinya di Daftar Referensi tetap. Sumber gambar dari pihak lain (Pedoman KRI, Khanam dan Hussain, ASUSTeK, ROBOTIS) dan sumber tabel tetap; 136 halaman |
+| v65 | 15 Des | Masukan dosen pada cetakan: Gambar 5.5 diberi legenda untuk setiap konektor yang dikotak (D49). 136 halaman. |
 | v64 | 15 Des | Masukan penulis: sumber Gambar 4.11 dihapus, keterangan persamaan dirapatkan per kelompok, garis bawah pada potongan tabel kode, legenda Gambar 6.3 di luar grafik dengan resolusi penuh. Audit menyeluruh dan tiga sudut pandang (pembimbing, penguji, orang awam). 136 halaman (D48). |
 | v63 | 15 Des | Latar belakang disusun ulang dari umum ke khusus (piramida terbalik) dengan sitasi tetap. Daftar Istilah dirapikan (empat istilah tak terpakai dibuang, ukuran huruf seragam) sehingga halaman awal berkurang satu. Audit format seluruh halaman: empat tabel terpotong diberi "(lanjutan)", baris kode panjang dipotong rapi, pengantar daftar dan keterangan persamaan tidak terpisah halaman. 136 halaman (D47). |
 | v62 | 15 Des | Isi ABSTRACT dicetak miring atas permintaan penulis. Halaman lain tidak berubah. 137 halaman. |
