@@ -1,6 +1,6 @@
 # BAB 3 METODOLOGI PENELITIAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v68 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v69 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 3.1 Tipe Penelitian
 
@@ -49,7 +49,7 @@ Implementasi pelatihan dilakukan pada server laboratorium memakai Ultralytics. S
 | KD hibrida penuh | $L_{\text{hibrida}}$ (Persamaan 5.6) dengan bobot dan temperatur yang sama                                       | Varian KD dengan *loss* label serta distilasi fitur, kotak, dan kelas                 |
 | KD hibrida fitur | $L_{\text{det}}$ ditambah distilasi fitur bawaan Ultralytics dengan argumen dis 6,0                              | Varian KD dengan *loss* label dan distilasi fitur saja                                |
 
-Model hasil KD dan *seed* yang dijalankan di robot dipilih hanya berdasarkan hasil pada VAL, dengan aturan seleksi yang ditetapkan sebelum pelatihan. TEST tidak digunakan untuk memilih varian, *checkpoint*, *seed*, maupun ambang, dan hanya dipakai untuk evaluasi akhir. Perbaikan fungsi objektif KD hibrida diuji pada delapan konfigurasi dengan *seed* 42, lalu konfigurasi terbaik dikonfirmasi dengan tiga *seed*; konfigurasi itu hanya menggantikan model hasil KD apabila memenuhi aturan seleksi di VAL. Sebagai pengujian tambahan, *student* juga dilatih dengan *teacher* YOLO11s dan dievaluasi di VAL saja untuk melihat pengaruh ukuran *teacher* yang dibahas pada Subbab 2.2.4. Hasil pengujian tambahan ini disajikan pada Lampiran G dan tidak menggantikan *teacher* utama.
+Model hasil KD dan *seed* yang dijalankan di robot dipilih hanya berdasarkan hasil pada VAL, dengan aturan seleksi yang ditetapkan sebelum pelatihan. TEST tidak digunakan untuk memilih varian, *checkpoint*, *seed*, maupun ambang, dan hanya dipakai untuk evaluasi akhir. Perbaikan fungsi objektif KD hibrida diuji pada delapan konfigurasi dengan *seed* 42, lalu konfigurasi terbaik dikonfirmasi dengan tiga *seed*; konfigurasi itu hanya menggantikan model hasil KD apabila memenuhi aturan seleksi di VAL. Sebagai pengujian tambahan, *student* juga dilatih dengan *teacher* YOLO11s dan dievaluasi di VAL saja untuk melihat pengaruh ukuran *teacher* yang dibahas pada Subbab 2.2.5. Hasil pengujian tambahan ini disajikan pada Lampiran G dan tidak menggantikan *teacher* utama.
 
 Implementasi pada robot dilakukan dengan menjalankan model sebagai berkas .pt PyTorch FP32 pada CPU komputer *onboard* di dalam sebuah *node* ROS 2. *Node* tersebut menerima citra dari *topic* kamera, menjalankan deteksi dan pelacakan BoT-SORT, melakukan *publish* hasil deteksi, serta mencatat log *runtime* per *frame*. Rancangan rinci *node* disajikan pada Bab 5.
 
@@ -57,7 +57,7 @@ Implementasi pada robot dilakukan dengan menjalankan model sebagai berkas .pt Py
 
 Pengujian terdiri atas pengujian fungsional, pengujian akurasi, dan pengujian *runtime*. Pengujian fungsional memakai metode pengujian kotak hitam (*black-box testing*), yaitu pengujian berdasarkan spesifikasi kebutuhan tanpa memeriksa struktur internal program (Khan dan Khan, 2012; Nidhra dan Dondeti, 2012). Setiap kebutuhan fungsional diberi skenario yang memuat prasyarat, masukan, langkah, dan keluaran yang diharapkan, dan skenario dinyatakan berhasil bila keluaran aktual sesuai dengan keluaran yang diharapkan. Penilaian dilakukan secara retrospektif dari log, *metadata*, dan tangkapan *preview* 24 *run* pengujian *runtime*.
 
-Pengujian akurasi dilakukan pada TEST dan pada citra kamera OP3. Pada TEST, ketiga *seed* setiap varian *student* diuji bersama *teacher*. Metrik utamanya adalah mAP50-95, dengan mAP50, *precision*, *recall*, dan F1 sebagai metrik pendukung, baik secara keseluruhan maupun per kelas (Subbab 2.2.8). mAP dihitung dari seluruh prediksi dengan *confidence* lebih besar daripada 0,001, sedangkan *precision*, *recall*, dan F1 dihitung pada ambang *confidence* 0,25 dan IoU 0,50, dengan NMS IoU 0,7. Ambang 0,25 ditetapkan sama untuk semua model sebelum evaluasi TEST. F1 keseluruhan dihitung sebagai rata-rata harmonik dari *precision* dan *recall* rata-rata kelas, sedangkan rata-rata F1 per kelas dilaporkan sebagai pelengkap.
+Pengujian akurasi dilakukan pada TEST dan pada citra kamera OP3. Pada TEST, ketiga *seed* setiap varian *student* diuji bersama *teacher*. Metrik utamanya adalah mAP50-95, dengan mAP50, *precision*, *recall*, dan F1 sebagai metrik pendukung, baik secara keseluruhan maupun per kelas (Subbab 2.2.9). mAP dihitung dari seluruh prediksi dengan *confidence* lebih besar daripada 0,001, sedangkan *precision*, *recall*, dan F1 dihitung pada ambang *confidence* 0,25 dan IoU 0,50, dengan NMS IoU 0,7. Ambang 0,25 ditetapkan sama untuk semua model sebelum evaluasi TEST. F1 keseluruhan dihitung sebagai rata-rata harmonik dari *precision* dan *recall* rata-rata kelas, sedangkan rata-rata F1 per kelas dilaporkan sebagai pelengkap.
 
 *Precision*, *recall*, dan F1 dihitung dengan Persamaan 3.1 sampai Persamaan 3.3 (Padilla, et al., 2021; Ultralytics, n.d.c).
 
@@ -75,9 +75,9 @@ $F1 = \frac{2 \cdot P \cdot R}{P + R}$ (3.3)
 >
 > $F1$ : rata-rata harmonik *precision* dan *recall*; nilainya tinggi hanya bila keduanya tinggi
 >
-> $TP$, $FP$, $FN$ : jumlah TP, FP, dan FN seperti dijelaskan pada Subbab 2.2.8
+> $TP$, $FP$, $FN$ : jumlah TP, FP, dan FN seperti dijelaskan pada Subbab 2.2.9
 
-AP setiap kelas dihitung sebagai jumlah Riemann pada Persamaan 3.4, dengan *precision* yang diinterpolasi seperti dijelaskan pada Subbab 2.2.8 (Padilla, et al., 2021).
+AP setiap kelas dihitung sebagai jumlah Riemann pada Persamaan 3.4, dengan *precision* yang diinterpolasi seperti dijelaskan pada Subbab 2.2.9 (Padilla, et al., 2021).
 
 $AP = \sum_{k = 0}^{K}{\left( R_{r}(k) - R_{r}(k + 1) \right)P_{\text{interp}}\left( R_{r}(k) \right)}$ (3.4)
 
@@ -164,7 +164,7 @@ Penelitian dilaksanakan di Fakultas Ilmu Komputer Universitas Brawijaya. Pelatih
 
 Data citra berasal dari himpunan data Roboflow advance_vision_human versi 1 (Humanoid-Atom, 2026) berlisensi CC BY 4.0. Himpunan data ini berisi 6.405 citra berukuran 640 × 640 piksel tanpa augmentasi dengan tiga kelas, yaitu bola (label *ball*), gawang, dan robot. Pembagian bawaan himpunan data dipakai apa adanya: bagian latih (TRAIN) 4.600 citra (6.143 objek), VAL 1.213 citra (1.525 objek), dan TEST 592 citra (734 objek). Himpunan data ini disimpan dan diunduh dari platform Roboflow Universe, dan contoh citra yang memuat setiap kelas disajikan pada Gambar 3.2 sampai Gambar 3.4. Rincian per kelas disajikan pada Tabel B.1 di Lampiran B.
 
-Sebelum pelatihan, himpunan data diaudit untuk memeriksa pasangan citra dan label, keabsahan anotasi, dan kemiripan sumber antarbagian. *Hash* SHA-256 setiap citra dan label dicatat agar dapat dipastikan bahwa data tidak berubah selama eksperimen. Nama sumber yang sama ditemukan di lebih dari satu bagian (Tabel B.2), sehingga TEST hanya digunakan untuk mengukur generalisasi pada tingkat citra, bukan pada adegan baru. TEST juga pernah dipakai untuk mengevaluasi model terdahulu, sehingga hasil pada TEST tidak diklaim sebagai hasil pada data yang belum pernah dibuka.
+Sebelum pelatihan, himpunan data diaudit untuk memeriksa pasangan citra dan label, keabsahan anotasi, dan kemiripan sumber antarbagian. Keutuhan setiap citra dan label dicatat agar dapat dipastikan bahwa data tidak berubah selama eksperimen. Nama sumber yang sama ditemukan di lebih dari satu bagian (Tabel B.2), sehingga TEST hanya digunakan untuk mengukur generalisasi pada tingkat citra, bukan pada adegan baru. TEST juga pernah dipakai untuk mengevaluasi model terdahulu, sehingga hasil pada TEST tidak diklaim sebagai hasil pada data yang belum pernah dibuka.
 
 **Gambar 3.2** Contoh citra yang memuat kelas bola pada himpunan data di Roboflow
 
@@ -174,7 +174,7 @@ Sebelum pelatihan, himpunan data diaudit untuk memeriksa pasangan citra dan labe
 
 Data lain dikumpulkan dari tiga sumber. Pertama, log pelatihan dan evaluasi setiap *run* beserta berkas konfigurasinya. Kedua, log *runtime* per *frame* dari *node* ROS 2 di OP3 yang mencatat *timestamp* kamera; waktu prapemrosesan, inferensi, dan pascapemrosesan; penggunaan CPU proses; *resident set size* (RSS), yaitu memori fisik yang ditempati proses; serta jumlah deteksi per kelas. Ketiga, dua set *frame* kamera OP3 berlabel untuk pengujian akurasi pada robot, yang diuraikan pada Subbab 3.3.5.
 
-Seluruh log, tabel hasil, dan skrip pengolahan disimpan di repositori penelitian beserta *manifest* *hash* SHA-256 berkasnya.
+Seluruh log, tabel hasil, dan skrip pengolahan disimpan di repositori penelitian beserta catatan keutuhan setiap berkas.
 
 ### 3.4.4 Teknik Analisis Data
 

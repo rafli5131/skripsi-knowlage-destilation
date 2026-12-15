@@ -1,6 +1,6 @@
 # BAB 5 PERANCANGAN DAN IMPLEMENTASI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v68 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v69 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjelaskan rancangan perangkat keras dan perangkat lunak yang memenuhi kebutuhan pada Bab 4, lalu implementasinya pada server laboratorium dan pada robot. Bagian perancangan disusun dari gambaran umum sistem, perangkat keras, lalu perangkat lunak. Bagian implementasi mengikuti urutan yang sama dan disertai potongan kode program yang paling menentukan perilaku sistem.
 
@@ -12,7 +12,7 @@ Sistem tersusun atas masukan, proses, dan keluaran seperti pada Gambar 5.1. Masu
 
 ### 5.1.1 Perancangan Perangkat Keras
 
-Perangkat keras dibagi menjadi dua kelompok, yaitu perangkat pada robot yang menjalankan inferensi dan perangkat di laboratorium yang menjalankan pelatihan. Kedua kelompok tidak terhubung selama pengujian; model berpindah dari server ke robot sebagai berkas *checkpoint* yang *hash*-nya diperiksa.
+Perangkat keras dibagi menjadi dua kelompok, yaitu perangkat pada robot yang menjalankan inferensi dan perangkat di laboratorium yang menjalankan pelatihan. Kedua kelompok tidak terhubung selama pengujian; model berpindah dari server ke robot sebagai berkas *checkpoint* yang keutuhannya diperiksa.
 
 #### 5.1.1.1 Desain Robot Humanoid
 
@@ -66,9 +66,9 @@ Perangkat lunak terdiri atas lima rancangan, yaitu model *student*, pelatihan KD
 
 **Gambar 5.10** Diagram blok satu langkah pelatihan KD hibrida penuh
 
-Mekanisme satu langkah pelatihan KD hibrida penuh disajikan dalam diagram blok pada Gambar 5.10. Setiap *batch* citra TRAIN diteruskan ke *teacher* dan *student*. *Teacher* YOLO11n FP32 dibekukan dan dijalankan tanpa perhitungan gradien, sehingga keluarannya hanya menjadi acuan. Fitur *neck* *student* pada skala P3, P4, dan P5 diproyeksikan ke jumlah kanal *teacher* melalui *projector*, lalu dibandingkan dengan fitur *teacher* memakai *loss* L2 berbobot (Persamaan 5.2). Bobot setiap titik diambil dari skor kelas *teacher* (Persamaan 5.1). Keluaran kotak dan *logit* kelas *student* dibandingkan dengan keluaran *teacher* melalui *loss* kotak (Persamaan 5.3) dan *loss* kelas bertemperatur (Persamaan 5.4). Ketiga suku dijumlahkan menjadi *loss* KD murni (Persamaan 5.5), lalu ditambah *loss* deteksi berlabel sehingga menjadi *loss* KD hibrida (Persamaan 5.6). Propagasi balik memperbarui bobot *student* dan *projector*, sedangkan bobot *teacher* tidak berubah.
+Mekanisme satu langkah pelatihan KD hibrida penuh disajikan pada Gambar 5.10. Setiap *batch* citra TRAIN diteruskan ke *teacher* dan *student*. *Teacher* YOLO11n FP32 dibekukan dan dijalankan tanpa perhitungan gradien. Pada distilasi berbasis fitur, fitur *neck* *student* pada skala P3, P4, dan P5 diproyeksikan ke jumlah kanal *teacher* oleh *projector*, lalu dibandingkan dengan fitur *teacher* memakai *loss* L2 berbobot (Persamaan 5.2). Bobot setiap titik diambil dari skor kelas *teacher* (Persamaan 5.1). Pada distilasi berbasis respons, keluaran kotak dan *logit* kelas *student* dibandingkan dengan keluaran *teacher* melalui *loss* kotak (Persamaan 5.3) dan *loss* kelas bertemperatur (Persamaan 5.4). Ketiga suku dijumlahkan menjadi *loss* KD murni (Persamaan 5.5), lalu ditambah *loss* deteksi berlabel menjadi *loss* KD hibrida (Persamaan 5.6). Propagasi balik memperbarui bobot *student* dan *projector*, sedangkan bobot *teacher* tidak berubah.
 
-Urutan pelatihan dan pemilihan model di server laboratorium disajikan pada Gambar 5.11. *Student* YOLO11 skala t diinisialisasi acak, dan seluruh varian *student* dilatih dengan pengaturan yang sama. Varian, *seed*, dan *checkpoint* hasil KD dipilih hanya pada VAL dengan aturan seleksi yang ditetapkan sebelum pelatihan, sedangkan *checkpoint* *supervised* mengikuti *seed* KD hibrida terpilih. Berkas konfigurasi data untuk pelatihan tidak memuat entri TEST, sehingga TEST tidak dapat terbaca selama pelatihan. Sidik jari SHA-256 setiap citra dan label diperiksa sebelum pelatihan dan sebelum evaluasi agar himpunan data yang digunakan dapat dipastikan sama.
+Urutan pelatihan dan pemilihan model di server laboratorium disajikan pada Gambar 5.11. *Student* YOLO11 skala t diinisialisasi acak, dan seluruh varian *student* dilatih dengan pengaturan yang sama. Varian, *seed*, dan *checkpoint* hasil KD dipilih hanya pada VAL dengan aturan seleksi yang ditetapkan sebelum pelatihan, sedangkan *checkpoint* *supervised* mengikuti *seed* KD hibrida terpilih. Berkas konfigurasi data untuk pelatihan tidak memuat entri TEST, sehingga TEST tidak dapat terbaca selama pelatihan. Keutuhan setiap citra dan label diperiksa sebelum pelatihan dan sebelum evaluasi agar himpunan data yang digunakan dapat dipastikan sama.
 
 **Gambar 5.11** Diagram alir pelatihan dan seleksi model
 
@@ -176,7 +176,7 @@ Varian lain memakai sebagian blok pada Gambar 5.10. *Supervised* hanya menggunak
 
 **Gambar 5.12** Diagram alir *node* deteksi
 
-Saat mulai, *node* memeriksa SHA-256 *checkpoint* terhadap daftar model tepercaya (*model registry*) dan memastikan urutan kelas tetap 0 untuk bola, 1 untuk gawang, dan 2 untuk robot. Setiap *callback* memproses satu *frame*: citra diubah ke format OpenCV, diproses Ultralytics dengan *letterbox* 640, NMS, dan asosiasi BoT-SORT, lalu hasilnya di-*publish* dan dicatat. *Frame* awal sebanyak jumlah *warm-up* ditandai dan tidak dihitung dalam FPS efektif.
+Saat mulai, *node* memeriksa keutuhan *checkpoint* terhadap daftar model tepercaya (*model registry*) dan memastikan urutan kelas tetap 0 untuk bola, 1 untuk gawang, dan 2 untuk robot. Setiap *callback* memproses satu *frame*: citra diubah ke format OpenCV, diproses Ultralytics dengan *letterbox* 640, NMS, dan asosiasi BoT-SORT, lalu hasilnya di-*publish* dan dicatat. *Frame* awal sebanyak jumlah *warm-up* ditandai dan tidak dihitung dalam FPS efektif.
 
 #### 5.1.2.4 Perancangan Komunikasi ROS 2
 
@@ -186,7 +186,7 @@ Komunikasi antarkomponen menggunakan *topic* ROS 2 seperti pada Gambar 5.13. *No
 
 #### 5.1.2.5 Perancangan Data Log
 
-Setiap peluncuran *node* menghasilkan berkas *metadata* JSON dan berkas CSV per *frame*. *Metadata* mencatat konfigurasi aktual, *hash* *checkpoint*, pemetaan kelas, versi perangkat lunak, jumlah *thread* PyTorch aktual, kondisi uji, dan alasan sesi berhenti. Kolom CSV per *frame* disajikan pada Tabel 5.1. Data ini menjadi sumber pengujian KF-01, KF-04, KNF-01, dan pengujian *runtime*.
+Setiap peluncuran *node* menghasilkan berkas *metadata* JSON dan berkas CSV per *frame*. *Metadata* mencatat konfigurasi aktual, identitas *checkpoint*, pemetaan kelas, versi perangkat lunak, jumlah *thread* PyTorch aktual, kondisi uji, dan alasan sesi berhenti. Kolom CSV per *frame* disajikan pada Tabel 5.1. Data ini menjadi sumber pengujian KF-01, KF-04, KNF-01, dan pengujian *runtime*.
 
 **Tabel 5.1** Kolom berkas CSV per *frame*
 

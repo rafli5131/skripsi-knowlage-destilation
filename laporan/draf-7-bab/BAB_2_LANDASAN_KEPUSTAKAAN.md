@@ -1,6 +1,6 @@
 # BAB 2 LANDASAN KEPUSTAKAAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v68 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v69 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 2.1 Kajian Pustaka
 
@@ -108,7 +108,15 @@ Sumber: Diadaptasi dari Khanam dan Hussain (2024)
 
 Sejumlah detektor satu tahap memodelkan letak tepi kotak sebagai distribusi umum alih-alih satu nilai tunggal melalui *distribution focal loss* (DFL) yang diperkenalkan dalam *generalized focal loss* (Li, et al., 2020). Pendahulu YOLO11, yaitu YOLOv8, memakai *binary cross-entropy* (BCE) untuk klasifikasi, *complete* IoU (CIoU) untuk regresi, dan DFL dalam *loss*-nya (Sabaghian, Keyvanrad, dan Moghadami, 2025). Prediksi yang bertumpang tindih kemudian disaring dengan *non-maximum suppression* (NMS): kotak diurutkan menurut skornya, kotak berskor tertinggi dipilih, lalu kotak lain yang tumpang tindihnya dengan kotak itu melebihi ambang dibuang (Bodla, et al., 2017).
 
-### 2.2.4 *Knowledge Distillation*
+### 2.2.4 PyTorch dan Ultralytics
+
+PyTorch adalah pustaka pembelajaran mendalam dengan gaya pemrograman imperatif yang tetap efisien dan mendukung akselerator perangkat keras seperti GPU (Paszke, et al., 2019). Model ditulis sebagai program Python biasa, dan gradien *loss* terhadap parameter model dihitung melalui diferensiasi otomatis sehingga tidak perlu diturunkan secara manual (Paszke, et al., 2019). Operator PyTorch dapat dijalankan pada CPU maupun GPU (Paszke, et al., 2019), sehingga model yang dilatih dengan GPU di server dapat dijalankan pada CPU komputer *onboard* robot.
+
+Ultralytics adalah pustaka sumber terbuka yang menyediakan implementasi YOLO11 di atas PyTorch. Melalui satu antarmuka, pustaka ini menyediakan mode pelatihan (*train*), validasi (*val*), prediksi (*predict*), dan ekspor model (Jocher dan Qiu, 2024).
+
+Mode *val* dan mode *predict* tidak selalu menyiapkan citra dengan bentuk yang sama. Pada mode *val*, citra dikelompokkan menurut rasio aspeknya, lalu ukuran masukan setiap kelompok ditambah setengah *stride* sebelum dibulatkan ke atas (Ultralytics, n.d.f). Akibatnya, citra yang sama dapat masuk ke model dengan bentuk yang berbeda pada kedua mode. Karena itu, penelitian ini membedakan *validator path*, yaitu jalur evaluasi mode *val*, dan *predict path*, yaitu jalur yang sama dengan *node* deteksi di robot (Subbab 3.3.5).
+
+### 2.2.5 *Knowledge Distillation*
 
 KD melatih model kecil agar meniru model besar. Hinton, Vinyals, dan Dean (2015) menaikkan temperatur $T$ pada fungsi *softmax* agar model besar menghasilkan distribusi probabilitas kelas yang lebih lunak, lalu memakainya sebagai target bagi model kecil. Probabilitas kelas ke-$i$ dihitung dengan Persamaan 2.1.
 
@@ -150,11 +158,17 @@ $L_{\text{KD}} = (1 - \alpha)H\left( y,q_{s}^{(1)} \right) + \alpha T^{2}H\left(
 
 Gou, et al. (2021) mengelompokkan pengetahuan yang dipindahkan menjadi tiga jenis. Pengetahuan berbasis respons berasal dari keluaran lapisan akhir *teacher*, pengetahuan berbasis fitur berasal dari representasi lapisan tengah, dan pengetahuan berbasis relasi berasal dari hubungan antarlapisan atau antarsampel data.
 
+Kerangka umum KD disajikan pada Gambar 2.4. Pada distilasi luring, *teacher* dilatih lebih dahulu, lalu pengetahuannya dalam bentuk *logit* atau fitur lapisan tengah dipakai untuk membimbing pelatihan *student* (Gou, et al., 2021, p. 1796). *Loss* distilasi berbasis respons membandingkan *soft target* *teacher* dengan prediksi lunak *student*, sedangkan *loss* distilasi berbasis fitur membandingkan fitur lapisan tengah keduanya. *Loss* tersebut digabung dengan *loss* terhadap label, dan hanya bobot *student* yang diperbarui (Hinton, Vinyals, dan Dean, 2015; Gou, et al., 2021).
+
+**Gambar 2.4** Kerangka umum KD *teacher-student*
+
+Sumber: Diadaptasi dari Hinton, Vinyals, dan Dean (2015) serta Gou, et al. (2021)
+
 Ukuran *teacher* tidak selalu sebanding dengan mutu *student*. Cho dan Hariharan (2019) mendapati bahwa model yang lebih besar sering kali bukan *teacher* yang lebih baik, karena kapasitas yang tidak sepadan membuat *student* kecil tidak mampu meniru *teacher* besar. Mirzadeh, et al. (2020) memakai *teacher assistant* untuk menjembatani kesenjangan antara *teacher* dan *student*, sedangkan Huang, et al. (2022, p. 33716) mendapati bahwa pencocokan persis prediksi dengan divergensi KL dapat mengganggu pelatihan bila *teacher* jauh lebih kuat, lalu menggantinya dengan *loss* berbasis korelasi. Temuan ini menjadi dasar uji ablasi *teacher* yang lebih besar pada Subbab 3.3.4.
 
 Keberhasilan KD juga tidak berarti *student* benar-benar meniru *teacher*. Stanton, et al. (2021, p. 6906) menunjukkan bahwa KD dapat memperbaiki generalisasi *student*, tetapi sebaran prediksi *student* sering tetap berbeda cukup jauh dari sebaran prediksi *teacher*, bahkan ketika kapasitas *student* memadai. Karena itu, mutu *student* hasil KD pada penelitian ini dinilai dari metrik deteksi terhadap label, bukan dari kemiripannya dengan *teacher*.
 
-### 2.2.5 KD pada Detektor Objek
+### 2.2.6 KD pada Detektor Objek
 
 Distilasi fitur memindahkan representasi lapisan tengah. FitNets menggunakan representasi tengah *teacher* sebagai *hint* dan menambahkan lapisan regresi pada lapisan *student* yang dipandu agar keluarannya sebanding dengan *hint* tersebut (Romero, et al., 2015). Chen, et al. (2017, p. 743) menerapkan gagasan ini pada detektor objek dengan *hint learning* dan lapisan adaptasi, serta *cross-entropy* berbobot untuk menangani ketidakseimbangan antara kelas latar dan objek. Wang, et al. (2019) membatasi imitasi fitur pada daerah di sekitar *anchor* objek melalui *imitation mask*, sedangkan Shu, et al. (2021) menormalkan peta aktivasi setiap kanal menjadi peta probabilitas lunak lalu meminimalkan divergensi KL antara *teacher* dan *student*.
 
@@ -162,7 +176,7 @@ Distilasi respons pada detektor padat perlu memperhatikan cara klasifikasinya. D
 
 Ultralytics menyediakan KD bawaan melalui argumen distill_model untuk berkas *teacher* dan argumen dis untuk bobot *loss* distilasi dengan nilai bawaan 6,0. Fitur *student* diselaraskan ke jumlah kanal *teacher* oleh *projector* berupa dua konvolusi 1 × 1 dengan *rectified linear unit* (ReLU), lalu dibandingkan menggunakan *loss* L2 yang dibobot *confidence* kelas *teacher* (Ultralytics, n.d.a). Rumusan suku distilasi yang dipakai pada penelitian ini dijelaskan pada Subbab 5.1.2.2.
 
-### 2.2.6 Robot Operating System 2
+### 2.2.7 Robot Operating System 2
 
 ROS 2 berbasis *Data Distribution Service* (DDS), yaitu standar terbuka untuk komunikasi (Macenski, et al., 2022). Program ROS 2 tersusun atas *node* dengan antarmuka *topic*, *service*, dan *action*. *Topic* adalah pertukaran pesan asinkron dengan arsitektur *publish-subscribe* anonim, dan perilaku pengirimannya diatur melalui pengaturan *Quality of Service* (QoS) (Macenski, et al., 2022).
 
@@ -172,11 +186,11 @@ Cara *node* dijalankan juga memengaruhi kinerja komunikasi. Komunikasi antarpros
 
 Latensi pada sistem ROS 2 multi-*node* dipengaruhi oleh lapisan ROS 2 dan *middleware* antara saat pesan di-*publish* dan saat *callback* dipanggil pada *subscriber* (Kronauer, et al., 2021). Karena itu, penelitian ini membedakan waktu pemrosesan model dari waktu yang dihabiskan sistem ROS 2.
 
-### 2.2.7 Pelacakan Objek BoT-SORT
+### 2.2.8 Pelacakan Objek BoT-SORT
 
-Pelacakan objek menjaga identitas setiap objek antar-*frame*. BoT-SORT adalah pelacak berbasis deteksi (*tracking-by-detection*) yang menggabungkan informasi gerak dan tampilan, kompensasi gerak kamera, serta vektor keadaan filter Kalman yang lebih akurat (Aharon, Orfaig, dan Bobrovsky, 2022). Alur BoT-SORT disajikan pada Gambar 2.4.
+Pelacakan objek menjaga identitas setiap objek antar-*frame*. BoT-SORT adalah pelacak berbasis deteksi (*tracking-by-detection*) yang menggabungkan informasi gerak dan tampilan, kompensasi gerak kamera, serta vektor keadaan filter Kalman yang lebih akurat (Aharon, Orfaig, dan Bobrovsky, 2022). Alur BoT-SORT disajikan pada Gambar 2.5.
 
-**Gambar 2.4** Alur pelacakan BoT-SORT
+**Gambar 2.5** Alur pelacakan BoT-SORT
 
 Sumber: Aharon, Orfaig, dan Bobrovsky (2022)
 
@@ -184,7 +198,7 @@ Pada setiap *frame*, posisi setiap jejak objek (*tracklet*) dari *frame* sebelum
 
 Penelitian ini memakai BoT-SORT bawaan Ultralytics 8.4.130 dengan konfigurasi botsort.yaml standar, yaitu tanpa ekstraktor ReID dan dengan kompensasi gerak kamera *sparse optical flow* (Jocher dan Qiu, 2024). BoT-SORT dijalankan pada *node* deteksi untuk menyediakan ID objek, tetapi akurasi pelacakan tidak termasuk metrik yang diuji.
 
-### 2.2.8 Metrik Akurasi Deteksi
+### 2.2.9 Metrik Akurasi Deteksi
 
 Setiap kotak hasil deteksi digolongkan sebagai *true positive* (TP) bila benar mendeteksi suatu kotak *ground truth*, *false positive* (FP) bila mendeteksi objek yang tidak ada atau salah letak, dan *false negative* (FN) untuk kotak *ground truth* yang tidak terdeteksi (Padilla, et al., 2021). Kebenaran letak ditentukan dengan IoU, yaitu perbandingan luas irisan dan luas gabungan kotak prediksi $B_{p}$ dan kotak *ground truth* $B_{gt}$, seperti pada Persamaan 2.3 (Padilla, et al., 2021).
 
@@ -214,14 +228,14 @@ Luas tersebut dapat dihitung dengan interpolasi $N$ titik atau interpolasi semua
 
 Nilai mAP adalah rata-rata AP atas seluruh kelas (Padilla, et al., 2021). mAP50 menggunakan ambang IoU 0,50, sedangkan mAP50-95 merata-ratakan mAP pada ambang IoU 0,50 sampai 0,95 dengan selang 0,05. AP pada rentang ambang tersebut merupakan metrik utama himpunan data COCO (Lin, et al., 2014; COCO, n.d.; Ultralytics, n.d.c). Rumus *precision*, *recall*, F1, AP, dan mAP yang dipakai dalam pengujian disajikan pada Subbab 3.3.5.
 
-### 2.2.9 Metrik Kinerja *Runtime*
+### 2.2.10 Metrik Kinerja *Runtime*
 
 Waktu eksekusi pada komputer bersifat nondeterministik. Hoefler dan Belli (2015, pp. 4-5) menganjurkan agar hasil nondeterministik dilaporkan beserta selang kepercayaannya, dan agar data tidak diasumsikan berdistribusi normal tanpa pemeriksaan diagnostik. Ukuran nonparametrik seperti median dan persentil lain tidak mengandaikan bentuk distribusi tertentu, dan persentil selain median diperlukan untuk persoalan seperti latensi terburuk (Hoefler dan Belli, 2015, pp. 5-6). MLPerf memakai latensi persentil ke-90 sebagai metrik skenario *single-stream* (Reddi, et al., 2020).
 
 Penelitian ini melaporkan rata-rata, median, dan persentil ke-95 latensi; alasan pemilihannya dijelaskan pada Subbab 3.4.4. Laju pemrosesan dinyatakan sebagai FPS efektif, yaitu jumlah selang antar-*frame* terproses dibagi rentang *timestamp* kamera dalam *measurement window*, dengan rumus pada Subbab 3.3.5. Penggunaan sumber daya dinyatakan dari penggunaan CPU dan memori proses detektor, dengan definisi operasional pada Bab 3.
 
-### 2.2.10 Variasi Antar-*Seed* dan Reproduksibilitas
+### 2.2.11 Variasi Antar-*Seed* dan Reproduksibilitas
 
-Pelatihan dan inferensi dalam penelitian ini memakai PyTorch, pustaka pembelajaran mendalam dengan gaya pemrograman imperatif (Paszke, et al., 2019). Banyak langkah dalam pelatihan jaringan saraf menggunakan bilangan acak yang dihasilkan oleh pembangkit bilangan acak semu. *Seed* adalah nilai awal yang diberikan kepada pembangkit tersebut. Dengan *seed* yang sama, pembangkit menghasilkan deret bilangan yang sama sehingga langkah yang bergantung pada bilangan acak dapat diulang. PyTorch menyediakan fungsi manual_seed untuk menetapkan *seed* pada CPU dan GPU, sedangkan pustaka yang memiliki pembangkit sendiri, seperti NumPy, perlu diberi *seed* secara terpisah (PyTorch, 2026). Pada Ultralytics, argumen *seed* menetapkan *seed* pelatihan agar hasilnya dapat diulang pada konfigurasi yang sama, argumen *deterministic* memaksa pemakaian algoritme deterministik, dan pelatihan dengan argumen *pretrained* bernilai *false* dimulai dari bobot yang diinisialisasi secara acak (Ultralytics, n.d.b).
+Pelatihan dan inferensi dalam penelitian ini memakai PyTorch. Banyak langkah dalam pelatihan jaringan saraf menggunakan bilangan acak yang dihasilkan oleh pembangkit bilangan acak semu. *Seed* adalah nilai awal yang diberikan kepada pembangkit tersebut. Dengan *seed* yang sama, pembangkit menghasilkan deret bilangan yang sama sehingga langkah yang bergantung pada bilangan acak dapat diulang. PyTorch menyediakan fungsi manual_seed untuk menetapkan *seed* pada CPU dan GPU, sedangkan pustaka yang memiliki pembangkit sendiri, seperti NumPy, perlu diberi *seed* secara terpisah (PyTorch, 2026). Pada Ultralytics, argumen *seed* menetapkan *seed* pelatihan agar hasilnya dapat diulang pada konfigurasi yang sama, argumen *deterministic* memaksa pemakaian algoritme deterministik, dan pelatihan dengan argumen *pretrained* bernilai *false* dimulai dari bobot yang diinisialisasi secara acak (Ultralytics, n.d.b).
 
 Hasil pelatihan jaringan saraf bervariasi menurut sumber keacakannya. Bouthillier, et al. (2021, pp. 1-3) menunjukkan bahwa variasi akibat pengambilan sampel data, inisialisasi parameter, dan pilihan hiperparameter dapat mengubah kesimpulan *benchmark*. Sumber variasi pada prosedur pelatihan dikelompokkan menjadi pengambilan sampel data, augmentasi data, inisialisasi model, *dropout*, dan urutan kunjungan data pada *stochastic gradient descent*. Picard (2021, pp. 1-2) memperlakukan variasi hasil antar-*seed* sebagai akumulasi seluruh faktor acak yang bergantung pada *seed*. Hasilnya menunjukkan bahwa walaupun variansinya tidak terlalu besar, *seed* yang menghasilkan nilai jauh di atas atau jauh di bawah rata-rata mudah ditemukan. Dokumentasi PyTorch versi 2.14 juga menyatakan bahwa hasil yang sepenuhnya dapat diulang tidak dijamin lintas versi PyTorch, *commit*, atau perangkat yang berbeda (PyTorch, 2026). Karena itu, model *supervised*, KD murni, dan varian KD hibrida terpilih dalam penelitian ini dilatih dengan tiga *seed* dan dilaporkan dengan rata-rata serta simpangan baku (Subbab 3.4.4).

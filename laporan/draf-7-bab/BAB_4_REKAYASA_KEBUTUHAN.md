@@ -1,6 +1,6 @@
 # BAB 4 REKAYASA KEBUTUHAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v68 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v69 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjabarkan kebutuhan sistem deteksi objek pada ROBOTIS OP3 yang menjadi acuan perancangan pada Bab 5 dan pengujian pada Bab 6. Kebutuhan disusun dari rumusan masalah, keterbatasan komputer *onboard* OP3, dan antarmuka ROS 2 yang dipakai robot.
 
@@ -63,7 +63,7 @@ Selain KNF-01, sistem dirancang dengan spesifikasi berikut agar kebutuhan fungsi
 
 4.  Karena robot dioperasikan dari laptop, komputer *onboard* diakses melalui SSH dan *preview* ditampilkan di laptop tanpa pemrosesan deteksi di laptop.
 
-5.  Karena model dipindahkan dari server ke robot sebagai berkas, *node* deteksi memeriksa SHA-256 *checkpoint* dan pemetaan kelas sebelum inferensi dimulai.
+5.  Karena model dipindahkan dari server ke robot sebagai berkas, *node* deteksi memeriksa keutuhan *checkpoint* dan pemetaan kelas sebelum inferensi dimulai.
 
 ## 4.5 Analisis Kebutuhan Perangkat Keras dan Perangkat Lunak
 

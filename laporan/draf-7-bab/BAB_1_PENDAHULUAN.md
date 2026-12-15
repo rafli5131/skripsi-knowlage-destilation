@@ -1,6 +1,6 @@
 # BAB 1 PENDAHULUAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v68 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v69 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 1.1 Latar Belakang
 
@@ -88,7 +88,7 @@ Bab ini menjelaskan pendahuluan penelitian, yang meliputi latar belakang, rumusa
 
 **BAB 2 Landasan Kepustakaan**
 
-Bab ini menguraikan penelitian terdahulu yang relevan dan dasar teori yang menjadi acuan penelitian. Kajian pustaka membahas penelitian KD pada detektor objek dan penelitian deteksi objek pada robot humanoid, sedangkan dasar teori meliputi ROBOTIS OP3, RoboCup Humanoid League, YOLO11, KD dan penerapannya pada detektor objek, ROS 2, pelacakan objek BoT-SORT, metrik akurasi deteksi dan kinerja *runtime*, serta variasi antar-*seed*.
+Bab ini menguraikan penelitian terdahulu yang relevan dan dasar teori yang menjadi acuan penelitian. Kajian pustaka membahas penelitian KD pada detektor objek dan penelitian deteksi objek pada robot humanoid, sedangkan dasar teori meliputi ROBOTIS OP3, RoboCup Humanoid League, YOLO11, pustaka PyTorch dan Ultralytics, KD dan penerapannya pada detektor objek, ROS 2, pelacakan objek BoT-SORT, metrik akurasi deteksi dan kinerja *runtime*, serta variasi antar-*seed*.
 
 **BAB 3 Metodologi Penelitian**
 

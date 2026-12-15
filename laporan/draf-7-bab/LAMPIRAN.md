@@ -1,6 +1,6 @@
 # LAMPIRAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v68 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v69 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## LAMPIRAN A KONFIGURASI PELATIHAN
 
@@ -92,7 +92,7 @@ Kelas gawang mendominasi setiap bagian, yaitu sekitar 59,6% anotasi TRAIN dan 72
 | TRAIN dan TEST      | 176                     |
 | VAL dan TEST        | 155                     |
 
-Nama sumber diperoleh dengan membuang akhiran .rf.\<hash\> dari nama berkas Roboflow. Jumlah ini adalah irisan nama dasar, bukan jumlah citra yang pasti duplikat, dan perbandingan piksel tidak menemukan pasangan citra yang identik.
+Nama sumber diperoleh dengan membuang akhiran .rf.\<kode acak\> dari nama berkas Roboflow. Jumlah ini adalah irisan nama dasar, bukan jumlah citra yang pasti duplikat, dan perbandingan piksel tidak menemukan pasangan citra yang identik.
 
 ## LAMPIRAN C HASIL *RUNTIME* SETIAP *RUN*
 

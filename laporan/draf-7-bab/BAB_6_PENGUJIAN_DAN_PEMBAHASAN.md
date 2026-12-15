@@ -1,6 +1,6 @@
 # BAB 6 PENGUJIAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v68 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v69 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menyajikan pengujian dengan urutan mengikuti rumusan masalah. Subbab 6.1 memuat pengujian fungsional yang memastikan sistem berjalan sesuai kebutuhan sebelum hasil lainnya dianalisis. Subbab 6.2 sampai Subbab 6.5 menjawab rumusan masalah nomor 1 sampai 4 secara berurutan, yaitu akurasi berdasarkan mAP; *precision*, *recall*, dan *F1-score*; latensi dan FPS; serta penggunaan CPU dan RAM. Subbab 6.6 merangkum perbandingan *teacher* dan KD hibrida, dan Subbab 6.7 mengevaluasi hasil terhadap setiap rumusan masalah. Pengujian tambahan yang tidak menjawab rumusan masalah secara langsung, yaitu ablasi ukuran *teacher* serta kepekaan terhadap bobot dan temperatur distilasi, disajikan pada Lampiran G. Setiap pengujian diuraikan dalam empat bagian, yaitu tujuan, prosedur, hasil, dan analisis hasil pengujian.
 
@@ -65,13 +65,13 @@ Langkah pengujian adalah sebagai berikut.
 
 2.  Memilih *seed* KD hibrida dan KD murni yang digunakan pada OP3 berdasarkan mAP50-95 tertinggi pada VAL, sebelum TEST dievaluasi. *Supervised* menggunakan *seed* yang sama dengan KD hibrida agar keduanya berpasangan.
 
-3.  Memverifikasi *hash* SHA-256 592 citra dan label TEST, lalu mengevaluasi sembilan *checkpoint* *student* dan *teacher* dengan *confidence floor* 0,001 dan NMS IoU 0,7.
+3.  Memeriksa keutuhan 592 citra dan label TEST, lalu mengevaluasi sembilan *checkpoint* *student* dan *teacher* dengan *confidence floor* 0,001 dan NMS IoU 0,7.
 
 4.  Menghitung mAP50 dan mAP50-95 setiap model serta selisih berpasangan KD hibrida penuh dikurangi *supervised* pada *seed* yang sama.
 
 5.  Mengevaluasi ulang seluruh *checkpoint* melalui *predict path* yang digunakan *node* di robot untuk memeriksa pengaruh jalur evaluasi (Lampiran F).
 
-6.  Menyiapkan Set Kamera 1 (260 *frame* retrospektif) dan Set Kamera 2 (260 *frame*, 130 untuk setiap kondisi) beserta label hasil tinjauan manual seperti dijelaskan pada Subbab 3.3.5, lalu memverifikasi *hash* *checkpoint*, citra, dan label.
+6.  Menyiapkan Set Kamera 1 (260 *frame* retrospektif) dan Set Kamera 2 (260 *frame*, 130 untuk setiap kondisi) beserta label hasil tinjauan manual seperti dijelaskan pada Subbab 3.3.5, lalu memeriksa keutuhan *checkpoint*, citra, dan label.
 
 7.  Menjalankan keempat *checkpoint* yang dipakai pada pengujian *runtime*, yaitu *teacher*, KD hibrida penuh *seed* 1337, *supervised* *seed* 1337, dan KD murni *seed* 42, secara *offline* pada CPU komputer *onboard* dengan masukan 640.
 
@@ -374,7 +374,7 @@ Langkah pengujian adalah sebagai berikut.
 
 4.  Merekam log per *frame* selama *measurement window* 60 detik setelah *warm-up*, tiga *repetition* untuk setiap model dan kondisi, sehingga diperoleh 24 *run* aktif.
 
-5.  Mengaudit setiap *run* terhadap *hash* *checkpoint*, parameter, *measurement window*, *error frame*, dan data status *servo*.
+5.  Mengaudit setiap *run* terhadap identitas *checkpoint*, parameter, *measurement window*, *error frame*, dan data status *servo*.
 
 6.  Menghitung rata-rata, median, dan P95 latensi serta FPS efektif menurut Persamaan 3.6 untuk setiap *run*, lalu menghitung rata-rata dan simpangan baku antar-*repetition*.
 
@@ -601,6 +601,8 @@ Gambar 6.29 menunjukkan bahwa KD hibrida mempertahankan 99,4% mAP50, 95,8% mAP50
 **Gambar 6.29** Nilai KD hibrida penuh relatif terhadap *teacher* YOLO11n untuk setiap aspek
 
 Pada citra kamera OP3, arah perbandingan bergantung pada set. Pada Set Kamera 1, mAP50-95 *predict path* dan F1 KD hibrida hanya 85,4% dan 80,3% dari *teacher*, sejalan dengan *false detection* KD hibrida pada 21 dari 60 *frame* tanpa objek (Tabel 6.13). Pada Set Kamera 2, nilainya justru 162,6% dan 150,4% dari *teacher*, karena *teacher* tidak menghasilkan TP pada 200 gawang parsial (Tabel 6.14). Kedua set berasal dari satu lingkungan laboratorium dengan label yang dibantu prediksi model (Subbab 6.7), sehingga perbedaan ini menunjukkan kepekaan kedua model terhadap jenis adegan, bukan keunggulan umum salah satu model di robot.
+
+Keunggulan KD hibrida atas *teacher* pada Set Kamera 2 tidak menunjukkan bahwa *teacher* lebih lemah secara umum, karena mAP50-95 *teacher* tetap tertinggi pada TEST dan pada Set Kamera 1. Kelemahan *teacher* terbatas pada gawang parsial dan bergantung pada bentuk masukan: AP50 gawang *teacher* 0,1112 pada bentuk 480 × 640 piksel di *predict path*, tetapi 0,9946 pada bentuk 512 × 672 piksel di *validator path* (Lampiran F). *Student* KD hibrida juga belajar langsung dari label, sehingga kelemahan *teacher* tidak harus diwarisi. *Student* memang hanya dapat melampaui *teacher* bila tidak meniru *teacher* secara sempurna (Stanton, et al., 2021, p. 6909).
 
 Gambar 6.30 menempatkan keempat model pada bidang latensi di robot dan mAP50-95 TEST *checkpoint* yang dijalankan. *Teacher* dan KD hibrida ditonjolkan, sedangkan *supervised* dan KD murni ditampilkan sebagai pembanding. Dibandingkan dengan *teacher*, KD hibrida lebih cepat 31,54 ms saat diam dan 24,38 ms saat berjalan dengan mAP50-95 lebih rendah 0,0332. *Supervised* dan KD murni berada pada latensi yang berdekatan dengan KD hibrida, yaitu sekitar 65 sampai 74 ms, tetapi mAP50-95-nya lebih rendah, sehingga di antara model berukuran *student*, KD hibrida memberi akurasi TEST tertinggi. Dengan FPS efektif 13,60 saat diam dan 12,54 saat berjalan, KD hibrida juga memiliki selisih yang lebih besar terhadap batas 8 FPS pada KNF-01 dibandingkan dengan *teacher* yang sekitar 9,9 FPS.
 
