@@ -1,6 +1,6 @@
 # BAB 5 PERANCANGAN DAN IMPLEMENTASI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v76 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v77 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjelaskan rancangan perangkat keras dan perangkat lunak yang memenuhi kebutuhan pada Bab 4, lalu implementasinya pada server laboratorium dan pada robot. Bagian perancangan disusun dari gambaran umum sistem, perangkat keras, lalu perangkat lunak. Bagian implementasi mengikuti urutan yang sama dan disertai potongan kode program yang paling menentukan perilaku sistem.
 
@@ -62,17 +62,32 @@ Perangkat lunak terdiri atas lima rancangan, yaitu model *student*, pelatihan KD
 
 *Student* dirancang dengan topologi yang sama dengan *teacher* YOLO11n, yaitu *backbone*, *neck*, dan *head* Detect pada tiga skala keluaran P3, P4, dan P5. Perbedaannya hanya pada faktor lebar: lebar kanal *student* separuh lebar *teacher*, sedangkan kedalamannya sama. Karena topologinya sama, setiap peta fitur *student* memiliki pasangan pada *teacher* dengan resolusi spasial yang sama, sehingga distilasi fitur hanya membutuhkan *channel projector* dan tidak membutuhkan penyelarasan resolusi.
 
+Susunan kedua model disajikan pada Gambar 5.10. *Backbone* (lapisan 0 sampai 10) mengekstraksi fitur dari citra masukan 640 × 640 piksel. Lima lapisan Conv dengan langkah 2 menurunkan resolusi secara bertahap sampai 20 × 20, blok C3k2 di antaranya mengolah fitur pada setiap resolusi, lalu SPPF menggabungkan hasil *pooling* berbagai ukuran dan C2PSA menambahkan perhatian spasial di ujung *backbone* (Khanam dan Hussain, 2024). Keluaran lapisan 4, 6, dan 10 diteruskan ke *neck* sebagai fitur beresolusi 80 × 80, 40 × 40, dan 20 × 20.
+
+**Gambar 5.10** Susunan *backbone*, *neck*, dan *head* *teacher* YOLO11n dan *student* YOLO11 skala t
+
+*Neck* (lapisan 11 sampai 22) menggabungkan fitur antarskala dalam dua arah. Jalur atas-bawah menaikkan resolusi fitur dengan Upsample lalu menggabungkannya melalui Concat dengan fitur *backbone* beresolusi sama, sehingga fitur 40 × 40 dan 80 × 80 juga memuat fitur dari lapisan yang lebih dalam. Jalur bawah-atas lalu menurunkan kembali resolusinya dengan Conv langkah 2 dan menggabungkannya dengan fitur jalur atas-bawah. Keluaran lapisan 16, 19, dan 22 menjadi fitur P3 (80 × 80), P4 (40 × 40), dan P5 (20 × 20) yang masuk ke *head* dan sekaligus menjadi titik distilasi fitur (Persamaan 5.2).
+
+*Head* Detect memproses ketiga skala secara terpisah dengan dua cabang. Cabang kotak menghasilkan 64 kanal per titik, yaitu distribusi 16 *bin* DFL untuk setiap tepi kotak, dan cabang kelas menghasilkan 3 kanal, yaitu *logit* bola, gawang, dan robot. Dengan masukan 640 × 640, ketiga skala menghasilkan 80² + 40² + 20² = 8.400 titik prediksi. Karena jumlah titik dan jumlah kanal keluaran *head* *teacher* dan *student* sama, setiap prediksi *student* memiliki pasangan pada *teacher* di posisi yang sama, sehingga distilasi kotak dan kelas (Persamaan 5.3 dan Persamaan 5.4) dapat dihitung langsung tanpa pencocokan.
+
+Jumlah parameter dan kanal keluaran setiap bagian kedua model disajikan pada Tabel 5.1. Karena lebar kanal *student* separuh *teacher*, parameter *backbone* dan *neck* *student* tinggal sekitar seperempat *teacher*, sebab parameter lapisan konvolusi sebanding dengan hasil kali jumlah kanal masukan dan keluarannya. Pada *head*, *student* masih memiliki 62,0% parameter *teacher* karena cabang kotak memakai lebar paling sedikit 64 kanal pada kedua model. Angka pada tabel dihitung dari model Ultralytics 8.4.130 dengan tiga kelas dan masukan 640 × 640.
+
+**Tabel 5.1** Kanal keluaran dan jumlah parameter *backbone*, *neck*, dan *head* *teacher* dan *student*
+
+| **Bagian** | **Lapisan** | **Kanal keluaran (*teacher* / *student*)**                      | **Parameter *teacher*** | **Parameter *student*** | **Rasio** |
+|------------|-------------|-----------------------------------------------------------------|-------------------------|-------------------------|-----------|
+| *Backbone* | 0–10        | Lapisan 4: 128 / 64; lapisan 6: 128 / 64; lapisan 10: 256 / 128 | 1.365.472               | 343.856                 | 25,2%     |
+| *Neck*     | 11–22       | P3: 64 / 32; P4: 128 / 64; P5: 256 / 128                        | 793.696                 | 199.472                 | 25,1%     |
+| *Head*     | 23          | Setiap skala: kotak 64, kelas 3                                 | 431.257                 | 267.321                 | 62,0%     |
+| Total      |             |                                                                 | 2.590.425               | 810.649                 | 31,3%     |
+
 #### 5.1.2.2 Perancangan Pelatihan KD
 
-**Gambar 5.10** Diagram blok satu langkah pelatihan KD hibrida penuh
+Mekanisme satu langkah pelatihan KD hibrida penuh disajikan pada Gambar 5.11. Setiap *batch* citra TRAIN diteruskan ke *teacher* dan *student*. *Teacher* YOLO11n FP32 dibekukan dan dijalankan tanpa perhitungan gradien. Pada distilasi berbasis fitur, fitur *neck* *student* pada skala P3, P4, dan P5 diproyeksikan ke jumlah kanal *teacher* oleh *projector*, lalu dibandingkan dengan fitur *teacher* memakai *loss* L2 berbobot (Persamaan 5.2). Bobot setiap titik diambil dari skor kelas *teacher* (Persamaan 5.1). Pada distilasi berbasis respons, keluaran kotak dan *logit* kelas *student* dibandingkan dengan keluaran *teacher* melalui *loss* kotak (Persamaan 5.3) dan *loss* kelas bertemperatur (Persamaan 5.4). Ketiga suku dijumlahkan menjadi *loss* KD murni (Persamaan 5.5), lalu ditambah *loss* deteksi berlabel menjadi *loss* KD hibrida (Persamaan 5.6). Propagasi balik memperbarui bobot *student* dan *projector*, sedangkan bobot *teacher* tidak berubah.
 
-Mekanisme satu langkah pelatihan KD hibrida penuh disajikan pada Gambar 5.10. Setiap *batch* citra TRAIN diteruskan ke *teacher* dan *student*. *Teacher* YOLO11n FP32 dibekukan dan dijalankan tanpa perhitungan gradien. Pada distilasi berbasis fitur, fitur *neck* *student* pada skala P3, P4, dan P5 diproyeksikan ke jumlah kanal *teacher* oleh *projector*, lalu dibandingkan dengan fitur *teacher* memakai *loss* L2 berbobot (Persamaan 5.2). Bobot setiap titik diambil dari skor kelas *teacher* (Persamaan 5.1). Pada distilasi berbasis respons, keluaran kotak dan *logit* kelas *student* dibandingkan dengan keluaran *teacher* melalui *loss* kotak (Persamaan 5.3) dan *loss* kelas bertemperatur (Persamaan 5.4). Ketiga suku dijumlahkan menjadi *loss* KD murni (Persamaan 5.5), lalu ditambah *loss* deteksi berlabel menjadi *loss* KD hibrida (Persamaan 5.6). Propagasi balik memperbarui bobot *student* dan *projector*, sedangkan bobot *teacher* tidak berubah.
+**Gambar 5.11** Diagram blok satu langkah pelatihan KD hibrida penuh
 
-Urutan pelatihan dan pemilihan model di server laboratorium disajikan pada Gambar 5.11. *Student* YOLO11 skala t diinisialisasi acak, dan seluruh varian *student* dilatih dengan pengaturan yang sama. Varian, *seed*, dan *checkpoint* hasil KD dipilih hanya pada VAL dengan aturan seleksi yang ditetapkan sebelum pelatihan, sedangkan *checkpoint* *supervised* mengikuti *seed* KD hibrida terpilih. Berkas konfigurasi data untuk pelatihan tidak memuat entri TEST, sehingga TEST tidak dapat terbaca selama pelatihan. Keutuhan setiap citra dan label diperiksa sebelum pelatihan dan sebelum evaluasi agar himpunan data yang digunakan dapat dipastikan sama.
-
-**Gambar 5.11** Diagram alir pelatihan dan seleksi model
-
-Ketiga suku distilasi pada Gambar 5.10 dirumuskan sebagai berikut. Bobot setiap *anchor point* $i$ diambil dari *confidence* kelas tertinggi *teacher* (Persamaan 5.1).
+Ketiga suku distilasi pada Gambar 5.11 dirumuskan sebagai berikut. Bobot setiap *anchor point* $i$ diambil dari *confidence* kelas tertinggi *teacher* (Persamaan 5.1).
 
 $w_{i} = \max_{c}{\sigma\left( z_{t,i,c} \right)}$ (5.1)
 
@@ -112,6 +127,8 @@ $L_{\text{fitur}}^{l} = \frac{\sum_{i,c}^{}{w_{i}\left( G_{c,i}^{l} - F_{t,c,i}^
 
 Selisih fitur dikuadratkan agar selisih positif dan negatif sama-sama menambah *loss*, sedangkan penyebut menormalkan hasilnya terhadap jumlah kanal dan total bobot.
 
+Pada penelitian ini, suku ini mendorong fitur *neck* *student* pada P3, P4, dan P5, yang kanalnya separuh kanal *teacher*, agar setelah diproyeksikan mendekati fitur *teacher*, terutama pada titik yang diyakini *teacher* berisi objek.
+
 *Loss* kotak adalah rata-rata Smooth L1, *loss* regresi kotak yang lazim pada detektor (Chen, et al., 2017, p. 746; Li, et al., 2020), antara keluaran kotak *student* dan *teacher* (Persamaan 5.3).
 
 $L_{\text{kotak}} = \frac{1}{N}\sum_{n = 1}^{N}{\mathcal{l}_{\text{SL1}}\left( b_{s,n} - b_{t,n} \right)}$ (5.3)
@@ -127,6 +144,8 @@ $L_{\text{kotak}} = \frac{1}{N}\sum_{n = 1}^{N}{\mathcal{l}_{\text{SL1}}\left( b
 > $n$ : nomor elemen keluaran kotak, dari 1 sampai $N$
 >
 > $\mathcal{l}_{\text{SL1}}$ : fungsi Smooth L1 dengan ambang 1: selisih yang nilai mutlaknya kurang dari 1 dihitung sebagai setengah kuadratnya, sedangkan selisih lainnya dihitung sebagai nilai mutlaknya dikurangi 0,5, sehingga selisih yang sangat besar tidak mendominasi
+
+Pada penelitian ini, keluaran kotak yang dibandingkan adalah 64 *logit* distribusi DFL pada setiap titik prediksi (Subbab 5.1.2.1). Dengan demikian, yang didekatkan adalah sebaran peluang letak setiap tepi kotak, bukan hanya letak akhir kotak.
 
 *Loss* kelas adalah BCE bertemperatur antara *soft target* *teacher* dan *logit* *student*, lalu dikalikan $T^{2}$ seperti pada Persamaan 2.2 (Persamaan 5.4).
 
@@ -150,6 +169,8 @@ $L_{\text{kelas}} = - \frac{T^{2}}{M}\sum_{m = 1}^{M}\left\lbrack p_{m}\log{\sig
 
 Suku pertama di dalam kurung siku menilai peluang suatu kelas ada, sedangkan suku kedua menilai peluang kelas itu tidak ada, karena detektor menilai setiap kelas secara terpisah.
 
+Pada penelitian ini, temperatur pada Persamaan 2.1 diterapkan pada skor *sigmoid*, bukan *softmax*, karena *head* YOLO11 menilai setiap kelas secara terpisah. Dengan T = 2, *soft target* *teacher* lebih lunak daripada skor aslinya, sehingga selisih skor antarkelas dan antartitik ikut dipelajari *student*.
+
 KD murni menjumlahkan ketiga suku tanpa *loss* berlabel (Persamaan 5.5), sedangkan KD hibrida menambahkannya pada *loss* deteksi berlabel bawaan Ultralytics, $L_{\text{det}}$ (Persamaan 5.6). Pada implementasi, jumlah suku KD dikalikan ukuran *batch* agar sesuai dengan konvensi skala *loss* Ultralytics. Varian KD hibrida fitur menggunakan $L_{\text{det}}$ ditambah jumlah *loss* fitur yang dikalikan bobot dis, yaitu bentuk KD bawaan Ultralytics. Nilai bobot $\lambda$ dan temperatur $T$ beserta dasar penetapannya dijelaskan pada Subbab 3.3.4.
 
 $L_{\text{murni}} = \lambda_{f}\sum_{l = 3}^{5}L_{\text{fitur}}^{l} + \lambda_{b}L_{\text{kotak}} + \lambda_{c}L_{\text{kelas}}$ (5.5)
@@ -168,27 +189,33 @@ $L_{\text{hibrida}} = L_{\text{det}} + L_{\text{murni}}$ (5.6)
 >
 > $L_{\text{det}}$ : *loss* deteksi berlabel bawaan Ultralytics, yang membandingkan prediksi dengan label himpunan data melalui *loss* kotak, *loss* kelas, dan DFL (Lampiran A)
 
-Varian lain memakai sebagian blok pada Gambar 5.10. *Supervised* hanya menggunakan *loss* deteksi berlabel, KD murni memakai *loss* KD murni tanpa *loss* berlabel, dan KD hibrida fitur memakai *loss* berlabel dengan distilasi fitur bawaan Ultralytics, seperti pada Tabel 3.1.
+Persamaan 5.6 mengikuti pola Persamaan 2.2: *loss* deteksi berlabel menjadi suku label dan *loss* KD murni menjadi suku *teacher*. Bedanya, kedua suku dijumlahkan tanpa bobot α dan 1 − α, sedangkan bobot setiap suku distilasi diatur dengan λ (Subbab 3.3.4).
+
+Varian lain memakai sebagian blok pada Gambar 5.11. *Supervised* hanya menggunakan *loss* deteksi berlabel, KD murni memakai *loss* KD murni tanpa *loss* berlabel, dan KD hibrida fitur memakai *loss* berlabel dengan distilasi fitur bawaan Ultralytics, seperti pada Tabel 3.1.
+
+Urutan pelatihan dan pemilihan model di server laboratorium disajikan pada Gambar 5.12. *Student* YOLO11 skala t diinisialisasi acak, dan seluruh varian *student* dilatih dengan pengaturan yang sama. Varian, *seed*, dan *checkpoint* hasil KD dipilih hanya pada VAL dengan aturan seleksi yang ditetapkan sebelum pelatihan, sedangkan *checkpoint* *supervised* mengikuti *seed* KD hibrida terpilih. Berkas konfigurasi data untuk pelatihan tidak memuat entri TEST, sehingga TEST tidak dapat terbaca selama pelatihan. Keutuhan setiap citra dan label diperiksa sebelum pelatihan dan sebelum evaluasi agar himpunan data yang digunakan dapat dipastikan sama.
+
+**Gambar 5.12** Diagram alir pelatihan dan seleksi model
 
 #### 5.1.2.3 Perancangan Node Deteksi
 
-*Node* deteksi dirancang sebagai satu proses Python yang menerima citra, menjalankan model, melakukan *publish* hasil, dan mencatat log, dengan alur pada Gambar 5.12.
-
-**Gambar 5.12** Diagram alir *node* deteksi
+*Node* deteksi dirancang sebagai satu proses Python yang menerima citra, menjalankan model, melakukan *publish* hasil, dan mencatat log, dengan alur pada Gambar 5.13.
 
 Saat mulai, *node* memeriksa keutuhan *checkpoint* terhadap daftar model tepercaya (*model registry*) dan memastikan urutan kelas tetap 0 untuk bola, 1 untuk gawang, dan 2 untuk robot. Setiap *callback* memproses satu *frame*: citra diubah ke format OpenCV, diproses Ultralytics dengan *letterbox* 640, NMS, dan asosiasi BoT-SORT, lalu hasilnya di-*publish* dan dicatat. *Frame* awal sebanyak jumlah *warm-up* ditandai dan tidak dihitung dalam FPS efektif.
 
+**Gambar 5.13** Diagram alir *node* deteksi
+
 #### 5.1.2.4 Perancangan Komunikasi ROS 2
 
-Komunikasi antarkomponen menggunakan *topic* ROS 2 seperti pada Gambar 5.13. *Node* kamera melakukan *publish* citra pada /thesis/image_raw, *node* deteksi melakukan *publish* hasil pada /vision/detections dan *preview* pada /vision/debug_image, sedangkan skrip pengujian kondisi berjalan mengirim perintah mulai dan berhenti ke /robotis/walking/command. *Node* deteksi melakukan *subscribe* citra dengan QoS *best-effort*, *keep-last* dengan *depth* 1, dan *callback* serial. Pengaturan ini sesuai untuk data sensor yang cepat digantikan data baru (Macenski, et al., 2022): bila inferensi tertinggal, *frame* lama dilewati alih-alih ditumpuk.
+Komunikasi antarkomponen menggunakan *topic* ROS 2 seperti pada Gambar 5.14. *Node* kamera melakukan *publish* citra pada /thesis/image_raw, *node* deteksi melakukan *publish* hasil pada /vision/detections dan *preview* pada /vision/debug_image, sedangkan skrip pengujian kondisi berjalan mengirim perintah mulai dan berhenti ke /robotis/walking/command. *Node* deteksi melakukan *subscribe* citra dengan QoS *best-effort*, *keep-last* dengan *depth* 1, dan *callback* serial. Pengaturan ini sesuai untuk data sensor yang cepat digantikan data baru (Macenski, et al., 2022): bila inferensi tertinggal, *frame* lama dilewati alih-alih ditumpuk.
 
-**Gambar 5.13** Komunikasi *topic* ROS 2 pada sistem
+**Gambar 5.14** Komunikasi *topic* ROS 2 pada sistem
 
 #### 5.1.2.5 Perancangan Data Log
 
-Setiap peluncuran *node* menghasilkan berkas *metadata* JSON dan berkas CSV per *frame*. *Metadata* mencatat konfigurasi aktual, identitas *checkpoint*, pemetaan kelas, versi perangkat lunak, jumlah *thread* PyTorch aktual, kondisi uji, dan alasan sesi berhenti. Kolom CSV per *frame* disajikan pada Tabel 5.1. Data ini menjadi sumber pengujian KF-01, KF-04, KNF-01, dan pengujian *runtime*.
+Setiap peluncuran *node* menghasilkan berkas *metadata* JSON dan berkas CSV per *frame*. *Metadata* mencatat konfigurasi aktual, identitas *checkpoint*, pemetaan kelas, versi perangkat lunak, jumlah *thread* PyTorch aktual, kondisi uji, dan alasan sesi berhenti. Kolom CSV per *frame* disajikan pada Tabel 5.2. Data ini menjadi sumber pengujian KF-01, KF-04, KNF-01, dan pengujian *runtime*.
 
-**Tabel 5.1** Kolom berkas CSV per *frame*
+**Tabel 5.2** Kolom berkas CSV per *frame*
 
 | **Kolom**                                                 | **Isi**                                              |
 |-----------------------------------------------------------|------------------------------------------------------|
@@ -200,15 +227,15 @@ Setiap peluncuran *node* menghasilkan berkas *metadata* JSON dan berkas CSV per 
 | detection_count, tracked_count, n_ball, n_gawang, n_robot | Jumlah deteksi, deteksi ber-ID, dan jumlah per kelas |
 | is_warmup, error                                          | Penanda *frame warm-up* dan pesan *error*            |
 
-Pada sisi pelatihan, Ultralytics menulis satu baris ke berkas results.csv pada akhir setiap *epoch*. Baris tersebut memuat *loss* pada TRAIN dan VAL, *precision*, *recall*, mAP50, mAP50-95, serta laju belajar (Ultralytics, n.d.b). Kolom yang tercatat bergantung pada fungsi objektif setiap metode, seperti disajikan pada Tabel 5.2. Akhiran (B) pada nama kolom metrik menandai metrik kotak pembatas (Ultralytics, n.d.e).
+Pada sisi pelatihan, Ultralytics menulis satu baris ke berkas results.csv pada akhir setiap *epoch*. Baris tersebut memuat *loss* pada TRAIN dan VAL, *precision*, *recall*, mAP50, mAP50-95, serta laju belajar (Ultralytics, n.d.b). Kolom yang tercatat bergantung pada fungsi objektif setiap metode, seperti disajikan pada Tabel 5.3. Akhiran (B) pada nama kolom metrik menandai metrik kotak pembatas (Ultralytics, n.d.e).
 
-**Tabel 5.2** Kolom berkas results.csv pada pelatihan *student*
+**Tabel 5.3** Kolom berkas results.csv pada pelatihan *student*
 
-| **Kolom**                                      | **Isi**                                                 | **Metode**               |
-|------------------------------------------------|---------------------------------------------------------|--------------------------|
-| epoch                                          | Nomor *epoch*, 1 sampai 100                             | Semua                    |
-| time                                           | Waktu sejak pelatihan dimulai (detik)                   | Semua                    |
-| train/box_loss, train/cls_loss, train/dfl_loss | *Loss* kotak, *loss* kelas, dan DFL berlabel pada TRAIN | *Supervised*, KD hibrida |
+| **Kolom**                                      | **Isi**                                                                                          | **Metode**               |
+|------------------------------------------------|--------------------------------------------------------------------------------------------------|--------------------------|
+| epoch                                          | Nomor *epoch*, 1 sampai 100                                                                      | Semua                    |
+| time                                           | Waktu sejak pelatihan dimulai (detik)                                                            | Semua                    |
+| train/box_loss, train/cls_loss, train/dfl_loss | *Loss* kotak, *loss* kelas, dan DFL berlabel pada TRAIN                                          | *Supervised*, KD hibrida |
 | train/dis_loss                                 | Suku KD pada Persamaan 5.6 di TRAIN, sebelum dikalikan ukuran *batch*                            | KD hibrida               |
 | train/feature_kd, train/box_kd, train/class_kd | *Loss* fitur, *loss* kotak, dan *loss* kelas KD (Persamaan 5.2 sampai Persamaan 5.4) pada TRAIN  | KD murni                 |
 | metrics/precision(B), metrics/recall(B)        | *Precision* dan *recall* VAL pada ambang *confidence* yang memaksimalkan rata-rata F1 antarkelas | Semua                    |
@@ -216,7 +243,7 @@ Pada sisi pelatihan, Ultralytics menulis satu baris ke berkas results.csv pada a
 | val/box_loss, val/cls_loss, val/dfl_loss       | *Loss* kotak, *loss* kelas, dan DFL berlabel pada VAL                                            | *Supervised*, KD hibrida |
 | val/dis_loss                                   | Selalu 0 karena suku KD tidak dihitung saat validasi                                             | KD hibrida               |
 | val/feature_kd, val/box_kd, val/class_kd       | Selalu 0 karena suku KD tidak dihitung saat validasi                                             | KD murni                 |
-| lr/pg0, lr/pg1, lr/pg2                         | Laju belajar kelompok bobot dengan *weight decay*, bobot *batch normalization*, dan bias         | Semua                    |
+| lr/pg0, lr/pg1, lr/pg2 | Laju belajar kelompok bobot dengan *weight decay*, bobot *batch normalization*, dan bias | Semua      |
 
 Kolom metrics/mAP50-95(B) juga menentukan *checkpoint* yang disimpan. Ultralytics menghitung *fitness* deteksi sebagai jumlah berbobot *precision*, *recall*, mAP50, dan mAP50-95 dengan bobot 0, 0, 0, dan 1, sehingga *fitness* sama dengan mAP50-95 VAL (Ultralytics, n.d.e). Bobot pada *epoch* dengan *fitness* tertinggi disimpan sebagai best.pt dan bobot *epoch* terakhir sebagai last.pt, sedangkan *patience* menghentikan pelatihan lebih awal bila metrik VAL tidak membaik selama jumlah *epoch* yang ditetapkan (Ultralytics, n.d.b). Seluruh *checkpoint student* yang dievaluasi pada Bab 6 adalah best.pt. *Precision* dan *recall* pada results.csv berbeda dari *precision* dan *recall* pengujian, yang dihitung pada ambang *confidence* tetap 0,25.
 
@@ -228,25 +255,25 @@ Implementasi dijelaskan dalam dua bagian, yaitu perangkat keras dan perangkat lu
 
 #### 5.2.1.1 Implementasi Tubuh Robot
 
-Tubuh robot dipakai dalam konfigurasi bawaan OP3 tanpa perubahan mekanik. Kamera C920 terpasang pada kepala, komputer *onboard* berada di badan, dan seluruh aktuator terhubung ke OpenCR. Robot yang dipakai ditunjukkan pada Gambar 5.14 saat berada pada tatakan, yaitu tampak depan (Gambar 5.14a) dan tampak samping (Gambar 5.14b). Menurut pengukuran penulis, tinggi robot beserta tatakan sekitar 67 cm dan lebar tampak samping sekitar 30 cm.
+Tubuh robot dipakai dalam konfigurasi bawaan OP3 tanpa perubahan mekanik. Kamera C920 terpasang pada kepala, komputer *onboard* berada di badan, dan seluruh aktuator terhubung ke OpenCR. Robot yang dipakai ditunjukkan pada Gambar 5.15 saat berada pada tatakan, yaitu tampak depan (Gambar 5.15a) dan tampak samping (Gambar 5.15b). Menurut pengukuran penulis, tinggi robot beserta tatakan sekitar 67 cm dan lebar tampak samping sekitar 30 cm.
 
-**Gambar 5.14** Implementasi tubuh robot tampak depan dan samping
+**Gambar 5.15** Implementasi tubuh robot tampak depan dan samping
 
 #### 5.2.1.2 Implementasi Rangkaian Elektronika
 
 Rangkaian elektronika mengikuti susunan bawaan OP3, yaitu komputer *onboard*, U2D2, OpenCR, aktuator, dan kamera seperti pada Gambar 5.4 dan Gambar 5.8. Penelitian ini tidak menambah sensor atau papan elektronika baru.
 
-Susunan rangkaian elektronika OP3 dari sisi depan, belakang, dan atas disajikan pada Gambar 5.15 sampai Gambar 5.17, dengan uraian setiap sisi mengikuti Brilliant (2024). Gambar 5.15 memperlihatkan sisi depan, tempat U2D2 terhubung ke komputer *onboard* serta tampak tombol daya dan *port* USB komputer *onboard*.
+Susunan rangkaian elektronika OP3 dari sisi depan, belakang, dan atas disajikan pada Gambar 5.16 sampai Gambar 5.18, dengan uraian setiap sisi mengikuti Brilliant (2024). Gambar 5.16 memperlihatkan sisi depan, tempat U2D2 terhubung ke komputer *onboard* serta tampak tombol daya dan *port* USB komputer *onboard*.
 
-**Gambar 5.15** Rangkaian elektronika tampak depan
+**Gambar 5.16** Rangkaian elektronika tampak depan
 
-Gambar 5.16 memperlihatkan sisi belakang, yang memuat sakelar OpenCR, *port* USB, Ethernet, HDMI, kipas, serta *power jack* OpenCR dan komputer *onboard*. Kedua *power jack* inilah yang menerima adaptor 12 V dan 19 V selama pengujian.
+Gambar 5.17 memperlihatkan sisi belakang, yang memuat sakelar OpenCR, *port* USB, Ethernet, HDMI, kipas, serta *power jack* OpenCR dan komputer *onboard*. Kedua *power jack* inilah yang menerima adaptor 12 V dan 19 V selama pengujian.
 
-**Gambar 5.16** Rangkaian elektronika tampak belakang
+**Gambar 5.17** Rangkaian elektronika tampak belakang
 
-Gambar 5.17 memperlihatkan sisi atas, yaitu OpenCR beserta *port* *servo*, sakelar, sambungan baterai, dan U2D2 yang terhubung melalui kabel RS-485.
+Gambar 5.18 memperlihatkan sisi atas, yaitu OpenCR beserta *port* *servo*, sakelar, sambungan baterai, dan U2D2 yang terhubung melalui kabel RS-485.
 
-**Gambar 5.17** Rangkaian elektronika tampak atas
+**Gambar 5.18** Rangkaian elektronika tampak atas
 
 ### 5.2.2 Implementasi Perangkat Lunak
 
@@ -580,163 +607,163 @@ Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *stud
 <td><pre><code>6</code></pre></td>
 <td><pre><code>    self._student_feats.clear()</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>7</code></pre></td>
 <td><pre><code>    with torch.no_grad():</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>8</code></pre></td>
 <td><pre><code>        self.teacher_model(batch[&quot;img&quot;])</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>9</code></pre></td>
 <td><pre><code>    student_preds = self.student_model(batch[&quot;img&quot;])</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>10</code></pre></td>
 <td><pre><code>    regular_loss, loss_items = self.student_model.loss(batch,
         student_preds)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>11</code></pre></td>
 <td><pre><code></code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>12</code></pre></td>
 <td><pre><code>    teacher_head = self._teacher_feats[self.feats_idx[-1]]</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>13</code></pre></td>
 <td><pre><code>    student_head = self._student_feats[self.feats_idx[-1]]</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>14</code></pre></td>
 <td><pre><code>    teacher_scores = (</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>15</code></pre></td>
 <td><pre><code>        self.decouple_outputs(teacher_head,
             branch=&quot;one2many&quot;)[&quot;scores&quot;]</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>16</code></pre></td>
 <td><pre><code>        + self.decouple_outputs(teacher_head,
             branch=&quot;one2one&quot;)[&quot;scores&quot;]</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>17</code></pre></td>
 <td><pre><code>    ) / 2</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>18</code></pre></td>
 <td><pre><code>    neck_features = [self._teacher_feats[index]
         for index in self.feats_idx[:-1]]</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>19</code></pre></td>
 <td><pre><code>    score_parts = torch.split(</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>20</code></pre></td>
 <td><pre><code>        teacher_scores,</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>21</code></pre></td>
 <td><pre><code>        [feature.shape[-2] * feature.shape[-1]
             for feature in neck_features],</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>22</code></pre></td>
 <td><pre><code>        dim=-1,</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>23</code></pre></td>
 <td><pre><code>    )</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>24</code></pre></td>
 <td><pre><code>    teacher_scores = tuple(part.sigmoid().max(dim=1,
         keepdim=True).values for part in score_parts)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>25</code></pre></td>
 <td><pre><code></code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>26</code></pre></td>
 <td><pre><code>    feature_loss = torch.zeros((), device=batch[&quot;img&quot;].device)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>27</code></pre></td>
 <td><pre><code>    for level, feature_index in enumerate(self.feats_idx[:-1]):</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>28</code></pre></td>
 <td><pre><code>        teacher_feature = self.decouple_outputs(
             self._teacher_feats[feature_index])</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>29</code></pre></td>
 <td><pre><code>        student_feature = self.projector[level](
             self.decouple_outputs(
             self._student_feats[feature_index]))</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>30</code></pre></td>
 <td><pre><code>        feature_loss = feature_loss + self.loss_sl2(</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>31</code></pre></td>
 <td><pre><code>            student_feature, teacher_feature, feat_idx=level,
                 teacher_scores=teacher_scores</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>32</code></pre></td>
 <td><pre><code>        )</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>33</code></pre></td>
 <td><pre><code></code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>34</code></pre></td>
 <td><pre><code>    teacher_branches = head_branches(self.decouple_outputs(
         teacher_head))</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>35</code></pre></td>
 <td><pre><code>    student_branches = head_branches(self.decouple_outputs(
         student_head))</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>36</code></pre></td>
 <td><pre><code>    if not teacher_branches \
         or len(teacher_branches) != len(student_branches):</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>37</code></pre></td>
 <td><pre><code>        raise KDRunError(
             &quot;Teacher and student Detect head output branches do &quot;
             &quot;not match.&quot;)</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>38</code></pre></td>
 <td><pre><code>    box_losses: list[torch.Tensor] = []</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>39</code></pre></td>
 <td><pre><code>    class_losses: list[torch.Tensor] = []</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>40</code></pre></td>
 <td><pre><code>    for teacher_branch, student_branch in zip(teacher_branches,
         student_branches):</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>41</code></pre></td>
 <td><pre><code>        teacher_boxes = teacher_branch[&quot;boxes&quot;].detach().float()</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>42</code></pre></td>
 <td><pre><code>        student_boxes = student_branch[&quot;boxes&quot;].float()</code></pre></td>
 </tr>
@@ -843,9 +870,9 @@ Baris 61 memasang fungsi ini sebagai metode *loss* DistillationModel sebelum pel
 
 #### 5.2.2.3 Implementasi Node Deteksi
 
-*Node* deteksi diimplementasikan dalam skrip op3_pytorch_detector.py dan dijalankan dengan interpreter Python 3.12 yang dapat mengimpor modul ROS 2 Jazzy sekaligus PyTorch dan Ultralytics. Parameter yang dipakai pada pengujian disajikan pada Tabel 5.3. Ambang *runtime* 0,25 dan 0,45 merupakan parameter eksplisit dan berbeda dari ambang evaluasi *offline* (*confidence floor* 0,001 dan NMS 0,7). *Node* hanya menerima citra dan melakukan *publish* hasil; tidak ada antarmuka ke *servo* atau modul gerak.
+*Node* deteksi diimplementasikan dalam skrip op3_pytorch_detector.py dan dijalankan dengan interpreter Python 3.12 yang dapat mengimpor modul ROS 2 Jazzy sekaligus PyTorch dan Ultralytics. Parameter yang dipakai pada pengujian disajikan pada Tabel 5.4. Ambang *runtime* 0,25 dan 0,45 merupakan parameter eksplisit dan berbeda dari ambang evaluasi *offline* (*confidence floor* 0,001 dan NMS 0,7). *Node* hanya menerima citra dan melakukan *publish* hasil; tidak ada antarmuka ke *servo* atau modul gerak.
 
-**Tabel 5.3** Parameter *node* deteksi pada pengujian
+**Tabel 5.4** Parameter *node* deteksi pada pengujian
 
 | **Parameter**                            | **Nilai**                       | **Kegunaan**                             |
 |------------------------------------------|---------------------------------|------------------------------------------|
@@ -859,6 +886,8 @@ Baris 61 memasang fungsi ini sebagai metode *loss* DistillationModel sebelum pel
 | warmup_frames, duration_s                | 30, 60                          | *Warm-up* dan *measurement window*       |
 | publish_debug_image                      | true                            | Melakukan *publish* *preview* beranotasi |
 | experiment_condition                     | servo_idle atau walking         | Label kondisi dari operator              |
+
+Asal nilai pada Tabel 5.4 adalah sebagai berikut. Ukuran masukan 640 sama dengan ukuran citra pelatihan. Ambang *confidence* 0,25 adalah nilai bawaan mode *predict* Ultralytics (Ultralytics, n.d.g), sedangkan ambang IoU NMS 0,45 mengikuti *node* visi yang dipakai tim ROBOTIIK Divisi Humanoid pada OP3 agar keluaran sistem sama dengan sistem yang sudah berjalan. Jumlah *thread* 4 dan 2 dipilih agar sebagian CPU tetap tersedia untuk *gait* dan *preview*; sapuan jumlah *thread* tidak dilakukan. *Warm-up* 30 *frame* dan *measurement window* 60 detik ditetapkan sebelum pengujian dan dipakai sama untuk semua model.
 
 Pemuatan model saat *node* dimulai disajikan pada Kode Program 5.4. Bagian ini dijalankan sekali setelah keberadaan *checkpoint* dan pemetaan kelas pada berkas konfigurasi data diperiksa.
 
@@ -907,33 +936,33 @@ Pemuatan model saat *node* dimulai disajikan pada Kode Program 5.4. Bagian ini d
         f&quot;PyTorch runtime is {torch.__version__}; verify &quot;
         &quot;checkpoint compatibility&quot;)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>7</code></pre></td>
 <td><pre><code>self.model = ultralytics.YOLO(str(self.model_path), task=&quot;detect&quot;)</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>8</code></pre></td>
 <td><pre><code>checkpoint_names = {int(k): str(v) for k,
     v in self.model.names.items()}</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>9</code></pre></td>
 <td><pre><code>if checkpoint_names != EXPECTED_NAMES:</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>10</code></pre></td>
 <td><pre><code>    raise ValueError(
         f&quot;Checkpoint class mapping mismatch: {checkpoint_names}&quot;)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>11</code></pre></td>
 <td><pre><code>self.model.model.eval()</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>12</code></pre></td>
 <td><pre><code>self.model.to(&quot;cpu&quot;)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>13</code></pre></td>
 <td><pre><code>self.model.model.float()</code></pre></td>
 </tr>
@@ -1036,80 +1065,80 @@ Inti *callback* yang dijalankan untuk setiap *frame* disajikan pada Kode Program
 <td><pre><code>16</code></pre></td>
 <td><pre><code>class_counts = {&quot;ball&quot;: 0, &quot;gawang&quot;: 0, &quot;robot&quot;: 0}</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>17</code></pre></td>
 <td><pre><code>tracked_count = 0</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>18</code></pre></td>
 <td><pre><code>if boxes is not None:</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>19</code></pre></td>
 <td><pre><code>    for index, box in enumerate(boxes):</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>20</code></pre></td>
 <td><pre><code>        class_id = int(box.cls.item())</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>21</code></pre></td>
 <td><pre><code>        class_name = EXPECTED_NAMES[class_id]</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>22</code></pre></td>
 <td><pre><code>        confidence = float(box.conf.item())</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>23</code></pre></td>
 <td><pre><code>        x1, y1, x2, y2 = [float(v) for v in box.xyxy[0].tolist()]</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>24</code></pre></td>
 <td><pre><code>        track_id = track_ids[index]</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>25</code></pre></td>
 <td><pre><code>        detection = Detection2D()</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>26</code></pre></td>
 <td><pre><code>        detection.id = detection_identifier(class_name, track_id)</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>27</code></pre></td>
 <td><pre><code>        detection.header = message.header</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>28</code></pre></td>
 <td><pre><code>        detection.bbox.center.position.x = (x1 + x2) / 2.0</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>29</code></pre></td>
 <td><pre><code>        detection.bbox.center.position.y = (y1 + y2) / 2.0</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>30</code></pre></td>
 <td><pre><code>        detection.bbox.size_x = max(0.0, x2 - x1)</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>31</code></pre></td>
 <td><pre><code>        detection.bbox.size_y = max(0.0, y2 - y1)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>32</code></pre></td>
 <td><pre><code>        hypothesis = ObjectHypothesisWithPose()</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>33</code></pre></td>
 <td><pre><code>        hypothesis.hypothesis.class_id = \
             f&quot;{class_id}:{EXPECTED_NAMES[class_id]}&quot;</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>34</code></pre></td>
 <td><pre><code>        hypothesis.hypothesis.score = confidence</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>35</code></pre></td>
 <td><pre><code>        detection.results.append(hypothesis)</code></pre></td>
 </tr>
@@ -1126,4 +1155,4 @@ Baris 12 sampai 17 menyiapkan pesan Detection2DArray dengan *header* yang sama d
 
 Baris 18 sampai 35 mengubah setiap kotak prediksi dari koordinat sudut menjadi titik pusat dan ukuran, lalu mengisi ID kelas, nama kelas, *confidence*, dan ID pelacakan ke dalam pesan Detection2D.
 
-Setelah seluruh kotak diproses, pesan hasil di-*publish* pada /vision/detections. Bila publish_debug_image aktif, citra beranotasi dari result.plot() di-*publish* pada /vision/debug_image. *Callback* kemudian menulis satu baris CSV per *frame* sesuai kolom pada Tabel 5.1.
+Setelah seluruh kotak diproses, pesan hasil di-*publish* pada /vision/detections. Bila publish_debug_image aktif, citra beranotasi dari result.plot() di-*publish* pada /vision/debug_image. *Callback* kemudian menulis satu baris CSV per *frame* sesuai kolom pada Tabel 5.2.

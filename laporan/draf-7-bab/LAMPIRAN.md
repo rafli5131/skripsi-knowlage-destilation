@@ -1,56 +1,56 @@
 # LAMPIRAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v76 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v77 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## LAMPIRAN A KONFIGURASI PELATIHAN
 
-Lampiran ini memuat konfigurasi pelatihan yang sama untuk seluruh varian *student* pada Ultralytics 8.4.130. Nilainya disajikan pada Tabel A.1 sampai Tabel A.3. Parameter lain yang tidak tercantum menggunakan nilai bawaan Ultralytics 8.4.130.
+Lampiran ini memuat konfigurasi pelatihan yang sama untuk seluruh varian *student* pada Ultralytics 8.4.130. Nilainya disajikan pada Tabel A.1 sampai Tabel A.3. Parameter lain yang tidak tercantum menggunakan nilai bawaan Ultralytics 8.4.130. Kolom asal nilai pada Tabel A.1 membedakan nilai bawaan Ultralytics 8.4.130 (Ultralytics, n.d.g), nilai yang mengikuti resep pelatihan *teacher* YOLO11n oleh tim ROBOTIIK Divisi Humanoid, dan nilai yang ditetapkan peneliti. Seluruh nilai augmentasi pada Tabel A.2 adalah nilai bawaan. Nilai distilasi pada Tabel A.3 ditetapkan peneliti dengan dasar yang dijelaskan pada Subbab 3.3.4, kecuali bobot dis 6,0 yang merupakan nilai bawaan.
 
 ### A.1 Hiperparameter Optimisasi dan *Loss*
 
 **Tabel A.1** Hiperparameter optimisasi dan *loss*
 
-| **Parameter**   | **Nilai**      | **Keterangan**                                             |
-|-----------------|----------------|------------------------------------------------------------|
-| epochs          | 100            | Jumlah *epoch*                                             |
-| batch           | 16             | Ukuran *batch*                                             |
-| imgsz           | 640            | Ukuran sisi citra masukan dalam piksel                     |
-| optimizer       | AdamW          | *Optimizer*                                                |
-| lr0             | 0,001          | Laju belajar awal                                          |
-| lrf             | 0,01           | Faktor laju belajar akhir                                  |
-| momentum        | 0,937          | *Momentum*                                                 |
-| weight_decay    | 0,0005         | *Weight decay*                                             |
-| warmup_epochs   | 3              | Jumlah *epoch warmup*                                      |
-| warmup_momentum | 0,8            | *Momentum* awal selama *warmup*                            |
-| warmup_bias_lr  | 0,1            | Laju belajar awal bias selama *warmup*                     |
-| box             | 7,5            | Bobot *loss* kotak dalam $L_{\text{det}}$                  |
-| cls             | 0,5            | Bobot *loss* kelas dalam $L_{\text{det}}$                  |
-| dfl             | 1,5            | Bobot DFL dalam $L_{\text{det}}$                           |
-| amp             | false          | AMP dimatikan                                              |
-| patience        | 30             | Batas *epoch* tanpa perbaikan sebelum pelatihan dihentikan |
-| pretrained      | false          | *Student* diinisialisasi acak                              |
-| deterministic   | true           | Mode deterministik diaktifkan                              |
-| seed            | 42, 1337, 2025 | Satu *run* per *seed*                                      |
-| iou             | 0,7            | Ambang IoU NMS saat validasi                               |
-| max_det         | 300            | Jumlah deteksi maksimum per citra                          |
+| **Parameter**   | **Nilai**      | **Keterangan**                                             | **Asal nilai**  |
+|-----------------|----------------|------------------------------------------------------------|-----------------|
+| epochs          | 100            | Jumlah *epoch*                                             | Bawaan          |
+| batch           | 16             | Ukuran *batch*                                             | Bawaan          |
+| imgsz           | 640            | Ukuran sisi citra masukan dalam piksel                     | Bawaan          |
+| optimizer       | AdamW          | *Optimizer*                                                | Resep *teacher* |
+| lr0             | 0,001          | Laju belajar awal                                          | Resep *teacher* |
+| lrf             | 0,01           | Faktor laju belajar akhir                                  | Bawaan          |
+| momentum        | 0,937          | *Momentum*                                                 | Bawaan          |
+| weight_decay    | 0,0005         | *Weight decay*                                             | Bawaan          |
+| warmup_epochs   | 3              | Jumlah *epoch warmup*                                      | Bawaan          |
+| warmup_momentum | 0,8            | *Momentum* awal selama *warmup*                            | Bawaan          |
+| warmup_bias_lr  | 0,1            | Laju belajar awal bias selama *warmup*                     | Bawaan          |
+| box             | 7,5            | Bobot *loss* kotak dalam $L_{\text{det}}$                  | Bawaan          |
+| cls             | 0,5            | Bobot *loss* kelas dalam $L_{\text{det}}$                  | Bawaan          |
+| dfl             | 1,5            | Bobot DFL dalam $L_{\text{det}}$                           | Bawaan          |
+| amp             | false          | AMP dimatikan                                              | Peneliti        |
+| patience        | 30             | Batas *epoch* tanpa perbaikan sebelum pelatihan dihentikan | Peneliti        |
+| pretrained      | false          | *Student* diinisialisasi acak                              | Peneliti        |
+| deterministic   | true           | Mode deterministik diaktifkan                              | Bawaan          |
+| seed            | 42, 1337, 2025 | Satu *run* per *seed*                                      | Peneliti        |
+| iou             | 0,7            | Ambang IoU NMS saat validasi                               | Bawaan          |
+| max_det         | 300            | Jumlah deteksi maksimum per citra                          | Bawaan          |
 
 ### A.2 Augmentasi Data
 
 **Tabel A.2** Augmentasi data
 
-| **Parameter**               | **Nilai** | **Keterangan**                                  |
-|-----------------------------|-----------|-------------------------------------------------|
-| hsv_h                       | 0,015     | Rentang perubahan *hue*                         |
-| hsv_s                       | 0,7       | Rentang perubahan saturasi                      |
-| hsv_v                       | 0,4       | Rentang perubahan kecerahan                     |
+| **Parameter** | **Nilai** | **Keterangan**              |
+|---------------|-----------|-----------------------------|
+| hsv_h         | 0,015     | Rentang perubahan *hue*     |
+| hsv_s         | 0,7       | Rentang perubahan saturasi  |
+| hsv_v         | 0,4       | Rentang perubahan kecerahan |
 | translate                   | 0,1       | Rentang pergeseran citra                        |
 | scale                       | 0,5       | Rentang perubahan skala citra                   |
 | fliplr                      | 0,5       | Peluang pencerminan horizontal                  |
 | flipud                      | 0         | Pencerminan vertikal tidak dipakai              |
 | degrees, shear, perspective | 0         | Rotasi, geseran, dan perspektif tidak digunakan |
 | mosaic                      | 1,0       | Peluang augmentasi *mosaic*                     |
-| close_mosaic              | 10        | *Mosaic* dimatikan pada 10 *epoch* terakhir |
-| mixup, cutmix, copy_paste | 0         | Tidak dipakai                               |
+| close_mosaic                | 10        | *Mosaic* dimatikan pada 10 *epoch* terakhir     |
+| mixup, cutmix, copy_paste   | 0         | Tidak dipakai                                   |
 
 ### A.3 Parameter Distilasi
 

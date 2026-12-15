@@ -1,6 +1,6 @@
 # BAB 6 PENGUJIAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v76 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v77 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menyajikan pengujian dengan urutan mengikuti rumusan masalah. Subbab 6.1 memuat pengujian fungsional yang memastikan sistem berjalan sesuai kebutuhan sebelum hasil lainnya dianalisis. Subbab 6.2 sampai Subbab 6.5 menjawab rumusan masalah nomor 1 sampai 4 secara berurutan, yaitu akurasi berdasarkan mAP; *precision*, *recall*, dan *F1-score*; latensi dan FPS; serta penggunaan CPU dan RAM. Subbab 6.6 merangkum perbandingan *teacher* dan KD hibrida, dan Subbab 6.7 mengevaluasi hasil terhadap setiap rumusan masalah. Pengujian tambahan yang tidak menjawab rumusan masalah secara langsung, yaitu ablasi ukuran *teacher* serta kepekaan terhadap bobot dan temperatur distilasi, disajikan pada Lampiran G. Setiap pengujian diuraikan dalam empat bagian, yaitu tujuan, prosedur, hasil, dan analisis hasil pengujian.
 
@@ -99,7 +99,7 @@ Perkembangan mAP50, mAP50-95, dan F1 pada VAL selama pelatihan ketiga metode *st
 
 **Gambar 6.3** mAP50, mAP50-95, dan F1 VAL per *epoch* tiga metode *student*
 
-*Epoch* terbaik setiap *run*, yaitu *epoch* yang bobotnya disimpan sebagai best.pt, disajikan pada Tabel 6.3 beserta metrik VAL yang dicatat *validator* Ultralytics pada *epoch* tersebut. Arti setiap kolom sama dengan Tabel 5.2.
+*Epoch* terbaik setiap *run*, yaitu *epoch* yang bobotnya disimpan sebagai best.pt, disajikan pada Tabel 6.3 beserta metrik VAL yang dicatat *validator* Ultralytics pada *epoch* tersebut. Arti setiap kolom sama dengan Tabel 5.3.
 
 **Tabel 6.3** *Epoch* terbaik dan metrik VAL setiap *run student*
 
@@ -368,7 +368,7 @@ Langkah pengujian adalah sebagai berikut.
 
 1.  Menata bola, gawang, dan robot pada posisi bertanda di depan kamera OP3.
 
-2.  Menjalankan *node* deteksi dengan parameter pada Tabel 5.3 dan label kondisi yang diverifikasi operator.
+2.  Menjalankan *node* deteksi dengan parameter pada Tabel 5.4 dan label kondisi yang diverifikasi operator.
 
 3.  Pada kondisi berjalan, menjalankan skrip pengujian yang memulai *gait* setelah *warm-up* 30 *frame* dan menghentikannya setelah *measurement window*.
 
