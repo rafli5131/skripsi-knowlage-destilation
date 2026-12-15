@@ -1,6 +1,6 @@
 # BAB 2 LANDASAN KEPUSTAKAAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v70 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v71 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 2.1 Kajian Pustaka
 
@@ -110,7 +110,7 @@ Sejumlah detektor satu tahap memodelkan letak tepi kotak sebagai distribusi umum
 
 ### 2.2.4 PyTorch dan Ultralytics
 
-PyTorch adalah pustaka pembelajaran mendalam dengan gaya pemrograman imperatif yang tetap efisien dan mendukung akselerator perangkat keras seperti GPU (Paszke, et al., 2019). Model ditulis sebagai program Python biasa, dan gradien *loss* terhadap parameter model dihitung melalui diferensiasi otomatis sehingga tidak perlu diturunkan secara manual (Paszke, et al., 2019). Operator PyTorch dapat dijalankan pada CPU maupun GPU (Paszke, et al., 2019), sehingga model yang dilatih dengan GPU di server dapat dijalankan pada CPU komputer *onboard* robot.
+PyTorch adalah pustaka pembelajaran mendalam dengan gaya pemrograman imperatif yang tetap efisien dan mendukung akselerator perangkat keras seperti GPU. Model ditulis sebagai program Python biasa, dan gradien *loss* terhadap parameter model dihitung melalui diferensiasi otomatis tanpa perlu diturunkan secara manual (Paszke, et al., 2019). Operator PyTorch dapat dijalankan pada CPU maupun GPU (Paszke, et al., 2019), sehingga model yang dilatih dengan GPU di server dapat dijalankan pada CPU komputer *onboard* robot.
 
 Ultralytics adalah pustaka sumber terbuka yang menyediakan implementasi YOLO11 di atas PyTorch. Melalui satu antarmuka, pustaka ini menyediakan mode pelatihan (*train*), validasi (*val*), prediksi (*predict*), dan ekspor model (Jocher dan Qiu, 2024).
 
@@ -158,7 +158,7 @@ $L_{\text{KD}} = (1 - \alpha)H\left( y,q_{s}^{(1)} \right) + \alpha T^{2}H\left(
 
 Gou, et al. (2021) mengelompokkan pengetahuan yang dipindahkan menjadi tiga jenis. Pengetahuan berbasis respons berasal dari keluaran lapisan akhir *teacher*, pengetahuan berbasis fitur berasal dari representasi lapisan tengah, dan pengetahuan berbasis relasi berasal dari hubungan antarlapisan atau antarsampel data.
 
-Kerangka umum KD disajikan pada Gambar 2.4. Pada distilasi luring, *teacher* dilatih lebih dahulu, lalu pengetahuannya dalam bentuk *logit* atau fitur lapisan tengah dipakai untuk membimbing pelatihan *student* (Gou, et al., 2021, p. 1796). *Loss* distilasi berbasis respons membandingkan *soft target* *teacher* dengan prediksi lunak *student*, sedangkan *loss* distilasi berbasis fitur membandingkan fitur lapisan tengah keduanya. *Loss* tersebut digabung dengan *loss* terhadap label, dan hanya bobot *student* yang diperbarui (Hinton, Vinyals, dan Dean, 2015; Gou, et al., 2021).
+Kerangka umum KD disajikan pada Gambar 2.4. Pada distilasi luring (*offline distillation*), *teacher* dilatih lebih dahulu, lalu pengetahuannya dalam bentuk *logit* atau fitur lapisan tengah dipakai untuk membimbing pelatihan *student* (Gou, et al., 2021, p. 1796). *Loss* distilasi berbasis respons membandingkan *soft target* *teacher* dengan prediksi lunak *student*, sedangkan *loss* distilasi berbasis fitur membandingkan fitur lapisan tengah keduanya. *Loss* tersebut digabung dengan *loss* terhadap label, dan hanya bobot *student* yang diperbarui (Hinton, Vinyals, dan Dean, 2015; Gou, et al., 2021).
 
 **Gambar 2.4** Kerangka umum KD *teacher-student*
 

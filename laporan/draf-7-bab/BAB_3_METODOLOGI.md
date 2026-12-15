@@ -1,6 +1,6 @@
 # BAB 3 METODOLOGI PENELITIAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v70 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v71 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 3.1 Tipe Penelitian
 
@@ -152,7 +152,7 @@ Subbab ini menguraikan subjek, lokasi, teknik pengumpulan data, teknik analisis 
 
 ### 3.4.1 Subjek Penelitian
 
-Subjek penelitian terdiri atas model deteksi objek dan robot. *Teacher* adalah YOLO11n FP32 tiga kelas dengan 2.590.425 parameter yang telah dilatih sebelumnya dan dibekukan selama pelatihan *student*. YOLO11n dipilih sebagai *teacher* karena model tersebut adalah detektor yang digunakan pada robot OP3, sehingga *student* hasil KD dibandingkan langsung dengan model yang dijalankan robot. *Teacher* tersebut telah dilatih dan diperbarui beberapa kali sebagai bagian dari sistem visi robot sebelum penelitian ini dimulai, sehingga himpunan data yang dipakai untuk melatihnya tidak terdokumentasi lengkap. Karena itu, pengaruh KD dinilai dari perbandingan antar-*student* yang dilatih dengan data dan pengaturan yang sama. Ablasi pada Lampiran G memeriksa pengaruh ukuran *teacher* dan melatih ulang *teacher* YOLO11n pada himpunan data yang sama, sehingga dapat diperiksa apakah pengaruh KD bergantung pada riwayat *teacher* utama. *Student* adalah YOLO11 skala t dengan faktor kedalaman 0,50 dan faktor lebar 0,125, berjumlah 810.649 parameter, dan diinisialisasi acak. Dari arsitektur *student* tersebut dilatih varian *supervised*, KD murni, dan KD hibrida yang diuraikan pada Subbab 3.3.4.
+Subjek penelitian terdiri atas model deteksi objek dan robot. *Teacher* adalah YOLO11n FP32 tiga kelas dengan 2.590.425 parameter yang telah dilatih sebelumnya dan dibekukan selama pelatihan *student*. YOLO11n dipilih sebagai *teacher* karena model tersebut adalah detektor yang digunakan tim ROBOTIIK Divisi Humanoid pada OP3, dan *student* hasil KD perlu dibandingkan langsung dengan model yang dijalankan robot. *Teacher* tersebut telah dilatih dan diperbarui beberapa kali sebagai bagian dari sistem visi robot sebelum penelitian ini dimulai, dan himpunan data yang dipakai untuk melatihnya tidak terdokumentasi lengkap. Karena itu, pengaruh KD dinilai dari perbandingan antar-*student* yang dilatih dengan data dan pengaturan yang sama. Ablasi pada Lampiran G memeriksa pengaruh ukuran *teacher* serta melatih ulang *teacher* YOLO11n pada himpunan data yang sama untuk memeriksa apakah pengaruh KD bergantung pada riwayat *teacher* utama. *Student* adalah YOLO11 skala t dengan faktor kedalaman 0,50 dan faktor lebar 0,125, berjumlah 810.649 parameter, dan diinisialisasi acak. Dari arsitektur *student* tersebut dilatih varian *supervised*, KD murni, dan KD hibrida yang diuraikan pada Subbab 3.3.4.
 
 Robot yang digunakan adalah satu unit ROBOTIS OP3 dengan komputer *onboard* dan kamera sesuai Subbab 1.5. Penelitian ini tidak melibatkan partisipan manusia.
 

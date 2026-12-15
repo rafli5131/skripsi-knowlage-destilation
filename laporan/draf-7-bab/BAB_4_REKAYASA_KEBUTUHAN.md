@@ -1,6 +1,6 @@
 # BAB 4 REKAYASA KEBUTUHAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v70 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v71 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjabarkan kebutuhan sistem deteksi objek pada ROBOTIS OP3 yang menjadi acuan perancangan pada Bab 5 dan pengujian pada Bab 6. Kebutuhan disusun dari rumusan masalah, keterbatasan komputer *onboard* OP3, dan antarmuka ROS 2 yang dipakai robot.
 
@@ -206,7 +206,7 @@ Sumber: ROBOTIS (n.d.c)
 
 Sumber: ROBOTIS (n.d.b)
 
-OP3 memakai 20 aktuator DYNAMIXEL XM430-W350-R dengan spesifikasi pada Tabel 4.10 (ROBOTIS, n.d.b). Bentuk fisik servo DYNAMIXEL seri X, termasuk XM430-W350-R, disajikan pada Gambar 4.7. Akhiran R menunjukkan antarmuka RS-485. Konektor RS-485 aktuator ini memiliki empat pin, yaitu pin 1 GND, pin 2 VDD, pin 3 DATA+, dan pin 4 DATA- (ROBOTIS, n.d.b), sehingga daya dan data dialirkan melalui satu kabel. Setiap aktuator memiliki ID tersendiri pada bus *multidrop*, sehingga beberapa aktuator dapat berbagi satu jalur dan dibedakan melalui ID-nya (Gambar 4.1). Aktuator kepala, yaitu ID 19 dan 20 pada Gambar 4.1, menentukan arah kamera, sehingga resolusi *encoder* juga menentukan kepekaan pemeriksaan posisi kepala pada pengujian kondisi berjalan: dengan 4.096 pulsa per putaran, batas pergeseran dua *count* setara dengan sekitar 0,18 derajat.
+OP3 memakai 20 aktuator DYNAMIXEL XM430-W350-R dengan spesifikasi pada Tabel 4.10 (ROBOTIS, n.d.b). Bentuk fisik servo DYNAMIXEL seri X, termasuk XM430-W350-R, disajikan pada Gambar 4.7. Akhiran R menunjukkan antarmuka RS-485. Konektor RS-485 aktuator ini memiliki empat pin, yaitu pin 1 GND, pin 2 VDD, pin 3 DATA+, dan pin 4 DATA- (ROBOTIS, n.d.b); daya dan data dialirkan melalui satu kabel. Setiap aktuator memiliki ID tersendiri pada bus *multidrop*, sehingga beberapa aktuator dapat berbagi satu jalur dan dibedakan melalui ID-nya (Gambar 4.1). Aktuator kepala, yaitu ID 19 dan 20 pada Gambar 4.1, menentukan arah kamera. Karena itu, resolusi *encoder* juga menentukan kepekaan pemeriksaan posisi kepala pada pengujian kondisi berjalan: dengan 4.096 pulsa per putaran, batas pergeseran dua *count* setara dengan sekitar 0,18 derajat.
 
 **Tabel 4.10** Spesifikasi DYNAMIXEL XM430-W350-R
 

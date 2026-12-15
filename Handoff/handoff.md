@@ -1,6 +1,6 @@
 # Handoff naskah skripsi KD OP3
 
-Diperbarui 15 Desember 2026 (naskah v70). Dokumen ini untuk melanjutkan pekerjaan naskah tanpa membaca ulang seluruh riwayat. Repositori ini publik: jangan menulis data pribadi (nama lengkap, NIM, NIK, email) di sini.
+Diperbarui 15 Desember 2026 (naskah v71). Dokumen ini untuk melanjutkan pekerjaan naskah tanpa membaca ulang seluruh riwayat. Repositori ini publik: jangan menulis data pribadi (nama lengkap, NIM, NIK, email) di sini.
 
 ## 1. Goal
 
@@ -20,7 +20,8 @@ Menyelesaikan naskah skripsi FILKOM UB "Implementasi *Knowledge Distillation* un
 ## 2. Current state
 
 - **Titik bimbingan:** naskah yang diserahkan ke dosen pembimbing adalah **v44** (2 Desember 2026, 134 halaman). v45 dan sesudahnya adalah revisi mandiri penulis yang belum ditinjau dosen pembimbing (D37).
-- **Naskah terbaru: `Skripsi_KD_OP3_v70`** (15 Desember 2026), 137 halaman. v70: diagram bersudut siku (Gambar 2.4, 5.1, 5.8, 5.10), teks SHA-256 di Gambar 3.1, 5.11, 5.12 dihapus, Gambar 5.9 berwarna, garis kisi grafik ditipiskan (scripts/build_grafik_naskah_v70.py, #a0a0a0 0,6 pt), halaman berisi tiga baris di akhir Bab 2 dihilangkan. Versi cetak: `Untuk di print\Skripsi_KD_OP3_v70_cetak.docx` dan `.pdf`.
+- **Naskah terbaru: `Skripsi_KD_OP3_v71`** (15 Desember 2026), 138 halaman. v71: perbaikan hasil audit (F1 di abstrak tidak lagi disebut setara pada TEST, kesimpulan 3 dan 4 menyebut angka setiap model, tujuh singkatan baru di Daftar Istilah, kalimat dan sitasi dirapikan). Versi cetak: `Untuk di print\Skripsi_KD_OP3_v71_cetak.docx` dan `.pdf`.
+- v70: 137 halaman. v70: diagram bersudut siku (Gambar 2.4, 5.1, 5.8, 5.10), teks SHA-256 di Gambar 3.1, 5.11, 5.12 dihapus, Gambar 5.9 berwarna, garis kisi grafik ditipiskan (scripts/build_grafik_naskah_v70.py, #a0a0a0 0,6 pt), halaman berisi tiga baris di akhir Bab 2 dihilangkan. Versi cetak: `Untuk di print\Skripsi_KD_OP3_v70_cetak.docx` dan `.pdf`.
 - v69: 138 halaman. v69: subbab baru 2.2.4 PyTorch dan Ultralytics, Gambar 2.4 kerangka umum KD, penanda distilasi berbasis fitur/respons di 5.1.2.2, paragraf posisi teacher pada Set Kamera 2 di 6.6, penyebutan SHA-256/hash dihapus, referensi baru Ultralytics n.d.f. Versi cetak: `Untuk di print\Skripsi_KD_OP3_v69_cetak.docx` dan `.pdf`.
 - v68: v68: Subbab 1.6 memakai format judul bab tebal lalu paragraf "Bab ini ...", dan ABSTRACT beserta baris Keywords kembali bercetak tegak. Versi cetak: `Untuk di print\Skripsi_KD_OP3_v68_cetak.docx` dan `.pdf`.
 - v67: v67: butir (8) keterangan Gambar 5.5 (tombol daya PC di bagian perut robot) kini bersitasi ke referensi baru ROBOTIS n.d.e (e-Manual OP3 Quick Start). Versi cetak: `Untuk di print\Skripsi_KD_OP3_v67_cetak.docx` dan `.pdf`.
@@ -64,7 +65,7 @@ Menyelesaikan naskah skripsi FILKOM UB "Implementasi *Knowledge Distillation* un
   - Berkas uji `Skripsi_KD_OP3_v38_uji1` sampai `uji7` `v39_uji1` sampai `uji7`, dan `v40_uji1` di folder `kerja` hanya percobaan tata letak dan belum dihapus.
   - Enam foto atau diagram Bab 4 dan 5 (dari skripsi Brilliant, 2024) beresolusi 132 sampai 179 ppi; tidak ada sumber yang lebih besar, hanya bisa diganti dengan foto ulang.
   - Rujukan baru v37: Tukey (1977) untuk *box plot* dan dokumentasi API psutil (Rodola, n.d.) untuk satuan CPU. Penulis belum diberi tahu tautan unduhnya bila ingin menyimpan salinan di folder Paper.
-- Repositori: `main` sinkron dengan `origin/main` setelah commit v70 (15 Desember). Commit `2389609` menambah handoff ini dan grafik deck 30 November.
+- Repositori: `main` sinkron dengan `origin/main` setelah commit v71 (15 Desember). Commit `2389609` menambah handoff ini dan grafik deck 30 November.
 - Deck Canva progres versi singkat: 36 slide (per log 29 November). Tautannya privat dan tidak dicantumkan di sini.
 - Video dokumentasi keempat model (diam dan berjalan) ada di `dokumentasi/2026-11-25/` dan `dokumentasi/2026-11-26/`. Ini dokumentasi, bukan benchmark.
 
@@ -74,12 +75,12 @@ Naskah dan pembangunnya (laptop):
 
 | Lokasi | Isi |
 |---|---|
-| `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_v70.docx` dan `.pdf` | Naskah terbaru (revisi mandiri) |
+| `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_v71.docx` dan `.pdf` | Naskah terbaru (revisi mandiri) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_v44.docx` dan `.pdf` | Titik bimbingan: versi yang diserahkan ke dosen pembimbing |
-| `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` | Catatan perubahan setiap versi (v1 sampai v70) |
+| `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` | Catatan perubahan setiap versi (v1 sampai v71) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\AUDIT_KATA_v34.md` | Daftar kalimat untuk audit kata (bagian "titik mengambang" tidak berlaku sejak v35) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\CEK_KBBI.md` | Hasil pengecekan KBBI VI Daring |
-| `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v70.zip` dan `sumber_naskah_v61_grafik.zip` | **Sumber pembangun naskah v70** (berisi tambahan v60 sampai v70 saja: ekstrak `sumber_naskah_v58.zip` dan `sumber_naskah_v58_grafik.zip` lebih dahulu, lalu `sumber_naskah_v70.zip` dan `sumber_naskah_v61_grafik.zip` ke folder yang sama; `v61_tambal.py` dan `v63_tambal.py` dipanggil di dalam `tambal60`, `v64_tambal.py` sesudah tata letak; `v60_tambal.py` dipanggil sesudah `v58_tambal.py` dan memanggil `v60a` sampai `v60e` serta `v60f_tata.py`; gambar baru di `aset/v60/`; `CETAK=1` membangun versi cetak) |
+| `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v71.zip` dan `sumber_naskah_v61_grafik.zip` | **Sumber pembangun naskah v71** (berisi tambahan v60 sampai v71 saja: ekstrak `sumber_naskah_v58.zip` dan `sumber_naskah_v58_grafik.zip` lebih dahulu, lalu `sumber_naskah_v71.zip` dan `sumber_naskah_v61_grafik.zip` ke folder yang sama; `v61_tambal.py` dan `v63_tambal.py` dipanggil di dalam `tambal60`, `v64_tambal.py` sesudah tata letak; `v60_tambal.py` dipanggil sesudah `v58_tambal.py` dan memanggil `v60a` sampai `v60e` serta `v60f_tata.py`; gambar baru di `aset/v60/`; `CETAK=1` membangun versi cetak) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v41.zip` dan `sumber_naskah_v41_grafik.zip` | **Sumber pembangun naskah v41** (ekstrak keduanya ke satu folder; `v41_tambal.py` dipanggil sesudah `v40_tambal.py`) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v40.zip` dan `sumber_naskah_v40_grafik.zip` | **Sumber pembangun naskah v40** (ekstrak keduanya ke satu folder; `v40_tambal.py` dipanggil sesudah `v39_tambal.py`) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v39.zip` dan `sumber_naskah_v39_grafik.zip` | **Sumber pembangun naskah v39** (ekstrak keduanya ke satu folder; `v39_tambal.py` dipanggil sesudah `v38_tambal.py`) |
@@ -95,7 +96,7 @@ Repositori (`E:\Kuliah\Thesis\Kode program\skripsi-knowlage-destilation\`):
 
 | Lokasi | Isi |
 |---|---|
-| `laporan/draf-7-bab/` | Salinan Markdown naskah v70 (data pribadi disamarkan) |
+| `laporan/draf-7-bab/` | Salinan Markdown naskah v71 (data pribadi disamarkan) |
 | `scripts/cek_angka_naskah.py`, `dokumentasi/2026-12-01/jejak-angka-naskah/` | Pemeriksa angka tabel naskah terhadap data repo dan hasilnya |
 | `scripts/build_grafik_naskah_v41.py`, `dokumentasi/2026-12-02/grafik-naskah-v41/` | Tabel 6.23 dan Gambar 6.31 sampai 6.32 (perbandingan teacher dan KD hibrida) |
 | `scripts/build_grafik_naskah_v39.py`, `dokumentasi/2026-12-02/grafik-naskah-v39/` | Grafik Bab 6 naskah v39 (yang dipakai naskah terbaru) |
@@ -134,6 +135,7 @@ Ringkasan v23 sampai v36 (rincian di `CATATAN_SUNTING_vNN.md` dan log 25 Novembe
 | v33 | Sisa kata "penerbitan" disamakan menjadi "melakukan *publish*" |
 | v34 | Kata janggal diganti (pengaturan pelatihan, *trade-off*, *hash* SHA-256, bobot *anchor point*, fungsi objektif, *soft target*, *field of view*, melalui, dibandingkan dengan, digunakan pada OP3); sepertiga "memakai/dipakai" menjadi "menggunakan/digunakan" |
 | v35 | "Titik mengambang" menjadi *floating point* |
+| v71 | Perbaikan hasil audit: abstrak F1, kesimpulan per model, Daftar Istilah; 138 halaman |
 | v70 | Diagram siku, SHA di gambar dihapus, Gambar 5.9 berwarna, garis kisi grafik lebih tipis; 137 halaman |
 | v69 | Subbab 2.2.4 PyTorch dan Ultralytics, Gambar 2.4 kerangka KD, paragraf Set Kamera 2 di 6.6, SHA dihapus; 138 halaman |
 | v68 | Format Subbab 1.6 (judul bab tebal + paragraf); ABSTRACT tegak |

@@ -1,6 +1,6 @@
 # BAB 7 PENUTUP
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v70 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v71 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 7.1 Kesimpulan
 
@@ -10,9 +10,9 @@ Sistem deteksi objek berbasis ROS 2 Jazzy yang menjalankan *student* YOLO11 skal
 
 2.  KD hibrida tidak unggul pada *precision*, *recall*, dan F1. Pada TEST dengan ambang yang dipakai robot, F1-nya (0,9334) setara dengan *supervised* (0,9337) dan sedikit di bawah *teacher* (0,9354). Pada Set Kamera 1, KD hibrida menghasilkan *false detection* pada 21 dari 60 *frame* tanpa objek.
 
-3.  Kedua *student* lebih cepat daripada *teacher*. Latensi rata-rata KD hibrida 64,70 ms (13,60 FPS) saat diam dan 71,47 ms (12,54 FPS) saat berjalan, berbanding sekitar 96 ms (9,9 FPS) pada *teacher*. Kecepatan KD hibrida dan *supervised* berdekatan, sehingga keunggulan kecepatan berasal dari ukuran *student*, bukan dari KD. Semua model melampaui 8 FPS.
+3.  Kedua *student* lebih cepat daripada *teacher*. Latensi rata-rata KD hibrida 64,70 ms (13,60 FPS) saat diam dan 71,47 ms (12,54 FPS) saat berjalan, *supervised* 73,12 ms (12,14 FPS) dan 70,80 ms (12,64 FPS), sedangkan *teacher* 96,24 ms (9,88 FPS) dan 95,85 ms (9,87 FPS). Kecepatan KD hibrida dan *supervised* berdekatan dengan urutan yang berganti antarkondisi, sehingga keunggulan kecepatan berasal dari ukuran *student*, bukan dari KD. Semua model melampaui 8 FPS.
 
-4.  Penggunaan CPU (81 sampai 84% kapasitas 16 CPU logis) dan RAM berupa RSS proses (356 sampai 372 MiB) KD hibrida, *supervised*, dan *teacher* berdekatan, sehingga tidak membedakan model. Pada *replay offline*, penggunaan CPU turun dari sekitar 60% menjadi 25% kapasitas ketika pelacakan dimatikan atau OpenBLAS dibatasi satu *thread*, sehingga beban CPU lebih banyak ditentukan oleh komponen di luar model. Jumlah *thread* selama 24 *run live* tidak terekam, sehingga hal ini belum dapat dipastikan pada pengukuran *live*.
+4.  Penggunaan CPU proses KD hibrida, *supervised*, dan *teacher* berturut-turut 81,62, 81,20, dan 83,68% kapasitas 16 CPU logis saat diam serta 81,49, 81,32, dan 83,35% saat berjalan. RAM berupa RSS proses berturut-turut 358,87, 355,93, dan 370,58 MiB saat diam serta 356,31, 359,16, dan 372,42 MiB saat berjalan. Selisih antarmodel ini kecil dan tidak membedakan model. Pada *replay offline*, penggunaan CPU turun dari sekitar 60% menjadi 25% kapasitas ketika pelacakan dimatikan atau OpenBLAS dibatasi satu *thread*. Artinya, beban CPU lebih banyak ditentukan oleh komponen di luar model. Jumlah *thread* selama 24 *run live* tidak terekam, sehingga hal ini belum dapat dipastikan pada pengukuran *live*.
 
 Dibandingkan langsung dengan *teacher*, KD hibrida penuh mempertahankan 95,8% mAP50-95 TEST dengan 31% parameter dan 37% GFLOPs *teacher*, serta menurunkan latensi rata-rata di robot menjadi 67 sampai 75% dari *teacher*. Penghematan ini tidak tampak pada CPU dan RSS proses, dan pada citra kamera OP3 arah selisih akurasinya bergantung pada adegan (Subbab 6.6).
 
