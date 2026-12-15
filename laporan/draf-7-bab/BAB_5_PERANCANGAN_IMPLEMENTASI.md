@@ -1,6 +1,6 @@
 # BAB 5 PERANCANGAN DAN IMPLEMENTASI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v63 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v64 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjelaskan rancangan perangkat keras dan perangkat lunak yang memenuhi kebutuhan pada Bab 4, lalu implementasinya pada server laboratorium dan pada robot. Bagian perancangan disusun dari gambaran umum sistem, perangkat keras, lalu perangkat lunak. Bagian implementasi mengikuti urutan yang sama dan disertai potongan kode program yang paling menentukan perilaku sistem.
 
@@ -126,7 +126,7 @@ $L_{\text{kotak}} = \frac{1}{N}\sum_{n = 1}^{N}{\mathcal{l}_{\text{SL1}}\left( b
 >
 > $n$ : nomor elemen keluaran kotak, dari 1 sampai $N$
 >
-> $\mathcal{l}_{\text{SL1}}$ : fungsi Smooth L1 dengan ambang 1: selisih yang kurang dari 1 dihitung sebagai setengah kuadratnya, sedangkan selisih yang lebih besar dihitung sebagai nilai mutlaknya dikurangi 0,5, sehingga selisih yang sangat besar tidak mendominasi
+> $\mathcal{l}_{\text{SL1}}$ : fungsi Smooth L1 dengan ambang 1: selisih yang nilai mutlaknya kurang dari 1 dihitung sebagai setengah kuadratnya, sedangkan selisih lainnya dihitung sebagai nilai mutlaknya dikurangi 0,5, sehingga selisih yang sangat besar tidak mendominasi
 
 *Loss* kelas adalah BCE bertemperatur antara *soft target* *teacher* dan *logit* *student*, lalu dikalikan $T^{2}$ seperti pada Persamaan 2.2 (Persamaan 5.4).
 
@@ -150,7 +150,7 @@ $L_{\text{kelas}} = - \frac{T^{2}}{M}\sum_{m = 1}^{M}\left\lbrack p_{m}\log{\sig
 
 Suku pertama di dalam kurung siku menilai peluang suatu kelas ada, sedangkan suku kedua menilai peluang kelas itu tidak ada, karena detektor menilai setiap kelas secara terpisah.
 
-KD murni menjumlahkan ketiga suku tanpa *loss* berlabel (Persamaan 5.5), sedangkan KD hibrida menambahkannya pada *loss* deteksi berlabel bawaan Ultralytics, $L_{\text{det}}$ (Persamaan 5.6). Pada implementasi, jumlah suku KD dikalikan ukuran *batch* agar sesuai dengan konvensi skala *loss* Ultralytics. Varian hibrida fitur menggunakan $L_{\text{det}}$ ditambah jumlah *loss* fitur yang dikalikan bobot dis, yaitu bentuk KD bawaan Ultralytics. Nilai bobot $\lambda$ dan temperatur $T$ beserta dasar penetapannya dijelaskan pada Subbab 3.3.4.
+KD murni menjumlahkan ketiga suku tanpa *loss* berlabel (Persamaan 5.5), sedangkan KD hibrida menambahkannya pada *loss* deteksi berlabel bawaan Ultralytics, $L_{\text{det}}$ (Persamaan 5.6). Pada implementasi, jumlah suku KD dikalikan ukuran *batch* agar sesuai dengan konvensi skala *loss* Ultralytics. Varian KD hibrida fitur menggunakan $L_{\text{det}}$ ditambah jumlah *loss* fitur yang dikalikan bobot dis, yaitu bentuk KD bawaan Ultralytics. Nilai bobot $\lambda$ dan temperatur $T$ beserta dasar penetapannya dijelaskan pada Subbab 3.3.4.
 
 $L_{\text{murni}} = \lambda_{f}\sum_{l = 3}^{5}L_{\text{fitur}}^{l} + \lambda_{b}L_{\text{kotak}} + \lambda_{c}L_{\text{kelas}}$ (5.5)
 
@@ -198,17 +198,17 @@ Setiap peluncuran *node* menghasilkan berkas *metadata* JSON dan berkas CSV per 
 | end_to_end_ms                                             | Durasi keseluruhan *callback*                        |
 | process_cpu_percent, process_rss_bytes                    | Penggunaan CPU dan RSS proses detektor               |
 | detection_count, tracked_count, n_ball, n_gawang, n_robot | Jumlah deteksi, deteksi ber-ID, dan jumlah per kelas |
-| is_warmup, error                                          | Penanda *frame* *warm-up* dan *error message*        |
+| is_warmup, error                                          | Penanda *frame warm-up* dan pesan *error*            |
 
 Pada sisi pelatihan, Ultralytics menulis satu baris ke berkas results.csv pada akhir setiap *epoch*. Baris tersebut memuat *loss* pada TRAIN dan VAL, *precision*, *recall*, mAP50, mAP50-95, serta laju belajar (Ultralytics, n.d.b). Kolom yang tercatat bergantung pada fungsi objektif setiap metode, seperti disajikan pada Tabel 5.2. Akhiran (B) pada nama kolom metrik menandai metrik kotak pembatas (Ultralytics, n.d.e).
 
 **Tabel 5.2** Kolom berkas results.csv pada pelatihan *student*
 
-| **Kolom**                                      | **Isi**                                                                                          | **Metode**               |
-|------------------------------------------------|--------------------------------------------------------------------------------------------------|--------------------------|
-| epoch                                          | Nomor *epoch*, 1 sampai 100                                                                      | Semua                    |
-| time                                           | Waktu sejak pelatihan dimulai (detik)                                                            | Semua                    |
-| train/box_loss, train/cls_loss, train/dfl_loss | *Loss* kotak, *loss* kelas, dan DFL berlabel pada TRAIN                                          | *Supervised*, KD hibrida |
+| **Kolom**                                      | **Isi**                                                 | **Metode**               |
+|------------------------------------------------|---------------------------------------------------------|--------------------------|
+| epoch                                          | Nomor *epoch*, 1 sampai 100                             | Semua                    |
+| time                                           | Waktu sejak pelatihan dimulai (detik)                   | Semua                    |
+| train/box_loss, train/cls_loss, train/dfl_loss | *Loss* kotak, *loss* kelas, dan DFL berlabel pada TRAIN | *Supervised*, KD hibrida |
 | train/dis_loss                                 | Suku KD pada Persamaan 5.6 di TRAIN, sebelum dikalikan ukuran *batch*                            | KD hibrida               |
 | train/feature_kd, train/box_kd, train/class_kd | *Loss* fitur, *loss* kotak, dan *loss* kelas KD (Persamaan 5.2 sampai Persamaan 5.4) pada TRAIN  | KD murni                 |
 | metrics/precision(B), metrics/recall(B)        | *Precision* dan *recall* VAL pada ambang *confidence* yang memaksimalkan rata-rata F1 antarkelas | Semua                    |
@@ -222,7 +222,7 @@ Kolom metrics/mAP50-95(B) juga menentukan *checkpoint* yang disimpan. Ultralytic
 
 ## 5.2 Implementasi Sistem
 
-Implementasi dijelaskan dalam dua bagian, yaitu perangkat keras dan perangkat lunak. Kode program dicantumkan hanya pada bagian yang menentukan hasil penelitian, yaitu definisi *student*, fungsi objektif KD hibrida, serta pemuatan model dan *callback* inferensi pada *node* deteksi. Nomor baris pada setiap kode program dihitung dari awal potongan, bukan dari awal berkas.
+Implementasi dijelaskan dalam dua bagian, yaitu perangkat keras dan perangkat lunak. Kode program dicantumkan hanya pada bagian yang menentukan hasil penelitian, yaitu definisi *student*, fungsi objektif KD hibrida, serta pemuatan model dan *callback* inferensi pada *node* deteksi. Nomor baris pada setiap kode program dihitung dari awal potongan, bukan dari awal berkas. Baris yang melebihi lebar kolom dipotong menjadi beberapa baris tanpa mengubah isinya dan tetap memakai satu nomor baris.
 
 ### 5.2.1 Implementasi Perangkat Keras
 
@@ -713,30 +713,30 @@ Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *stud
 <td><pre><code>    if not teacher_branches \
         or len(teacher_branches) != len(student_branches):</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>37</code></pre></td>
 <td><pre><code>        raise KDRunError(
             &quot;Teacher and student Detect head output branches do &quot;
             &quot;not match.&quot;)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>38</code></pre></td>
 <td><pre><code>    box_losses: list[torch.Tensor] = []</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>39</code></pre></td>
 <td><pre><code>    class_losses: list[torch.Tensor] = []</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>40</code></pre></td>
 <td><pre><code>    for teacher_branch, student_branch in zip(teacher_branches,
         student_branches):</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>41</code></pre></td>
 <td><pre><code>        teacher_boxes = teacher_branch[&quot;boxes&quot;].detach().float()</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>42</code></pre></td>
 <td><pre><code>        student_boxes = student_branch[&quot;boxes&quot;].float()</code></pre></td>
 </tr>
@@ -1036,80 +1036,80 @@ Inti *callback* yang dijalankan untuk setiap *frame* disajikan pada Kode Program
 <td><pre><code>16</code></pre></td>
 <td><pre><code>class_counts = {&quot;ball&quot;: 0, &quot;gawang&quot;: 0, &quot;robot&quot;: 0}</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>17</code></pre></td>
 <td><pre><code>tracked_count = 0</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>18</code></pre></td>
 <td><pre><code>if boxes is not None:</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>19</code></pre></td>
 <td><pre><code>    for index, box in enumerate(boxes):</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>20</code></pre></td>
 <td><pre><code>        class_id = int(box.cls.item())</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>21</code></pre></td>
 <td><pre><code>        class_name = EXPECTED_NAMES[class_id]</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>22</code></pre></td>
 <td><pre><code>        confidence = float(box.conf.item())</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>23</code></pre></td>
 <td><pre><code>        x1, y1, x2, y2 = [float(v) for v in box.xyxy[0].tolist()]</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>24</code></pre></td>
 <td><pre><code>        track_id = track_ids[index]</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>25</code></pre></td>
 <td><pre><code>        detection = Detection2D()</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>26</code></pre></td>
 <td><pre><code>        detection.id = detection_identifier(class_name, track_id)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>27</code></pre></td>
 <td><pre><code>        detection.header = message.header</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>28</code></pre></td>
 <td><pre><code>        detection.bbox.center.position.x = (x1 + x2) / 2.0</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>29</code></pre></td>
 <td><pre><code>        detection.bbox.center.position.y = (y1 + y2) / 2.0</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>30</code></pre></td>
 <td><pre><code>        detection.bbox.size_x = max(0.0, x2 - x1)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>31</code></pre></td>
 <td><pre><code>        detection.bbox.size_y = max(0.0, y2 - y1)</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>32</code></pre></td>
 <td><pre><code>        hypothesis = ObjectHypothesisWithPose()</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>33</code></pre></td>
 <td><pre><code>        hypothesis.hypothesis.class_id = \
             f&quot;{class_id}:{EXPECTED_NAMES[class_id]}&quot;</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>34</code></pre></td>
 <td><pre><code>        hypothesis.hypothesis.score = confidence</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>35</code></pre></td>
 <td><pre><code>        detection.results.append(hypothesis)</code></pre></td>
 </tr>

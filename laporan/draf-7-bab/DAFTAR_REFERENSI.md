@@ -1,6 +1,6 @@
 # DAFTAR REFERENSI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v63 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v64 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Addufairi, M.A.N. dan Setyawan, G.E., 2026. Deteksi objek manusia pada robot humanoid menggunakan YOLOv11. *Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer*, \[online\] 10(1). Tersedia di: \<https://j-ptiik.ub.ac.id/index.php/j-ptiik/article/view/15887\> \[Diakses 1 September 2026\].
 
@@ -14,7 +14,7 @@ ASUSTeK Computer Inc., 2024. *ASUS NUC Board/Kit/Mini PC NUC12WS technical produ
 
 Barry, D., Shah, M., Keijsers, M., Khan, H. dan Hopman, B., 2019. xYOLO: a model for real-time object detection in humanoid soccer on low-end hardware. Dalam: *2019 International Conference on Image and Vision Computing New Zealand (IVCNZ)*. Dunedin, Selandia Baru, 2-4 Desember 2019. s.l.: IEEE. pp.1-6.
 
-Bestmann, M., Engelke, T., Fiedler, N., Güldenstein, J., Gutsche, J., Hagge, J. dan Vahl, F., 2022. TORSO-21 dataset: typical objects in RoboCup soccer 2021. Dalam: R. Alami, J. Biswas, M. Cakmak dan O. Obst, ed. *RoboCup 2021: Robot World Cup XXIV*. Cham: Springer. pp.65-77.
+Bestmann, M., Engelke, T., Fiedler, N., Güldenstein, J., Gutsche, J., Hagge, J. dan Vahl, F., 2022. TORSO-21 dataset: typical objects in RoboCup soccer 2021. Dalam: R. Alami, J. Biswas, M. Cakmak dan O. Obst, eds. 2022. *RoboCup 2021: Robot World Cup XXIV*. Cham: Springer International Publishing. pp.65-77.
 
 Billy, 2019. *Knowledge distillation pada sistem pendeteksi objek YOLO untuk robot service*. S1. Institut Teknologi Sepuluh Nopember.
 

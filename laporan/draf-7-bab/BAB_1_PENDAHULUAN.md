@@ -1,6 +1,6 @@
 # BAB 1 PENDAHULUAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v63 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v64 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 1.1 Latar Belakang
 
@@ -66,7 +66,7 @@ Ruang lingkup penelitian ini dibatasi sebagai berikut.
 
 6.  Pelatihan model dilakukan di server laboratorium yang memakai GPU, sedangkan komputer *onboard* robot hanya menjalankan inferensi.
 
-7.  Unit ROBOTIS OP3 dalam penelitian ini memakai komputer *onboard* Intel NUC dengan prosesor Intel Core i5-1240P (12 inti fisik dan 16 *thread* logis) dan kamera Logitech C920, berbeda dari spesifikasi produsen yang mencantumkan Intel Core i3 (ROBOTIS, n.d.a). Inferensi dijalankan pada CPU tanpa akselerator.
+7.  Unit ROBOTIS OP3 dalam penelitian ini memakai komputer *onboard* Intel NUC dengan prosesor Intel Core i5-1240P (12 inti fisik dan 16 CPU logis) dan kamera Logitech C920, berbeda dari spesifikasi produsen yang mencantumkan Intel Core i3 (ROBOTIS, n.d.a). Inferensi dijalankan pada CPU tanpa akselerator.
 
 8.  Perangkat lunak robot memakai ROS 2 Jazzy pada sistem operasi Ubuntu 24.04.
 

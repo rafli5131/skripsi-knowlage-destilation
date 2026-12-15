@@ -1,0 +1,21 @@
+{
+  "dibuat_utc": "2026-12-15T00:23:55+00:00",
+  "generator": "scripts/build_grafik_naskah_v64.py",
+  "matplotlib": "3.11.2",
+  "font": "Carlito",
+  "dpi": 600,
+  "masukan": {
+    "runs/kd_hybrid/yolo11_tiny_hybrid_full_seed42/results.csv": "db72b17a7de0a10f16248259790ac76a874e6d617b45b33bdc01c82e3933d5ff",
+    "runs/kd_hybrid/yolo11_tiny_hybrid_full_seed1337/results.csv": "392319ad53aba67b8a10abac8fdb6b2a4ba736f9f858e9c1ba34f232049b1ecc",
+    "runs/kd_hybrid/yolo11_tiny_hybrid_full_seed2025/results.csv": "a2d90baf565214edcb1e62a45cb44f69040b2467ae4d05510ac0aadb72e766bd",
+    "runs/supervised/yolo11_tiny_supervised_seed42_retry1/results.csv": "2f61095c9b2946be12ebeb365fb37159733c33ca103727f9a10210dafeff876a",
+    "runs/supervised/yolo11_tiny_supervised_seed1337/results.csv": "84955990872c42b6ce2a38934b295b99fdab08a8bfd62d341033812ecc3b9433",
+    "runs/supervised/yolo11_tiny_supervised_seed2025/results.csv": "39d6e1e1916868f5fa3fae3a49eedda4dbae8af27d78f18ae6d4fff69e5c220f",
+    "runs/kd/yolo11_tiny_pure_kd_v4_locked_seed42/results.csv": "48cbeb0ebd04a206222c6b395d05167aaf84d3b447cb639ab47d4cf5d9d85ce0",
+    "runs/kd/yolo11_tiny_pure_kd_v4_seed1337/results.csv": "2ac72991f7a77340483fda90d73630923b0e0c818a923ad0f08226f84f318190",
+    "runs/kd/yolo11_tiny_pure_kd_v4_seed2025/results.csv": "d8d1b42fd443a4e0234ba54a829357991e864c8b5be1f3e8bb83238ee544b20c"
+  },
+  "keluaran": {
+    "g6_03_val_per_epoch.png": "1661e1ed597ab42c590e23463edbf483f7810ea129d4171e4bcef661b1340dda"
+  }
+}

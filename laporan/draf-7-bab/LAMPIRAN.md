@@ -1,6 +1,6 @@
 # LAMPIRAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v63 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v64 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## LAMPIRAN A KONFIGURASI PELATIHAN
 
@@ -444,7 +444,7 @@ Lampiran ini memuat akurasi setiap *checkpoint* pada 592 citra TEST yang diringk
 
 ## LAMPIRAN E KODE PROGRAM
 
-Lampiran ini memuat dua potongan kode yang tidak disajikan pada Bab 5, yaitu pemanggilan pelatihan *student* dan pencatatan data *runtime* setiap *frame* pada *node* deteksi. Kode disalin apa adanya dari berkas sumber; hanya indentasi awal blok yang dihilangkan agar muat pada halaman.
+Lampiran ini memuat dua potongan kode yang tidak disajikan pada Bab 5, yaitu pemanggilan pelatihan *student* dan pencatatan data *runtime* setiap *frame* pada *node* deteksi. Isi kode sama dengan berkas sumber. Indentasi awal blok dihilangkan, dan baris yang melebihi lebar kolom dipotong menjadi beberapa baris dengan satu nomor baris agar muat pada halaman.
 
 ### E.1 Pemanggilan Pelatihan KD Hibrida
 

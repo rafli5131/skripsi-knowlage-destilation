@@ -1,6 +1,6 @@
 # BAB 3 METODOLOGI PENELITIAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v63 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v64 (15 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 3.1 Tipe Penelitian
 
@@ -85,7 +85,7 @@ $AP = \sum_{k = 0}^{K}{\left( R_{r}(k) - R_{r}(k + 1) \right)P_{\text{interp}}\l
 >
 > $AP$ : nilai AP untuk satu kelas
 >
-> $R_{r}(k)$ : nilai *recall* acuan ke-$k$
+> $R_{r}(k)$ : nilai *recall* acuan ke-$k$, diurutkan dari yang terbesar sampai yang terkecil, dengan nilai ke-0 sama dengan 1 dan nilai ke-(K + 1) sama dengan 0
 >
 > $P_{\text{interp}}(R)$ : *precision* tertinggi pada *recall* yang lebih besar atau sama dengan $R$
 >
