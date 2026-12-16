@@ -8,7 +8,7 @@ Objek target pada lingkup skripsi ditempatkan statis; pengujian runtime dilakuka
 
 **Pembaruan dokumentasi 29 November 2026.** Tidak ada eksperimen baru. Tujuh grafik untuk deck progres dibuat ulang dari tabel yang sudah ada: kurva VAL per epoch satu metrik per gambar, sapuan confidence empat model, dan confusion matrix Set Kamera 1 (T38) dalam satu baris. Lihat [grafik deck progres](dokumentasi/2026-11-29/grafik-slide-progres/README_ID.md) dan [log 29 November](dokumentasi/2026-11-29/LOG_PROGRES_SKRIPSI.md).
 
-**Pembaruan naskah 16 Desember 2026 (v78, 145 halaman).** Dasar pustaka laju belajar AdamW dan patience, perapian tata letak Bab 3. v77: rancangan pengujian per rumusan masalah, asal hiperparameter, arsitektur model, dan saran YOLO26.
+**Pembaruan naskah 16 Desember 2026 (v78, 145 halaman).** Dasar pustaka laju belajar AdamW dan patience, perapian tata letak Bab 3. Tata cara audit naskah (format, Panduan FILKOM, kata per kata, kalimat per kalimat, teori, tiga sudut pandang, dan reviewer jurnal) dibakukan di [`laporan/alat/PROTOKOL_AUDIT_LAPORAN.md`](laporan/alat/PROTOKOL_AUDIT_LAPORAN.md). v77: rancangan pengujian per rumusan masalah, asal hiperparameter, arsitektur model, dan saran YOLO26.
 
 **Pembaruan naskah 15 Desember 2026 (v76, 139 halaman).** Subbab 6.6 kini menjelaskan mengapa teacher lemah pada Set Kamera 2.
 
@@ -82,12 +82,12 @@ Objek target pada lingkup skripsi ditempatkan statis; pengujian runtime dilakuka
 
 **Pembaruan dokumentasi 26 November 2026.** Video tambahan tersedia untuk KD Murni [diam](dokumentasi/2026-11-26/video-kd-murni-servo-nyala-diam-DEtVov/README.md) dan [berjalan](dokumentasi/2026-11-26/video-kd-murni-berjalan-ulang-UsAdhG/README.md), serta Teacher [diam](dokumentasi/2026-11-26/video-teacher-servo-nyala-diam-mVFgzU/README.md) dan [berjalan](dokumentasi/2026-11-26/video-teacher-berjalan-rI3JhV/README.md). Video Teacher berjalan memakai deteksi asli tanpa estimasi gawang; cuplikan awal tidak menampilkan kotak gawang. Rincian dan keterbatasan: [log 26 November](dokumentasi/2026-11-26/LOG_PROGRES_SKRIPSI.md). Ini dokumentasi tambahan, bukan benchmark.
 
-**Status 25 November 2026.** Eksperimen utama skripsi sudah selesai. Naskah skripsi tujuh bab sudah sampai versi **v78** (16 Desember 2026, 145 halaman; titik bimbingan dosen v44) dengan empat rumusan masalah yang membandingkan KD hibrida, *supervised*, dan *teacher*, semua gambar terisi, dan Daftar Referensi berformat seragam Panduan Skripsi FILKOM v3.0. Pekerjaan naskah yang tersisa berupa isian penulis dan konfirmasi pembimbing; lihat tabel di bawah dan [log 25 November](dokumentasi/2026-11-25/LOG_PROGRES_SKRIPSI.md). Video dokumentasi tambahan tersedia untuk KD Hybrid pada kondisi [diam](dokumentasi/2026-11-25/percobaan-rekam-langsung-hybrid-diam-7XI3a1/README.md) dan [gait](dokumentasi/2026-11-25/video-hybrid-berjalan-siap-CzQtsf/README.md), serta Supervised pada kondisi [diam](dokumentasi/2026-11-25/video-supervised-diam-5EaLDf/README.md) dan [gait](dokumentasi/2026-11-25/video-supervised-berjalan-J3VBar/README.md). Video-video ini bukan benchmark tambahan.
+**Status 16 Desember 2026.** Eksperimen utama skripsi sudah selesai. Naskah skripsi tujuh bab sudah sampai versi **v78** (16 Desember 2026, 145 halaman; titik bimbingan dosen v44) dengan empat rumusan masalah yang membandingkan KD hibrida, *supervised*, dan *teacher*, semua gambar terisi, dan Daftar Referensi berformat seragam Panduan Skripsi FILKOM v3.0. Pekerjaan naskah yang tersisa berupa isian penulis dan konfirmasi pembimbing; lihat tabel di bawah dan [log 25 November](dokumentasi/2026-11-25/LOG_PROGRES_SKRIPSI.md). Video dokumentasi tambahan tersedia untuk KD Hybrid pada kondisi [diam](dokumentasi/2026-11-25/percobaan-rekam-langsung-hybrid-diam-7XI3a1/README.md) dan [gait](dokumentasi/2026-11-25/video-hybrid-berjalan-siap-CzQtsf/README.md), serta Supervised pada kondisi [diam](dokumentasi/2026-11-25/video-supervised-diam-5EaLDf/README.md) dan [gait](dokumentasi/2026-11-25/video-supervised-berjalan-J3VBar/README.md). Video-video ini bukan benchmark tambahan.
 
 | No | Pelaku | Pekerjaan yang tersisa | Rujukan |
 |---|---|---|---|
-| 1 | Penulis | Isi tanggal ujian, dua tanggal tanda tangan, dan tujuh isian `[DIISI PENULIS]` di prakata | [Halaman awal](laporan/draf-7-bab/HALAMAN_AWAL.md) |
-| 2 | Penulis | Pastikan foto rangkaian elektronika Gambar 5.13 sampai 5.15 (Brilliant, 2024) berasal dari unit yang sama dengan unit penelitian, lalu hapus penanda `[PERLU DICEK]` | [Bab 5](laporan/draf-7-bab/BAB_5_PERANCANGAN_IMPLEMENTASI.md) |
+| 1 | Penulis | Isi tanggal ujian (satu-satunya isian yang tersisa; Prakata dan tanggal tanda tangan sudah terisi) dan tempel e-meterai pada PDF final | [Halaman awal](laporan/draf-7-bab/HALAMAN_AWAL.md) |
+| 2 | Selesai | Foto rangkaian elektronika (Brilliant, 2024) sudah dipastikan berasal dari unit penelitian; penanda `[PERLU DICEK]` dihapus 27 November | [Bab 5](laporan/draf-7-bab/BAB_5_PERANCANGAN_IMPLEMENTASI.md) |
 | 3 | Penulis dan pembimbing | Penyajian CPU di Bab 6 diubah pada v37 menjadi persen kapasitas 16 CPU logis (skala 0 sampai 100%) atas masukan dosen (D29); nilai per satu CPU logis tetap ditampilkan dan dijelaskan. Jalur angka utama kamera OP3 sudah disetujui pada 27 November (D28: *predict path*); empat rumusan masalah dan KF-03 sudah disetujui lisan pada 25 November (D25) | [D25 dan D28](docs/DECISIONS.md) · [Bab 6](laporan/draf-7-bab/BAB_6_PENGUJIAN_DAN_PEMBAHASAN.md) |
 | 4 | Selesai | Cek KBBI VI Daring sudah diterapkan pada v25 | `E:\Kuliah\Thesis\Laporan\Skripsi\CEK_KBBI.md` |
 | 5 | Penulis | Simpan salinan kedua bobot teacher utama dan enam bobot T42 di drive pribadi (salinan laptop sudah ada sejak 16 November, hash cocok) | [`model_registry.yaml`](configs/model_registry.yaml) |
@@ -271,7 +271,7 @@ skripsi-knowlage-destilation/
 ├── README.md, agent.md        Gambaran repositori dan aturan kerja
 ├── laporan/
 │   ├── draf-7-bab/            Salinan Markdown naskah terbaru (v78): Bab 1-7, halaman awal, referensi, lampiran
-│   ├── alat/                  Skrip konversi naskah DOCX ke Markdown
+│   ├── alat/                  Skrip konversi naskah DOCX ke Markdown dan protokol audit naskah
 │   ├── DRAF_PROPOSAL_BAB_I-III.md  Draf proposal
 │   ├── draf-bab-iv-v/         Draf hasil terdahulu
 │   └── arsip/                 Draf ringkas tujuh bab 23 November, kerangka, abstrak, draf tahap Pure KD

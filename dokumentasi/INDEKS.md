@@ -1,5 +1,7 @@
 # Indeks dokumentasi percobaan OP3
 
+> **16 Desember 2026:** Protokol audit naskah dibakukan di [`laporan/alat/PROTOKOL_AUDIT_LAPORAN.md`](../laporan/alat/PROTOKOL_AUDIT_LAPORAN.md): daftar periksa Panduan Skripsi FILKOM v3.0, audit kata per kata, kalimat per kalimat, teori, tiga sudut pandang ditambah reviewer jurnal, dan daftar berkas progres.
+>
 > **16 Desember 2026:** Naskah v78: dasar pustaka untuk laju belajar AdamW (Kingma dan Ba, 2015; Loshchilov dan Hutter, 2019) dan patience (Prechelt, 1998), satu kalimat Prakata, Tabel 3.9 dipecah dengan lanjutan, ruang kosong di tengah Bab 3 dihilangkan.
 >
 > **16 Desember 2026:** Naskah v77: rancangan pengujian Bab 3 disusun per rumusan masalah dengan tabel rancangan kosong; peran setiap persamaan, asal hiperparameter dan parameter node, serta pernyataan tanpa grid search; uraian backbone, neck, head beserta gambar dan tabel parameter; saran YOLO26; panah bersiku pada diagram alir node.

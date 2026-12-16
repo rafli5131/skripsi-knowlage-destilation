@@ -55,3 +55,6 @@ __pycache__/
 
 # Folder keluaran lokal asisten (salinan lama yang berbeda dari versi repositori).
 /Claude outputs/
+
+# Panduan Skripsi FILKOM UB adalah hak milik FILKOM dan tidak boleh direproduksi; simpan lokal saja.
+/laporan/alat/PanduanSkripsiFilkom-*.pdf

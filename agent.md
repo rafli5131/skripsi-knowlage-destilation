@@ -18,6 +18,7 @@
 
 ## Protokol dan batas klaim
 
+- Audit dan penyuntingan naskah mengikuti [`laporan/alat/PROTOKOL_AUDIT_LAPORAN.md`](laporan/alat/PROTOKOL_AUDIT_LAPORAN.md): daftar periksa Panduan Skripsi FILKOM v3.0, audit kata per kata, kalimat per kalimat, teori, tiga sudut pandang (ditambah reviewer jurnal untuk naskah jurnal), format saran, dan daftar berkas progres yang diperbarui setiap versi.
 - Gunakan VAL untuk seleksi model, threshold, atau konfigurasi. Split TEST resmi sudah pernah dibuka untuk evaluasi teacher dan KD murni sebelum evaluasi lanjutan Hybrid. Jangan menyebutnya holdout yang belum pernah disentuh, jangan mengubah model berdasarkan hasil TEST, dan jelaskan kronologinya apa adanya.
 - Ada nama dasar sumber berulang lintas split (326 train–val, 176 train–test, 155 val–test). Itu bukan bukti duplikat piksel, tetapi metadata yang tersedia belum membuktikan pemisahan video/sesi/adegan. Batasi klaim generalisasi ke split gambar resmi.
 - Provenance teacher belum lengkap: manifest menyimpan `dataset_version: null` dan YAML/data path lama tidak tersedia. Hash checkpoint terverifikasi, tetapi jangan mengklaim byte-level kesamaan data TRAIN/VAL teacher dengan snapshot saat ini.

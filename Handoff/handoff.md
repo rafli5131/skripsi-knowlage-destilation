@@ -58,13 +58,13 @@ Menyelesaikan naskah skripsi FILKOM UB "Implementasi *Knowledge Distillation* un
 - v38 membuat ulang seluruh grafik Bab 6 pada 600 dpi dengan sumbu diperbesar, *box plot* (tiga *seed*) atau *dot plot* (satu nilai per model) satu grafik per gambar sehingga Bab 6 punya 29 gambar, dan memperbaiki temuan audit format (Lampiran E di Daftar Isi, judul "(lanjutan)", baris sumber terikat, Daftar Istilah, penutup prakata, huruf Kode Program, angka di abstrak). Rinciannya di `CATATAN_SUNTING_v38.md`.
 - v37 mengikuti masukan dosen: *box plot* satu metrik per gambar untuk TEST, CPU berskala 0 sampai 100% kapasitas 16 CPU logis (nilai sekitar 1.300% per satu CPU logis tetap dijelaskan), baris sumber pada setiap tabel dan gambar hasil, dan Lampiran E jejak data (D29).
 - Angka tabel naskah diperiksa ulang terhadap data repo dengan `scripts/cek_angka_naskah.py`: 688 sel pada 24 tabel dan 31 angka turunan cocok ([ringkasan](../dokumentasi/2026-12-01/jejak-angka-naskah/RINGKASAN.md)). Jalankan ulang skrip ini setiap kali tabel naskah berubah.
-- Isi, teori, struktur, sitasi (67 entri, semuanya dikutip), penomoran 88 gambar/tabel/kode, dan kebahasaan sudah diperiksa menyeluruh pada v35 sampai v36.
+- Audit menyeluruh terakhir dilakukan pada v78 (16 Desember): 81 referensi semuanya dirujuk, 136 tabel, gambar, dan kode bernomor urut dan dirujuk, font sesuai Panduan, tanpa tanda pisah. Tata cara audit dibakukan di `laporan/alat/PROTOKOL_AUDIT_LAPORAN.md`.
 - Keputusan yang sudah final:
   - D25: empat rumusan masalah dan KF-03 (disetujui lisan 25 November).
   - D28: untuk citra kamera OP3, jalur evaluasi utama adalah *predict path*; *validator path* sebagai pembanding (disetujui 27 November). TEST tetap *validator path*.
 - Yang masih terbuka:
-  - Isian penulis: tanggal ujian, dua "Malang, [tanggal]", dan delapan `[DIISI PENULIS: ...]` di prakata. Penulis meminta ini dibiarkan dulu sampai ia memberi isiannya.
-  - Sejak v40 `pisah38.json` berisi `{}`: jangan menambah judul "(lanjutan)" atau menyebut kode T-nn di naskah lagi (D30). Bila Bab 5 atau Lampiran E berubah, periksa ulang letak potongan dari PDF Word.
+  - Isian penulis: hanya `[tanggal ujian]` yang tersisa. Prakata dan tanggal tanda tangan sudah terisi. E-meterai ditempel penulis pada PDF final.
+  - Naskah tidak menyebut kode T-nn (D30). Judul "(lanjutan)" dipakai lagi sejak D40 sesuai Panduan FILKOM Subbab 3.6.3.2; setiap versi baru periksa letak potongan tabel dan kode dari PDF Word.
   - Berkas uji `Skripsi_KD_OP3_v38_uji1` sampai `uji7` `v39_uji1` sampai `uji7`, dan `v40_uji1` di folder `kerja` hanya percobaan tata letak dan belum dihapus.
   - Enam foto atau diagram Bab 4 dan 5 (dari skripsi Brilliant, 2024) beresolusi 132 sampai 179 ppi; tidak ada sumber yang lebih besar, hanya bisa diganti dengan foto ulang.
   - Rujukan baru v37: Tukey (1977) untuk *box plot* dan dokumentasi API psutil (Rodola, n.d.) untuk satuan CPU. Penulis belum diberi tahu tautan unduhnya bila ingin menyimpan salinan di folder Paper.
@@ -106,10 +106,11 @@ Repositori (`E:\Kuliah\Thesis\Kode program\skripsi-knowlage-destilation\`):
 | `scripts/build_grafik_naskah_v38.py`, `dokumentasi/2026-12-02/grafik-naskah-v38/` | Seluruh grafik Bab 6 naskah v38 (600 dpi, sumbu diperbesar) |
 | `scripts/build_grafik_naskah_v37.py`, `dokumentasi/2026-12-01/grafik-naskah-v37/` | *Box plot* naskah dan grafik CPU skala 0 sampai 100%, beserta CSV konversi CPU |
 | `laporan/alat/konversi_naskah_ke_markdown.py` | Pengubah naskah ke Markdown |
-| `docs/DECISIONS.md` | Catatan keputusan D1 sampai D28 |
-| `dokumentasi/2026-11-25/LOG_PROGRES_SKRIPSI.md` | Riwayat naskah v1 sampai v36 dan pekerjaan tersisa |
+| `laporan/alat/PROTOKOL_AUDIT_LAPORAN.md` | Protokol audit naskah dan daftar berkas yang diperbarui setiap progres |
+| `docs/DECISIONS.md` | Catatan keputusan D1 sampai D49 |
+| `dokumentasi/2026-11-25/LOG_PROGRES_SKRIPSI.md` | Riwayat naskah v1 sampai v78 dan pekerjaan tersisa |
 | `dokumentasi/2026-11-26/`, `dokumentasi/2026-11-29/` | Log video dokumentasi dan grafik deck |
-| `memory/2026-11-25-naskah-skripsi-v20.md` | Ringkasan status naskah |
+| `memory/2026-12-16-naskah-v78-dan-protokol-audit.md` | Ringkasan status naskah terbaru |
 | `bukti_kebutuhan/log/run_live_24/` | Log per *frame* 24 *run runtime* (sumber Tabel C.1, 6.17, 6.18, 6.20) |
 | `analisis_performa/tabel/` | Tabel T01 sampai T45 (T36/T37 *runtime*, T38 Set Kamera 1, T43 Set Kamera 2, T44 jalur evaluasi) |
 | `README.md`, `agent.md`, `dokumentasi/INDEKS.md` | Status dan indeks |
