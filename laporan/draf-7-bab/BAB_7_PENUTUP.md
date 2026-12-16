@@ -1,6 +1,6 @@
 # BAB 7 PENUTUP
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v80 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v82 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 7.1 Kesimpulan
 
@@ -14,7 +14,7 @@ Sistem deteksi objek berbasis ROS 2 Jazzy yang menjalankan *student* YOLO11 skal
 
 4.  Penggunaan CPU proses KD hibrida, *supervised*, dan *teacher* berturut-turut 81,62, 81,20, dan 83,68% kapasitas 16 CPU logis saat diam serta 81,49, 81,32, dan 83,35% saat berjalan. RAM berupa RSS proses berturut-turut 358,87, 355,93, dan 370,58 MiB saat diam serta 356,31, 359,16, dan 372,42 MiB saat berjalan. Selisih antarmodel ini kecil dan tidak membedakan model. Pada *replay offline*, penggunaan CPU turun dari sekitar 60% menjadi 25% kapasitas ketika pelacakan dimatikan atau OpenBLAS dibatasi satu *thread*. Artinya, beban CPU lebih banyak ditentukan oleh komponen di luar model. Jumlah *thread* selama 24 *run live* tidak terekam, sehingga hal ini belum dapat dipastikan pada pengukuran *live*.
 
-Dibandingkan langsung dengan *teacher*, KD hibrida penuh mempertahankan 95,8% mAP50-95 TEST dengan 31% parameter dan 37% GFLOPs *teacher*, serta menurunkan latensi rata-rata di robot menjadi 67 sampai 75% dari *teacher*. Penghematan ini tidak tampak pada CPU dan RSS proses, dan pada citra kamera OP3 arah selisih akurasinya bergantung pada adegan (Subbab 6.6).
+Dibandingkan langsung dengan *teacher*, KD hibrida mempertahankan 95,8% mAP50-95 TEST dengan 31% parameter dan 37% GFLOPs *teacher*, serta menurunkan latensi rata-rata di robot menjadi 67 sampai 75% dari *teacher*. Penghematan ini tidak tampak pada CPU dan RSS proses, dan pada citra kamera OP3 arah selisih akurasinya bergantung pada adegan (Subbab 6.6).
 
 ## 7.2 Saran
 

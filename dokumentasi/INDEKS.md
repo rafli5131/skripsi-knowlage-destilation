@@ -1,5 +1,7 @@
 # Indeks dokumentasi percobaan OP3
 
+> **16 Desember 2026:** Naskah v82: v82: semua saran wajib AUDIT_v81 dikerjakan: kalimat penjelas skor one2many/one2one pada Kode Program 5.3 (diverifikasi pada Ultralytics 8.4.130), istilah thread pada Gambar 5.13, definisi varian KD murni berbobot lokasi teacher, rentang latensi dan kenaikan F1 dikoreksi, "KD hibrida penuh" menjadi "KD hibrida" sesudah Subbab 1.5 termasuk grafik Bab 6 (scripts/build_grafik_naskah_v82.py), 20 singkatan baru di Daftar Istilah, penjelasan RSS dan Conv-BN fusion, bias label Set Kamera 1, kalimat Lampiran F.2, ruang kosong tengah bab paling besar 19%, dan 15 tabel atau kode bersambung dipotong tepat di batas halaman; v81: garis tabel bersambung dirapikan.
+>
 > **16 Desember 2026:** Naskah v80: pembuka Subbab 1.1 bersitasi ke Rossi, et al. (2024, Autonomous Robots 48, 8).
 >
 > **16 Desember 2026:** Naskah v79: audit ulang v78 diterapkan; klaim diberi bukti (dasar 8 FPS dari Lau dan Pottier, 2026, p. 12; register dynamixel_power; pengali ukuran batch dari kode loss Ultralytics), 17 informasi berulang diganti rujukan atau elaborasi, rata-rata dua cabang head dihapus (YOLO11 tanpa end2end hanya satu cabang), AP Ultralytics (101 titik, trapesium), isi aturan seleksi di G.2, penyebab gawang supervised terlewat saat diam (confidence, bukan ketiadaan kotak), satu pasangan seed OP3 sebagai ancaman validitas, sembilan istilah dan satu referensi baru (Ultralytics, n.d.i), tabel bersambung dipotong ulang (11 judul lanjutan).

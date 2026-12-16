@@ -1,6 +1,6 @@
 # BAB 2 LANDASAN KEPUSTAKAAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v80 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v82 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 2.1 Kajian Pustaka
 
@@ -160,11 +160,11 @@ Gou, et al. (2021) mengelompokkan pengetahuan yang dipindahkan menjadi tiga jeni
 
 Kerangka umum KD disajikan pada Gambar 2.4. Pada distilasi luring (*offline distillation*), *teacher* dilatih lebih dahulu, lalu pengetahuannya dalam bentuk *logit* atau fitur lapisan tengah dipakai untuk membimbing pelatihan *student* (Gou, et al., 2021, p. 1796). *Loss* distilasi berbasis respons membandingkan *soft target* *teacher* dengan prediksi lunak *student*, sedangkan *loss* distilasi berbasis fitur membandingkan fitur lapisan tengah keduanya. *Loss* tersebut digabung dengan *loss* terhadap label, dan hanya bobot *student* yang diperbarui (Hinton, Vinyals, dan Dean, 2015; Gou, et al., 2021).
 
+Ukuran *teacher* tidak selalu sebanding dengan mutu *student*. Cho dan Hariharan (2019) mendapati bahwa model yang lebih besar sering kali bukan *teacher* yang lebih baik, karena kapasitas yang tidak sepadan membuat *student* kecil tidak mampu meniru *teacher* besar. Mirzadeh, et al. (2020) memakai *teacher assistant* untuk menjembatani kesenjangan antara *teacher* dan *student*, sedangkan Huang, et al. (2022, p. 33716) mendapati bahwa pencocokan persis prediksi dengan divergensi KL dapat mengganggu pelatihan bila *teacher* jauh lebih kuat, lalu menggantinya dengan *loss* berbasis korelasi. Temuan ini menjadi dasar uji ablasi *teacher* yang lebih besar pada Subbab 3.3.4.
+
 **Gambar 2.4** Kerangka umum KD *teacher-student*
 
 Sumber: Diadaptasi dari Hinton, Vinyals, dan Dean (2015) serta Gou, et al. (2021)
-
-Ukuran *teacher* tidak selalu sebanding dengan mutu *student*. Cho dan Hariharan (2019) mendapati bahwa model yang lebih besar sering kali bukan *teacher* yang lebih baik, karena kapasitas yang tidak sepadan membuat *student* kecil tidak mampu meniru *teacher* besar. Mirzadeh, et al. (2020) memakai *teacher assistant* untuk menjembatani kesenjangan antara *teacher* dan *student*, sedangkan Huang, et al. (2022, p. 33716) mendapati bahwa pencocokan persis prediksi dengan divergensi KL dapat mengganggu pelatihan bila *teacher* jauh lebih kuat, lalu menggantinya dengan *loss* berbasis korelasi. Temuan ini menjadi dasar uji ablasi *teacher* yang lebih besar pada Subbab 3.3.4.
 
 Keberhasilan KD juga tidak berarti *student* benar-benar meniru *teacher*. Stanton, et al. (2021, p. 6906) menunjukkan bahwa KD dapat memperbaiki generalisasi *student*, tetapi sebaran prediksi *student* sering tetap berbeda cukup jauh dari sebaran prediksi *teacher*, bahkan ketika kapasitas *student* memadai. Karena itu, mutu *student* hasil KD pada penelitian ini dinilai dari metrik deteksi terhadap label, bukan dari kemiripannya dengan *teacher*.
 
@@ -190,11 +190,11 @@ Latensi pada sistem ROS 2 multi-*node* dipengaruhi oleh lapisan ROS 2 dan *middl
 
 Pelacakan objek menjaga identitas setiap objek antar-*frame*. BoT-SORT adalah pelacak berbasis deteksi (*tracking-by-detection*) yang menggabungkan informasi gerak dan tampilan, kompensasi gerak kamera, serta vektor keadaan filter Kalman yang lebih akurat (Aharon, Orfaig, dan Bobrovsky, 2022). Alur BoT-SORT disajikan pada Gambar 2.5.
 
+Pada setiap *frame*, posisi setiap jejak objek (*tracklet*) dari *frame* sebelumnya diprediksi dengan filter Kalman lalu dikoreksi dengan matriks gerak kamera. Deteksi berskor tinggi dicocokkan lebih dahulu dengan jejak berdasarkan IoU dan, bila diaktifkan, kemiripan tampilan dari ekstraktor *re-identification* (ReID). Deteksi berskor rendah dicocokkan pada tahap kedua dengan jejak yang belum mendapat pasangan. Jejak yang cocok diperbarui, deteksi yang tidak cocok menjadi jejak baru, dan jejak yang lama tidak muncul dihapus (Aharon, Orfaig, dan Bobrovsky, 2022).
+
 **Gambar 2.5** Alur pelacakan BoT-SORT
 
 Sumber: Aharon, Orfaig, dan Bobrovsky (2022)
-
-Pada setiap *frame*, posisi setiap jejak objek (*tracklet*) dari *frame* sebelumnya diprediksi dengan filter Kalman lalu dikoreksi dengan matriks gerak kamera. Deteksi berskor tinggi dicocokkan lebih dahulu dengan jejak berdasarkan IoU dan, bila diaktifkan, kemiripan tampilan dari ekstraktor *re-identification* (ReID). Deteksi berskor rendah dicocokkan pada tahap kedua dengan jejak yang belum mendapat pasangan. Jejak yang cocok diperbarui, deteksi yang tidak cocok menjadi jejak baru, dan jejak yang lama tidak muncul dihapus (Aharon, Orfaig, dan Bobrovsky, 2022).
 
 Penelitian ini memakai BoT-SORT bawaan Ultralytics 8.4.130 dengan konfigurasi botsort.yaml standar, yaitu tanpa ekstraktor ReID dan dengan kompensasi gerak kamera *sparse optical flow* (Jocher dan Qiu, 2024). BoT-SORT dijalankan pada *node* deteksi untuk menyediakan ID objek, tetapi akurasi pelacakan tidak termasuk metrik yang diuji.
 

@@ -1,6 +1,6 @@
 # BAB 4 REKAYASA KEBUTUHAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v80 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v82 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjabarkan kebutuhan sistem deteksi objek pada ROBOTIS OP3 yang menjadi acuan perancangan pada Bab 5 dan pengujian pada Bab 6. Kebutuhan disusun dengan cara yang diuraikan pada Subbab 3.3.2.
 
@@ -91,6 +91,10 @@ Tabel 4.4 merangkum perangkat keras beserta kebutuhan yang dipenuhinya. Subbab b
 
 #### 4.5.1.1 Robot ROBOTIS OP3
 
+Letak 20 aktuator beserta nomor ID-nya disajikan pada Gambar 4.1. Aktuator ID 19 dan 20 berada pada leher dan kepala robot, tempat kamera dipasang.
+
+**Gambar 4.1** Kerangka robot OP3 dan letak ID aktuator XM430-W350-R
+
 Spesifikasi bawaan OP3 yang diuraikan pada Subbab 2.2.1 dirangkum pada Tabel 4.5. Pengendali utama pada unit yang dipakai dalam penelitian ini berbeda dari spesifikasi bawaan, yaitu Intel NUC12WSHi5 dengan prosesor Intel Core i5-1240P. Seri ini terbaca dari nama host humanoid-NUC12WSHi5 pada *snapshot* sistem 22 Oktober 2026.
 
 **Tabel 4.5** Spesifikasi bawaan ROBOTIS OP3
@@ -102,16 +106,12 @@ Spesifikasi bawaan OP3 yang diuraikan pada Subbab 2.2.1 dirangkum pada Tabel 4.5
 | Derajat kebebasan | 20                                                                              |
 | Aktuator          | DYNAMIXEL XM430-W350-R                                                          |
 | Pengendali utama  | Intel NUC dengan prosesor Intel Core i3 dua inti, RAM DDR4 8 GB, SSD M.2 250 GB |
-| *Sub-controller*  | OpenCR                                                                          |
-| Kamera            | Logitech C920 HD Pro Webcam                                                     |
-| Sensor            | Giroskop tiga sumbu, akselerometer tiga sumbu, dan magnetometer tiga sumbu      |
-| Baterai           | LiPo tiga sel 11,1 V 3.300 mAh                                                  |
+| *Sub-controller* | OpenCR                                                                     |
+| Kamera           | Logitech C920 HD Pro Webcam                                                |
+| Sensor           | Giroskop tiga sumbu, akselerometer tiga sumbu, dan magnetometer tiga sumbu |
+| Baterai          | LiPo tiga sel 11,1 V 3.300 mAh                                             |
 
 Sumber: ROBOTIS (n.d.a)
-
-Letak 20 aktuator beserta nomor ID-nya disajikan pada Gambar 4.1. Aktuator ID 19 dan 20 berada pada leher dan kepala robot, tempat kamera dipasang.
-
-**Gambar 4.1** Kerangka robot OP3 dan letak ID aktuator XM430-W350-R
 
 #### 4.5.1.2 Komputer *Onboard* Intel NUC 12 Pro Kit NUC12WSHi5
 
@@ -168,11 +168,11 @@ U2D2 adalah pengubah komunikasi USB berukuran kecil yang memungkinkan komputer m
 
 **Tabel 4.8** Spesifikasi U2D2
 
-| **Komponen**         | **Spesifikasi**                                      |
-|----------------------|------------------------------------------------------|
-| Berat                | 9 g                                                  |
-| Dimensi              | 48 mm × 18 mm × 14,9 mm                              |
-| *Port* USB           | Type-C; Micro-B pada produk sebelum Agustus 2025     |
+| **Komponen** | **Spesifikasi**                                  |
+|--------------|--------------------------------------------------|
+| Berat        | 9 g                                              |
+| Dimensi      | 48 mm × 18 mm × 14,9 mm                          |
+| *Port* USB   | Type-C; Micro-B pada produk sebelum Agustus 2025 |
 | *Port* DYNAMIXEL     | TTL 3 pin dan RS-485 4 pin                           |
 | *Port* pengendali    | UART 4 pin                                           |
 | *Baud rate* maksimum | 6 Mbps                                               |
@@ -210,28 +210,86 @@ OP3 memakai 20 aktuator DYNAMIXEL XM430-W350-R dengan spesifikasi pada Tabel 4.1
 
 **Tabel 4.10** Spesifikasi DYNAMIXEL XM430-W350-R
 
-| **Komponen**        | **Spesifikasi**                                                                                                            |
-|---------------------|----------------------------------------------------------------------------------------------------------------------------|
-| Mikrokontroler      | ARM Cortex-M3, 72 MHz, 32 bit                                                                                              |
-| Sensor posisi       | *Encoder* absolut nirsentuh 12 bit, 360° (AS5045)                                                                          |
-| Motor               | *Coreless*                                                                                                                 |
-| *Baud rate*         | 9.600 bps sampai 4,5 Mbps                                                                                                  |
-| Algoritme kendali   | PID                                                                                                                        |
-| Resolusi            | 4.096 pulsa per putaran                                                                                                    |
-| Mode operasi        | Kendali arus, kecepatan, posisi (0 sampai 360°), posisi diperluas (*multi-turn*), posisi berbasis arus, dan PWM (tegangan) |
-| Berat               | 82 g                                                                                                                       |
-| Dimensi (L × T × P) | 28,5 mm × 46,5 mm × 34 mm                                                                                                  |
-| Rasio roda gigi     | 353,5 : 1                                                                                                                  |
-| Torsi henti | 3,8 N·m pada 11,1 V (2,1 A) 4,1 N·m pada 12,0 V (2,3 A) 4,8 N·m pada 14,8 V (2,7 A) |
-| Kecepatan tanpa beban | 43 rpm pada 11,1 V 46 rpm pada 12,0 V 57 rpm pada 14,8 V |
-| Suhu operasi | -5 sampai +80 °C |
-| Tegangan masukan | 10,0 sampai 14,8 V (disarankan 12,0 V) |
-| Sinyal perintah | Paket digital |
-| Koneksi fisik | Bus <em>multidrop</em> RS-485 (varian R) atau TTL (varian T); serial asinkron 8 bit, 1 <em>stop bit</em>, tanpa paritas |
-| ID | 253 ID (0 sampai 252) |
-| Umpan balik | Antara lain posisi, kecepatan, arus, <em>realtime tick</em>, trayektori, suhu, dan tegangan masukan |
-| Material | Rangka logam (depan dan tengah) dan plastik rekayasa (belakang); roda gigi logam penuh |
-| Arus siaga | 40 mA |
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 67%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Komponen</strong></th>
+<th><strong>Spesifikasi</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mikrokontroler</td>
+<td>ARM Cortex-M3, 72 MHz, 32 bit</td>
+</tr>
+<tr class="even">
+<td>Sensor posisi</td>
+<td><em>Encoder</em> absolut nirsentuh 12 bit, 360° (AS5045)</td>
+</tr>
+<tr class="odd">
+<td>Motor</td>
+<td><em>Coreless</em></td>
+</tr>
+<tr class="even">
+<td><em>Baud rate</em></td>
+<td>9.600 bps sampai 4,5 Mbps</td>
+</tr>
+<tr class="odd">
+<td>Algoritme kendali</td>
+<td>PID</td>
+</tr>
+<tr class="even">
+<td>Resolusi</td>
+<td>4.096 pulsa per putaran</td>
+</tr>
+<tr class="odd">
+<td>Mode operasi</td>
+<td>Kendali arus, kecepatan, posisi (0 sampai 360°), posisi diperluas (<em>multi-turn</em>), posisi berbasis arus, dan PWM (tegangan)</td>
+</tr>
+<tr class="even">
+<td>Berat</td>
+<td>82 g</td>
+</tr>
+<tr class="odd">
+<td>Dimensi (L × T × P)</td>
+<td>28,5 mm × 46,5 mm × 34 mm</td>
+</tr>
+<tr class="even">
+<td>Rasio roda gigi</td>
+<td>353,5 : 1</td>
+</tr>
+<tr class="odd">
+<td>Torsi henti</td>
+<td><p>3,8 N·m pada 11,1 V (2,1 A)</p>
+<p>4,1 N·m pada 12,0 V (2,3 A)</p>
+<p>4,8 N·m pada 14,8 V (2,7 A)</p></td>
+</tr>
+<tr class="even">
+<td>Kecepatan tanpa beban</td>
+<td><p>43 rpm pada 11,1 V</p>
+<p>46 rpm pada 12,0 V</p>
+<p>57 rpm pada 14,8 V</p></td>
+</tr>
+<tr class="odd">
+<td>Suhu operasi</td>
+<td>-5 sampai +80 °C</td>
+</tr>
+<tr class="even">
+<td>Tegangan masukan</td>
+<td>10,0 sampai 14,8 V (disarankan 12,0 V)</td>
+</tr>
+</tbody>
+</table>
+| Sinyal perintah | Paket digital                                                                                             |
+| Koneksi fisik   | Bus *multidrop* RS-485 (varian R) atau TTL (varian T); serial asinkron 8 bit, 1 *stop bit*, tanpa paritas |
+| ID              | 253 ID (0 sampai 252)                                                                                     |
+| Umpan balik     | Antara lain posisi, kecepatan, arus, *realtime tick*, trayektori, suhu, dan tegangan masukan              |
+| Material        | Rangka logam (depan dan tengah) dan plastik rekayasa (belakang); roda gigi logam penuh                    |
+| Arus siaga      | 40 mA                                                                                                     |
 
 Sumber: ROBOTIS (n.d.b)
 
@@ -243,9 +301,9 @@ Kamera Logitech C920 adalah kamera bawaan OP3 (ROBOTIS, n.d.a). Kamera ini mendu
 
 #### 4.5.1.7 Catu Daya
 
-**Gambar 4.9** Baterai LiPo dan adaptor catu daya
-
 Spesifikasi bawaan OP3 memakai baterai LiPo tiga sel 11,1 V 3.300 mAh (ROBOTIS, n.d.a). Unit yang dipakai dalam penelitian ini terpasang baterai LiPo empat sel 14,8 V 2.200 mAh, sesuai label pada baterai (Gambar 4.9a). Selama pengujian pada robot, baterai tersebut tidak digunakan. OpenCR dicatu adaptor 12 V (Gambar 4.9b) dan komputer *onboard* dicatu adaptor 19 V (Gambar 4.9c), sehingga kedua bagian memiliki sumber daya terpisah. Pemeriksaan awal pada 19 Oktober 2026 membaca tegangan masuk OpenCR sebesar 12,7 V.
+
+**Gambar 4.9** Baterai LiPo dan adaptor catu daya
 
 #### 4.5.1.8 Tatakan Robot
 
@@ -267,20 +325,20 @@ Kebutuhan perangkat lunak ditentukan oleh fungsi yang harus dijalankan pada seti
 
 **Tabel 4.11** Kebutuhan perangkat lunak
 
-| **Perangkat lunak**  | **Versi**                             | **Fungsi dalam penelitian**                                    |
-|----------------------|---------------------------------------|----------------------------------------------------------------|
-| Ubuntu               | 24.04.5 (OP3)                         | Sistem operasi komputer *onboard*                              |
-| Debian               | 12 (server)                           | Sistem operasi server laboratorium                             |
-| ROS 2                | Jazzy                                 | Komunikasi *topic* antara kamera, *node* deteksi, dan penampil |
-| Python               | 3.12.3 (OP3), 3.11.2 (server)         | Bahasa pemrograman *node*, pelatihan, dan evaluasi             |
-| PyTorch              | 2.4.1+cpu (OP3), 2.4.1+cu121 (server) | Inferensi pada CPU dan pelatihan dengan GPU                    |
-| Ultralytics          | 8.4.130                               | Pelatihan, evaluasi, inferensi YOLO11, NMS, dan BoT-SORT       |
-| OpenCV dan cv_bridge | 4.11.0 dan Jazzy                      | Konversi pesan citra ROS 2 menjadi masukan model               |
-| vision_msgs          | Jazzy                                 | Format pesan Detection2DArray untuk hasil deteksi (KF-02)      |
-| lap                  | 0.5.12                                | Asosiasi deteksi lintas *frame* pada BoT-SORT (KF-03)          |
-| psutil               | 7.2.2                                 | Pengukuran CPU dan RSS proses detektor (KF-04)                 |
-| op3_manager          | Jazzy                                 | Menjalankan *gait* pada kondisi berjalan                       |
-| op3_label_reviewer   | Paket penelitian                      | Peninjauan dan perbaikan label *frame* kamera OP3              |
+| **Perangkat lunak** | **Versi**                     | **Fungsi dalam penelitian**                                    |
+|---------------------|-------------------------------|----------------------------------------------------------------|
+| Ubuntu              | 24.04.5 (OP3)                 | Sistem operasi komputer *onboard*                              |
+| Debian              | 12 (server)                   | Sistem operasi server laboratorium                             |
+| ROS 2               | Jazzy                         | Komunikasi *topic* antara kamera, *node* deteksi, dan penampil |
+| Python              | 3.12.3 (OP3), 3.11.2 (server) | Bahasa pemrograman *node*, pelatihan, dan evaluasi             |
+| PyTorch              | 2.4.1+cpu (OP3), 2.4.1+cu121 (server) | Inferensi pada CPU dan pelatihan dengan GPU               |
+| Ultralytics          | 8.4.130                               | Pelatihan, evaluasi, inferensi YOLO11, NMS, dan BoT-SORT  |
+| OpenCV dan cv_bridge | 4.11.0 dan Jazzy                      | Konversi pesan citra ROS 2 menjadi masukan model          |
+| vision_msgs          | Jazzy                                 | Format pesan Detection2DArray untuk hasil deteksi (KF-02) |
+| lap                  | 0.5.12                                | Asosiasi deteksi lintas *frame* pada BoT-SORT (KF-03)     |
+| psutil               | 7.2.2                                 | Pengukuran CPU dan RSS proses detektor (KF-04)            |
+| op3_manager          | Jazzy                                 | Menjalankan *gait* pada kondisi berjalan                  |
+| op3_label_reviewer   | Paket penelitian                      | Peninjauan dan perbaikan label *frame* kamera OP3         |
 
 Pada komputer *onboard*, Ubuntu menjadi sistem operasi dan ROS 2 Jazzy menyediakan mekanisme *topic* yang menghubungkan *node* kamera, *node* deteksi, dan penampil *preview* (Macenski, et al., 2022). *Gait* pada kondisi berjalan dijalankan oleh op3_manager dari ROBOTIS, sehingga *node* deteksi tidak perlu mengatur gerak robot.
 

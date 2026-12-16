@@ -1,6 +1,6 @@
 # LAMPIRAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v80 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v82 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## LAMPIRAN A KONFIGURASI PELATIHAN
 
@@ -432,9 +432,9 @@ Lampiran ini memuat akurasi setiap *checkpoint* pada 592 citra TEST yang diringk
 | **Model**         | ***Seed*** | **mAP50** | **mAP50-95** | ***Precision*** | ***Recall*** | **F1** |
 |-------------------|------------|-----------|--------------|-----------------|--------------|--------|
 | *Teacher* YOLO11n | \-         | 0,9642    | 0,7800       | 0,8915          | 0,9697       | 0,9290 |
-| KD hibrida penuh  | 42         | 0,9592    | 0,7447       | 0,8498          | 0,9694       | 0,9057 |
-| KD hibrida penuh  | 1337       | 0,9577    | 0,7468       | 0,8513          | 0,9694       | 0,9065 |
-| KD hibrida penuh  | 2025       | 0,9579    | 0,7492       | 0,8546          | 0,9707       | 0,9089 |
+| KD hibrida        | 42         | 0,9592    | 0,7447       | 0,8498          | 0,9694       | 0,9057 |
+| KD hibrida        | 1337       | 0,9577    | 0,7468       | 0,8513          | 0,9694       | 0,9065 |
+| KD hibrida        | 2025       | 0,9579    | 0,7492       | 0,8546          | 0,9707       | 0,9089 |
 | *Supervised*      | 42         | 0,9585    | 0,7203       | 0,8573          | 0,9685       | 0,9095 |
 | *Supervised*      | 1337       | 0,9578    | 0,7265       | 0,8632          | 0,9673       | 0,9123 |
 | *Supervised*      | 2025       | 0,9639    | 0,7208       | 0,8622          | 0,9738       | 0,9146 |
@@ -448,9 +448,9 @@ Lampiran ini memuat dua potongan kode yang tidak disajikan pada Bab 5, yaitu pem
 
 ### E.1 Pemanggilan Pelatihan KD Hibrida
 
-Kode Program E.1 memanggil pelatihan *student* melalui Ultralytics. Sebelum bagian ini dijalankan, fungsi *loss* KD hibrida penuh pada Kode Program 5.3 dipasang menggantikan *loss* bawaan.
+Kode Program E.1 memanggil pelatihan *student* melalui Ultralytics. Sebelum bagian ini dijalankan, fungsi *loss* KD hibrida pada Kode Program 5.3 dipasang menggantikan *loss* bawaan.
 
-**Kode Program E.1** Pemanggilan pelatihan *student* KD hibrida penuh
+**Kode Program E.1** Pemanggilan pelatihan *student* KD hibrida
 
 <table>
 <colgroup>
@@ -744,7 +744,7 @@ Evaluator TEST menghitung mAP melalui *validator path* Ultralytics, yang memakai
 | **Kelompok**      | ***Validator path*** | ***Predict path*** | **Selisih** |
 |-------------------|----------------------|--------------------|-------------|
 | *Teacher* YOLO11n | 0,7800               | 0,7791             | -0,0009     |
-| KD hibrida penuh  | 0,7469               | 0,7434             | -0,0035     |
+| KD hibrida        | 0,7469               | 0,7434             | -0,0035     |
 | *Supervised*      | 0,7225               | 0,7248             | +0,0023     |
 | KD murni          | 0,6630               | 0,6647             | +0,0017     |
 
@@ -779,11 +779,11 @@ Pengujian tambahan bertujuan memeriksa dua hal yang dapat mengubah pilihan model
 
 Langkah pengujian adalah sebagai berikut.
 
-1.  Melatih ulang *teacher* YOLO11n dan YOLO11s dengan pengaturan yang sama, lalu melatih *student* KD hibrida penuh dari masing-masing *teacher* dengan tiga *seed*.
+1.  Melatih ulang *teacher* YOLO11n dan YOLO11s dengan pengaturan yang sama, lalu melatih *student* KD hibrida dari masing-masing *teacher* dengan tiga *seed*.
 
 2.  Menguji delapan konfigurasi perbaikan fungsi objektif KD hibrida dengan *seed* 42, lalu mengulang konfigurasi terbaik dengan tiga *seed*.
 
-3.  Membandingkan seluruh hasil pada VAL dengan aturan seleksi yang ditetapkan sebelum pelatihan. Konfigurasi hanya menggantikan KD hibrida penuh bila, pada rata-rata tiga *seed*, mAP50-95 tidak turun lebih dari 0,002, F1 pada *confidence* 0,25 naik minimal 0,005 atau mAP50-95 naik minimal 0,004, kenaikan itu terjadi pada minimal dua *seed*, dan mAP50-95-nya lebih tinggi daripada *supervised* pada setiap *seed*.
+3.  Membandingkan seluruh hasil pada VAL dengan aturan seleksi yang ditetapkan sebelum pelatihan. Konfigurasi hanya menggantikan KD hibrida bila, pada rata-rata tiga *seed*, mAP50-95 tidak turun lebih dari 0,002, F1 pada *confidence* 0,25 naik minimal 0,005 atau mAP50-95 naik minimal 0,004, kenaikan itu terjadi pada minimal dua *seed*, dan mAP50-95-nya lebih tinggi daripada *supervised* pada setiap *seed*.
 
 ### G.3 Hasil Pengujian
 
@@ -796,10 +796,10 @@ Hasil ablasi ukuran *teacher* disajikan pada Tabel G.1, dan nilai setiap *seed* 
 | YOLO11n (dilatih ulang) | 0,7760                 | 0,7482 ± 0,0003                         |
 | YOLO11s (dilatih ulang) | 0,7843                 | 0,7473 ± 0,0003                         |
 
-Pada perbaikan fungsi objektif, konfigurasi terbaik adalah divergensi KL pada distribusi DFL tanpa pembobotan *anchor*. Dengan tiga *seed*, konfigurasi ini memberi mAP50-95 VAL 0,7475 ± 0,0013 dibandingkan dengan 0,7505 ± 0,0018 pada KD hibrida penuh, dengan F1 0,9251 berbanding 0,9205. Pada penyaringan yang sama dengan *seed* 42, temperatur kelas 1 dan 4 serta bobot distilasi kotak dan kelas 0,5 dan 2,0 diuji terhadap konfigurasi terbaik saat itu, yang memakai temperatur kelas 2 dan bobot 1. Keempatnya memberi mAP50-95 VAL 0,0010 sampai 0,0031 lebih rendah. Karena hanya memakai satu *seed* dan selisihnya sebanding dengan simpangan baku antar-*seed* KD hibrida penuh (0,0018), hasil ini menunjukkan bahwa nilai di sekitar pengaturan yang dipakai tidak memberi hasil lebih baik, bukan bahwa pengaturan tersebut optimal.
+Pada perbaikan fungsi objektif, konfigurasi terbaik adalah divergensi KL pada distribusi DFL tanpa pembobotan *anchor*. Dengan tiga *seed*, konfigurasi ini memberi mAP50-95 VAL 0,7475 ± 0,0013 dibandingkan dengan 0,7505 ± 0,0018 pada KD hibrida, dengan F1 0,9251 berbanding 0,9205. Pada penyaringan yang sama dengan *seed* 42, temperatur kelas 1 dan 4 serta bobot distilasi kotak dan kelas 0,5 dan 2,0 diuji terhadap konfigurasi terbaik saat itu, yang memakai temperatur kelas 2 dan bobot 1. Keempatnya memberi mAP50-95 VAL 0,0010 sampai 0,0031 lebih rendah. Karena hanya memakai satu *seed* dan selisihnya sebanding dengan simpangan baku antar-*seed* KD hibrida (0,0018), hasil ini menunjukkan bahwa nilai di sekitar pengaturan yang dipakai tidak memberi hasil lebih baik, bukan bahwa pengaturan tersebut optimal.
 
-**Gambar G.1** mAP50-95 VAL *student* KD hibrida penuh per *seed* menurut ukuran *teacher*
+**Gambar G.1** mAP50-95 VAL *student* KD hibrida per *seed* menurut ukuran *teacher*
 
 ### G.4 Analisis Hasil Pengujian
 
-Selisih *student* dari kedua *teacher* jauh lebih kecil daripada selisih KD hibrida dan *supervised* pada VAL (0,0297), sehingga kedua *teacher* dapat dianggap memberi hasil yang setara. Dengan *teacher* YOLO11n yang dilatih ulang, mAP50-95 VAL *student* tetap lebih tinggi daripada *supervised* pada ketiga *seed*, yaitu +0,0225 sampai +0,0299, sehingga keunggulan KD hibrida tidak bergantung pada riwayat pelatihan *teacher* utama. *Teacher* yang lebih akurat tidak otomatis menghasilkan *student* yang lebih akurat, sejalan dengan temuan bahwa *teacher* yang lebih besar tidak selalu menjadi *teacher* yang lebih baik (Cho dan Hariharan, 2019). Perbaikan fungsi objektif menaikkan F1 sebesar 0,0046 tetapi menurunkan mAP50-95 sebesar 0,0030, melebihi batas penurunan 0,002 pada aturan seleksi (Subbab G.2), sehingga konfigurasi ini tidak dipilih. Karena itu, KD hibrida penuh dengan *teacher* YOLO11n tetap menjadi model KD utama.
+Selisih *student* dari kedua *teacher* jauh lebih kecil daripada selisih KD hibrida dan *supervised* pada VAL (0,0297), sehingga kedua *teacher* dapat dianggap memberi hasil yang setara. Dengan *teacher* YOLO11n yang dilatih ulang, mAP50-95 VAL *student* tetap lebih tinggi daripada *supervised* pada ketiga *seed*, yaitu +0,0225 sampai +0,0299, sehingga keunggulan KD hibrida tidak bergantung pada riwayat pelatihan *teacher* utama. *Teacher* yang lebih akurat tidak otomatis menghasilkan *student* yang lebih akurat, sejalan dengan temuan bahwa *teacher* yang lebih besar tidak selalu menjadi *teacher* yang lebih baik (Cho dan Hariharan, 2019). Perbaikan fungsi objektif menaikkan F1 sebesar 0,0046 tetapi menurunkan mAP50-95 sebesar 0,0030, melebihi batas penurunan 0,002 pada aturan seleksi (Subbab G.2), sehingga konfigurasi ini tidak dipilih. Karena itu, KD hibrida dengan *teacher* YOLO11n tetap menjadi model KD utama.
