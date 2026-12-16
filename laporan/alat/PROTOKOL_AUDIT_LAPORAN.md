@@ -1,6 +1,6 @@
 # Protokol audit laporan skripsi
 
-Protokol ini dipakai untuk memeriksa naskah skripsi secara menyeluruh sebelum diserahkan: format, struktur, kata per kata, substansi, lalu tiga sudut pandang pembaca (dosen pembimbing, dosen penguji, dan pembaca awam). Isinya hanya tata cara. Temuan setiap audit dicatat terpisah pada catatan sunting versi naskah yang bersangkutan.
+Protokol ini dipakai untuk memeriksa naskah skripsi secara menyeluruh sebelum diserahkan: format, struktur, kata per kata, substansi, lalu tiga sudut pandang pembaca (dosen pembimbing, dosen penguji, dan pembaca awam). Untuk naskah jurnal yang diturunkan dari skripsi, ditambah sudut pandang keempat, yaitu reviewer jurnal (Subbab 3.6). Isinya hanya tata cara. Temuan setiap audit dicatat terpisah pada catatan sunting versi naskah yang bersangkutan.
 
 ## 1. Prinsip
 
@@ -74,7 +74,7 @@ Alat bantu: skrip pemeriksa bahasa (tanda pisah, kata tidak baku, frasa generik,
 
 ### 3.5 Audit tiga sudut pandang
 
-Naskah dibaca ulang utuh tiga kali, masing-masing sebagai pembaca yang berbeda.
+Naskah dibaca ulang utuh tiga kali, masing-masing sebagai pembaca yang berbeda. Untuk naskah jurnal, ketiga sudut pandang ini tetap dipakai, ditambah reviewer jurnal pada Subbab 3.6.
 
 **Dosen pembimbing**
 - Apakah arahan bimbingan sebelumnya sudah dikerjakan dan tidak terbatalkan oleh revisi baru?
@@ -96,6 +96,39 @@ Naskah dibaca ulang utuh tiga kali, masing-masing sebagai pembaca yang berbeda.
 - Apakah setiap subbab hasil dibuka dengan kalimat inti sebelum rincian angka?
 - Apakah gambar membantu memahami, bukan hanya menghias?
 - Apakah manfaat penelitian bagi tim dan robot tersampaikan?
+
+### 3.6 Audit reviewer jurnal (khusus naskah jurnal)
+
+Bagian ini hanya dipakai bila yang diaudit adalah naskah jurnal yang disusun dari skripsi. Naskah dibaca sebagai reviewer yang belum pernah melihat skripsinya dan menilai apakah makalah layak terbit.
+
+**Kesesuaian dengan jurnal tujuan**
+- Templat, urutan bagian, gaya sitasi, dan batas jumlah halaman sesuai pedoman penulis jurnal.
+- Abstrak bahasa Indonesia dan bahasa Inggris memenuhi batas kata dan isinya sama.
+- Gambar dan tabel dibuat ulang untuk format jurnal, dengan nomor dan rujukan yang berdiri sendiri, bukan nomor bab dari skripsi.
+- Daftar pustaka memakai DOI bila tersedia; DOI dicocokkan judul dan tahunnya.
+
+**Kebaruan dan posisi terhadap penelitian lain**
+- Kontribusi dinyatakan eksplisit di akhir Pendahuluan, dan dibedakan dari penelitian terdahulu yang dirujuk.
+- Ada atau tidaknya pembanding metode lain yang sejenis disebut terang. Bila tidak ada, hal itu masuk keterbatasan atau saran.
+
+**Metode dan validitas**
+- Prosedur dapat diulang dari makalah saja: data, pembagian data, hiperparameter, perangkat, dan jumlah ulangan.
+- Semua prosedur dijelaskan di Metode. Hasil atau prosedur baru tidak boleh pertama kali muncul di Pembahasan.
+- Risiko kebocoran data, pemilihan model dengan data uji, ukuran sampel kecil, dan pengujian di satu lokasi dibahas.
+- Hasil eksploratif diberi label eksploratif dan tidak dipakai untuk memilih model.
+
+**Hasil dan klaim**
+- Klaim di abstrak dan kesimpulan tidak lebih luas daripada hasil, misalnya "menaikkan akurasi" padahal hanya satu metrik yang naik.
+- Hasil disusun berurutan sesuai rumusan masalah.
+- Setiap angka di makalah cocok dengan versi skripsi yang menjadi sumbernya. Angka yang dihitung ulang, misalnya rasio, disebut asal perhitungannya.
+- Keterbatasan dan ancaman validitas ditulis di makalah, tidak hanya di skripsi.
+
+**Etika dan administrasi**
+- Pernyataan ketersediaan data dan kode, bila jurnal memintanya.
+- Semua penulis sudah menyetujui isi makalah. Bila makalah disusun dari versi skripsi yang belum ditinjau pembimbing, hal ini dicatat sebagai butir yang harus diselesaikan penulis.
+- Formulir yang diminta jurnal, misalnya pengalihan hak cipta dan pernyataan etika publikasi, dicatat sebagai pekerjaan di luar naskah.
+
+Pada ringkasan per sudut pandang (Bagian 4 butir 3), reviewer jurnal ditulis sebagai sudut pandang keempat. Pemisahannya: apa yang dapat ditutup lewat tulisan, dan apa yang merupakan sifat data sehingga cukup diakui di keterbatasan.
 
 ## 4. Cara menyampaikan saran
 
@@ -142,3 +175,4 @@ Naskah dibaca ulang utuh tiga kali, masing-masing sebagai pembaca yang berbeda.
 - [ ] Pemeriksaan angka: 0 sel dan 0 angka turunan yang tidak cocok.
 - [ ] Setiap saran `[W]` dikerjakan; saran `[S]` dan `[O]` dikerjakan atau dicatat alasan tidak dikerjakan.
 - [ ] Catatan sunting, versi cetak, dan salinan Markdown diperbarui.
+- [ ] Khusus naskah jurnal: batas halaman dan batas kata abstrak terpenuhi, semua angka cocok dengan skripsi sumber, dan butir di luar naskah (persetujuan penulis, formulir) tercatat.
