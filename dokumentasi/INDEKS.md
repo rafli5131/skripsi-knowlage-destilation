@@ -1,5 +1,7 @@
 # Indeks dokumentasi percobaan OP3
 
+> **16 Desember 2026:** Naskah v80: pembuka Subbab 1.1 bersitasi ke Rossi, et al. (2024, Autonomous Robots 48, 8).
+>
 > **16 Desember 2026:** Naskah v79: audit ulang v78 diterapkan; klaim diberi bukti (dasar 8 FPS dari Lau dan Pottier, 2026, p. 12; register dynamixel_power; pengali ukuran batch dari kode loss Ultralytics), 17 informasi berulang diganti rujukan atau elaborasi, rata-rata dua cabang head dihapus (YOLO11 tanpa end2end hanya satu cabang), AP Ultralytics (101 titik, trapesium), isi aturan seleksi di G.2, penyebab gawang supervised terlewat saat diam (confidence, bukan ketiadaan kotak), satu pasangan seed OP3 sebagai ancaman validitas, sembilan istilah dan satu referensi baru (Ultralytics, n.d.i), tabel bersambung dipotong ulang (11 judul lanjutan).
 >
 > **16 Desember 2026:** Protokol audit naskah dibakukan di [`laporan/alat/PROTOKOL_AUDIT_LAPORAN.md`](../laporan/alat/PROTOKOL_AUDIT_LAPORAN.md): daftar periksa Panduan Skripsi FILKOM v3.0, audit kata per kata, kalimat per kalimat, teori, tiga sudut pandang ditambah reviewer jurnal, dan daftar berkas progres.
