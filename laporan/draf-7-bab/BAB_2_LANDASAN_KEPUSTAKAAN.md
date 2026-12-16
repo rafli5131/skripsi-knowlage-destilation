@@ -75,7 +75,7 @@ Bola, gawang, dan robot lain adalah objek utama yang harus dikenali robot di lap
 
 **Gambar 2.2** Lapangan RoboCup Humanoid League kelas *KidSize*
 
-Sumber: Diadaptasi dari RoboCup Humanoid League (2025, p. 9)
+Sumber: RoboCup Humanoid League (2025, p. 9)
 
 **Tabel 2.3** Ukuran lapangan RoboCup Humanoid League kelas *KidSize*
 
@@ -104,7 +104,7 @@ YOLO11 tersusun atas tiga komponen. *Backbone* mengubah citra menjadi peta fitur
 
 **Gambar 2.3** Susunan umum arsitektur YOLO11
 
-Sumber: Diadaptasi dari Khanam dan Hussain (2024)
+Sumber: Khanam dan Hussain (2024)
 
 Sejumlah detektor satu tahap memodelkan letak tepi kotak sebagai distribusi umum alih-alih satu nilai tunggal melalui *distribution focal loss* (DFL) yang diperkenalkan dalam *generalized focal loss* (Li, et al., 2020). Pendahulu YOLO11, yaitu YOLOv8, memakai *binary cross-entropy* (BCE) untuk klasifikasi, *complete* IoU (CIoU) untuk regresi, dan DFL dalam *loss*-nya (Sabaghian, Keyvanrad, dan Moghadami, 2025). Pada Ultralytics 8.4.130, model deteksi tanpa *head end-to-end*, termasuk YOLO11 pada penelitian ini, memakai kelas *loss* yang sama dengan YOLOv8, yaitu v8DetectionLoss (Ultralytics, n.d.i). Prediksi yang bertumpang tindih kemudian disaring dengan *non-maximum suppression* (NMS): kotak diurutkan menurut skornya, kotak berskor tertinggi dipilih, lalu kotak lain yang tumpang tindihnya dengan kotak itu melebihi ambang dibuang (Bodla, et al., 2017).
 
@@ -164,7 +164,7 @@ Ukuran *teacher* tidak selalu sebanding dengan mutu *student*. Cho dan Hariharan
 
 **Gambar 2.4** Kerangka umum KD *teacher-student*
 
-Sumber: Diadaptasi dari Hinton, Vinyals, dan Dean (2015) serta Gou, et al. (2021)
+Sumber: Hinton, Vinyals, dan Dean (2015) serta Gou, et al. (2021)
 
 Keberhasilan KD juga tidak berarti *student* benar-benar meniru *teacher*. Stanton, et al. (2021, p. 6906) menunjukkan bahwa KD dapat memperbaiki generalisasi *student*, tetapi sebaran prediksi *student* sering tetap berbeda cukup jauh dari sebaran prediksi *teacher*, bahkan ketika kapasitas *student* memadai. Karena itu, mutu *student* hasil KD pada penelitian ini dinilai dari metrik deteksi terhadap label, bukan dari kemiripannya dengan *teacher*.
 
