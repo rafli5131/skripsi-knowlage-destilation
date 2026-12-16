@@ -1,6 +1,6 @@
 # BAB 3 METODOLOGI PENELITIAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v77 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v78 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 3.1 Tipe Penelitian
 
@@ -40,7 +40,7 @@ Perancangan dilakukan per subsistem, yaitu subsistem pelatihan model di server, 
 
 Implementasi pelatihan dilakukan pada server laboratorium memakai Ultralytics. Seluruh varian *student* memakai pengaturan pelatihan yang sama, yaitu 100 *epoch*, ukuran *batch* 16, *optimizer* AdamW dengan laju belajar awal 0,001 dan faktor laju belajar akhir 0,01, *warmup* 3 *epoch*, *weight decay* 0,0005, augmentasi *mosaic* yang dimatikan pada 10 *epoch* terakhir, *automatic mixed precision* (AMP) yang dimatikan, *patience* 30, dan ukuran masukan 640. Kedua varian KD hibrida disaring lebih dahulu dengan *seed* 42 pada VAL menggunakan aturan yang ditetapkan sebelum pelatihan. Varian terpilih, model *supervised*, dan KD murni kemudian dilatih dengan ketiga *seed*. Perbedaan antarvarian hanya terletak pada fungsi objektif pelatihan seperti pada Tabel 3.1, sedangkan konfigurasi lengkapnya disajikan pada Tabel A.1 sampai Tabel A.3 di Lampiran A. Bobot distilasi fitur, kotak, dan kelas sebesar 1 serta temperatur 2 ditetapkan sebelum pelatihan dan dipakai sama pada KD murni dan KD hibrida penuh tanpa penyetelan ulang, sehingga KD hibrida penuh hanya berbeda dari KD murni pada penambahan *loss* deteksi berlabel. Nilai temperatur terbaik pada KD detektor berbeda antarpenelitian, misalnya 1 pada Chen, et al. (2017), 4 pada Sharma, et al. (2026), dan 6 pada Sabaghian, Keyvanrad, dan Moghadami (2025). Pada dua penelitian KD dengan YOLO11, temperatur 2 memberi mAP50 tertinggi di antara nilai yang diuji, baik pada distilasi logit kelas (Arik dan Ağgül, 2026) maupun pada distilasi fitur per kanal (Saltık, et al., 2025). Kepekaan hasil terhadap bobot dan temperatur yang dipakai diperiksa pada penyaringan perbaikan fungsi objektif yang dilaporkan pada Lampiran G.
 
-Sebagian besar nilai pengaturan pelatihan adalah nilai bawaan Ultralytics 8.4.130, yaitu jumlah *epoch*, ukuran *batch*, ukuran masukan, faktor laju belajar akhir, *warmup*, *weight decay*, bobot *loss* deteksi, dan seluruh augmentasi (Ultralytics, n.d.g). *Optimizer* AdamW dengan laju belajar awal 0,001 mengikuti resep pelatihan *teacher* YOLO11n oleh tim ROBOTIIK Divisi Humanoid; nilai 0,001 juga sama dengan laju belajar awal yang dianjurkan Ultralytics untuk *optimizer* keluarga Adam (Ultralytics, n.d.g). AMP dimatikan agar seluruh pelatihan berjalan dalam FP32, sama dengan presisi *teacher* dan presisi inferensi di robot. *Patience* 30 ditetapkan sebelum pelatihan dan tidak memengaruhi hasil, karena tidak ada *run* yang berhenti sebelum *epoch* ke-100 (Subbab 6.2.3.1). *Student* diinisialisasi acak karena Ultralytics tidak menyediakan bobot *pretrained* untuk skala t. Asal setiap nilai dicantumkan pada Tabel A.1.
+Sebagian besar nilai pengaturan pelatihan adalah nilai bawaan Ultralytics 8.4.130, yaitu jumlah *epoch*, ukuran *batch*, ukuran masukan, faktor laju belajar akhir, *warmup*, *weight decay*, bobot *loss* deteksi, dan seluruh augmentasi (Ultralytics, n.d.g). *Optimizer* AdamW dengan laju belajar awal 0,001 mengikuti resep pelatihan *teacher* YOLO11n oleh tim ROBOTIIK Divisi Humanoid. Nilai 0,001 sama dengan nilai bawaan yang dianjurkan Kingma dan Ba (2015, p. 2) untuk Adam. AdamW memisahkan *weight decay* dari langkah pembaruan gradien, sehingga pilihan laju belajar tidak bergantung pada besar *weight decay* (Loshchilov dan Hutter, 2019). AMP dimatikan agar seluruh pelatihan berjalan dalam FP32, sama dengan presisi *teacher* dan presisi inferensi di robot. *Patience* 30 berarti pelatihan dihentikan bila *fitness* VAL tidak membaik selama 30 *epoch* berturut-turut. Menurut Prechelt (1998), kriteria penghentian umumnya dipilih secara *ad hoc*, dan kriteria yang lebih lambat memberi sedikit perbaikan generalisasi dengan waktu pelatihan yang lebih panjang. Nilai 30 dari anggaran 100 *epoch* tergolong longgar. Pada penelitian ini tidak ada *run* yang berhenti sebelum *epoch* ke-100 (Subbab 6.2.3.1), sehingga nilai ini tidak memengaruhi hasil. *Student* diinisialisasi acak karena Ultralytics tidak menyediakan bobot *pretrained* untuk skala t.
 
 **Tabel 3.1** Varian pelatihan *student* dan fungsi objektifnya
 
@@ -71,14 +71,14 @@ Kasus uji setiap kebutuhan disajikan pada Tabel 3.2, sedangkan hasilnya diisi pa
 
 **Tabel 3.2** Rancangan kasus uji kebutuhan fungsional dan nonfungsional
 
-| **ID uji** | **Kebutuhan**                            | **Hasil yang diharapkan**                                                         | **Hasil aktual** | **Status** |
-|------------|------------------------------------------|-----------------------------------------------------------------------------------|------------------|------------|
-| UJ-KF-01   | KF-01 Menerima citra kamera OP3          | Setiap *run* memproses *frame* dan tidak ada *error frame*                        |                  |            |
-| UJ-KF-02   | KF-02 Mendeteksi bola, gawang, dan robot | Ketiga kelas muncul sebagai kotak berlabel kelas pada setiap *run*                |                  |            |
-| UJ-KF-03   | KF-03 Menyediakan ID pelacakan           | Bola memiliki ID dan ID yang sama muncul pada setiap *frame* selama bola bergerak |                  |            |
-| UJ-KF-04   | KF-04 Mencatat data *runtime* per *frame* | Setiap baris memuat *timestamp*, durasi tahap, CPU, RSS, dan kolom *error* |                  |            |
-| UJ-KF-05   | KF-05 Menampilkan *preview*               | Kotak, nama kelas, *confidence*, dan ID tampak pada *preview*              |                  |            |
-| UJ-KNF-01  | KNF-01 Laju pemrosesan                    | FPS efektif rata-rata setiap *run* minimal 8 FPS                           |                  |            |
+| **ID uji** | **Kebutuhan**                   | **Hasil yang diharapkan**                                  | **Hasil aktual** | **Status** |
+|------------|---------------------------------|------------------------------------------------------------|------------------|------------|
+| UJ-KF-01   | KF-01 Menerima citra kamera OP3 | Setiap *run* memproses *frame* dan tidak ada *error frame* |                  |            |
+| UJ-KF-02   | KF-02 Mendeteksi bola, gawang, dan robot  | Ketiga kelas muncul sebagai kotak berlabel kelas pada setiap *run*                |                  |            |
+| UJ-KF-03   | KF-03 Menyediakan ID pelacakan            | Bola memiliki ID dan ID yang sama muncul pada setiap *frame* selama bola bergerak |                  |            |
+| UJ-KF-04   | KF-04 Mencatat data *runtime* per *frame* | Setiap baris memuat *timestamp*, durasi tahap, CPU, RSS, dan kolom *error*        |                  |            |
+| UJ-KF-05   | KF-05 Menampilkan *preview*               | Kotak, nama kelas, *confidence*, dan ID tampak pada *preview*                     |                  |            |
+| UJ-KNF-01  | KNF-01 Laju pemrosesan                    | FPS efektif rata-rata setiap *run* minimal 8 FPS                                  |                  |            |
 
 #### 3.3.5.2 Skenario Pengujian Akurasi Berdasarkan mAP
 
@@ -207,11 +207,11 @@ $FPS_{\text{efektif}} = \frac{N - 1}{t_{N} - t_{1}}$ (3.6)
 >
 > $N$ : jumlah *frame* yang diproses dalam *measurement window*
 >
-> $t_{1}$, $t_{N}$ : *timestamp* kamera, dalam detik, pada *frame* pertama dan *frame* terakhir
+> $t_{1}$, $t_{N}$ : *timestamp* kamera pada *frame* pertama dan terakhir, dalam detik
 >
 > $N - 1$ : jumlah selang antara dua *frame* yang berurutan
 
-Pada penelitian ini, FPS efektif dibandingkan dengan batas KNF-01, yaitu minimal 8 FPS (Subbab 3.3.2). Nilai ini dihitung dari *timestamp* kamera, sehingga menyatakan laju *frame* yang benar-benar diproses *node*. Hasil skenario ini disajikan dengan format Tabel 3.8, yang diisi pada Subbab 6.4 sebagai Tabel 6.16.
+Pada penelitian ini, FPS efektif dibandingkan dengan batas KNF-01, yaitu minimal 8 FPS (Subbab 3.3.2). Nilai ini dihitung dari *timestamp* kamera, sehingga menyatakan laju *frame* yang benar-benar diproses *node*. Hasil skenario ini disajikan dengan format Tabel 3.8 dan diisi pada Tabel 6.16.
 
 **Tabel 3.8** Rancangan tabel hasil latensi dan FPS efektif pada OP3
 
@@ -228,7 +228,7 @@ Pada penelitian ini, FPS efektif dibandingkan dengan batas KNF-01, yaitu minimal
 
 #### 3.3.5.5 Skenario Pengujian Penggunaan CPU dan RAM
 
-Skenario ini menjawab rumusan masalah nomor 4. Penggunaan CPU dan RAM diukur pada 24 *run* yang sama dengan Subbab 3.3.5.4. Metrik yang dihitung adalah penggunaan CPU proses, yang dinyatakan sebagai persentase kapasitas 16 CPU logis komputer *onboard* (Subbab 6.5), dan RSS, yaitu memori fisik yang ditempati proses *node* deteksi. Hasil skenario ini disajikan dengan format Tabel 3.9, yang diisi pada Subbab 6.5 sebagai Tabel 6.19.
+Skenario ini menjawab rumusan masalah nomor 4. Penggunaan CPU dan RAM diukur pada 24 *run* yang sama dengan Subbab 3.3.5.4. Metrik yang dihitung adalah penggunaan CPU proses, yang dinyatakan sebagai persentase kapasitas 16 CPU logis komputer *onboard* dan RSS, yaitu memori fisik yang ditempati proses *node*. Hasil skenario ini disajikan dengan format Tabel 3.9 dan diisi pada Tabel 6.19.
 
 **Tabel 3.9** Rancangan tabel hasil penggunaan CPU proses dan RSS pada OP3
 
@@ -346,13 +346,13 @@ Data citra berasal dari himpunan data Roboflow advance_vision_human versi 1 (Hum
 
 Sebelum pelatihan, himpunan data diaudit untuk memeriksa pasangan citra dan label, keabsahan anotasi, dan kemiripan sumber antarbagian. Keutuhan setiap citra dan label dicatat agar dapat dipastikan bahwa data tidak berubah selama eksperimen. Nama sumber yang sama ditemukan di lebih dari satu bagian (Tabel B.2), sehingga TEST hanya digunakan untuk mengukur generalisasi pada tingkat citra, bukan pada adegan baru. TEST juga pernah dipakai untuk mengevaluasi model terdahulu, sehingga hasil pada TEST tidak diklaim sebagai hasil pada data yang belum pernah dibuka.
 
-Data lain dikumpulkan dari tiga sumber. Pertama, log pelatihan dan evaluasi setiap *run* beserta berkas konfigurasinya. Kedua, log *runtime* per *frame* dari *node* ROS 2 di OP3 yang mencatat *timestamp* kamera; waktu prapemrosesan, inferensi, dan pascapemrosesan; penggunaan CPU proses; *resident set size* (RSS), yaitu memori fisik yang ditempati proses; serta jumlah deteksi per kelas. Ketiga, dua set *frame* kamera OP3 berlabel untuk pengujian akurasi pada robot, yang diuraikan pada Subbab 3.3.5.2. Seluruh log, tabel hasil, dan skrip pengolahan disimpan di repositori penelitian beserta catatan keutuhan setiap berkas.
-
 **Gambar 3.2** Contoh citra yang memuat kelas bola pada himpunan data di Roboflow
 
 **Gambar 3.3** Contoh citra yang memuat kelas gawang pada himpunan data di Roboflow
 
 **Gambar 3.4** Contoh citra yang memuat kelas robot pada himpunan data di Roboflow
+
+Data lain dikumpulkan dari tiga sumber. Pertama, log pelatihan dan evaluasi setiap *run* beserta berkas konfigurasinya. Kedua, log *runtime* per *frame* dari *node* ROS 2 di OP3 yang mencatat *timestamp* kamera; waktu prapemrosesan, inferensi, dan pascapemrosesan; penggunaan CPU proses; *resident set size* (RSS), yaitu memori fisik yang ditempati proses; serta jumlah deteksi per kelas. Ketiga, dua set *frame* kamera OP3 berlabel untuk pengujian akurasi pada robot, yang diuraikan pada Subbab 3.3.5.2. Seluruh log, tabel hasil, dan skrip pengolahan disimpan di repositori penelitian beserta catatan keutuhan setiap berkas.
 
 ### 3.4.4 Teknik Analisis Data
 

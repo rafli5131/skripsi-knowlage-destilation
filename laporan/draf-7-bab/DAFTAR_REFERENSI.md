@@ -1,6 +1,6 @@
 # DAFTAR REFERENSI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v77 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v78 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Addufairi, M.A.N. dan Setyawan, G.E., 2026. Deteksi objek manusia pada robot humanoid menggunakan YOLOv11. *Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer*, \[online\] 10(1). Tersedia di: \<https://j-ptiik.ub.ac.id/index.php/j-ptiik/article/view/15887\> \[Diakses 1 September 2026\].
 
@@ -66,6 +66,8 @@ Khan, M.E. dan Khan, F., 2012. A comparative study of white box, black box and g
 
 Khanam, R. dan Hussain, M., 2024. *YOLOv11: an overview of the key architectural enhancements*. \[pracetak\] arXiv:2410.17725v1. Tersedia di: \<https://arxiv.org/abs/2410.17725\> \[Diakses 1 September 2026\].
 
+Kingma, D.P. dan Ba, J., 2015. Adam: a method for stochastic optimization. Dalam: *3rd International Conference on Learning Representations (ICLR 2015)*. San Diego, Amerika Serikat, 7-9 Mei 2015. s.l.: s.n. Tersedia di: \<https://arxiv.org/abs/1412.6980\> \[Diakses 16 Desember 2026\].
+
 Kronauer, T., Pohlmann, J., Matthé, M., Smejkal, T. dan Fettweis, G., 2021. *Latency analysis of ROS2 multi-node systems*. \[pracetak\] arXiv:2101.02074v3. Tersedia di: \<https://arxiv.org/abs/2101.02074\> \[Diakses 1 September 2026\].
 
 Lau, M.C. dan Pottier, N., 2026. A modular vision system for practical object detection on resource-constrained humanoid robots. *Biomimetics*, 11(6), 363.
@@ -75,6 +77,8 @@ Li, X., Wang, W., Wu, L., Chen, S., Hu, X., Li, J., Tang, J. dan Yang, J., 2020.
 Lin, T.-Y., Maire, M., Belongie, S., Hays, J., Perona, P., Ramanan, D., Dollár, P. dan Zitnick, C.L., 2014. Microsoft COCO: common objects in context. Dalam: D. Fleet, T. Pajdla, B. Schiele dan T. Tuytelaars, eds. 2014. *Computer Vision: ECCV 2014*. Cham: Springer International Publishing. pp.740-755.
 
 Logitech, n.d. *C920 PRO HD webcam*. \[online\] Tersedia di: \<https://logitech.com/en-ae/shop/p/c920-pro-hd-webcam\> \[Diakses 14 November 2026\].
+
+Loshchilov, I. dan Hutter, F., 2019. Decoupled weight decay regularization. Dalam: *7th International Conference on Learning Representations (ICLR 2019)*. New Orleans, Amerika Serikat, 6-9 Mei 2019. s.l.: s.n. Tersedia di: \<https://arxiv.org/abs/1711.05101\> \[Diakses 16 Desember 2026\].
 
 Macenski, S., Foote, T., Gerkey, B., Lalancette, C. dan Woodall, W., 2022. Robot Operating System 2: design, architecture, and uses in the wild. *Science Robotics*, 7(66), eabm6074.
 
@@ -93,6 +97,8 @@ Padilla, R., Passos, W.L., Dias, T.L.B., Netto, S.L. dan da Silva, E.A.B., 2021.
 Paszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., Lin, Z., Gimelshein, N., Antiga, L., Desmaison, A., Köpf, A., Yang, E., DeVito, Z., Raison, M., Tejani, A., Chilamkurthy, S., Steiner, B., Fang, L., Bai, J. dan Chintala, S., 2019. PyTorch: an imperative style, high-performance deep learning library. Dalam: *Advances in Neural Information Processing Systems 32 (NeurIPS 2019)*. Vancouver, Kanada, 8-14 Desember 2019. s.l.: Curran Associates. pp.8024-8035.
 
 Picard, D., 2021. *Torch.manual_seed(3407) is all you need: on the influence of random seeds in deep learning architectures for computer vision*. \[pracetak\] arXiv:2109.08203v2. Tersedia di: \<https://arxiv.org/abs/2109.08203\> \[Diakses 1 September 2026\].
+
+Prechelt, L., 1998. Early stopping: but when? Dalam: G.B. Orr dan K.-R. Müller, eds. 1998. *Neural networks: tricks of the trade*. Berlin: Springer. pp.55-69.
 
 PyTorch, 2026. *Reproducibility*. \[online\] (diperbarui 14 Mei 2026) Tersedia di: \<https://docs.pytorch.org/docs/2.14/notes/randomness.html\> \[Diakses 1 September 2026\].
 

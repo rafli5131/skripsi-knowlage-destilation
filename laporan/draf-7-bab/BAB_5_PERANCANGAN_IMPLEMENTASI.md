@@ -1,6 +1,6 @@
 # BAB 5 PERANCANGAN DAN IMPLEMENTASI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v77 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v78 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjelaskan rancangan perangkat keras dan perangkat lunak yang memenuhi kebutuhan pada Bab 4, lalu implementasinya pada server laboratorium dan pada robot. Bagian perancangan disusun dari gambaran umum sistem, perangkat keras, lalu perangkat lunak. Bagian implementasi mengikuti urutan yang sama dan disertai potongan kode program yang paling menentukan perilaku sistem.
 
@@ -76,8 +76,8 @@ Jumlah parameter dan kanal keluaran setiap bagian kedua model disajikan pada Tab
 
 | **Bagian** | **Lapisan** | **Kanal keluaran (*teacher* / *student*)**                      | **Parameter *teacher*** | **Parameter *student*** | **Rasio** |
 |------------|-------------|-----------------------------------------------------------------|-------------------------|-------------------------|-----------|
-| *Backbone* | 0–10        | Lapisan 4: 128 / 64; lapisan 6: 128 / 64; lapisan 10: 256 / 128 | 1.365.472               | 343.856                 | 25,2%     |
-| *Neck*     | 11–22       | P3: 64 / 32; P4: 128 / 64; P5: 256 / 128                        | 793.696                 | 199.472                 | 25,1%     |
+| *Backbone* | 0-10        | Lapisan 4: 128 / 64; lapisan 6: 128 / 64; lapisan 10: 256 / 128 | 1.365.472               | 343.856                 | 25,2%     |
+| *Neck*     | 11-22       | P3: 64 / 32; P4: 128 / 64; P5: 256 / 128                        | 793.696                 | 199.472                 | 25,1%     |
 | *Head*     | 23          | Setiap skala: kotak 64, kelas 3                                 | 431.257                 | 267.321                 | 62,0%     |
 | Total      |             |                                                                 | 2.590.425               | 810.649                 | 31,3%     |
 
