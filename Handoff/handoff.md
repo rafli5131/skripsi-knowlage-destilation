@@ -1,6 +1,6 @@
 # Handoff naskah skripsi KD OP3
 
-Diperbarui 16 Desember 2026 (naskah v78). Dokumen ini untuk melanjutkan pekerjaan naskah tanpa membaca ulang seluruh riwayat. Repositori ini publik: jangan menulis data pribadi (nama lengkap, NIM, NIK, email) di sini.
+Diperbarui 16 Desember 2026 (naskah v79). Dokumen ini untuk melanjutkan pekerjaan naskah tanpa membaca ulang seluruh riwayat. Repositori ini publik: jangan menulis data pribadi (nama lengkap, NIM, NIK, email) di sini.
 
 ## 1. Goal
 
@@ -20,7 +20,7 @@ Menyelesaikan naskah skripsi FILKOM UB "Implementasi *Knowledge Distillation* un
 ## 2. Current state
 
 - **Titik bimbingan:** naskah yang diserahkan ke dosen pembimbing adalah **v44** (2 Desember 2026, 134 halaman). v45 dan sesudahnya adalah revisi mandiri penulis yang belum ditinjau dosen pembimbing (D37).
-- **Naskah terbaru: `Skripsi_KD_OP3_v78`** (16 Desember 2026), 145 halaman. v78: dasar pustaka untuk laju belajar AdamW (Kingma dan Ba, 2015; Loshchilov dan Hutter, 2019) dan patience (Prechelt, 1998), satu kalimat Prakata, Tabel 3.9 dipecah dengan lanjutan, ruang kosong di tengah Bab 3 dihilangkan. Versi cetak: `Untuk di print\Skripsi_KD_OP3_v78_cetak.docx` dan `.pdf`.
+- **Naskah terbaru: `Skripsi_KD_OP3_v79`** (16 Desember 2026), 145 halaman. v79: audit ulang v78 diterapkan; klaim diberi bukti (dasar 8 FPS dari Lau dan Pottier, 2026, p. 12; register dynamixel_power; pengali ukuran batch dari kode loss Ultralytics), 17 informasi berulang diganti rujukan atau elaborasi, rata-rata dua cabang head dihapus (YOLO11 tanpa end2end hanya satu cabang), AP Ultralytics (101 titik, trapesium), isi aturan seleksi di G.2, penyebab gawang supervised terlewat saat diam (confidence, bukan ketiadaan kotak), satu pasangan seed OP3 sebagai ancaman validitas, sembilan istilah dan satu referensi baru (Ultralytics, n.d.i), tabel bersambung dipotong ulang (11 judul lanjutan). Versi cetak: `Skripsi_KD_OP3_v79_cetak.docx` dan `.pdf`. Laporan audit: `AUDIT_v79.md` di folder naskah. v78: dasar pustaka untuk laju belajar AdamW (Kingma dan Ba, 2015; Loshchilov dan Hutter, 2019) dan patience (Prechelt, 1998), satu kalimat Prakata, Tabel 3.9 dipecah dengan lanjutan, ruang kosong di tengah Bab 3 dihilangkan. Versi cetak: `Untuk di print\Skripsi_KD_OP3_v78_cetak.docx` dan `.pdf`.
 - v77: 145 halaman. v77: rancangan pengujian Bab 3 disusun per rumusan masalah dengan tabel rancangan kosong; peran setiap persamaan, asal hiperparameter dan parameter node, serta pernyataan tanpa grid search; uraian backbone, neck, head beserta gambar dan tabel parameter; saran YOLO26; panah bersiku pada diagram alir node. Versi cetak: `Untuk di print\Skripsi_KD_OP3_v77_cetak.docx` dan `.pdf`.
 - v76: 139 halaman. v76: Subbab 6.6 menjelaskan mengapa teacher lemah pada Set Kamera 2 (hanya gawang parsial, bergantung pada bentuk masukan; KD murni ikut lemah, KD hibrida tidak), Gambar 6.29 diperbesar; v72 sampai v75 hanya mengubah Prakata. Versi cetak: `Untuk di print\Skripsi_KD_OP3_v76_cetak.docx` dan `.pdf`.
 - v71: 138 halaman. v71: perbaikan hasil audit (F1 di abstrak tidak lagi disebut setara pada TEST, kesimpulan 3 dan 4 menyebut angka setiap model, tujuh singkatan baru di Daftar Istilah, kalimat dan sitasi dirapikan). Versi cetak: `Untuk di print\Skripsi_KD_OP3_v71_cetak.docx` dan `.pdf`.
@@ -58,7 +58,7 @@ Menyelesaikan naskah skripsi FILKOM UB "Implementasi *Knowledge Distillation* un
 - v38 membuat ulang seluruh grafik Bab 6 pada 600 dpi dengan sumbu diperbesar, *box plot* (tiga *seed*) atau *dot plot* (satu nilai per model) satu grafik per gambar sehingga Bab 6 punya 29 gambar, dan memperbaiki temuan audit format (Lampiran E di Daftar Isi, judul "(lanjutan)", baris sumber terikat, Daftar Istilah, penutup prakata, huruf Kode Program, angka di abstrak). Rinciannya di `CATATAN_SUNTING_v38.md`.
 - v37 mengikuti masukan dosen: *box plot* satu metrik per gambar untuk TEST, CPU berskala 0 sampai 100% kapasitas 16 CPU logis (nilai sekitar 1.300% per satu CPU logis tetap dijelaskan), baris sumber pada setiap tabel dan gambar hasil, dan Lampiran E jejak data (D29).
 - Angka tabel naskah diperiksa ulang terhadap data repo dengan `scripts/cek_angka_naskah.py`: 688 sel pada 24 tabel dan 31 angka turunan cocok ([ringkasan](../dokumentasi/2026-12-01/jejak-angka-naskah/RINGKASAN.md)). Jalankan ulang skrip ini setiap kali tabel naskah berubah.
-- Audit menyeluruh terakhir dilakukan pada v78 (16 Desember): 81 referensi semuanya dirujuk, 136 tabel, gambar, dan kode bernomor urut dan dirujuk, font sesuai Panduan, tanpa tanda pisah. Tata cara audit dibakukan di `laporan/alat/PROTOKOL_AUDIT_LAPORAN.md`.
+- Audit menyeluruh terakhir dilakukan pada v79 (16 Desember, `AUDIT_v79.md`): 82 referensi semuanya dirujuk, 11 judul lanjutan di awal halaman dan tidak ada tabel patah tanpa lanjutan, font sesuai Panduan, tanpa tanda pisah, pemeriksaan angka 0 tidak cocok. Satu saran [S] menunggu penulis: sitasi untuk dua kalimat pembuka 1.1. Tata cara audit dibakukan di `laporan/alat/PROTOKOL_AUDIT_LAPORAN.md`.
 - Keputusan yang sudah final:
   - D25: empat rumusan masalah dan KF-03 (disetujui lisan 25 November).
   - D28: untuk citra kamera OP3, jalur evaluasi utama adalah *predict path*; *validator path* sebagai pembanding (disetujui 27 November). TEST tetap *validator path*.
@@ -68,7 +68,7 @@ Menyelesaikan naskah skripsi FILKOM UB "Implementasi *Knowledge Distillation* un
   - Berkas uji `Skripsi_KD_OP3_v38_uji1` sampai `uji7` `v39_uji1` sampai `uji7`, dan `v40_uji1` di folder `kerja` hanya percobaan tata letak dan belum dihapus.
   - Enam foto atau diagram Bab 4 dan 5 (dari skripsi Brilliant, 2024) beresolusi 132 sampai 179 ppi; tidak ada sumber yang lebih besar, hanya bisa diganti dengan foto ulang.
   - Rujukan baru v37: Tukey (1977) untuk *box plot* dan dokumentasi API psutil (Rodola, n.d.) untuk satuan CPU. Penulis belum diberi tahu tautan unduhnya bila ingin menyimpan salinan di folder Paper.
-- Repositori: `main` sinkron dengan `origin/main` setelah commit v78 (16 Desember). Commit `2389609` menambah handoff ini dan grafik deck 30 November.
+- Repositori: `main` sinkron dengan `origin/main` setelah commit v79 (16 Desember). Commit `2389609` menambah handoff ini dan grafik deck 30 November.
 - Deck Canva progres versi singkat: 36 slide (per log 29 November). Tautannya privat dan tidak dicantumkan di sini.
 - Video dokumentasi keempat model (diam dan berjalan) ada di `dokumentasi/2026-11-25/` dan `dokumentasi/2026-11-26/`. Ini dokumentasi, bukan benchmark.
 
@@ -78,12 +78,12 @@ Naskah dan pembangunnya (laptop):
 
 | Lokasi | Isi |
 |---|---|
-| `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_v78.docx` dan `.pdf` | Naskah terbaru (revisi mandiri) |
+| `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_v79.docx` dan `.pdf` | Naskah terbaru (revisi mandiri) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_v44.docx` dan `.pdf` | Titik bimbingan: versi yang diserahkan ke dosen pembimbing |
-| `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` | Catatan perubahan setiap versi (v1 sampai v78) |
+| `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` | Catatan perubahan setiap versi (v1 sampai v79) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\AUDIT_KATA_v34.md` | Daftar kalimat untuk audit kata (bagian "titik mengambang" tidak berlaku sejak v35) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\CEK_KBBI.md` | Hasil pengecekan KBBI VI Daring |
-| `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v78.zip` dan `sumber_naskah_v61_grafik.zip` | **Sumber pembangun naskah v78** (berisi tambahan v60 sampai v78 saja: ekstrak `sumber_naskah_v58.zip` dan `sumber_naskah_v58_grafik.zip` lebih dahulu, lalu `sumber_naskah_v77.zip` dan `sumber_naskah_v61_grafik.zip` ke folder yang sama; `v61_tambal.py` dan `v63_tambal.py` dipanggil di dalam `tambal60`, `v64_tambal.py` sesudah tata letak; `v60_tambal.py` dipanggil sesudah `v58_tambal.py` dan memanggil `v60a` sampai `v60e` serta `v60f_tata.py`; gambar baru di `aset/v60/`; `CETAK=1` membangun versi cetak) |
+| `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v79.zip` dan `sumber_naskah_v61_grafik.zip` | **Sumber pembangun naskah v79** (berisi tambahan v60 sampai v79 saja: ekstrak `sumber_naskah_v58.zip` dan `sumber_naskah_v58_grafik.zip` lebih dahulu, lalu `sumber_naskah_v77.zip` dan `sumber_naskah_v61_grafik.zip` ke folder yang sama; `v61_tambal.py` dan `v63_tambal.py` dipanggil di dalam `tambal60`, `v64_tambal.py` sesudah tata letak; `v60_tambal.py` dipanggil sesudah `v58_tambal.py` dan memanggil `v60a` sampai `v60e` serta `v60f_tata.py`; gambar baru di `aset/v60/`; `CETAK=1` membangun versi cetak) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v41.zip` dan `sumber_naskah_v41_grafik.zip` | **Sumber pembangun naskah v41** (ekstrak keduanya ke satu folder; `v41_tambal.py` dipanggil sesudah `v40_tambal.py`) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v40.zip` dan `sumber_naskah_v40_grafik.zip` | **Sumber pembangun naskah v40** (ekstrak keduanya ke satu folder; `v40_tambal.py` dipanggil sesudah `v39_tambal.py`) |
 | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v39.zip` dan `sumber_naskah_v39_grafik.zip` | **Sumber pembangun naskah v39** (ekstrak keduanya ke satu folder; `v39_tambal.py` dipanggil sesudah `v38_tambal.py`) |
@@ -99,7 +99,7 @@ Repositori (`E:\Kuliah\Thesis\Kode program\skripsi-knowlage-destilation\`):
 
 | Lokasi | Isi |
 |---|---|
-| `laporan/draf-7-bab/` | Salinan Markdown naskah v78 (data pribadi disamarkan) |
+| `laporan/draf-7-bab/` | Salinan Markdown naskah v79 (data pribadi disamarkan) |
 | `scripts/cek_angka_naskah.py`, `dokumentasi/2026-12-01/jejak-angka-naskah/` | Pemeriksa angka tabel naskah terhadap data repo dan hasilnya |
 | `scripts/build_grafik_naskah_v41.py`, `dokumentasi/2026-12-02/grafik-naskah-v41/` | Tabel 6.23 dan Gambar 6.31 sampai 6.32 (perbandingan teacher dan KD hibrida) |
 | `scripts/build_grafik_naskah_v39.py`, `dokumentasi/2026-12-02/grafik-naskah-v39/` | Grafik Bab 6 naskah v39 (yang dipakai naskah terbaru) |
@@ -108,9 +108,9 @@ Repositori (`E:\Kuliah\Thesis\Kode program\skripsi-knowlage-destilation\`):
 | `laporan/alat/konversi_naskah_ke_markdown.py` | Pengubah naskah ke Markdown |
 | `laporan/alat/PROTOKOL_AUDIT_LAPORAN.md` | Protokol audit naskah dan daftar berkas yang diperbarui setiap progres |
 | `docs/DECISIONS.md` | Catatan keputusan D1 sampai D49 |
-| `dokumentasi/2026-11-25/LOG_PROGRES_SKRIPSI.md` | Riwayat naskah v1 sampai v78 dan pekerjaan tersisa |
+| `dokumentasi/2026-11-25/LOG_PROGRES_SKRIPSI.md` | Riwayat naskah v1 sampai v79 dan pekerjaan tersisa |
 | `dokumentasi/2026-11-26/`, `dokumentasi/2026-11-29/` | Log video dokumentasi dan grafik deck |
-| `memory/2026-12-16-naskah-v78-dan-protokol-audit.md` | Ringkasan status naskah terbaru |
+| `memory/2026-12-16-naskah-v79-audit-ulang.md` | Ringkasan status naskah terbaru |
 | `bukti_kebutuhan/log/run_live_24/` | Log per *frame* 24 *run runtime* (sumber Tabel C.1, 6.17, 6.18, 6.20) |
 | `analisis_performa/tabel/` | Tabel T01 sampai T45 (T36/T37 *runtime*, T38 Set Kamera 1, T43 Set Kamera 2, T44 jalur evaluasi) |
 | `README.md`, `agent.md`, `dokumentasi/INDEKS.md` | Status dan indeks |
@@ -139,6 +139,7 @@ Ringkasan v23 sampai v36 (rincian di `CATATAN_SUNTING_vNN.md` dan log 25 Novembe
 | v33 | Sisa kata "penerbitan" disamakan menjadi "melakukan *publish*" |
 | v34 | Kata janggal diganti (pengaturan pelatihan, *trade-off*, *hash* SHA-256, bobot *anchor point*, fungsi objektif, *soft target*, *field of view*, melalui, dibandingkan dengan, digunakan pada OP3); sepertiga "memakai/dipakai" menjadi "menggunakan/digunakan" |
 | v35 | "Titik mengambang" menjadi *floating point* |
+| v79 | Audit ulang v78: klaim berbukti, informasi berulang diganti rujukan, rata-rata dua cabang head dihapus, aturan seleksi di G.2, tabel bersambung dipotong ulang; 145 halaman |
 | v78 | Dasar pustaka laju belajar AdamW dan patience, Prakata, Tabel 3.9 berlanjutan, ruang kosong Bab 3 dihilangkan; 145 halaman |
 | v77 | Rancangan pengujian per rumusan masalah, peran persamaan, asal hiperparameter, arsitektur model, saran YOLO26; 145 halaman |
 | v76 | Penjelasan teacher pada Set Kamera 2 di Subbab 6.6; Gambar 6.29 diperbesar; 139 halaman |

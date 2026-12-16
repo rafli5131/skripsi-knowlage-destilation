@@ -1,6 +1,6 @@
 # BAB 2 LANDASAN KEPUSTAKAAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v78 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v79 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 2.1 Kajian Pustaka
 
@@ -30,7 +30,7 @@ Ringkasan ketujuh penelitian tersebut disajikan pada Tabel 2.1. Pengujian kecepa
 
 Penelitian deteksi objek pada robot humanoid berangkat dari keterbatasan perangkat. Barry, et al. (2019) mendapati Tiny-YOLO hanya mencapai 0,14 FPS pada Raspberry Pi 3 B, lalu merancang xYOLO yang mencapai 9,66 FPS pada perangkat yang sama dengan mengorbankan sebagian akurasi. Fiedler, et al. (2019) membangun *pipeline* visi ROS berbahasa Python yang menggunakan *fully convolutional neural network* (FCNN) untuk bola dan metode konvensional untuk robot serta tiang gawang, dan memproses 8,1 citra per detik pada NVIDIA Jetson TX2. Meneghetti, et al. (2021) membandingkan sejumlah arsitektur jaringan kecil untuk deteksi bola dan mendapati MobileNetV3 memberi keseimbangan yang baik antara mAP dan waktu inferensi pada perangkat terbatas, sedangkan implementasi resmi YOLO tidak cocok untuk CPU. Narayanaswami, et al. (2023) mengembangkan xYOLO dan SSD-MobileNet untuk robot NAO v6 yang memakai CPU Intel Atom E3845; salah satu varian xYOLO mencapai mAP50 0,956 dengan waktu jalan 7,7 ms pada CPU.
 
-Penelitian yang lebih baru memakai YOLO generasi baru dan perangkat yang beragam. Bordado, Silveria, dan Laureano (2023) menjalankan YOLOv5 *nano* untuk deteksi dan pelacakan bola pada Intel NUC 11, NVIDIA Jetson Nano, dan Raspberry Pi 4 B; pada validasi, YOLOv5 *small* mencapai mAP50 kelas bola 0,988. Jati, Ilyasa, dan Dominic (2024) membandingkan YOLO-NAS dengan YOLOv8 dan YOLOv7 pada NVIDIA Jetson Nano; YOLOv7 memberi laju *pipeline* tertinggi, 28,9 FPS, sedangkan YOLO-NAS mencapai tingkat keberhasilan 53,3% pada tugas pelacakan bola. Addufairi dan Setyawan (2026) menerapkan YOLO11 dengan TensorRT pada robot BRONE yang menggunakan NVIDIA Jetson Orin Nano dan memperoleh mAP50 0,995 dengan laju 27,61 FPS. Setyawan, et al. (2026) mengembangkan *augmented Haar cascade classifier* pada Intel NUC tanpa GPU dengan ROS; metode ini mencapai akurasi 97% dengan 8,49 ms per *frame*, sedangkan YOLOv5 sebagai pembanding mencapai akurasi 99% tetapi memerlukan 34,4 ms per *frame* dan memori 22,3%.
+Penelitian berikutnya memakai versi YOLO yang lebih baru dan perangkat yang beragam. Bordado, Silveria, dan Laureano (2023) menjalankan YOLOv5 *nano* untuk deteksi dan pelacakan bola pada Intel NUC 11, NVIDIA Jetson Nano, dan Raspberry Pi 4 B; pada validasi, YOLOv5 *small* mencapai mAP50 kelas bola 0,988. Jati, Ilyasa, dan Dominic (2024) membandingkan YOLO-NAS dengan YOLOv8 dan YOLOv7 pada NVIDIA Jetson Nano; YOLOv7 memberi laju *pipeline* tertinggi, 28,9 FPS, sedangkan YOLO-NAS mencapai tingkat keberhasilan 53,3% pada tugas pelacakan bola. Addufairi dan Setyawan (2026) menerapkan YOLO11 dengan TensorRT pada robot BRONE yang menggunakan NVIDIA Jetson Orin Nano dan memperoleh mAP50 0,995 dengan laju 27,61 FPS. Setyawan, et al. (2026) mengembangkan *augmented Haar cascade classifier* pada Intel NUC tanpa GPU dengan ROS; metode ini mencapai akurasi 97% dengan 8,49 ms per *frame*, sedangkan YOLOv5 sebagai pembanding mencapai akurasi 99% tetapi memerlukan 34,4 ms per *frame* dan memori 22,3%.
 
 Dua penelitian memakai ROBOTIS OP3. Lau dan Pottier (2026) menjalankan YOLOv9 pada OP3 dengan prosesor Intel Core i3-6100U dan ROS Kinetic setelah model dikonversi ke ONNX dan OpenVINO serta dikuantisasi, dan memperoleh 4 sampai 8 FPS. Adipratama (2026) memakai YOLOv5 dan Convex Hull pada OP3 dengan Intel NUC7i3BNK dan ROS Noetic; sistemnya mencapai *precision* 0,985, *recall* 1,000, mAP50 0,995, dan mAP50-95 0,961 dengan rata-rata 34,3 FPS, dan penggunaan CPU serta memorinya diukur saat robot diam dan berjalan. Ringkasan penelitian kelompok ini disajikan pada Tabel 2.2.
 
@@ -61,7 +61,7 @@ Subbab ini menguraikan teori yang mendasari penelitian, mulai dari robot yang di
 
 ROBOTIS OP3 adalah robot humanoid berukuran kecil buatan ROBOTIS dan merupakan penerus ROBOTIS OP (DARwIn-OP) serta ROBOTIS OP2 (ROBOTIS, n.d.a). DARwIn-OP sendiri dikembangkan sebagai robot humanoid terbuka dengan struktur modular berbasis jaringan dan arsitektur *personal computer* (PC) standar, sehingga sistemnya dapat dikembangkan, mudah dipelihara, memakai lingkungan pengembangan yang lazim, dan terjangkau harganya (Ha, Tamura, dan Asama, 2013).
 
-Spesifikasi produsen OP3 mencakup tinggi sekitar 510 mm, bobot sekitar 3,5 kg, dan 20 derajat kebebasan (*degree of freedom*, DOF) dengan aktuator XM430-W350-R. Pengendali utamanya adalah Intel NUC dengan prosesor Intel Core i3 *dual core* dan RAM 8 GB, *sub-controller*-nya OpenCR, kameranya Logitech C920, dan sensornya meliputi giroskop, akselerometer, serta magnetometer tiga sumbu (ROBOTIS, n.d.a). Versi OP3 tahun 2025 dikembangkan untuk ROS 2 (ROBOTIS, n.d.a). Unit dalam penelitian ini memakai komputer *onboard* yang berbeda dari spesifikasi tersebut, seperti dijelaskan pada Subbab 1.5. Gambar 2.1 memperlihatkan robot OP3.
+Spesifikasi produsen OP3 mencakup tinggi sekitar 510 mm, bobot sekitar 3,5 kg, dan 20 derajat kebebasan (*degree of freedom*, DOF) dengan aktuator XM430-W350-R. Pengendali utamanya adalah Intel NUC dengan prosesor Intel Core i3 *dual core* dan RAM 8 GB, *sub-controller*-nya OpenCR, kameranya Logitech C920, dan sensornya meliputi giroskop, akselerometer, serta magnetometer tiga sumbu (ROBOTIS, n.d.a). Unit dalam penelitian ini memakai komputer *onboard* yang berbeda dari spesifikasi tersebut, seperti dijelaskan pada Subbab 1.5. Gambar 2.1 memperlihatkan robot OP3.
 
 **Gambar 2.1** Robot humanoid ROBOTIS OP3
 
@@ -71,7 +71,7 @@ RoboCup Humanoid League adalah liga sepak bola RoboCup untuk robot berbentuk man
 
 Lapangan kelas *KidSize* berukuran 9 m × 6 m, dikelilingi area batas selebar minimal 1 m, dan berpermukaan rumput sintetis hijau setinggi sekitar 30 mm. Semua garis lapangan memiliki lebar yang sama, yaitu sekitar 5 cm (RoboCup Humanoid League, 2025, pp. 6, 9). Tiang dan mistar gawang berwarna putih dengan lebar dan kedalaman penampang 8 sampai 12 cm (RoboCup Humanoid League, 2025, p. 7), sedangkan bola kelas *KidSize* adalah bola FIFA ukuran 1 (RoboCup Humanoid League, 2025, p. 10). Pencahayaan lapangan menyerupai cahaya buatan atau cahaya alami (RoboCup Humanoid League, 2025, p. 8), sehingga kondisi cahaya pertandingan tidak selalu sama.
 
-Bola, gawang, dan robot lain adalah objek utama yang harus dikenali robot di lapangan ini, sehingga ketiganya menjadi kelas deteksi dalam penelitian ini. Himpunan data penelitian memuat bola berwarna oranye maupun bola putih bercorak (Gambar 3.2). Tata letak lapangan disajikan pada Gambar 2.2, sedangkan ukurannya disajikan pada Tabel 2.3.
+Bola, gawang, dan robot lain adalah objek utama yang harus dikenali robot di lapangan ini, sehingga ketiganya menjadi kelas deteksi dalam penelitian ini. Himpunan data penelitian memuat bola berwarna oranye dan bola putih bercorak (Gambar 3.2). Tata letak lapangan disajikan pada Gambar 2.2, sedangkan ukurannya disajikan pada Tabel 2.3.
 
 **Gambar 2.2** Lapangan RoboCup Humanoid League kelas *KidSize*
 
@@ -85,9 +85,9 @@ Sumber: Diadaptasi dari RoboCup Humanoid League (2025, p. 9)
 | B        | Lebar lapangan      | 6 m        |
 | C        | Kedalaman gawang    | 0,6 m      |
 | D        | Lebar gawang        | 2,6 m      |
-| E        | Tinggi gawang             | 1,2 m       |
-| F        | Panjang area gawang       | 1 m         |
-| G        | Lebar area gawang         | 3 m         |
+| E        | Tinggi gawang       | 1,2 m      |
+| F        | Panjang area gawang | 1 m        |
+| G        | Lebar area gawang   | 3 m        |
 | H        | Panjang area penalti      | 2 m         |
 | I        | Lebar area penalti        | 5 m         |
 | J        | Jarak titik penalti       | 1,5 m       |
@@ -106,11 +106,11 @@ YOLO11 tersusun atas tiga komponen. *Backbone* mengubah citra menjadi peta fitur
 
 Sumber: Diadaptasi dari Khanam dan Hussain (2024)
 
-Sejumlah detektor satu tahap memodelkan letak tepi kotak sebagai distribusi umum alih-alih satu nilai tunggal melalui *distribution focal loss* (DFL) yang diperkenalkan dalam *generalized focal loss* (Li, et al., 2020). Pendahulu YOLO11, yaitu YOLOv8, memakai *binary cross-entropy* (BCE) untuk klasifikasi, *complete* IoU (CIoU) untuk regresi, dan DFL dalam *loss*-nya (Sabaghian, Keyvanrad, dan Moghadami, 2025). Prediksi yang bertumpang tindih kemudian disaring dengan *non-maximum suppression* (NMS): kotak diurutkan menurut skornya, kotak berskor tertinggi dipilih, lalu kotak lain yang tumpang tindihnya dengan kotak itu melebihi ambang dibuang (Bodla, et al., 2017).
+Sejumlah detektor satu tahap memodelkan letak tepi kotak sebagai distribusi umum alih-alih satu nilai tunggal melalui *distribution focal loss* (DFL) yang diperkenalkan dalam *generalized focal loss* (Li, et al., 2020). Pendahulu YOLO11, yaitu YOLOv8, memakai *binary cross-entropy* (BCE) untuk klasifikasi, *complete* IoU (CIoU) untuk regresi, dan DFL dalam *loss*-nya (Sabaghian, Keyvanrad, dan Moghadami, 2025). Pada Ultralytics 8.4.130, model deteksi tanpa *head end-to-end*, termasuk YOLO11 pada penelitian ini, memakai kelas *loss* yang sama dengan YOLOv8, yaitu v8DetectionLoss (Ultralytics, n.d.i). Prediksi yang bertumpang tindih kemudian disaring dengan *non-maximum suppression* (NMS): kotak diurutkan menurut skornya, kotak berskor tertinggi dipilih, lalu kotak lain yang tumpang tindihnya dengan kotak itu melebihi ambang dibuang (Bodla, et al., 2017).
 
 ### 2.2.4 PyTorch dan Ultralytics
 
-PyTorch adalah pustaka pembelajaran mendalam dengan gaya pemrograman imperatif yang tetap efisien dan mendukung akselerator perangkat keras seperti GPU. Model ditulis sebagai program Python biasa, dan gradien *loss* terhadap parameter model dihitung melalui diferensiasi otomatis tanpa perlu diturunkan secara manual (Paszke, et al., 2019). Operator PyTorch dapat dijalankan pada CPU maupun GPU (Paszke, et al., 2019), sehingga model yang dilatih dengan GPU di server dapat dijalankan pada CPU komputer *onboard* robot.
+PyTorch adalah pustaka pembelajaran mendalam dengan gaya pemrograman imperatif yang tetap efisien dan mendukung akselerator perangkat keras seperti GPU. Model ditulis sebagai program Python biasa, dan gradien *loss* terhadap parameter model dihitung melalui diferensiasi otomatis tanpa perlu diturunkan secara manual (Paszke, et al., 2019). Operator PyTorch dapat dijalankan pada CPU dan GPU (Paszke, et al., 2019), sehingga model yang dilatih dengan GPU di server dapat dijalankan pada CPU komputer *onboard* robot.
 
 Ultralytics adalah pustaka sumber terbuka yang menyediakan implementasi YOLO11 di atas PyTorch. Melalui satu antarmuka, pustaka ini menyediakan mode pelatihan (*train*), validasi (*val*), prediksi (*predict*), dan ekspor model (Jocher dan Qiu, 2024).
 
@@ -232,7 +232,7 @@ Nilai mAP adalah rata-rata AP atas seluruh kelas (Padilla, et al., 2021). mAP50 
 
 Waktu eksekusi pada komputer bersifat nondeterministik. Hoefler dan Belli (2015, pp. 4-5) menganjurkan agar hasil nondeterministik dilaporkan beserta selang kepercayaannya, dan agar data tidak diasumsikan berdistribusi normal tanpa pemeriksaan diagnostik. Ukuran nonparametrik seperti median dan persentil lain tidak mengandaikan bentuk distribusi tertentu, dan persentil selain median diperlukan untuk persoalan seperti latensi terburuk (Hoefler dan Belli, 2015, pp. 5-6). MLPerf memakai latensi persentil ke-90 sebagai metrik skenario *single-stream* (Reddi, et al., 2020).
 
-Penelitian ini melaporkan rata-rata, median, dan persentil ke-95 latensi; alasan pemilihannya dijelaskan pada Subbab 3.4.4. Laju pemrosesan dinyatakan sebagai FPS efektif, yaitu jumlah selang antar-*frame* terproses dibagi rentang *timestamp* kamera dalam *measurement window*, dengan rumus pada Subbab 3.3.5. Penggunaan sumber daya dinyatakan dari penggunaan CPU dan memori proses detektor, dengan definisi operasional pada Bab 3.
+Penelitian ini melaporkan rata-rata, median, dan persentil ke-95 latensi; alasan pemilihannya dijelaskan pada Subbab 3.4.4. Laju pemrosesan dinyatakan sebagai FPS efektif, yaitu jumlah selang antar-*frame* terproses dibagi rentang *timestamp* kamera dalam *measurement window*, dengan rumus pada Subbab 3.3.5. Penggunaan sumber daya dinyatakan dari penggunaan CPU dan memori proses detektor, dengan definisi operasional pada Subbab 3.3.5.5.
 
 ### 2.2.11 Variasi Antar-*Seed* dan Reproduksibilitas
 

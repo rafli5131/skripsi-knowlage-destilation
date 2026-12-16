@@ -1,6 +1,6 @@
 # HALAMAN AWAL
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v78 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v79 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 > Data pribadi (nama, NIM, NIK, email, dan nama pihak dalam prakata) sengaja tidak dicantumkan di repositori publik. Bagian pengesahan, pernyataan, dan prakata hanya diringkas isinya; teks lengkapnya ada di naskah DOCX/PDF.
 
@@ -38,6 +38,7 @@ Keywords: knowledge distillation, object detection, YOLO11, humanoid robot, ROBO
 
 | **Istilah atau singkatan** | **Keterangan**                                                                                                                           |
 |----------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
+| AMP                        | *Automatic mixed precision*, pelatihan dengan campuran presisi 16 dan 32 bit                                                             |
 | *Anchor point*             | Setiap posisi pada peta keluaran detektor tempat model membuat prediksi                                                                  |
 | AP                         | *Average precision*, luas di bawah kurva *precision*-*recall* untuk satu kelas                                                           |
 | BCE                        | *Binary cross-entropy*, *loss* untuk keputusan ada atau tidaknya satu kelas                                                              |
@@ -55,16 +56,20 @@ Keywords: knowledge distillation, object detection, YOLO11, humanoid robot, ROBO
 | CPU logis                  | Unit pemroses yang dikenali sistem operasi; komputer *onboard* OP3 memiliki 16 CPU logis dari 12 inti fisik                              |
 | CSV                        | *Comma-separated values*, format berkas teks berbentuk tabel                                                                             |
 | CUDA                       | *Compute Unified Device Architecture*, platform komputasi paralel NVIDIA untuk menjalankan komputasi pada GPU                            |
+| CWD                        | *Channel-wise knowledge distillation*, distilasi sebaran aktivasi setiap kanal fitur                                                     |
 | DDS                        | *Data Distribution Service*, standar komunikasi yang mendasari ROS 2                                                                     |
 | DFL                        | *Distribution focal loss*, *loss* regresi kotak berbentuk distribusi pada YOLO11                                                         |
+| DOF                        | *Degree of freedom*, derajat kebebasan gerak                                                                                             |
 | *Dot plot*                 | Grafik yang menampilkan satu nilai setiap model sebagai titik pada sumbu bersama                                                         |
 | *Epoch*                    | Satu putaran pelatihan atas seluruh data latih                                                                                           |
 | *Error frame*              | *Frame* yang gagal diproses oleh *node* deteksi                                                                                          |
 | F1                         | *F1-score*, rata-rata harmonik *precision* dan *recall*                                                                                  |
+| FCNN                       | *Fully convolutional neural network*, jaringan saraf yang seluruh lapisannya konvolusi                                                   |
 | *Fitness*                  | Nilai yang dipakai Ultralytics untuk memilih *checkpoint* terbaik; pada deteksi sama dengan mAP50-95 VAL                                 |
 | *Floating point*           | Format bilangan pecahan dengan titik desimal yang dapat bergeser                                                                         |
 | FN                         | *False negative*, objek berlabel yang tidak terdeteksi                                                                                   |
 | FP                         | *False positive*, deteksi yang tidak memiliki pasangan label                                                                             |
+| FP16                       | Bilangan *floating point* 16 bit                                                                                                         |
 | FP32                       | Bilangan *floating point* 32 bit                                                                                                         |
 | FPS                        | *Frames per second*, jumlah *frame* yang diproses setiap detik                                                                           |
 | *Frame*                    | Satu citra dari aliran kamera                                                                                                            |
@@ -91,7 +96,9 @@ Keywords: knowledge distillation, object detection, YOLO11, humanoid robot, ROBO
 | mAP50                      | mAP pada ambang IoU 0,50                                                                                                                 |
 | mAP50-95                   | Rata-rata mAP pada ambang IoU 0,50 sampai 0,95                                                                                           |
 | *Measurement window*       | Rentang waktu pengukuran *runtime* setelah *warm-up*                                                                                     |
+| MGD                        | *Masked generative distillation*, distilasi fitur dengan membangkitkan ulang fitur yang ditutup                                          |
 | MOTA                       | *Multiple object tracking accuracy*, metrik akurasi pelacakan banyak objek                                                               |
+| MSE                        | *Mean squared error*, rata-rata kuadrat selisih                                                                                          |
 | NMS                        | *Non-maximum suppression*, penghapusan kotak yang tumpang tindih                                                                         |
 | ONNX                       | *Open Neural Network Exchange*, format pertukaran model jaringan saraf                                                                   |
 | OP3                        | ROBOTIS OP3, robot humanoid yang dipakai dalam penelitian ini                                                                            |
@@ -105,7 +112,9 @@ Keywords: knowledge distillation, object detection, YOLO11, humanoid robot, ROBO
 | ReID                       | *Re-identification*, pengenalan ulang objek berdasarkan kemiripan tampilan                                                               |
 | *Repetition*               | Pengulangan *run* dengan model dan kondisi yang sama                                                                                     |
 | *Replay*                   | Pemutaran ulang *frame* terekam secara *offline*                                                                                         |
+| ROS                        | *Robot Operating System*, kerangka perangkat lunak untuk robot                                                                           |
 | ROS 2                      | *Robot Operating System 2*                                                                                                               |
+| RPC                        | Rekayasa Perangkat Cerdas, bidang kajian penelitian ini                                                                                  |
 | RS-485                     | Standar komunikasi serial diferensial yang memungkinkan beberapa perangkat berbagi satu jalur bus                                        |
 | RSS                        | *Resident set size*, memori fisik yang dipakai proses                                                                                    |
 | *Run*                      | Satu kali pengujian *runtime* selama *measurement window*                                                                                |

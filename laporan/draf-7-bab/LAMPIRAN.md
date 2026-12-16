@@ -1,6 +1,6 @@
 # LAMPIRAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v78 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v79 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## LAMPIRAN A KONFIGURASI PELATIHAN
 
@@ -783,7 +783,7 @@ Langkah pengujian adalah sebagai berikut.
 
 2.  Menguji delapan konfigurasi perbaikan fungsi objektif KD hibrida dengan *seed* 42, lalu mengulang konfigurasi terbaik dengan tiga *seed*.
 
-3.  Membandingkan seluruh hasil pada VAL dengan aturan seleksi yang ditetapkan sebelum pelatihan.
+3.  Membandingkan seluruh hasil pada VAL dengan aturan seleksi yang ditetapkan sebelum pelatihan. Konfigurasi hanya menggantikan KD hibrida penuh bila, pada rata-rata tiga *seed*, mAP50-95 tidak turun lebih dari 0,002, F1 pada *confidence* 0,25 naik minimal 0,005 atau mAP50-95 naik minimal 0,004, kenaikan itu terjadi pada minimal dua *seed*, dan mAP50-95-nya lebih tinggi daripada *supervised* pada setiap *seed*.
 
 ### G.3 Hasil Pengujian
 
@@ -802,4 +802,4 @@ Pada perbaikan fungsi objektif, konfigurasi terbaik adalah divergensi KL pada di
 
 ### G.4 Analisis Hasil Pengujian
 
-Selisih *student* dari kedua *teacher* jauh lebih kecil daripada selisih KD hibrida dan *supervised* pada VAL (0,0297), sehingga kedua *teacher* dapat dianggap memberi hasil yang setara. Dengan *teacher* YOLO11n yang dilatih ulang, mAP50-95 VAL *student* tetap lebih tinggi daripada *supervised* pada ketiga *seed*, yaitu +0,0225 sampai +0,0299, sehingga keunggulan KD hibrida tidak bergantung pada riwayat pelatihan *teacher* utama. *Teacher* yang lebih akurat tidak otomatis menghasilkan *student* yang lebih akurat, sejalan dengan temuan bahwa *teacher* yang lebih besar tidak selalu menjadi *teacher* yang lebih baik (Cho dan Hariharan, 2019). Perbaikan fungsi objektif menaikkan F1 tetapi menurunkan mAP50-95, dan konfigurasi ini tidak memenuhi aturan seleksi yang ditetapkan sebelum pelatihan. Karena itu, KD hibrida penuh dengan *teacher* YOLO11n tetap menjadi model KD utama.
+Selisih *student* dari kedua *teacher* jauh lebih kecil daripada selisih KD hibrida dan *supervised* pada VAL (0,0297), sehingga kedua *teacher* dapat dianggap memberi hasil yang setara. Dengan *teacher* YOLO11n yang dilatih ulang, mAP50-95 VAL *student* tetap lebih tinggi daripada *supervised* pada ketiga *seed*, yaitu +0,0225 sampai +0,0299, sehingga keunggulan KD hibrida tidak bergantung pada riwayat pelatihan *teacher* utama. *Teacher* yang lebih akurat tidak otomatis menghasilkan *student* yang lebih akurat, sejalan dengan temuan bahwa *teacher* yang lebih besar tidak selalu menjadi *teacher* yang lebih baik (Cho dan Hariharan, 2019). Perbaikan fungsi objektif menaikkan F1 sebesar 0,0046 tetapi menurunkan mAP50-95 sebesar 0,0030, melebihi batas penurunan 0,002 pada aturan seleksi (Subbab G.2), sehingga konfigurasi ini tidak dipilih. Karena itu, KD hibrida penuh dengan *teacher* YOLO11n tetap menjadi model KD utama.
