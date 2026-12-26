@@ -1,5 +1,7 @@
 # Draf Bab IV–V dan arsip laporan
 
+> **Pembaruan 26 Desember:** naskah terbaru adalah Skripsi_KD_OP3_v85 (17 Desember 2026). Salinan Markdown-nya ada di [draf tujuh bab](../draf-7-bab/README.md). Isi folder ini tetap sebagai arsip dan tidak mengikuti naskah terbaru.
+>
 > **Pembaruan 25 November:** naskah terbaru adalah Skripsi_KD_OP3_v36. Salinan Markdown-nya ada di [draf tujuh bab](../draf-7-bab/README.md). Folder ini dipertahankan sebagai bahan dan arsip.
 >
 > **Pembaruan 12 November:** gunakan [draf tujuh bab](../draf-7-bab/README.md) untuk struktur terbaru; folder ini dipertahankan sebagai bahan dan arsip.

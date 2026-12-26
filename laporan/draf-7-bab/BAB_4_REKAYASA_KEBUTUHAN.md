@@ -1,6 +1,6 @@
 # BAB 4 REKAYASA KEBUTUHAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v82 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v85 (17 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjabarkan kebutuhan sistem deteksi objek pada ROBOTIS OP3 yang menjadi acuan perancangan pada Bab 5 dan pengujian pada Bab 6. Kebutuhan disusun dengan cara yang diuraikan pada Subbab 3.3.2.
 
@@ -113,7 +113,7 @@ Spesifikasi bawaan OP3 yang diuraikan pada Subbab 2.2.1 dirangkum pada Tabel 4.5
 
 Sumber: ROBOTIS (n.d.a)
 
-#### 4.5.1.2 Komputer *Onboard* Intel NUC 12 Pro Kit NUC12WSHi5
+#### 4.5.1.2 Komputer Onboard Intel NUC 12 Pro Kit NUC12WSHi5
 
 Komputer *onboard* yang dipakai adalah Intel NUC 12 Pro Kit NUC12WSHi5, yaitu varian *tall kit* dari keluarga papan NUC12WS (ASUSTeK Computer Inc., 2024), dengan bentuk fisik seperti pada Gambar 4.2. Komputer ini menjalankan Ubuntu, ROS 2, *node* deteksi, dan op3_manager. Prosesornya adalah Intel Core i5-1240P dengan spesifikasi pada Tabel 4.6 (Intel Corporation, n.d.). Prosesor ini memiliki grafis terintegrasi, tetapi penelitian ini menjalankan inferensi pada CPU melalui PyTorch. Memori yang terbaca oleh sistem operasi pada unit yang dipakai adalah 7,33 GiB dengan sistem operasi Ubuntu 24.04.5 LTS. Pada *snapshot* sistem 22 Oktober 2026, *governor* CPU berada pada mode powersave dengan intel_pstate aktif dan *turbo* diizinkan. *Snapshot* ini menggambarkan kondisi perangkat, tetapi tidak membuktikan bahwa pengaturan tersebut tetap sama sepanjang seluruh sesi pengujian. Karena *gait* dan *node* deteksi berbagi prosesor yang sama, ukuran model menentukan sisa kapasitas CPU bagi proses lain pada robot.
 
@@ -200,7 +200,7 @@ OpenCR 1.0 adalah *sub-controller* yang meneruskan perintah sendi dari komputer 
 
 Sumber: ROBOTIS (n.d.c)
 
-#### 4.5.1.5 *Servo* DYNAMIXEL XM430-W350-R
+#### 4.5.1.5 Servo DYNAMIXEL XM430-W350-R
 
 **Gambar 4.7** Servo DYNAMIXEL seri X
 

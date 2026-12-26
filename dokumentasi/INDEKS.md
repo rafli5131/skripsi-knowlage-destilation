@@ -1,5 +1,9 @@
 # Indeks dokumentasi percobaan OP3
 
+> **26 Desember 2026:** Repositori dirapikan untuk sidang. Berkas kerja asisten AI (prompt, memory, handoff, panduan agen) dipindah ke [`arsip/`](../arsip/README.md); letak Kode Program naskah dipetakan di [`PETA_KODE_PROGRAM.md`](../PETA_KODE_PROGRAM.md); paragraf status per versi dari README utama dipindah ke [riwayat status README](RIWAYAT_STATUS_README.md). Kode, data, dan folder percobaan tidak dipindah.
+>
+> **17 Desember 2026:** Naskah v83 sampai v85: kata "Diadaptasi" dihapus dari keterangan sumber Gambar 2.2 sampai 2.4 (v83); sembilan diagram digambar ulang hitam putih, sumbernya di [`laporan/diagram-v84/`](../laporan/diagram-v84/README.md) (v84); titik potong tabel kode program, ukuran huruf Daftar Istilah, dan keterangan tabel dirapikan (v85, 145 halaman). Salinan Markdown naskah di [`laporan/draf-7-bab/`](../laporan/draf-7-bab/README.md) kini mengikuti v85.
+>
 > **16 Desember 2026:** Naskah v82: v82: semua saran wajib AUDIT_v81 dikerjakan: kalimat penjelas skor one2many/one2one pada Kode Program 5.3 (diverifikasi pada Ultralytics 8.4.130), istilah thread pada Gambar 5.13, definisi varian KD murni berbobot lokasi teacher, rentang latensi dan kenaikan F1 dikoreksi, "KD hibrida penuh" menjadi "KD hibrida" sesudah Subbab 1.5 termasuk grafik Bab 6 (scripts/build_grafik_naskah_v82.py), 20 singkatan baru di Daftar Istilah, penjelasan RSS dan Conv-BN fusion, bias label Set Kamera 1, kalimat Lampiran F.2, ruang kosong tengah bab paling besar 19%, dan 15 tabel atau kode bersambung dipotong tepat di batas halaman; v81: garis tabel bersambung dirapikan.
 >
 > **16 Desember 2026:** Naskah v80: pembuka Subbab 1.1 bersitasi ke Rossi, et al. (2024, Autonomous Robots 48, 8).

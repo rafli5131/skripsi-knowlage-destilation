@@ -1,6 +1,6 @@
 # Naskah skripsi tujuh bab
 
-Folder ini berisi salinan Markdown naskah skripsi **Skripsi_KD_OP3_v82** (16 Desember 2026, 146 halaman; revisi mandiri sesudah titik bimbingan dosen v44). Berkas yang diserahkan tetap DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Salinan ini dipakai untuk membaca, mencari teks, dan mencocokkan isi naskah dengan bukti di repositori. Gambar tidak ikut disalin, tetapi setiap keterangan gambar tetap dicantumkan beserta nomornya.
+Folder ini berisi salinan Markdown naskah skripsi **Skripsi_KD_OP3_v85** (17 Desember 2026, 145 halaman; versi v44 adalah titik bimbingan dosen, dan revisi pembimbing atas v44 diterapkan mulai v60). Berkas yang diserahkan tetap DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Salinan ini dipakai untuk membaca, mencari teks, dan mencocokkan isi naskah dengan bukti di repositori. Gambar tidak ikut disalin, tetapi setiap keterangan gambar tetap dicantumkan beserta nomornya.
 
 **Judul:** Implementasi *Knowledge Distillation* untuk Deteksi Objek pada Robot Humanoid ROBOTIS OP3
 **Struktur:** tujuh bab implementatif-pengembangan (D17), mengikuti Panduan Skripsi FILKOM v3.0.
@@ -15,8 +15,8 @@ Folder ini berisi salinan Markdown naskah skripsi **Skripsi_KD_OP3_v82** (16 Des
 | [Bab 5 Perancangan dan Implementasi](BAB_5_PERANCANGAN_IMPLEMENTASI.md) | Rancangan dan implementasi perangkat keras, model *student*, pelatihan KD, *node* deteksi ROS 2, dan *logging* |
 | [Bab 6 Pengujian](BAB_6_PENGUJIAN_DAN_PEMBAHASAN.md) | Pengujian fungsional, lalu satu subbab per rumusan masalah, perbandingan *teacher* dan KD hibrida, dan evaluasi keseluruhan |
 | [Bab 7 Penutup](BAB_7_PENUTUP.md) | Empat butir kesimpulan yang menjawab rumusan masalah dan enam saran |
-| [Daftar Referensi](DAFTAR_REFERENSI.md) | 67 entri, format seragam Harvard-Anglia adaptasi FILKOM |
-| [Lampiran](LAMPIRAN.md) | A konfigurasi pelatihan, B rincian himpunan data, C hasil *runtime* 24 *run*, D akurasi TEST setiap *seed*, E kode program, F perbandingan jalur evaluasi dan kepekaan label, G pengujian tambahan |
+| [Daftar Referensi](DAFTAR_REFERENSI.md) | 83 entri, format seragam Harvard-Anglia adaptasi FILKOM |
+| [Lampiran](LAMPIRAN.md) | A konfigurasi pelatihan, B rincian himpunan data, C hasil *runtime* 24 *run*, D akurasi TEST setiap *seed*, E kode program (letak berkasnya di [peta kode](../../PETA_KODE_PROGRAM.md)), F perbandingan jalur evaluasi dan kepekaan label, G pengujian tambahan |
 
 ## Rumusan masalah dan letak jawabannya
 
@@ -27,9 +27,9 @@ Folder ini berisi salinan Markdown naskah skripsi **Skripsi_KD_OP3_v82** (16 Des
 | 3 | Rata-rata latensi dan FPS ketiga model pada komputer *onboard* OP3 saat robot diam dan berjalan | Subbab 6.4 | Bab 7 butir 3 |
 | 4 | Penggunaan CPU dan RAM ketiga model pada komputer *onboard* OP3 | Subbab 6.5 | Bab 7 butir 4 |
 
-"Ketiga model" adalah KD hibrida penuh, *supervised*, dan *teacher* YOLO11n; KD murni disertakan sebagai pembanding tambahan (Batasan Masalah butir 4). Istilah "skala t" didefinisikan pada Batasan Masalah butir 3 sebagai skala khusus (kedalaman 0,50, lebar 0,125, 810.649 parameter), bukan skala resmi YOLO11.
+"Ketiga model" adalah KD hibrida, *supervised*, dan *teacher* YOLO11n; KD murni disertakan sebagai pembanding tambahan (Batasan Masalah butir 4). Istilah "skala t" didefinisikan pada Batasan Masalah butir 3 sebagai skala khusus (kedalaman 0,50, lebar 0,125, 810.649 parameter), bukan skala resmi YOLO11.
 
-Rumusan masalah implementasi sistem (rumusan nomor 1 pada draf 12 November) dihapus pada naskah v9. Status implementasi kini dibahas di Subbab 6.1 dan di paragraf pembuka kesimpulan. Rumusan disempurnakan pada naskah v21 (menyebut KD hibrida dan ketiga model). Persetujuan pembimbing atas empat rumusan ini belum tercatat; lihat D25 di [`docs/DECISIONS.md`](../../docs/DECISIONS.md).
+Rumusan masalah implementasi sistem (rumusan nomor 1 pada draf 12 November) dihapus pada naskah v9. Status implementasi kini dibahas di Subbab 6.1 dan di paragraf pembuka kesimpulan. Rumusan disempurnakan pada naskah v21 (menyebut KD hibrida dan ketiga model). Empat rumusan ini disetujui lisan oleh pembimbing pada 25 November 2026; lihat D25 di [`docs/DECISIONS.md`](../../docs/DECISIONS.md).
 
 ## Padanan istilah naskah dan kode repositori
 
@@ -77,4 +77,4 @@ Skrip menimpa berkas bab di folder ini. Salin dulu versi lama ke `laporan/arsip/
 - Draf ringkas 12 sampai 23 November: [`laporan/arsip/draf-7-bab-2026-11-23/`](../arsip/draf-7-bab-2026-11-23/README.md).
 - Draf Bab IV-V dan proposal Bab I-III: [`laporan/draf-bab-iv-v/`](../draf-bab-iv-v/README.md) dan [`laporan/DRAF_PROPOSAL_BAB_I-III.md`](../DRAF_PROPOSAL_BAB_I-III.md).
 - Pemeriksaan ulang angka tabel naskah terhadap data repo: [`scripts/cek_angka_naskah.py`](../../scripts/cek_angka_naskah.py) · [hasil](../../dokumentasi/2026-12-01/jejak-angka-naskah/RINGKASAN.md).
-- Riwayat suntingan naskah v1 sampai v82: [log 25 November](../../dokumentasi/2026-11-25/LOG_PROGRES_SKRIPSI.md).
+- Riwayat suntingan naskah v1 sampai v85: [log 25 November](../../dokumentasi/2026-11-25/LOG_PROGRES_SKRIPSI.md) dan [riwayat status README](../../dokumentasi/RIWAYAT_STATUS_README.md); catatan per versi ada di `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md`.

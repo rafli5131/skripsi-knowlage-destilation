@@ -1,6 +1,6 @@
 # BAB 3 METODOLOGI PENELITIAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v82 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v85 (17 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 ## 3.1 Tipe Penelitian
 
@@ -140,7 +140,7 @@ Hasil skenario ini disajikan dengan format Tabel 3.3 untuk TEST dan Tabel 3.4 un
 | *Supervised* *seed* 1337 |                 |                    |                 |                    |
 | KD murni *seed* 42       |                 |                    |                 |                    |
 
-#### 3.3.5.3 Skenario Pengujian *Precision*, *Recall*, dan *F1-Score*
+#### 3.3.5.3 Skenario Pengujian Precision, Recall, dan F1-Score
 
 Skenario ini menjawab rumusan masalah nomor 2. *Precision*, *recall*, dan F1 diukur pada data dan model yang sama dengan Subbab 3.3.5.2, yaitu TEST serta Set Kamera 1 dan Set Kamera 2. Ketiganya dihitung pada ambang *confidence* 0,25 dan IoU 0,50, dengan NMS IoU 0,7. Kelas yang tidak memiliki prediksi di atas ambang diberi *precision* 0 sebelum dirata-ratakan antarkelas, sama dengan perlakuan Ultralytics terhadap kelas tanpa prediksi (Ultralytics, n.d.e). F1 keseluruhan dihitung sebagai rata-rata harmonik dari *precision* dan *recall* rata-rata kelas, sedangkan rata-rata F1 per kelas dilaporkan sebagai pelengkap. Ketiga nilai dihitung dengan Persamaan 3.3 sampai Persamaan 3.5 (Padilla, et al., 2021; Ultralytics, n.d.c).
 

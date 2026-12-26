@@ -1,6 +1,6 @@
 # BAB 6 PENGUJIAN
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v82 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v85 (17 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menyajikan pengujian dengan urutan mengikuti rumusan masalah. Subbab 6.1 memuat pengujian fungsional yang memastikan sistem berjalan sesuai kebutuhan sebelum hasil lainnya dianalisis. Subbab 6.2 sampai Subbab 6.5 menjawab rumusan masalah nomor 1 sampai 4 secara berurutan, yaitu akurasi berdasarkan mAP; *precision*, *recall*, dan *F1-score*; latensi dan FPS; serta penggunaan CPU dan RAM. Subbab 6.6 merangkum perbandingan *teacher* dan KD hibrida, dan Subbab 6.7 mengevaluasi hasil terhadap setiap rumusan masalah. Pengujian tambahan yang tidak menjawab rumusan masalah secara langsung, yaitu ablasi ukuran *teacher* serta kepekaan terhadap bobot dan temperatur distilasi, disajikan pada Lampiran G. Setiap pengujian diuraikan dalam empat bagian, yaitu tujuan, prosedur, hasil, dan analisis hasil pengujian.
 
@@ -235,7 +235,7 @@ Langkah pengujian adalah sebagai berikut.
 
 ### 6.3.3 Hasil Pengujian
 
-#### 6.3.3.1 Hasil *Precision*, *Recall*, dan F1 pada TEST
+#### 6.3.3.1 Hasil Precision, Recall, dan F1 pada TEST
 
 *Precision*, *recall*, dan F1 pada TEST disajikan pada Tabel 6.9 serta Gambar 6.13 sampai Gambar 6.15, sedangkan nilai setiap *seed* disajikan pada Tabel D.1. Seperti pada Subbab 6.2.3, grafik pada subbab ini mengikuti tampilan yang dijelaskan pada Subbab 6.2.2, termasuk sumbu mendatar yang tidak dimulai dari nol. *Recall* keempat model hampir sama, yaitu 0,963 sampai 0,970, sehingga perbedaan F1 terutama berasal dari *precision*. *Teacher* memberi *precision* dan F1 tertinggi, diikuti *supervised*, KD hibrida, dan KD murni.
 
@@ -303,7 +303,7 @@ Kenaikan F1 pada ambang yang lebih tinggi sejalan dengan *confidence threshold s
 
 **Gambar 6.17** *Precision*, *recall*, dan F1 VAL terhadap ambang *confidence*
 
-#### 6.3.3.2 Hasil *Precision*, *Recall*, dan F1 pada Citra Kamera OP3
+#### 6.3.3.2 Hasil Precision, Recall, dan F1 pada Citra Kamera OP3
 
 Hasil pada Set Kamera 1 disajikan pada Tabel 6.13. *Teacher* memberi *precision*, *recall*, dan F1 tertinggi. KD hibrida memiliki *precision* terendah (0,6836) karena menghasilkan *false detection* pada 21 dari 60 *frame* tanpa objek, sehingga F1-nya (0,6146) berada di bawah *supervised* (0,6626). KD murni memiliki *recall* terendah (0,4729). Hasil Set Kamera 2 disajikan pada Tabel 6.14. Pada konvensi kotak bagian bawah gawang, KD hibrida memberi F1 0,9950, sedangkan *teacher* dan KD murni tidak mendeteksi satu pun gawang di atas *confidence* 0,25. *Supervised* mendeteksi 99 dari 100 gawang pada kondisi berjalan, tetapi 0 dari 100 pada kondisi diam. Tidak ada model yang menghasilkan FP pada 60 *frame* tanpa objek Set Kamera 2; *precision* 0,6667 berasal dari kelas gawang tanpa prediksi (Subbab 3.3.5.3). Kolom F1 ambang *runtime* dihitung melalui *predict path* dengan NMS IoU 0,45 dan memberi urutan model yang sama. Ringkasan kedua set disajikan pada Gambar 6.18 dan Gambar 6.19.
 

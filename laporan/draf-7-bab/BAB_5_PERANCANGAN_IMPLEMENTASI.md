@@ -1,6 +1,6 @@
 # BAB 5 PERANCANGAN DAN IMPLEMENTASI
 
-> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v82 (16 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
+> Isi berkas ini disalin dari naskah skripsi **Skripsi_KD_OP3_v85 (17 Desember 2026)**. Sumber kebenaran tetap berkas DOCX dan PDF di `E:\Kuliah\Thesis\Laporan\Skripsi\`. Gambar tidak disertakan; keterangan gambar tetap dicantumkan supaya nomor dan rujukannya dapat dicocokkan dengan PDF.
 
 Bab ini menjelaskan rancangan perangkat keras dan perangkat lunak yang memenuhi kebutuhan pada Bab 4, lalu implementasinya pada server laboratorium dan pada robot. Bagian perancangan disusun dari gambaran umum sistem, perangkat keras, lalu perangkat lunak. Bagian implementasi mengikuti urutan yang sama dan disertai potongan kode program yang paling menentukan perilaku sistem.
 
@@ -58,7 +58,7 @@ Pelatihan dan evaluasi model dijalankan pada server laboratorium (Subbab 4.5.1.9
 
 Perangkat lunak terdiri atas lima rancangan, yaitu model *student*, pelatihan KD, *node* deteksi, komunikasi ROS 2, dan data *log*. Dua rancangan pertama berjalan di server, sedangkan tiga rancangan terakhir berjalan di komputer *onboard*.
 
-#### 5.1.2.1 Perancangan Model *Student*
+#### 5.1.2.1 Perancangan Model Student
 
 *Student* dirancang dengan topologi yang sama dengan *teacher* YOLO11n, yaitu *backbone*, *neck*, dan *head* Detect pada tiga skala keluaran P3, P4, dan P5. Perbedaannya hanya pada faktor lebar: lebar kanal *student* separuh lebar *teacher*, sedangkan kedalamannya sama. Karena topologinya sama, setiap peta fitur *student* memiliki pasangan pada *teacher* dengan resolusi spasial yang sama, sehingga distilasi fitur hanya membutuhkan *channel projector* dan tidak membutuhkan penyelarasan resolusi.
 
@@ -197,7 +197,7 @@ Urutan pelatihan dan pemilihan model di server laboratorium disajikan pada Gamba
 
 **Gambar 5.12** Diagram alir pelatihan dan seleksi model
 
-#### 5.1.2.3 Perancangan *Node* Deteksi
+#### 5.1.2.3 Perancangan Node Deteksi
 
 *Node* deteksi dirancang sebagai satu proses Python yang menerima citra, menjalankan model, melakukan *publish* hasil, dan mencatat log, dengan alur pada Gambar 5.13.
 
@@ -211,7 +211,7 @@ Komunikasi antarkomponen menggunakan *topic* ROS 2 seperti pada Gambar 5.14. *No
 
 **Gambar 5.14** Komunikasi *topic* ROS 2 pada sistem
 
-#### 5.1.2.5 Perancangan Data *Log*
+#### 5.1.2.5 Perancangan Data Log
 
 Setiap peluncuran *node* menghasilkan berkas *metadata* JSON dan berkas CSV per *frame*. *Metadata* mencatat konfigurasi aktual, identitas *checkpoint*, pemetaan kelas, versi perangkat lunak, jumlah *thread* PyTorch aktual, kondisi uji, dan alasan sesi berhenti. Kolom CSV per *frame* disajikan pada Tabel 5.2. Data ini menjadi sumber pengujian KF-01, KF-04, KNF-01, dan pengujian *runtime*.
 
@@ -242,8 +242,8 @@ Pada sisi pelatihan, Ultralytics menulis satu baris ke berkas results.csv pada a
 | metrics/mAP50(B), metrics/mAP50-95(B)          | mAP50 dan mAP50-95 VAL                                                                           | Semua                    |
 | val/box_loss, val/cls_loss, val/dfl_loss       | *Loss* kotak, *loss* kelas, dan DFL berlabel pada VAL                                            | *Supervised*, KD hibrida |
 | val/dis_loss                                   | Selalu 0 karena suku KD tidak dihitung saat validasi                                             | KD hibrida               |
-| val/feature_kd, val/box_kd, val/class_kd | Selalu 0 karena suku KD tidak dihitung saat validasi                                     | KD murni   |
-| lr/pg0, lr/pg1, lr/pg2                   | Laju belajar kelompok bobot dengan *weight decay*, bobot *batch normalization*, dan bias | Semua      |
+| val/feature_kd, val/box_kd, val/class_kd       | Selalu 0 karena suku KD tidak dihitung saat validasi                                             | KD murni                 |
+| lr/pg0, lr/pg1, lr/pg2                         | Laju belajar kelompok bobot dengan *weight decay*, bobot *batch normalization*, dan bias         | Semua                    |
 
 Kolom metrics/mAP50-95(B) juga menentukan *checkpoint* yang disimpan. Ultralytics menghitung *fitness* deteksi sebagai jumlah berbobot *precision*, *recall*, mAP50, dan mAP50-95 dengan bobot 0, 0, 0, dan 1, sehingga *fitness* sama dengan mAP50-95 VAL (Ultralytics, n.d.e). Bobot pada *epoch* dengan *fitness* tertinggi disimpan sebagai best.pt dan bobot *epoch* terakhir sebagai last.pt, sedangkan *patience* menghentikan pelatihan lebih awal bila metrik VAL tidak membaik selama jumlah *epoch* yang ditetapkan (Ultralytics, n.d.b). Seluruh *checkpoint student* yang dievaluasi pada Bab 6 adalah best.pt. *Precision* dan *recall* pada results.csv berbeda dari *precision* dan *recall* pengujian, yang dihitung pada ambang *confidence* tetap 0,25.
 
@@ -277,7 +277,7 @@ Gambar 5.18 memperlihatkan sisi atas, yaitu OpenCR beserta *port* *servo*, sakel
 
 ### 5.2.2 Implementasi Perangkat Lunak
 
-#### 5.2.2.1 Implementasi Model *Student*
+#### 5.2.2.1 Implementasi Model Student
 
 *Student* didefinisikan dalam berkas YAML Ultralytics pada Kode Program 5.1. Hasilnya adalah model berparameter 810.649 dengan 2,43 GFLOPs (miliar operasi *floating point* untuk satu kali inferensi) pada masukan 640, dibandingkan dengan 2.590.425 parameter dan 6,50 GFLOPs pada *teacher*. Kedua jumlah parameter ini dihitung sebelum *Conv-BN fusion*, yaitu penggabungan setiap lapisan konvolusi dengan lapisan *batch normalization* sesudahnya menjadi satu konvolusi saat model disiapkan untuk inferensi. Ukuran *checkpoint* *student* sekitar 1,82 MiB, sedangkan *teacher* sekitar 5,23 MiB (5.481.875 bait).
 
@@ -395,35 +395,35 @@ Gambar 5.18 memperlihatkan sisi atas, yaitu OpenCR beserta *port* *servo*, sakel
 <td><pre><code>24</code></pre></td>
 <td><pre><code>  - [[-1, 4], 1, Concat, [1]]</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>25</code></pre></td>
 <td><pre><code>  - [-1, 2, C3k2, [256, false]]</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>26</code></pre></td>
 <td><pre><code>  - [-1, 1, Conv, [256, 3, 2]]</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>27</code></pre></td>
 <td><pre><code>  - [[-1, 13], 1, Concat, [1]]</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>28</code></pre></td>
 <td><pre><code>  - [-1, 2, C3k2, [512, false]]</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>29</code></pre></td>
 <td><pre><code>  - [-1, 1, Conv, [512, 3, 2]]</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>30</code></pre></td>
 <td><pre><code>  - [[-1, 10], 1, Concat, [1]]</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>31</code></pre></td>
 <td><pre><code>  - [-1, 2, C3k2, [1024, true]]</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>32</code></pre></td>
 <td><pre><code>  - [[16, 19, 22], 1, Detect, [nc]]</code></pre></td>
 </tr>
@@ -667,103 +667,103 @@ Baris 9 sampai 24 berisi pengaturan pelatihan yang sama untuk semua varian *stud
 <td><pre><code>20</code></pre></td>
 <td><pre><code>        teacher_scores,</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>21</code></pre></td>
 <td><pre><code>        [feature.shape[-2] * feature.shape[-1]
             for feature in neck_features],</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>22</code></pre></td>
 <td><pre><code>        dim=-1,</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>23</code></pre></td>
 <td><pre><code>    )</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>24</code></pre></td>
 <td><pre><code>    teacher_scores = tuple(part.sigmoid().max(dim=1,
         keepdim=True).values for part in score_parts)</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>25</code></pre></td>
 <td><pre><code></code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>26</code></pre></td>
 <td><pre><code>    feature_loss = torch.zeros((), device=batch[&quot;img&quot;].device)</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>27</code></pre></td>
 <td><pre><code>    for level, feature_index in enumerate(self.feats_idx[:-1]):</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>28</code></pre></td>
 <td><pre><code>        teacher_feature = self.decouple_outputs(
             self._teacher_feats[feature_index])</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>29</code></pre></td>
 <td><pre><code>        student_feature = self.projector[level](
             self.decouple_outputs(
             self._student_feats[feature_index]))</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>30</code></pre></td>
 <td><pre><code>        feature_loss = feature_loss + self.loss_sl2(</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>31</code></pre></td>
 <td><pre><code>            student_feature, teacher_feature, feat_idx=level,
                 teacher_scores=teacher_scores</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>32</code></pre></td>
 <td><pre><code>        )</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>33</code></pre></td>
 <td><pre><code></code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>34</code></pre></td>
 <td><pre><code>    teacher_branches = head_branches(self.decouple_outputs(
         teacher_head))</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>35</code></pre></td>
 <td><pre><code>    student_branches = head_branches(self.decouple_outputs(
         student_head))</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>36</code></pre></td>
 <td><pre><code>    if not teacher_branches \
         or len(teacher_branches) != len(student_branches):</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>37</code></pre></td>
 <td><pre><code>        raise KDRunError(
             &quot;Teacher and student Detect head output branches do &quot;
             &quot;not match.&quot;)</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>38</code></pre></td>
 <td><pre><code>    box_losses: list[torch.Tensor] = []</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>39</code></pre></td>
 <td><pre><code>    class_losses: list[torch.Tensor] = []</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>40</code></pre></td>
 <td><pre><code>    for teacher_branch, student_branch in zip(teacher_branches,
         student_branches):</code></pre></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><pre><code>41</code></pre></td>
 <td><pre><code>        teacher_boxes = teacher_branch[&quot;boxes&quot;].detach().float()</code></pre></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><pre><code>42</code></pre></td>
 <td><pre><code>        student_boxes = student_branch[&quot;boxes&quot;].float()</code></pre></td>
 </tr>
@@ -868,24 +868,24 @@ Baris 53 sampai 59 menggabungkan *loss* kotak dan kelas dari *head* Detect, menj
 
 Baris 61 memasang fungsi ini sebagai metode *loss* DistillationModel sebelum pelatihan dimulai.
 
-#### 5.2.2.3 Implementasi *Node* Deteksi
+#### 5.2.2.3 Implementasi Node Deteksi
 
 *Node* deteksi diimplementasikan dalam skrip op3_pytorch_detector.py dan dijalankan dengan interpreter Python 3.12 yang dapat mengimpor modul ROS 2 Jazzy sekaligus PyTorch dan Ultralytics. Parameter yang dipakai pada pengujian disajikan pada Tabel 5.4. Ambang *runtime* 0,25 dan 0,45 merupakan parameter eksplisit dan berbeda dari ambang evaluasi *offline* (*confidence floor* 0,001 dan NMS 0,7). *Node* hanya menerima citra dan melakukan *publish* hasil; tidak ada antarmuka ke *servo* atau modul gerak.
 
 **Tabel 5.4** Parameter *node* deteksi pada pengujian
 
-| **Parameter** | **Nilai**                       | **Kegunaan**                   |
-|---------------|---------------------------------|--------------------------------|
-| model_variant | teacher, hybrid, supervised, kd | Memilih *checkpoint* terdaftar |
-| input_topic   | /thesis/image_raw               | *Topic* citra kamera           |
-| imgsz         | 640                             | Ukuran sisi masukan model      |
-| confidence_threshold                     | 0,25                    | Ambang *confidence* *runtime*            |
-| iou_threshold                            | 0,45                    | Ambang IoU NMS *runtime*                 |
-| enable_tracking, tracker_config          | true, botsort.yaml      | Asosiasi ID BoT-SORT                     |
-| torch_num_threads, torch_interop_threads | 4, 2                    | Jumlah *thread* PyTorch                  |
-| warmup_frames, duration_s                | 30, 60                  | *Warm-up* dan *measurement window*       |
-| publish_debug_image                      | true                    | Melakukan *publish* *preview* beranotasi |
-| experiment_condition                     | servo_idle atau walking | Label kondisi dari operator              |
+| **Parameter**                            | **Nilai**                       | **Kegunaan**                             |
+|------------------------------------------|---------------------------------|------------------------------------------|
+| model_variant                            | teacher, hybrid, supervised, kd | Memilih *checkpoint* terdaftar           |
+| input_topic                              | /thesis/image_raw               | *Topic* citra kamera                     |
+| imgsz                                    | 640                             | Ukuran sisi masukan model                |
+| confidence_threshold                     | 0,25                            | Ambang *confidence* *runtime*            |
+| iou_threshold                            | 0,45                            | Ambang IoU NMS *runtime*                 |
+| enable_tracking, tracker_config          | true, botsort.yaml              | Asosiasi ID BoT-SORT                     |
+| torch_num_threads, torch_interop_threads | 4, 2                            | Jumlah *thread* PyTorch                  |
+| warmup_frames, duration_s                | 30, 60                          | *Warm-up* dan *measurement window*       |
+| publish_debug_image                      | true                            | Melakukan *publish* *preview* beranotasi |
+| experiment_condition                     | servo_idle atau walking         | Label kondisi dari operator              |
 
 Asal nilai pada Tabel 5.4 adalah sebagai berikut. Ukuran masukan 640 sama dengan ukuran citra pelatihan. Ambang *confidence* 0,25 adalah nilai bawaan mode *predict* Ultralytics (Ultralytics, n.d.g), sedangkan ambang IoU NMS 0,45 mengikuti *node* visi yang dipakai tim ROBOTIIK Divisi Humanoid pada OP3 agar keluaran sistem sama dengan sistem yang sudah berjalan. Jumlah *thread* 4 dan 2 dipilih agar sebagian CPU tetap tersedia untuk *gait* dan *preview*; sapuan jumlah *thread* tidak dilakukan. *Warm-up* 30 *frame* dan *measurement window* 60 detik ditetapkan sebelum pengujian dan dipakai sama untuk semua model.
 
