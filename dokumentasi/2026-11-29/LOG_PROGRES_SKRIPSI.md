@@ -37,4 +37,4 @@ Catatan pembicara deck untuk slide confusion matrix sebelumnya menyebut data "T3
 - `README.md`: status 29 November ditambahkan, butir pekerjaan tersisa nomor 3 disesuaikan dengan D28 (jalur kamera OP3 sudah disetujui), rujukan catatan keputusan menjadi D1 sampai D28, dan tautan log 26 serta 29 November ditambahkan.
 - [`dokumentasi/INDEKS.md`](../INDEKS.md): entri 26, 27, dan 29 November ditambahkan.
 - `.gitignore`: folder lokal `Claude outputs/` diabaikan. Isinya dua PNG kurva mAP50-95 versi 11 November yang hash-nya berbeda dari versi di `dokumentasi/model/gabungan/`, serta salinan lama `docs/TUTORIAL_T42_MANDIRI_SERVER.md` yang berbeda dari versi repositori. Folder tidak dihapus.
-- Memory: [`memory/2026-11-29-grafik-deck-progres.md`](../../memory/2026-11-29-grafik-deck-progres.md).
+- Memory: [`arsip/memory/2026-11-29-grafik-deck-progres.md`](../../arsip/memory/2026-11-29-grafik-deck-progres.md).

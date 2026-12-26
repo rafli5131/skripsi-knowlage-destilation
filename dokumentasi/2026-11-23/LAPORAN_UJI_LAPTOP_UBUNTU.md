@@ -1,6 +1,6 @@
 # Laporan sesi pindah laptop ke Ubuntu dan uji ulang — 23 November 2026
 
-Prompt: [`PROMPT_PINDAH_LAPTOP_UBUNTU_DAN_UJI_2026-11-23.md`](../../prompt/PROMPT_PINDAH_LAPTOP_UBUNTU_DAN_UJI_2026-11-23.md). Repositori: clone di laptop Ubuntu, branch `main`, commit `89bb780` (sesudah `037f445`, sejajar `origin/main`; tidak perlu pull). Tidak ada training, inferensi, atau perintah ke robot; tidak ada paket sistem yang dipasang.
+Prompt: [`PROMPT_PINDAH_LAPTOP_UBUNTU_DAN_UJI_2026-11-23.md`](../../arsip/prompt/PROMPT_PINDAH_LAPTOP_UBUNTU_DAN_UJI_2026-11-23.md). Repositori: clone di laptop Ubuntu, branch `main`, commit `89bb780` (sesudah `037f445`, sejajar `origin/main`; tidak perlu pull). Tidak ada training, inferensi, atau perintah ke robot; tidak ada paket sistem yang dipasang.
 
 ## 1. Lingkungan
 
@@ -13,7 +13,7 @@ Prompt: [`PROMPT_PINDAH_LAPTOP_UBUNTU_DAN_UJI_2026-11-23.md`](../../prompt/PROMP
 
 Paket di venv: pytest 9.2.0, numpy 1.26.4 (wheel tersedia untuk Python 3.12), PyYAML 6.0.3, matplotlib 3.11.2, serta dependensinya (pillow 13.0.0, contourpy 1.3.3, fonttools 4.68.0, kiwisolver 1.5.1, cycler 0.12.1, pyparsing 3.3.3, python-dateutil 4.0.0, packaging 26.3, pluggy 1.7.0, iniconfig 2.3.1, Pygments 2.21.0).
 
-**Temuan lingkungan.** Shell laptop memuat `PYTHONPATH` ROS 2 Jazzy (`/opt/ros/jazzy/...` dan `~/robotis_ws/install/...`). Dengan `PYTHONPATH` itu, pytest memuat tujuh plugin ROS (`launch_testing`, `launch_ros`, `ament_*`), dan `launch_testing` gagal dimuat karena modul `lark` tidak ada. Akibatnya perintah langkah 5 yang persis seperti prompt berhenti sebelum satu tes pun berjalan (`ModuleNotFoundError: No module named 'lark'`). Ini masalah lingkungan shell, bukan masalah tes. Semua hasil di bawah dijalankan dengan `env -u PYTHONPATH`, sesuai kebiasaan repositori (`agent.md`), sehingga tidak ada plugin ROS yang dimuat.
+**Temuan lingkungan.** Shell laptop memuat `PYTHONPATH` ROS 2 Jazzy (`/opt/ros/jazzy/...` dan `~/robotis_ws/install/...`). Dengan `PYTHONPATH` itu, pytest memuat tujuh plugin ROS (`launch_testing`, `launch_ros`, `ament_*`), dan `launch_testing` gagal dimuat karena modul `lark` tidak ada. Akibatnya perintah langkah 5 yang persis seperti prompt berhenti sebelum satu tes pun berjalan (`ModuleNotFoundError: No module named 'lark'`). Ini masalah lingkungan shell, bukan masalah tes. Semua hasil di bawah dijalankan dengan `env -u PYTHONPATH`, sesuai kebiasaan repositori (`arsip/agent.md`), sehingga tidak ada plugin ROS yang dimuat.
 
 ## 2. Hasil tes (`--ignore=tests/test_kd_hybrid.py`)
 

@@ -2,7 +2,7 @@
 
 **Tanggal:** 21 Oktober 2026, 12:42–12:45 WIB. **Commit runtime:** `0c14591`. Kondisi `servo_idle` dikonfirmasi operator untuk sesi ini; tidak ada telemetri servo yang dipakai untuk menyimpulkannya. Agen tidak mengirim perintah servo, gait, atau motor.
 
-Sesi mengikuti [`PROMPT_MONITOR_DAN_REKAM_KAMERA_OP3_BERSAMAAN.md`](../../../prompt/PROMPT_MONITOR_DAN_REKAM_KAMERA_OP3_BERSAMAAN.md). Satu publisher `usb_cam` membaca Logitech C920 `/dev/video0` (640×480, target 30 FPS) dan menerbitkan `/thesis/image_raw`. Detektor KD seed 42 PyTorch FP32 dan perekam frame mentah berlangganan topic itu. Viewer SSH X11 menampilkan `/vision/debug_image` dari detektor, tanpa inferensi kedua. Jendela viewer terkonfirmasi terbuka, tetapi tidak ada rekaman layar yang disimpan. Semua proses live dihentikan setelah sesi.
+Sesi mengikuti [`PROMPT_MONITOR_DAN_REKAM_KAMERA_OP3_BERSAMAAN.md`](../../../arsip/prompt/PROMPT_MONITOR_DAN_REKAM_KAMERA_OP3_BERSAMAAN.md). Satu publisher `usb_cam` membaca Logitech C920 `/dev/video0` (640×480, target 30 FPS) dan menerbitkan `/thesis/image_raw`. Detektor KD seed 42 PyTorch FP32 dan perekam frame mentah berlangganan topic itu. Viewer SSH X11 menampilkan `/vision/debug_image` dari detektor, tanpa inferensi kedua. Jendela viewer terkonfirmasi terbuka, tetapi tidak ada rekaman layar yang disimpan. Semua proses live dihentikan setelah sesi.
 
 Checkpoint `models/weights/kd_student_best.pt` memiliki SHA-256 `2da0c0e58a5c1884358fe814f8992cda19bb7b58f292edc15f53b9081b6129c3`, sesuai alias `op3_default`. Parameter detektor: `imgsz=640`, confidence `0,25`, IoU `0,45`, BoT-SORT, log per deteksi aktif. `run_id=20261021_idle_01_live`; `session_id=20261021_idle_01`.
 

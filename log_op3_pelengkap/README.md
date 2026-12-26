@@ -1,6 +1,6 @@
 # Log OP3 pelengkap (23 November 2026)
 
-Folder ini melengkapi log yang sebelumnya hanya tersimpan di komputer OP3. Isinya diambil lewat SSH dari laptop dengan package [`op3_log_pelengkap`](../ros2_packages/op3_log_pelengkap/README.md) mengikuti [prompt 23 November](../prompt/PROMPT_PELENGKAP_LOG_OP3_2026-11-23.md). Robot hanya dibaca: tidak ada kamera, ROS, servo, gait, training, inferensi, atau perekaman frame baru, dan repositori robot tidak diubah.
+Folder ini melengkapi log yang sebelumnya hanya tersimpan di komputer OP3. Isinya diambil lewat SSH dari laptop dengan package [`op3_log_pelengkap`](../ros2_packages/op3_log_pelengkap/README.md) mengikuti [prompt 23 November](../arsip/prompt/PROMPT_PELENGKAP_LOG_OP3_2026-11-23.md). Robot hanya dibaca: tidak ada kamera, ROS, servo, gait, training, inferensi, atau perekaman frame baru, dan repositori robot tidak diubah.
 
 **Batas isi:** log jendela ukur 60 detik, metadata capture, dan berkas teks training teacher. Gambar, video, label, prediksi per frame, bobot model (`*.pt`), dan log mentah penuh di luar jendela ukur tidak disalin.
 

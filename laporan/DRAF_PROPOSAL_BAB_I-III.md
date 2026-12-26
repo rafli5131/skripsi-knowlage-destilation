@@ -174,6 +174,6 @@ Rincian audit, protokol, audit pustaka, peta Bab I–V, dan bibliografi tersedia
 
 ### 3.9 Evaluasi OP3 dan ablasi tambahan
 
-Uji live setara mengikuti `prompt/PROMPT_UJI_ROBOT_OP3_SETELAH_KONFIRMASI_KD_2026-10-24.md`: teacher, Hybrid full seed 1337, supervised seed 1337, dan Pure KD seed 42; dua kondisi dan tiga ulangan. T36/T37 akan menjadi bukti utama runtime OP3. Pengumpulan frame baru dilakukan pada sesi terpisah dengan sampling yang tidak bergantung prediksi, aturan anotasi yang dibekukan, serta tinjauan setiap frame termasuk frame kosong. Semua model dievaluasi pada gambar dan label identik. Operator mengendalikan kondisi fisik.
+Uji live setara mengikuti `arsip/prompt/PROMPT_UJI_ROBOT_OP3_SETELAH_KONFIRMASI_KD_2026-10-24.md`: teacher, Hybrid full seed 1337, supervised seed 1337, dan Pure KD seed 42; dua kondisi dan tiga ulangan. T36/T37 akan menjadi bukti utama runtime OP3. Pengumpulan frame baru dilakukan pada sesi terpisah dengan sampling yang tidak bergantung prediksi, aturan anotasi yang dibekukan, serta tinjauan setiap frame termasuk frame kosong. Semua model dievaluasi pada gambar dan label identik. Operator mengendalikan kondisi fisik.
 
 T34 pada 260 frame lama adalah evaluasi eksploratif dengan draf label awal dibantu Pure KD; hasilnya tidak menggantikan evaluasi eksternal baru. T42 menguji pasangan teacher YOLO11n/YOLO11s dengan resep setara pada TRAIN/VAL, terpisah dari pemilihan model OP3. Teacher YOLO11n T42 telah selesai; tahap sisanya dilanjutkan pada 30 Oktober 2026. T43 tidak diperlukan karena model utama tidak diganti.

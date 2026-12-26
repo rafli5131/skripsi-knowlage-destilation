@@ -337,12 +337,12 @@ Pada ringkasan per sudut pandang (Bagian 5 butir 3), reviewer jurnal ditulis seb
 | Berkas | Yang diperbarui |
 |---|---|
 | `README.md` | Paragraf "Pembaruan naskah" di awal, versi di status dan tabel lokasi berkas, versi salinan Markdown |
-| `agent.md` | Kalimat "Naskah skripsi terbaru adalah ..." beserta ringkasan versi |
-| `Handoff/handoff.md` | Tanggal pembaruan, *current state*, lokasi berkas, dan tabel riwayat versi |
+| `arsip/agent.md` | Kalimat "Naskah skripsi terbaru adalah ..." beserta ringkasan versi |
+| `arsip/handoff/handoff.md` | Tanggal pembaruan, *current state*, lokasi berkas, dan tabel riwayat versi |
 | `dokumentasi/INDEKS.md` | Satu baris berita bertanggal di bagian atas |
 | `dokumentasi/2026-11-25/LOG_PROGRES_SKRIPSI.md` | Versi terbaru, rentang catatan sunting, sumber pembangun, dan satu baris riwayat naskah |
 | `laporan/draf-7-bab/` | Salinan Markdown semua bab dan README-nya |
-| `memory/` | Satu berkas bertanggal berisi keputusan dan status terbaru (lihat `AGENTS.md`) |
+| `arsip/memory/` | Satu berkas bertanggal berisi keputusan dan status terbaru (lihat `arsip/AGENTS.md`) |
 | `REFERENSI_SKRIPSI.bib` | Entri pustaka baru yang dirujuk naskah |
 | `laporan/alat/` | Protokol atau alat bantu bila tata caranya berubah |
 

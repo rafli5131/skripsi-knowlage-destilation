@@ -4,6 +4,9 @@ Repositori penelitian ini membandingkan model deteksi objek untuk kamera robot h
 
 Objek target pada lingkup skripsi ditempatkan statis; pengujian runtime dilakukan saat robot **diam** dan **berjalan**. Percobaan tracking yang pernah dilakukan adalah tambahan, bukan tujuan wajib penelitian.
 
+
+> **Untuk sidang:** letak setiap Kode Program di naskah dan kode per rumusan masalah ada di [`PETA_KODE_PROGRAM.md`](PETA_KODE_PROGRAM.md). Berkas kerja asisten AI (prompt, memory, handoff, panduan agen) dikumpulkan di [`arsip/`](arsip/README.md).
+
 ## Status terkini
 
 **Pembaruan dokumentasi 29 November 2026.** Tidak ada eksperimen baru. Tujuh grafik untuk deck progres dibuat ulang dari tabel yang sudah ada: kurva VAL per epoch satu metrik per gambar, sapuan confidence empat model, dan confusion matrix Set Kamera 1 (T38) dalam satu baris. Lihat [grafik deck progres](dokumentasi/2026-11-29/grafik-slide-progres/README_ID.md) dan [log 29 November](dokumentasi/2026-11-29/LOG_PROGRES_SKRIPSI.md).
@@ -116,7 +119,7 @@ Naskah berjudul **Implementasi *Knowledge Distillation* untuk Deteksi Objek pada
 <details>
 <summary>Riwayat progres 12 sampai 25 November 2026</summary>
 
-Per 24 sampai 27 November 2026, naskah disunting dari v9 sampai v36 (v21: rumusan masalah disempurnakan dan skala t didefinisikan sebagai skala khusus; v22: pemeriksaan menyeluruh format, struktur, dan kebahasaan; v23: pengertian dan perbedaan *seed*; v24: alasan *supervised* *seed* 1337; v25: cek KBBI VI Daring dan ROBOTIIK; v26 dan v27: Gambar 5.7 digambar ulang; v28: istilah Inggris miring menggantikan padanan yang janggal; v29: Daftar Istilah menjadi Lampiran E; v30: judul kolom Tabel C.1 dirapikan; v31: dua rujukan diperbarui ke versi terbit atau terbaru, Gambar 5.1, 5.6, 5.10, 5.11 diperjelas, alasan median, P95, dan tanpa selang kepercayaan ditambahkan, butir kesimpulan dibuka dengan jawaban langsung; v32: *predict path* ditetapkan sebagai jalur utama kamera OP3 (D28); v33: sisa kata "penerbitan" disamakan menjadi *publish*; v34: kata janggal seperti "resep pelatihan", "sidik jari", "lewat", dan "dibanding" diganti, dan variasi "memakai"/"menggunakan" diseimbangkan; v35: "titik mengambang" menjadi *floating point*; v36: Daftar Istilah kembali ke halaman awal, abstrak dirapikan, Gambar 2.1 diganti foto tampak depan) dan dokumentasi repositori disesuaikan dengan naskah tersebut: [salinan Markdown naskah](laporan/draf-7-bab/README.md), [log 25 November](dokumentasi/2026-11-25/LOG_PROGRES_SKRIPSI.md), [memory 25 November](memory/2026-11-25-naskah-skripsi-v20.md), serta D25 sampai D27 di [catatan keputusan](docs/DECISIONS.md). Draf ringkas tujuh bab sebelumnya disimpan di [`laporan/arsip/draf-7-bab-2026-11-23/`](laporan/arsip/draf-7-bab-2026-11-23/README.md).
+Per 24 sampai 27 November 2026, naskah disunting dari v9 sampai v36 (v21: rumusan masalah disempurnakan dan skala t didefinisikan sebagai skala khusus; v22: pemeriksaan menyeluruh format, struktur, dan kebahasaan; v23: pengertian dan perbedaan *seed*; v24: alasan *supervised* *seed* 1337; v25: cek KBBI VI Daring dan ROBOTIIK; v26 dan v27: Gambar 5.7 digambar ulang; v28: istilah Inggris miring menggantikan padanan yang janggal; v29: Daftar Istilah menjadi Lampiran E; v30: judul kolom Tabel C.1 dirapikan; v31: dua rujukan diperbarui ke versi terbit atau terbaru, Gambar 5.1, 5.6, 5.10, 5.11 diperjelas, alasan median, P95, dan tanpa selang kepercayaan ditambahkan, butir kesimpulan dibuka dengan jawaban langsung; v32: *predict path* ditetapkan sebagai jalur utama kamera OP3 (D28); v33: sisa kata "penerbitan" disamakan menjadi *publish*; v34: kata janggal seperti "resep pelatihan", "sidik jari", "lewat", dan "dibanding" diganti, dan variasi "memakai"/"menggunakan" diseimbangkan; v35: "titik mengambang" menjadi *floating point*; v36: Daftar Istilah kembali ke halaman awal, abstrak dirapikan, Gambar 2.1 diganti foto tampak depan) dan dokumentasi repositori disesuaikan dengan naskah tersebut: [salinan Markdown naskah](laporan/draf-7-bab/README.md), [log 25 November](dokumentasi/2026-11-25/LOG_PROGRES_SKRIPSI.md), [memory 25 November](arsip/memory/2026-11-25-naskah-skripsi-v20.md), serta D25 sampai D27 di [catatan keputusan](docs/DECISIONS.md). Draf ringkas tujuh bab sebelumnya disimpan di [`laporan/arsip/draf-7-bab-2026-11-23/`](laporan/arsip/draf-7-bab-2026-11-23/README.md).
 
 Per 23 November 2026 (status saat itu): Semua eksperimen untuk RM1 sampai RM5 sudah selesai, dan tidak ada pekerjaan yang tersisa di robot atau server. Bukti yang dipakai naskah terkumpul di tiga folder: [`bukti_kebutuhan/`](bukti_kebutuhan/README.md) untuk uji KF/KNF, [`jejak_waktu/`](jejak_waktu/README.md) untuk waktu training, evaluasi, dan run live, serta [`log_op3_pelengkap/`](log_op3_pelengkap/README.md) dan [`log_lab_server_pelengkap/`](log_lab_server_pelengkap/README.md) untuk log mentah pendukung. Sisa pekerjaan ada di laptop: keputusan jalur angka utama T38/T43 dan penyajian CPU (RM5) bersama pembimbing, konfirmasi status KF-03, dan penulisan naskah tujuh bab.
 
@@ -124,7 +127,7 @@ Per 23 November 2026, laptop kerja dipindah ke Ubuntu 24.04. Dengan `env -u PYTH
 
 Per 23 November 2026, [log pelengkap OP3](log_op3_pelengkap/README.md) sudah diambil dari robot lewat SSH, dengan robot hanya dibaca. Log jendela 15 run live diekstrak dengan hash cocok terhadap T36; ekstraksi ulang 9 run lama identik dengan berkas di repositori. Metadata capture T38/T43 dan catatan training teacher juga disalin. [Jejak waktu](jejak_waktu/README.md) dan [bukti kebutuhan](bukti_kebutuhan/README.md) dibangkitkan ulang dengan log tersebut; `timestamp` teacher ditempatkan sebagai waktu mulai training. Lihat [log 23 November](dokumentasi/2026-11-23/LOG_PROGRES_SKRIPSI.md).
 
-Per 21 November 2026, bukti uji kebutuhan dikumpulkan di [`bukti_kebutuhan/`](bukti_kebutuhan/README.md): KF-01, KF-02, KF-04, dan KNF-01 lulus pada 24 run, KF-03 lulus dengan catatan pada sesi bola bergerak percobaan 27, dan KF-05 lulus untuk contoh preview yang tersedia. Bab 3, 4, 6, dan 7 draf tujuh bab diperbarui dengan hasil tersebut serta T44/T45, dan [audit hash manifest](analisis_performa/AUDIT_HASH_MANIFEST_20261121.md) mencatat manifest yang tertinggal dari berkasnya. [Jejak waktu](jejak_waktu/README.md) merangkum waktu mulai dan selesai sembilan training utama, sesi TEST, verifikasi jalur, dan 24 run live; log per frame 15 run live, manifest capture T38/T43, dan catatan training teacher akan dilengkapi dari robot dengan [prompt pelengkap log OP3](prompt/PROMPT_PELENGKAP_LOG_OP3_2026-11-23.md). Tidak ada eksperimen yang tersisa di robot atau server; sisa pekerjaan adalah keputusan jalur angka utama T38/T43, penyajian CPU RM5, konfirmasi status KF-03, dan penulisan naskah. Lihat [log 21 November](dokumentasi/2026-11-21/LOG_PROGRES_SKRIPSI.md).
+Per 21 November 2026, bukti uji kebutuhan dikumpulkan di [`bukti_kebutuhan/`](bukti_kebutuhan/README.md): KF-01, KF-02, KF-04, dan KNF-01 lulus pada 24 run, KF-03 lulus dengan catatan pada sesi bola bergerak percobaan 27, dan KF-05 lulus untuk contoh preview yang tersedia. Bab 3, 4, 6, dan 7 draf tujuh bab diperbarui dengan hasil tersebut serta T44/T45, dan [audit hash manifest](analisis_performa/AUDIT_HASH_MANIFEST_20261121.md) mencatat manifest yang tertinggal dari berkasnya. [Jejak waktu](jejak_waktu/README.md) merangkum waktu mulai dan selesai sembilan training utama, sesi TEST, verifikasi jalur, dan 24 run live; log per frame 15 run live, manifest capture T38/T43, dan catatan training teacher akan dilengkapi dari robot dengan [prompt pelengkap log OP3](arsip/prompt/PROMPT_PELENGKAP_LOG_OP3_2026-11-23.md). Tidak ada eksperimen yang tersisa di robot atau server; sisa pekerjaan adalah keputusan jalur angka utama T38/T43, penyajian CPU RM5, konfirmasi status KF-03, dan penulisan naskah. Lihat [log 21 November](dokumentasi/2026-11-21/LOG_PROGRES_SKRIPSI.md).
 
 Per 16 November 2026, [T44 jalur tunggal OP3](analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.md) dan [T45 rincian latensi dan CPU](analisis_performa/tabel/T45_rincian_latensi_dan_cpu_op3.md) selesai secara offline. Uji identitas lulus; enam endpoint faktor student pada T38 tidak cocok dan tidak ditafsirkan. Kontrol OpenBLAS menunjukkan pengaruh besar pada CPU replay, dengan keterbatasan yang dijelaskan pada T45. Pada hari yang sama, bobot teacher utama disalin dari OP3 ke server dan laptop dengan hash cocok, lalu [baris teacher verifikasi jalur TEST](analisis_performa/lab_server/verifikasi_jalur_test_20261116_teacher/RINGKASAN.md) selesai (D24): mAP50–95 resmi 0,7800 dan predict 0,7791; F1 resmi 0,9290, predict 0,9120, dan runtime 0,9354. Selisih F1 predict teacher (-0,0170) lebih besar daripada student dan berasal dari presisi; pada rerata kelompok teacher tetap teratas di ketiga jalur. [Spesifikasi server lab](environment/README.md#server-hardware-observed-2026-11-16) juga dicatat: VM KVM Debian 12, AMD EPYC 7413 80 vCPU, RAM 283 GiB, dan 3 × NVIDIA L40 (driver 535.261.03, CUDA 12.2).
 
@@ -168,8 +171,8 @@ Tabel langkah berikutnya per 23 November 2026:
 | Grafik runtime per waktu | [Per model dan gabungan](dokumentasi/model/README.md) |
 | Draf laporan Bab IV–V | [Folder draf dan arsip](laporan/draf-bab-iv-v/README.md) · [Draf terpadu terkini](laporan/draf-bab-iv-v/DRAF_TERPADU_T38_T42.md) |
 | Tabel lengkap untuk penelitian | [Indeks tabel](analisis_performa/INDEKS.md) · [Indeks dokumentasi](dokumentasi/INDEKS.md) |
-| Prompt untuk robot | [Grafik garis runtime](prompt/PROMPT_GRAFIK_RUNTIME_OP3_GARIS_KONTINU_2026-11-11.md) · [Evaluasi set frame baru](prompt/PROMPT_EVALUASI_SET_FRAME_BARU_OP3_2026-11-11.md) |
-| Prompt audit dan penyusunan skripsi | [Audit celah](prompt/PROMPT_AUDIT_CELAH_SKRIPSI_KD_OP3_2026-11-09.md) · [Perbaikan Bab I–III dan draf lengkap](prompt/PROMPT_PERBAIKAN_BAB_1-3_DAN_LANJUTAN_SKRIPSI_KD_OP3_2026-11-09.md) · [Semua prompt](prompt/inventaris_tabel_dan_prompt.md) |
+| Prompt untuk robot | [Grafik garis runtime](arsip/prompt/PROMPT_GRAFIK_RUNTIME_OP3_GARIS_KONTINU_2026-11-11.md) · [Evaluasi set frame baru](arsip/prompt/PROMPT_EVALUASI_SET_FRAME_BARU_OP3_2026-11-11.md) |
+| Prompt audit dan penyusunan skripsi | [Audit celah](arsip/prompt/PROMPT_AUDIT_CELAH_SKRIPSI_KD_OP3_2026-11-09.md) · [Perbaikan Bab I–III dan draf lengkap](arsip/prompt/PROMPT_PERBAIKAN_BAB_1-3_DAN_LANJUTAN_SKRIPSI_KD_OP3_2026-11-09.md) · [Semua prompt](arsip/prompt/inventaris_tabel_dan_prompt.md) |
 
 ## Model yang dibandingkan
 
@@ -268,7 +271,7 @@ Video tersebut sudah ditautkan dari [halaman model Supervised](dokumentasi/model
 
 ```text
 skripsi-knowlage-destilation/
-├── README.md, agent.md        Gambaran repositori dan aturan kerja
+├── README.md, PETA_KODE_PROGRAM.md  Gambaran repositori dan peta kode untuk sidang
 ├── laporan/
 │   ├── draf-7-bab/            Salinan Markdown naskah terbaru (v85): Bab 1-7, halaman awal, referensi, lampiran
 │   ├── alat/                  Skrip konversi naskah DOCX ke Markdown dan protokol audit naskah
@@ -289,8 +292,7 @@ skripsi-knowlage-destilation/
 │   └── INDEKS.md              Daftar percobaan dan laporan
 ├── docs/                      Keputusan (DECISIONS.md), protokol, audit dataset, runtime OP3, tutorial
 │   └── arsip/                 Catatan teknis yang sudah tidak dipakai
-├── prompt/                    Prompt sesi robot, server, dan penulisan
-├── memory/                    Catatan status bertanggal
+├── arsip/                     Berkas kerja asisten AI: prompt, memory, handoff, panduan agen
 ├── scripts/, ros2_packages/   Kode training, evaluasi, analisis, dan package robot
 ├── configs/, models/          Konfigurasi dan arsitektur student
 ├── artifacts/, runs/, data/   Manifest dan keluaran eksperimen; sebagian hanya lokal
@@ -393,7 +395,7 @@ For thesis tables, start at the
 [`analisis_performa` index](analisis_performa/INDEKS.md). The
 [`lab/server T01–T14 index`](analisis_performa/lab_server/README.md) records
 the current table status, source files, and remaining measurements; the
-[`prompt inventory`](prompt/inventaris_tabel_dan_prompt.md) links the lab and
+[`prompt inventory`](arsip/prompt/inventaris_tabel_dan_prompt.md) links the lab and
 robot workflows. The [20 October repository audit](docs/AUDIT_REPO_DAN_LANGKAH_LAB_SERVER_2026-10-20.md)
 summarizes current evidence and the next lab/server steps.
 The [seven-checkpoint VAL diagnosis](analisis_performa/lab_server/DIAGNOSIS_VAL_2026-10-20.md)
@@ -433,9 +435,9 @@ now reports detection metrics on 260 human-reviewed frames, with 50 partial-goal
 frames kept separate. The frames come from one day and environment, so the
 final camera evaluation is still open. Live logs show observed track IDs but
 do not measure tracking accuracy against temporal ground truth. For another
-camera session, use the [OP3 frame and labeling prompt](prompt/PROMPT_KUMPUL_FRAME_DAN_LABEL_OP3.md).
+camera session, use the [OP3 frame and labeling prompt](arsip/prompt/PROMPT_KUMPUL_FRAME_DAN_LABEL_OP3.md).
 The [OP3 camera dataset folder](data/op3_camera_eval/README.md) documents raw frames, automatic draft labels, and human-reviewed labels.
-To monitor detections while capturing frames, follow the [combined OP3 camera prompt](prompt/PROMPT_MONITOR_DAN_REKAM_KAMERA_OP3_BERSAMAAN.md).
+To monitor detections while capturing frames, follow the [combined OP3 camera prompt](arsip/prompt/PROMPT_MONITOR_DAN_REKAM_KAMERA_OP3_BERSAMAAN.md).
 
 ## Run
 

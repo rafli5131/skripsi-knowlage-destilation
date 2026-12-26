@@ -15,7 +15,7 @@ Protokol inti sudah kuat: pemilihan model dan *seed* di VAL, tiga *seed* per met
 
 ## 1. Skenario uji fungsional rumusan masalah 1
 
-**Masalah.** Proposal (Subbab 3.1 dan 3.3.5) menjanjikan minimal empat kebutuhan fungsional dan satu kebutuhan nonfungsional yang diuji dengan metode kotak hitam. Di repo belum ada daftar kebutuhan maupun skenario ujinya. `prompt/PROMPT_BAB_IV_V_HASIL_KD_OP3_V2.md` baris 64 juga mensyaratkan tabel kebutuhan fungsional dan hasil ujinya untuk RQ1.
+**Masalah.** Proposal (Subbab 3.1 dan 3.3.5) menjanjikan minimal empat kebutuhan fungsional dan satu kebutuhan nonfungsional yang diuji dengan metode kotak hitam. Di repo belum ada daftar kebutuhan maupun skenario ujinya. `arsip/prompt/PROMPT_BAB_IV_V_HASIL_KD_OP3_V2.md` baris 64 juga mensyaratkan tabel kebutuhan fungsional dan hasil ujinya untuk RQ1.
 
 **Usulan awal** (diturunkan dari kemampuan `scripts/op3_pytorch_detector.py` yang sudah ada; dijalankan pada sesi robot yang sama dengan pemeriksaan fungsi di prompt 30 Oktober):
 
@@ -32,7 +32,7 @@ Catatan: KF-05 bersifat pilihan; empat kebutuhan pertama sudah memenuhi syarat m
 
 ## 2. Keputusan protokol yang belum dikunci
 
-**Masalah.** `configs/analysis.yaml` masih menandai beberapa keputusan "BELUM DIKUNCI", padahal nilainya sudah dipakai di proposal dan di `prompt/PROMPT_TES_ROBOT_OP3_2026-10-30.md`. Mengunci sebelum uji mencegah kesan bahwa nilai dipilih sesudah melihat hasil.
+**Masalah.** `configs/analysis.yaml` masih menandai beberapa keputusan "BELUM DIKUNCI", padahal nilainya sudah dipakai di proposal dan di `arsip/prompt/PROMPT_TES_ROBOT_OP3_2026-10-30.md`. Mengunci sebelum uji mencegah kesan bahwa nilai dipilih sesudah melihat hasil.
 
 | Keputusan | Isi | Nilai yang sudah dipakai | Usulan |
 | --- | --- | --- | --- |
@@ -84,5 +84,5 @@ Menurut Tabel 3.5 proposal, uji robot dan pengambilan data dijadwalkan pada Okto
 ## Terkait
 
 - Usulan pembaruan proposal yang ditunda sampai uji robot (ablasi *teacher* T42 di 3.3.4 dan cara pelabelan di 3.3.5): `Laporan/Proposal/kerja_proposal_kd/LAPORAN_TH5.md`, bagian "Tertunda".
-- Prosedur uji robot: `prompt/PROMPT_TES_ROBOT_OP3_2026-10-30.md`, `prompt/PROMPT_UJI_ULANG_LIVE_SETARA_OP3_DENGAN_TEACHER.md` (Fase 8c), `docs/PERSIAPAN_OP3_DARI_LAB_2026-10-30.md`.
+- Prosedur uji robot: `arsip/prompt/PROMPT_TES_ROBOT_OP3_2026-10-30.md`, `arsip/prompt/PROMPT_UJI_ULANG_LIVE_SETARA_OP3_DENGAN_TEACHER.md` (Fase 8c), `docs/PERSIAPAN_OP3_DARI_LAB_2026-10-30.md`.
 - Protokol ablasi *teacher*: `docs/PROTOKOL_T42_ABLASI_TEACHER_2026-10-24.md`.

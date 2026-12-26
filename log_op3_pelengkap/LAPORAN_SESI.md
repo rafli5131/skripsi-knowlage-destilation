@@ -1,6 +1,6 @@
 # Laporan sesi pelengkap log OP3 — 23 November 2026
 
-Sesi menjalankan [`prompt/PROMPT_PELENGKAP_LOG_OP3_2026-11-23.md`](../prompt/PROMPT_PELENGKAP_LOG_OP3_2026-11-23.md) dari laptop melalui SSH ke OP3 (`humanoid-NUC12WSHi5`, alias SSH lokal Bhre). Robot hanya dibaca. Tidak ada kamera, ROS, servo, torque, gait, training, inferensi, atau perekaman frame. Satu-satunya tulisan di robot adalah direktori kerja sementara `/tmp/op3_log_pelengkap_20261123T021748Z/`, yang dihapus setelah semua hash di laptop terverifikasi. `git status --short` repositori robot berisi 709 baris sebelum dan sesudah setiap langkah. Repositori laptop berada di commit `a4bc9b2` (mutakhir dengan `origin/main`).
+Sesi menjalankan [`arsip/prompt/PROMPT_PELENGKAP_LOG_OP3_2026-11-23.md`](../arsip/prompt/PROMPT_PELENGKAP_LOG_OP3_2026-11-23.md) dari laptop melalui SSH ke OP3 (`humanoid-NUC12WSHi5`, alias SSH lokal Bhre). Robot hanya dibaca. Tidak ada kamera, ROS, servo, torque, gait, training, inferensi, atau perekaman frame. Satu-satunya tulisan di robot adalah direktori kerja sementara `/tmp/op3_log_pelengkap_20261123T021748Z/`, yang dihapus setelah semua hash di laptop terverifikasi. `git status --short` repositori robot berisi 709 baris sebelum dan sesudah setiap langkah. Repositori laptop berada di commit `a4bc9b2` (mutakhir dengan `origin/main`).
 
 **Status: semua langkah 1–22 selesai. Belum ada commit.** Pada langkah 19 sesi sempat berhenti karena `pytest` tidak ada di laptop. Bhre lalu mengizinkan pemasangan `pytest` dan menyetujui rekomendasi untuk menempatkan `timestamp` teacher sebagai waktu mulai.
 
@@ -97,7 +97,7 @@ Berkas baru lain:
 - Package `ros2_packages/op3_log_pelengkap/`, berisi README dan empat skrip pustaka standar:
   - `ekstrak_jendela.py` dan `salin_metadata.py`, yang dijalankan di robot.
   - `susun_ringkasan.py` dan `susun_dokumen.py`, yang dijalankan di laptop.
-- `dokumentasi/2026-11-23/LOG_PROGRES_SKRIPSI.md` dan `memory/2026-11-23-log-op3-pelengkap.md`.
+- `dokumentasi/2026-11-23/LOG_PROGRES_SKRIPSI.md` dan `arsip/memory/2026-11-23-log-op3-pelengkap.md`.
 - Baris baru di README utama ("Mulai dari sini" dan baris robot pada tabel langkah) dan di `dokumentasi/INDEKS.md`.
 
 `salin_metadata.py` dijalankan dua kali. Pada versi kedua, penelusuran sesi sumber kurasi ditambahkan, dan keluarannya identik dengan versi pertama kecuali empat sesi sumber tambahan. Tidak ada alamat IP, kata sandi, atau kunci di berkas baru.
@@ -123,7 +123,7 @@ Berkas baru lain:
 ?? "Claude outputs/"
 ?? dokumentasi/2026-11-23/
 ?? log_op3_pelengkap/
-?? memory/2026-11-23-log-op3-pelengkap.md
+?? arsip/memory/2026-11-23-log-op3-pelengkap.md
 ?? ros2_packages/op3_log_pelengkap/
 ```
 

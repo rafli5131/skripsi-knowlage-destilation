@@ -1,6 +1,6 @@
 # op3_log_pelengkap
 
-Package baca-saja untuk melengkapi log OP3 sesuai [`prompt/PROMPT_PELENGKAP_LOG_OP3_2026-11-23.md`](../../prompt/PROMPT_PELENGKAP_LOG_OP3_2026-11-23.md). Kedua skrip hanya memakai pustaka standar Python dan dijalankan di komputer OP3 dari root repositori robot. Keduanya menulis ke direktori keluaran baru di luar repositori, misalnya `/tmp/op3_log_pelengkap_<YYYYmmddTHHMMSSZ>/`, dan menolak berjalan bila direktori itu sudah ada. Tidak ada perintah kamera, ROS, servo, atau gait.
+Package baca-saja untuk melengkapi log OP3 sesuai [`arsip/prompt/PROMPT_PELENGKAP_LOG_OP3_2026-11-23.md`](../../arsip/prompt/PROMPT_PELENGKAP_LOG_OP3_2026-11-23.md). Kedua skrip hanya memakai pustaka standar Python dan dijalankan di komputer OP3 dari root repositori robot. Keduanya menulis ke direktori keluaran baru di luar repositori, misalnya `/tmp/op3_log_pelengkap_<YYYYmmddTHHMMSSZ>/`, dan menolak berjalan bila direktori itu sudah ada. Tidak ada perintah kamera, ROS, servo, atau gait.
 
 | Skrip | Isi |
 |---|---|

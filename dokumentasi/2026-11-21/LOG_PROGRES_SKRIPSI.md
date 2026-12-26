@@ -19,7 +19,7 @@ Status KF-03 sebelumnya ditulis "belum dinyatakan lulus" di Bab 6 karena sesi bo
 
 ## Perbaikan dan pembaruan
 
-- `agent.md`: tanggal persetujuan disamakan dengan D18 dan `configs/analysis.yaml` (lisan, 12 November 2026); kalimat "tanggal dan bentuk persetujuan belum dicatat" dihapus.
+- `arsip/agent.md`: tanggal persetujuan disamakan dengan D18 dan `configs/analysis.yaml` (lisan, 12 November 2026); kalimat "tanggal dan bentuk persetujuan belum dicatat" dihapus.
 - Bab 3: pernyataan empat thread intra-op dan dua inter-op diberi batas sesuai T45 (metadata dicatat sebelum inferensi pertama; jumlah aktual saat run tidak terekam).
 - Bab 4: definisi kebutuhan fungsional dan nonfungsional dengan rujukan Glinz (2007), serta tautan bukti per kebutuhan.
 - Bab 6: subbab 6.1 diubah menjadi tabel kasus uji kotak hitam (Khan dan Khan, 2012; Nidhra dan Dondeti, 2012); subbab 6.2 diberi catatan jalur TEST (D23, D24); subbab 6.3.1 baru memuat T44 dan ringkasan T43; subbab 6.4 diberi rincian latensi per tahap dan penjelasan CPU dari T45.

@@ -26,4 +26,4 @@ Untuk mengurangi beban, default menggunakan `--threads 4` untuk PyTorch dan `--p
 
 Setelah operator mengonfirmasi perekaman, jalankan preview dengan tambahan `--record-dir <folder-baru> --record-duration 10 --record-fps 10`. Perekam menggunakan frame beranotasi dari proses inferensi yang sama dan tidak merekam desktop atau dashboard; tidak ada detektor kedua. Video, log FFmpeg, dan `recording_stats.json` disimpan dalam folder itu. Stats mencatat frame yang diulang, durasi dan status agar laju video tidak disamakan dengan laju inferensi. Jangan menganggap frame berulang sebagai frame inferensi baru. Pilih folder unik untuk setiap sesi; video lama tidak ditimpa.
 
-Untuk rekaman layar jendela setelah operator siap, ikuti [prompt preview dan rekam layar](../../prompt/PROMPT_PREVIEW_DETEKSI_REKAM_LAYAR_SSH_X_OP3_2026-11-25.md). Jalankan rekaman secara terpisah hanya setelah konfirmasi operator.
+Untuk rekaman layar jendela setelah operator siap, ikuti [prompt preview dan rekam layar](../../arsip/prompt/PROMPT_PREVIEW_DETEKSI_REKAM_LAYAR_SSH_X_OP3_2026-11-25.md). Jalankan rekaman secara terpisah hanya setelah konfirmasi operator.

@@ -119,13 +119,13 @@ Sudah selesai pada 25 November: persetujuan lisan pembimbing atas empat rumusan 
 - **[`laporan/alat/konversi_naskah_ke_markdown.py`](../../laporan/alat/konversi_naskah_ke_markdown.py):** skrip baru untuk membuat ulang salinan Markdown dari DOCX.
 - **[`laporan/draf-bab-iv-v/README.md`](../../laporan/draf-bab-iv-v/README.md):** diberi catatan arah ke naskah terbaru (v20, lalu v21).
 - **[`docs/DECISIONS.md`](../../docs/DECISIONS.md):** ditambah D25 (empat rumusan masalah), D26 (format Daftar Referensi), dan D27 (spesifikasi baterai unit penelitian).
-- **[Memory 25 November](../../memory/2026-11-25-naskah-skripsi-v20.md), [indeks dokumentasi](../INDEKS.md), dan [`agent.md`](../../agent.md):** diperbarui.
+- **[Memory 25 November](../../arsip/memory/2026-11-25-naskah-skripsi-v20.md), [indeks dokumentasi](../INDEKS.md), dan [`arsip/agent.md`](../../arsip/agent.md):** diperbarui.
 - **Tidak diubah:** folder `Claude outputs/` (belum dilacak Git) dan folder `Paper\_to_delete\` di luar repositori.
 - **Git:** belum ada commit.
 
 ## Pembaruan v21 (25 November)
 
-Rumusan masalah disempurnakan seperti baris v21 di atas. Salinan Markdown di `laporan/draf-7-bab/` dibuat ulang dari v21, dan README, D25, memory, serta `agent.md` disesuaikan. Ringkasan prakata di `HALAMAN_AWAL.md` kini dibuat oleh skrip konversi dengan rincian pihak menurut perannya, tetap tanpa nama.
+Rumusan masalah disempurnakan seperti baris v21 di atas. Salinan Markdown di `laporan/draf-7-bab/` dibuat ulang dari v21, dan README, D25, memory, serta `arsip/agent.md` disesuaikan. Ringkasan prakata di `HALAMAN_AWAL.md` kini dibuat oleh skrip konversi dengan rincian pihak menurut perannya, tetap tanpa nama.
 
 ## Pembaruan v22 (25 November)
 
@@ -150,7 +150,7 @@ Istilah Inggris kini dipakai, bercetak miring, untuk konsep yang padanan Indones
 
 ## Dokumentasi preview dan video OP3 (25 November, malam)
 
-- Dibuat preview SSH-X dua mode dengan grafik, pilihan empat model, serta perekam langsung keluaran deteksi dalam package baru [`op3_fullscreen_preview`](../../ros2_packages/op3_fullscreen_preview/README.md). Promptnya ada di [`PROMPT_PREVIEW_DETEKSI_REKAM_LAYAR_SSH_X_OP3_2026-11-25.md`](../../prompt/PROMPT_PREVIEW_DETEKSI_REKAM_LAYAR_SSH_X_OP3_2026-11-25.md).
+- Dibuat preview SSH-X dua mode dengan grafik, pilihan empat model, serta perekam langsung keluaran deteksi dalam package baru [`op3_fullscreen_preview`](../../ros2_packages/op3_fullscreen_preview/README.md). Promptnya ada di [`PROMPT_PREVIEW_DETEKSI_REKAM_LAYAR_SSH_X_OP3_2026-11-25.md`](../../arsip/prompt/PROMPT_PREVIEW_DETEKSI_REKAM_LAYAR_SSH_X_OP3_2026-11-25.md).
 - Video KD Hybrid 10 detik dalam kondisi [diam](percobaan-rekam-langsung-hybrid-diam-7XI3a1/README.md) dan [gait](video-hybrid-berjalan-siap-CzQtsf/README.md) direkam langsung dari preview beranotasi. Keduanya 640×480, 10 fps sebagai format video, dengan masing-masing 11 dan 10 frame berulang. Rekaman ini bukan benchmark dan tidak membuktikan akurasi.
 - Percobaan [rekam layar melalui SSH-X](percobaan-rekam-preview-kd-hybrid-diam-3eJGGJ/README.md) mengalami keterbatasan laju; hasil dan percobaan gagal dipertahankan dengan label yang jelas.
 - [Persiapan gait](persiapan-jalan-hybrid-terhenti-8MJIk8/README.md) sempat terhenti saat pengaman lama terpicu pada sekitar dua count. Guard baru memakai konversi count XM430 dan mempertahankan batas dua count; perhitungan diuji sintetis. Pada rekaman gait 10 detik perubahan pembacaan kepala maksimum dua count dan stop mendapat ack.

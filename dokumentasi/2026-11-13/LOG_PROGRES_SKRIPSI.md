@@ -28,7 +28,7 @@ Seluruh folder `E:\Kuliah\Thesis` ditinjau: repo eksperimen, proposal KD (`Propo
 
 ## Langkah berikutnya
 
-1. Sesi OP3 offline dengan [prompt 13 November](../../prompt/PROMPT_SESI_OP3_OFFLINE_JALUR_TUNGGAL_DAN_RUNTIME_2026-11-13.md): salin teacher utama, jalur tunggal T38/T43 dengan pemisahan faktor padding dan NMS, rincian latensi per tahap 24 run, serta diagnosis CPU sekitar 1.300%.
+1. Sesi OP3 offline dengan [prompt 13 November](../../arsip/prompt/PROMPT_SESI_OP3_OFFLINE_JALUR_TUNGGAL_DAN_RUNTIME_2026-11-13.md): salin teacher utama, jalur tunggal T38/T43 dengan pemisahan faktor padding dan NMS, rincian latensi per tahap 24 run, serta diagnosis CPU sekitar 1.300%.
 2. Lengkapi baris teacher pada verifikasi TEST setelah bobot teacher tersalin ke server.
 3. Konsultasi pembimbing: set frame OP3 utama dan narasi hasil.
 4. Naskah: Bab 4 dan 5 dapat disusun sekarang; Bab 6 menunggu hasil langkah 1.

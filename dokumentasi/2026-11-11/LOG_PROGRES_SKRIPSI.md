@@ -6,7 +6,7 @@
 
 - **D17:** naskah memakai struktur tujuh bab implementatif-pengembangan. Pemetaan materi ada di [folder draf](../../laporan/draf-bab-iv-v/README.md).
 - **D18:** Bhre melaporkan persetujuan pembimbing atas protokol uji live dan hasil runtime deskriptif, daftar KF/KNF dengan pengujian retrospektif, Hybrid full seed 1337 sebagai model KD utama, serta nilai D3, D4, D6, D7, D8, dan D11. Nilai dikunci di [`configs/analysis.yaml`](../../configs/analysis.yaml). Tanggal dan bentuk persetujuan belum dicatat.
-- **D19:** rencana evaluasi set frame OP3 baru (usulan T43) dengan pra-label dari model yang tidak dievaluasi, tinjauan semua frame, dan audit label buta 20%. Prosedur: [prompt evaluasi set frame baru](../../prompt/PROMPT_EVALUASI_SET_FRAME_BARU_OP3_2026-11-11.md).
+- **D19:** rencana evaluasi set frame OP3 baru (usulan T43) dengan pra-label dari model yang tidak dievaluasi, tinjauan semua frame, dan audit label buta 20%. Prosedur: [prompt evaluasi set frame baru](../../arsip/prompt/PROMPT_EVALUASI_SET_FRAME_BARU_OP3_2026-11-11.md).
 
 Rincian ada di [`docs/DECISIONS.md`](../../docs/DECISIONS.md).
 
@@ -17,7 +17,7 @@ Rincian ada di [`docs/DECISIONS.md`](../../docs/DECISIONS.md).
 
 ## Pekerjaan terbuka
 
-1. **Grafik garis runtime** (latensi, FPS, CPU, RSS): 15 dari 24 `jendela_runtime.csv` sesi 3 November hanya ada di robot. Prosedur: [prompt grafik runtime](../../prompt/PROMPT_GRAFIK_RUNTIME_OP3_GARIS_KONTINU_2026-11-11.md).
+1. **Grafik garis runtime** (latensi, FPS, CPU, RSS): 15 dari 24 `jendela_runtime.csv` sesi 3 November hanya ada di robot. Prosedur: [prompt grafik runtime](../../arsip/prompt/PROMPT_GRAFIK_RUNTIME_OP3_GARIS_KONTINU_2026-11-11.md).
 2. **Set frame OP3 baru** sesuai D19. Bobot teacher YOLO11s T42 untuk pra-label perlu disalin dari server lab ke robot di luar Git, dengan verifikasi hash.
 3. **Penulisan naskah tujuh bab**, termasuk tabel uji kotak hitam di Bab 6 dan pembaruan proposal subbab 3.3.4 (T42) dan 3.3.5 (cara pelabelan sesuai praktik).
 4. **Catatan persetujuan pembimbing:** isi tanggal dan bentuknya pada D18.
