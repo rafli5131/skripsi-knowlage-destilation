@@ -5,7 +5,7 @@ Repositori penelitian ini membandingkan model deteksi objek untuk kamera robot h
 Objek target pada lingkup skripsi ditempatkan statis; pengujian runtime dilakukan saat robot **diam** dan **berjalan**. Percobaan tracking yang pernah dilakukan adalah tambahan, bukan tujuan wajib penelitian.
 
 
-> **Untuk sidang:** letak setiap Kode Program di naskah dan kode per rumusan masalah ada di [`PETA_KODE_PROGRAM.md`](PETA_KODE_PROGRAM.md). Berkas kerja asisten AI (prompt, memory, handoff, panduan agen) dikumpulkan di [`arsip/`](arsip/README.md).
+> **Untuk sidang:** letak setiap Kode Program di naskah dan kode per rumusan masalah ada di [`PETA_KODE_PROGRAM.md`](PETA_KODE_PROGRAM.md). Letak data mentah dan hasil untuk setiap tabel dan gambar Bab 6 serta lampiran ada di [`PETA_DATA_DAN_HASIL.md`](PETA_DATA_DAN_HASIL.md). Berkas kerja asisten AI (prompt, memory, handoff, panduan agen) dikumpulkan di [`arsip/`](arsip/README.md).
 
 ## Status terkini
 
@@ -35,6 +35,7 @@ Naskah berjudul **Implementasi *Knowledge Distillation* untuk Deteksi Objek pada
 | Sumber pembangun naskah (skrip, gambar, grafik) | `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v58.zip` dan `sumber_naskah_v58_grafik.zip`, lalu tambahan `sumber_naskah_v82.zip` dan `sumber_naskah_v61_grafik.zip` (ekstrak keempatnya berurutan ke satu folder; grafik Bab 6 v82 diambil dari `dokumentasi/2026-12-16/grafik-naskah-v82/`) |
 | Sumber diagram hitam putih v84 (draw.io dan skrip pembangun) | [`laporan/diagram-v84/`](laporan/diagram-v84/README.md) · tambahan v83 di `E:\Kuliah\Thesis\Laporan\Skripsi\kerja\sumber_naskah_v83_tambahan.zip` |
 | Letak Kode Program 5.1 sampai 5.5, E.1, dan E.2 di repositori | [`PETA_KODE_PROGRAM.md`](PETA_KODE_PROGRAM.md) |
+| Sumber data setiap tabel dan gambar hasil | [`PETA_DATA_DAN_HASIL.md`](PETA_DATA_DAN_HASIL.md) |
 
 | No | Rumusan masalah | Pengujian | Hasil singkat |
 |---|---|---|---|
@@ -49,6 +50,7 @@ Naskah berjudul **Implementasi *Knowledge Distillation* untuk Deteksi Objek pada
 | Ingin melihat | Buka |
 |---|---|
 | Letak kode program untuk sidang | [Peta kode program](PETA_KODE_PROGRAM.md) |
+| Letak data mentah dan hasil setiap tabel dan gambar naskah | [Peta data dan hasil](PETA_DATA_DAN_HASIL.md) · [Indeks `runs/`](runs/README.md) |
 | Naskah skripsi dan pekerjaan yang tersisa | [Naskah skripsi](#naskah-skripsi) · [Status terkini](#status-terkini) |
 | Hasil, grafik dan dokumentasi setiap model | [Indeks empat model](dokumentasi/model/README.md) |
 | Confusion matrix empat model dalam satu gambar | [Jumlah kotak](dokumentasi/model/gabungan/confusion_matrix_empat_model_jumlah_id.png) · [Persentase](dokumentasi/model/gabungan/confusion_matrix_empat_model_persen_id.png) · [Cara membaca](dokumentasi/model/gabungan/README.md) |
@@ -171,7 +173,9 @@ Video tersebut sudah ditautkan dari [halaman model Supervised](dokumentasi/model
 
 ```text
 skripsi-knowlage-destilation/
-├── README.md, PETA_KODE_PROGRAM.md  Gambaran repositori dan peta kode untuk sidang
+├── README.md                  Gambaran repositori
+├── PETA_KODE_PROGRAM.md       Peta kode untuk sidang
+├── PETA_DATA_DAN_HASIL.md     Peta data mentah dan hasil untuk sidang
 ├── laporan/
 │   ├── draf-7-bab/            Salinan Markdown naskah terbaru (v85): Bab 1-7, halaman awal, referensi, lampiran
 │   ├── alat/                  Skrip konversi naskah DOCX ke Markdown dan protokol audit naskah
@@ -197,7 +201,8 @@ skripsi-knowlage-destilation/
 ├── arsip/                     Berkas kerja asisten AI: prompt, memory, handoff, panduan agen (AGENTS.md)
 ├── scripts/, ros2_packages/   Kode training, evaluasi, analisis, dan package robot
 ├── configs/, models/          Konfigurasi dan arsitektur student
-├── artifacts/, runs/, data/   Manifest dan keluaran eksperimen; sebagian hanya lokal
+├── runs/                      Keluaran mentah pelatihan dan evaluasi (indeks di runs/README.md)
+├── artifacts/, data/          Manifest, sidik himpunan data, dan metadata kamera OP3; sebagian hanya lokal
 ├── environment/, requirements/, datasheet/  Lingkungan, dependency, dan metadata dataset
 └── tests/                     Tes otomatis
 ```

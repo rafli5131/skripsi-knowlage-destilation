@@ -2,6 +2,8 @@
 
 Halaman ini menunjukkan letak kode yang dibahas di naskah. Lokasi kode tidak dipindah, sehingga perintah di dokumentasi, tes, dan perintah di robot tetap berlaku. Nomor baris adalah awal fungsi pada saat halaman ini dibuat (26 Desember 2026); bila berkas diubah, cari nama fungsinya.
 
+Letak data mentah dan hasil untuk setiap tabel dan gambar naskah ada di [`PETA_DATA_DAN_HASIL.md`](PETA_DATA_DAN_HASIL.md).
+
 ## 1. Kode Program di naskah
 
 | Kode Program | Isi | Berkas | Fungsi atau baris |
