@@ -1,5 +1,7 @@
 # Inventaris prompt dan tabel skripsi
 
+> Prompt terbaru (30 Desember 2026): [uji tambahan OP3 dengan beberapa checkpoint](PROMPT_UJI_TAMBAHAN_BEBERAPA_CHECKPOINT_OP3_2026-12-30.md), menindaklanjuti catatan sidang. Status: belum dijalankan; checkpoint yang diuji adalah tiga seed pelatihan (42, 1337, 2025), bukan antar-epoch.
+
 > **12 November 2026:** [Grafik runtime](../../dokumentasi/model/README.md) dan [draf tujuh bab](../../laporan/draf-7-bab/README.md) tersedia. Status sebelumnya di bawah adalah arsip; rencana T43 dibahas terpisah.
 
 > Bahan hasil terbaru: [draf terpadu Bab IV–V](../../laporan/draf-bab-iv-v/DRAF_TERPADU_T38_T42.md) dan [arsip draf](../../laporan/draf-bab-iv-v/README.md). Penomoran akhir mengikuti pedoman kampus.
