@@ -9,14 +9,21 @@ Objek target pada lingkup skripsi ditempatkan statis; pengujian runtime dilakuka
 
 ## Status terkini
 
-**Status 26 Desember 2026.** Eksperimen utama sudah selesai dan tidak ada pekerjaan yang tersisa di robot atau server. Naskah terbaru adalah **Skripsi_KD_OP3_v85** (17 Desember 2026, 145 halaman) dengan empat rumusan masalah yang membandingkan KD hibrida, *supervised*, dan *teacher*. Versi v44 adalah versi yang diserahkan ke dosen pembimbing; revisi pembimbing atas v44 diterapkan mulai v60 ([D45](docs/DECISIONS.md)). Perubahan v83 sampai v85 bersifat tata letak dan gambar: keterangan sumber Gambar 2.2 sampai 2.4 (v83), sembilan diagram digambar ulang hitam putih di [`laporan/diagram-v84/`](laporan/diagram-v84/README.md) (v84), serta titik potong tabel kode program, ukuran huruf Daftar Istilah, dan keterangan tabel (v85).
+**Status 30 Desember 2026.** Sidang skripsi sudah selesai dan pekerjaan memasuki tahap revisi. Eksperimen utama selesai, dan satu pengujian tambahan dari catatan penguji **belum dijalankan**.
 
-Pada 26 Desember 2026 repositori dirapikan untuk sidang. Berkas kerja asisten AI (prompt, memory, handoff, panduan agen) dikumpulkan di [`arsip/`](arsip/README.md), dan letak setiap Kode Program di naskah dipetakan ke berkas serta nomor barisnya di [`PETA_KODE_PROGRAM.md`](PETA_KODE_PROGRAM.md). Kode di `scripts/`, `ros2_packages/`, `configs/`, dan `models/` tidak dipindah, sehingga perintah robot dan tes tetap memakai jalur yang sama.
+- **Pengujian tambahan di OP3.** Pengujian kamera dan *runtime* di OP3 baru memakai satu *checkpoint* per model. Pengujian tambahan mencakup *checkpoint* dari tiga *seed* pelatihan (42, 1337, dan 2025), tanpa pelatihan ulang dan tanpa pengujian antar-*epoch*. Bagian A (wajib) mengukur akurasi sembilan *student* dan *teacher* secara *offline* pada Set Kamera 1 dan 2. Bagian B (opsional) mengukur *runtime* KD hibrida dan *supervised* saat robot diam dan berjalan. Rinciannya ada di [prompt pengujian](arsip/prompt/PROMPT_UJI_TAMBAHAN_BEBERAPA_CHECKPOINT_OP3_2026-12-30.md).
+- **Naskah.** Versi terbaru adalah **Skripsi_KD_OP3_v89** (30 Desember 2026, 146 halaman) dengan empat rumusan masalah yang membandingkan KD hibrida, *supervised*, dan *teacher*. Versi v86 sampai v88 memuat revisi isi pascasidang, antara lain dasar pemilihan *seed* 1337, alasan pemakaian mAP50-95 VAL, arah nilai setiap metrik, keterbatasan satu pasangan *seed* di OP3, penjelasan kecepatan inferensi KD hibrida, dan aturan penulisan simpangan baku. Versi v89 mengisi tanggal ujian. Hasil pengujian tambahan belum masuk ke naskah.
+- **Salinan di repositori.** Salinan Markdown naskah, [`PETA_KODE_PROGRAM.md`](PETA_KODE_PROGRAM.md), dan [`PETA_DATA_DAN_HASIL.md`](PETA_DATA_DAN_HASIL.md) masih mengikuti v85 dan belum dicocokkan dengan v89.
+
+Versi v44 adalah versi yang diserahkan ke dosen pembimbing; revisi pembimbing atas v44 diterapkan mulai v60 ([D45](docs/DECISIONS.md)). Sejak 26 Desember 2026, berkas kerja asisten AI dikumpulkan di [`arsip/`](arsip/README.md). Kode di `scripts/`, `ros2_packages/`, `configs/`, dan `models/` tidak dipindah, sehingga perintah robot dan tes tetap memakai jalur yang sama.
 
 | No | Pelaku | Pekerjaan yang tersisa | Rujukan |
 |---|---|---|---|
-| 1 | Penulis | Isi tanggal ujian dan tempel e-meterai pada PDF final | [Halaman awal](laporan/draf-7-bab/HALAMAN_AWAL.md) |
-| 2 | Penulis | Simpan salinan kedua bobot teacher utama dan enam bobot T42 di drive pribadi (salinan laptop sudah ada sejak 16 November, hash cocok) | [`model_registry.yaml`](configs/model_registry.yaml) |
+| 1 | Penulis, di komputer OP3 | Jalankan Bagian A pengujian tambahan tiga *seed*, lalu putuskan pelaksanaan Bagian B | [Prompt pengujian](arsip/prompt/PROMPT_UJI_TAMBAHAN_BEBERAPA_CHECKPOINT_OP3_2026-12-30.md) |
+| 2 | Penulis | Masukkan hasil pengujian tambahan ke naskah dan sesuaikan klaim bila hasilnya tidak konsisten antar-*seed* | [T44](analisis_performa/tabel/T44_jalur_tunggal_op3_t38_t43.md) sebagai pembanding |
+| 3 | Penulis | Perbarui salinan Markdown dan kedua peta ke versi naskah final | [`laporan/draf-7-bab/`](laporan/draf-7-bab/README.md) |
+| 4 | Penulis | Tempel e-meterai pada PDF final | [Halaman awal](laporan/draf-7-bab/HALAMAN_AWAL.md) |
+| 5 | Penulis | Simpan salinan kedua bobot teacher utama dan enam bobot T42 di drive pribadi (salinan laptop sudah ada sejak 16 November, hash cocok) | [`model_registry.yaml`](configs/model_registry.yaml) |
 
 Paragraf pembaruan per versi (v37 sampai v85), tabel status 17 Desember, dan riwayat progres 12 sampai 25 November dipindah ke [riwayat status README](dokumentasi/RIWAYAT_STATUS_README.md). Catatan keputusan lengkap ada di [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
@@ -28,7 +35,7 @@ Naskah berjudul **Implementasi *Knowledge Distillation* untuk Deteksi Objek pada
 
 | Yang dicari | Lokasi |
 |---|---|
-| Naskah DOCX dan PDF v1 sampai v85 (v44 = versi yang diserahkan ke dosen pembimbing) | `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_vNN.docx` dan `.pdf` |
+| Naskah DOCX dan PDF v1 sampai v89 (v44 = versi yang diserahkan ke dosen pembimbing) | `E:\Kuliah\Thesis\Laporan\Skripsi\Skripsi_KD_OP3_vNN.docx` dan `.pdf` |
 | Catatan perubahan setiap versi | `E:\Kuliah\Thesis\Laporan\Skripsi\CATATAN_SUNTING_vNN.md` · [ringkasan v1 sampai v85](dokumentasi/2026-11-25/LOG_PROGRES_SKRIPSI.md#riwayat-naskah-13-sampai-25-november) |
 | Salinan Markdown Bab 1-7, halaman awal, daftar referensi, dan lampiran | [`laporan/draf-7-bab/`](laporan/draf-7-bab/README.md) |
 | Padanan istilah naskah dan kode repositori (Set Kamera 1 = T38, Set Kamera 2 = T43, dan seterusnya) | [README draf](laporan/draf-7-bab/README.md#padanan-istilah-naskah-dan-kode-repositori) |
@@ -73,7 +80,7 @@ Naskah berjudul **Implementasi *Knowledge Distillation* untuk Deteksi Objek pada
 | Draf laporan Bab IV–V | [Folder draf dan arsip](laporan/draf-bab-iv-v/README.md) · [Draf terpadu terkini](laporan/draf-bab-iv-v/DRAF_TERPADU_T38_T42.md) |
 | Tabel lengkap untuk penelitian | [Indeks tabel](analisis_performa/INDEKS.md) · [Indeks dokumentasi](dokumentasi/INDEKS.md) |
 | Arsip berkas kerja asisten AI | [Isi `arsip/`](arsip/README.md) |
-| Prompt untuk robot | [Grafik garis runtime](arsip/prompt/PROMPT_GRAFIK_RUNTIME_OP3_GARIS_KONTINU_2026-11-11.md) · [Evaluasi set frame baru](arsip/prompt/PROMPT_EVALUASI_SET_FRAME_BARU_OP3_2026-11-11.md) |
+| Prompt untuk robot | [Uji tambahan tiga *seed* di OP3 (30 Desember, belum dijalankan)](arsip/prompt/PROMPT_UJI_TAMBAHAN_BEBERAPA_CHECKPOINT_OP3_2026-12-30.md) · [Grafik garis runtime](arsip/prompt/PROMPT_GRAFIK_RUNTIME_OP3_GARIS_KONTINU_2026-11-11.md) · [Evaluasi set frame baru](arsip/prompt/PROMPT_EVALUASI_SET_FRAME_BARU_OP3_2026-11-11.md) |
 | Prompt audit dan penyusunan skripsi | [Audit celah](arsip/prompt/PROMPT_AUDIT_CELAH_SKRIPSI_KD_OP3_2026-11-09.md) · [Perbaikan Bab I–III dan draf lengkap](arsip/prompt/PROMPT_PERBAIKAN_BAB_1-3_DAN_LANJUTAN_SKRIPSI_KD_OP3_2026-11-09.md) · [Semua prompt](arsip/prompt/inventaris_tabel_dan_prompt.md) |
 
 ## Model yang dibandingkan
@@ -177,7 +184,7 @@ skripsi-knowlage-destilation/
 ├── PETA_KODE_PROGRAM.md       Peta kode untuk sidang
 ├── PETA_DATA_DAN_HASIL.md     Peta data mentah dan hasil untuk sidang
 ├── laporan/
-│   ├── draf-7-bab/            Salinan Markdown naskah terbaru (v85): Bab 1-7, halaman awal, referensi, lampiran
+│   ├── draf-7-bab/            Salinan Markdown naskah v85: Bab 1-7, halaman awal, referensi, lampiran
 │   ├── alat/                  Skrip konversi naskah DOCX ke Markdown dan protokol audit naskah
 │   ├── DRAF_PROPOSAL_BAB_I-III.md  Draf proposal
 │   ├── diagram-v84/           Sumber sembilan diagram hitam putih naskah v84
