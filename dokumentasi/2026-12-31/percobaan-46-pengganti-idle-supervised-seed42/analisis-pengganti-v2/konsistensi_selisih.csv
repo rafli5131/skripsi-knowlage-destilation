@@ -1,0 +1,15 @@
+condition,metric,seed42,seed1337,seed2025,konsistensi
+servo_idle,latency_mean_ms,-7.28955571976411,1.852160173918051,-2.3176859194557977,tidak konsisten antar-seed
+servo_idle,latency_median_ms,-4.20410416654704,2.51656166691798,1.2627566664680998,tidak konsisten antar-seed
+servo_idle,latency_p95_ms,-1.2748262833762567,1.477789966944954,-0.7802094331016747,tidak konsisten antar-seed
+servo_idle,fps,0.5317418555762483,-0.24631563288778757,0.3348708713877677,tidak konsisten antar-seed
+servo_idle,cpu_percent_one_core,-14.475803713103232,7.900342596260771,2.5171697612397566,tidak konsisten antar-seed
+servo_idle,cpu_percent_16_cores,-0.904737732068952,0.49377141226629817,0.15732311007748478,tidak konsisten antar-seed
+servo_idle,rss_mib,0.1437131888281442,-2.9845633559666567,-0.3679785910529745,tidak konsisten antar-seed
+walking_supported,latency_mean_ms,1.783835894587682,-0.6996383178732657,2.019903244531676,tidak konsisten antar-seed
+walking_supported,latency_median_ms,1.2821169996755089,-1.3192226667797513,1.5219138335093376,tidak konsisten antar-seed
+walking_supported,latency_p95_ms,0.8641352832285065,0.4803862166795625,-0.17769641662351887,tidak konsisten antar-seed
+walking_supported,fps,-0.3926986832295878,-0.10785137324560168,-0.161775148944173,searah pada ketiga seed
+walking_supported,cpu_percent_one_core,-4.480310769039306,-6.133248114178514,-1.648133922508805,searah pada ketiga seed
+walking_supported,cpu_percent_16_cores,-0.28001942306495664,-0.3833280071361571,-0.10300837015680031,searah pada ketiga seed
+walking_supported,rss_mib,-1.3765869884604172,-0.9223278234754275,3.773482789279342,tidak konsisten antar-seed

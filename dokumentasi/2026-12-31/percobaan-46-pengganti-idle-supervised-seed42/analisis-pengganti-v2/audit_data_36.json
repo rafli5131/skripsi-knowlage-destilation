@@ -1,0 +1,18 @@
+{
+  "audited_utc": "2026-12-31T12:02:16.611732+00:00",
+  "runs": 36,
+  "idle": 18,
+  "walking_supported": 18,
+  "checkpoint_seeds": [
+    42,
+    1337,
+    2025
+  ],
+  "checks_passed": 36,
+  "checks_failed": 0,
+  "raw_files_hashed": 108,
+  "hash_mismatches": 0,
+  "temperature_and_screenshot": "Pengguna memilih tidak menjadikan suhu atau screenshot bagian hasil laporan; catatan pengukuran tetap disimpan.",
+  "scope": "Data runtime deskriptif pada satu robot, gait ditopang, preview dan tracking aktif. Snapshot proses bukan pemantauan menyeluruh.",
+  "status": "lulus_pemeriksaan_data"
+}

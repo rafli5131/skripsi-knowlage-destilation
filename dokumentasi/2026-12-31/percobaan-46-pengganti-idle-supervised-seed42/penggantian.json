@@ -1,0 +1,51 @@
+{
+  "old_run": "20261230_ms2_sup42_idle_u1",
+  "replacement_run": "20261231_ms_sup42_idle_u1_ulang1",
+  "reason": "Penggantian atas permintaan pengguna; bukti preview dan snapshot pada run lama tidak lengkap",
+  "prepared_utc": "2026-12-31T11:54:56.238636+00:00",
+  "old_files": [
+    {
+      "path": "runs/op3_pytorch/20261230_ms2_sup42_idle_u1.csv",
+      "bytes": 237650,
+      "sha256": "5107fb2bd92ec4f2b9fe7a25129a7f676738a55cb9752f5f2026c7e027a52e66"
+    },
+    {
+      "path": "runs/op3_pytorch/20261230_ms2_sup42_idle_u1.json",
+      "bytes": 2452,
+      "sha256": "eb608cc39f0bf88be5dc2f685965634ca3edeea373b5fc27c4ed00a5e2b34c5f"
+    },
+    {
+      "path": "runs/op3_pytorch/20261230_ms2_sup42_idle_u1_detections.csv",
+      "bytes": 578849,
+      "sha256": "753fddbc974f895642aabb8d0be263fddac2112970b37eb5f887899c24fa202e"
+    },
+    {
+      "path": "dokumentasi/2026-12-30/percobaan-43-runtime-idle-enam-checkpoint/sup42-idle-u1/detector.log",
+      "bytes": 357,
+      "sha256": "d4cddcb401d2343f9d5ef81fdd71be6db2a36aa4ae849a8e514a35a8e1bcb8ff"
+    },
+    {
+      "path": "dokumentasi/2026-12-30/percobaan-43-runtime-idle-enam-checkpoint/sup42-idle-u1/guard.json",
+      "bytes": 995,
+      "sha256": "c2325d334370317b111fe171fc9e5a5bd7ee380d20a812c6c3240b1293ca72e6"
+    },
+    {
+      "path": "dokumentasi/2026-12-30/percobaan-43-runtime-idle-enam-checkpoint/sup42-idle-u1/head_samples.csv",
+      "bytes": 38923,
+      "sha256": "8c9c417da78b3dbfdcc5211046ce72ae9bef2347cd2a9c22d57213a4dc5de8b3"
+    },
+    {
+      "path": "dokumentasi/2026-12-30/percobaan-43-runtime-idle-enam-checkpoint/sup42-idle-u1/live_overlay.png",
+      "bytes": 516063,
+      "sha256": "994a575fcb11b067b855e3675a58f50aa6adc74378060c35ac2af13cbd21c732"
+    },
+    {
+      "path": "dokumentasi/2026-12-30/percobaan-43-runtime-idle-enam-checkpoint/sup42-idle-u1/metrics.json",
+      "bytes": 1578,
+      "sha256": "d76027d704fc7b1c384b3c868987b9d6cb7e09502f468b4b1e4be3de08e926eb"
+    }
+  ],
+  "replacement_metrics_sha256": "04db46511c5c583ada37a532a7da19c3ce66423f941db051a55cf1dab9df0cff",
+  "old_files_deleted": true,
+  "deleted_utc": "2026-12-31T11:55:13.326550+00:00"
+}

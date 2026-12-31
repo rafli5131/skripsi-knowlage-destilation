@@ -9,6 +9,8 @@ Objek target pada lingkup skripsi ditempatkan statis; pengujian runtime dilakuka
 
 ## Status terkini
 
+**Runtime tambahan — 31 Desember 2026:** Hybrid dan Supervised masing-masing diuji menggunakan tiga checkpoint (seed 42, 1337, 2025), tiga ulangan per kondisi: 18 run diam dan 18 run gait saat robot ditopang. Seluruh 36 run lulus pemeriksaan data. Perbandingan bersifat deskriptif; CPU dan RSS adalah metrik proses detektor. Lihat [T52 per run](analisis_performa/tabel/T52_runtime_op3_pengganti_per_run.md), [T53 per checkpoint](analisis_performa/tabel/T53_runtime_op3_pengganti_ringkasan.md), serta [tabel, grafik, dan audit](dokumentasi/2026-12-31/percobaan-46-pengganti-idle-supervised-seed42/README.md).
+
 **Status 30 Desember 2026.** Sidang skripsi sudah selesai dan pekerjaan memasuki tahap revisi. Eksperimen utama selesai, dan satu pengujian tambahan dari catatan penguji **belum dijalankan**.
 
 - **Pengujian tambahan di OP3.** Pengujian kamera dan *runtime* di OP3 baru memakai satu *checkpoint* per model. Pengujian tambahan mencakup *checkpoint* dari tiga *seed* pelatihan (42, 1337, dan 2025), tanpa pelatihan ulang dan tanpa pengujian antar-*epoch*. Bagian A (wajib) mengukur akurasi sembilan *student* dan *teacher* secara *offline* pada Set Kamera 1 dan 2. Bagian B (opsional) mengukur *runtime* KD hibrida dan *supervised* saat robot diam dan berjalan. Rinciannya ada di [prompt pengujian](arsip/prompt/PROMPT_UJI_TAMBAHAN_BEBERAPA_CHECKPOINT_OP3_2026-12-30.md).

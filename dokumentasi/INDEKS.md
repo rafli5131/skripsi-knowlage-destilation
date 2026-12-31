@@ -1,5 +1,7 @@
 # Indeks dokumentasi percobaan OP3
 
+> **31 Desember 2026:** [Runtime tambahan enam checkpoint: data, tabel, grafik dan audit](2026-12-31/percobaan-46-pengganti-idle-supervised-seed42/README.md).
+
 > **26 Desember 2026:** Repositori dirapikan untuk sidang. Berkas kerja asisten AI (prompt, memory, handoff, panduan agen) dipindah ke [`arsip/`](../arsip/README.md); letak Kode Program naskah dipetakan di [`PETA_KODE_PROGRAM.md`](../PETA_KODE_PROGRAM.md); paragraf status per versi dari README utama dipindah ke [riwayat status README](RIWAYAT_STATUS_README.md). Kode, data, dan folder percobaan tidak dipindah.
 >
 > **17 Desember 2026:** Naskah v83 sampai v85: kata "Diadaptasi" dihapus dari keterangan sumber Gambar 2.2 sampai 2.4 (v83); sembilan diagram digambar ulang hitam putih, sumbernya di [`laporan/diagram-v84/`](../laporan/diagram-v84/README.md) (v84); titik potong tabel kode program, ukuran huruf Daftar Istilah, dan keterangan tabel dirapikan (v85, 145 halaman). Salinan Markdown naskah di [`laporan/draf-7-bab/`](../laporan/draf-7-bab/README.md) kini mengikuti v85.

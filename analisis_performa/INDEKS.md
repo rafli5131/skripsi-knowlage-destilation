@@ -1,5 +1,7 @@
 # Indeks tabel analisis performa
 
+> **31 Desember 2026:** [T52 runtime per run](tabel/T52_runtime_op3_pengganti_per_run.md) dan [T53 per checkpoint](tabel/T53_runtime_op3_pengganti_ringkasan.md) mencakup 36 run diam dan gait ditopang. [Audit, ringkasan, dan grafik](../dokumentasi/2026-12-31/percobaan-46-pengganti-idle-supervised-seed42/README.md).
+
 > **21 November 2026:** [Audit hash manifest](AUDIT_HASH_MANIFEST_20261121.md) memeriksa 914 pasangan path dan SHA-256 di manifest yang dilacak Git. Entri tertinggal terutama berasal dari bagian `tables` di [`manifest.json`](manifest.json) yang ditulis 19 Oktober. Bukti uji KF/KNF ada di [`bukti_kebutuhan/`](../bukti_kebutuhan/README.md).
 
 > **16 November 2026 (server):** [Baris teacher verifikasi jalur TEST](lab_server/verifikasi_jalur_test_20261116_teacher/RINGKASAN.md) melengkapi D23 (D24). Selisih mAP50–95 resmi vs predict -0,0009; selisih F1 -0,0170 berasal dari presisi.

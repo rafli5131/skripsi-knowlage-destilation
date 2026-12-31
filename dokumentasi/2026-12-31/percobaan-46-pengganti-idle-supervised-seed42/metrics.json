@@ -1,0 +1,47 @@
+{
+  "frames": 693,
+  "latency_mean_ms": 78.20107987448009,
+  "latency_median_ms": 62.28007499976229,
+  "latency_p95_ms": 161.7947044000175,
+  "fps": 11.557699661015342,
+  "cpu_percent_one_core": 1303.6160173160174,
+  "cpu_percent_16_cores": 81.47600108225109,
+  "rss_mib": 354.8685966810967,
+  "run_id": "20261231_ms_sup42_idle_u1_ulang1",
+  "condition": "servo_idle",
+  "checkpoint": "sup42",
+  "ulangan": 1,
+  "window_start_utc": "2026-12-31T11:47:57.046299+00:00",
+  "window_end_utc": "2026-12-31T11:48:57.046299+00:00",
+  "error_frames": 0,
+  "checkpoint_sha256": "c2d940ec3800dde0e311df310438eaba28b4013d7819ad958a79489c5b36568e",
+  "mean_detection_count": 3.0,
+  "mean_tracked_count": 3.0,
+  "per_class_mean": {
+    "ball": 1.0,
+    "gawang": 1.0,
+    "robot": 1.0
+  },
+  "latency_components_ms": {
+    "preprocess_ms": {
+      "mean": 6.106331046197224,
+      "median": 5.231197999819415,
+      "p95": 13.711338800203519
+    },
+    "inference_ms": {
+      "mean": 58.19776605194801,
+      "median": 43.817935999868496,
+      "p95": 136.50175019956805
+    },
+    "postprocess_ms": {
+      "mean": 1.012230344878679,
+      "median": 0.8748079999350011,
+      "p95": 3.0511733997627695
+    }
+  },
+  "automatic_issues": [],
+  "deviations": [
+    "Suhu sebelum run 75.0 C berbeda 7.0 C dari suhu awal sesi 82.0 C; pembacaan sebelum peluncuran adalah 79 C. Dicatat sebagai deviasi."
+  ],
+  "status": "perlu_tinjau"
+}
